@@ -288,6 +288,7 @@ export type PermissionWhereInput = {
   deletedAt?: Prisma.DateTimeNullableFilter<"Permission"> | Date | string | null
   rolePermissions?: Prisma.RolePermissionListRelationFilter
   userPermissions?: Prisma.TenantUserPermissionListRelationFilter
+  platUserOverrides?: Prisma.PlatUserPermissionListRelationFilter
   tenant?: Prisma.XOR<Prisma.TenantAccountNullableScalarRelationFilter, Prisma.TenantAccountWhereInput> | null
   module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   screen?: Prisma.XOR<Prisma.ScreenNullableScalarRelationFilter, Prisma.ScreenWhereInput> | null
@@ -316,6 +317,7 @@ export type PermissionOrderByWithRelationInput = {
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rolePermissions?: Prisma.RolePermissionOrderByRelationAggregateInput
   userPermissions?: Prisma.TenantUserPermissionOrderByRelationAggregateInput
+  platUserOverrides?: Prisma.PlatUserPermissionOrderByRelationAggregateInput
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
   module?: Prisma.ModuleOrderByWithRelationInput
   screen?: Prisma.ScreenOrderByWithRelationInput
@@ -348,6 +350,7 @@ export type PermissionWhereUniqueInput = Prisma.AtLeast<{
   deletedAt?: Prisma.DateTimeNullableFilter<"Permission"> | Date | string | null
   rolePermissions?: Prisma.RolePermissionListRelationFilter
   userPermissions?: Prisma.TenantUserPermissionListRelationFilter
+  platUserOverrides?: Prisma.PlatUserPermissionListRelationFilter
   tenant?: Prisma.XOR<Prisma.TenantAccountNullableScalarRelationFilter, Prisma.TenantAccountWhereInput> | null
   module?: Prisma.XOR<Prisma.ModuleNullableScalarRelationFilter, Prisma.ModuleWhereInput> | null
   screen?: Prisma.XOR<Prisma.ScreenNullableScalarRelationFilter, Prisma.ScreenWhereInput> | null
@@ -420,6 +423,7 @@ export type PermissionCreateInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
@@ -448,6 +452,7 @@ export type PermissionUncheckedCreateInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -468,6 +473,7 @@ export type PermissionUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
@@ -496,6 +502,7 @@ export type PermissionUncheckedUpdateInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -866,6 +873,20 @@ export type PermissionUncheckedUpdateManyWithoutActionNestedInput = {
   deleteMany?: Prisma.PermissionScalarWhereInput | Prisma.PermissionScalarWhereInput[]
 }
 
+export type PermissionCreateNestedOneWithoutPlatUserOverridesInput = {
+  create?: Prisma.XOR<Prisma.PermissionCreateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedCreateWithoutPlatUserOverridesInput>
+  connectOrCreate?: Prisma.PermissionCreateOrConnectWithoutPlatUserOverridesInput
+  connect?: Prisma.PermissionWhereUniqueInput
+}
+
+export type PermissionUpdateOneRequiredWithoutPlatUserOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.PermissionCreateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedCreateWithoutPlatUserOverridesInput>
+  connectOrCreate?: Prisma.PermissionCreateOrConnectWithoutPlatUserOverridesInput
+  upsert?: Prisma.PermissionUpsertWithoutPlatUserOverridesInput
+  connect?: Prisma.PermissionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PermissionUpdateToOneWithWhereWithoutPlatUserOverridesInput, Prisma.PermissionUpdateWithoutPlatUserOverridesInput>, Prisma.PermissionUncheckedUpdateWithoutPlatUserOverridesInput>
+}
+
 export type PermissionCreateWithoutTenantInput = {
   id?: string
   code: string
@@ -883,6 +904,7 @@ export type PermissionCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
   action?: Prisma.ScreenActionCreateNestedOneWithoutPermissionsInput
@@ -909,6 +931,7 @@ export type PermissionUncheckedCreateWithoutTenantInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -978,6 +1001,7 @@ export type PermissionCreateWithoutRolePermissionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
@@ -1005,6 +1029,7 @@ export type PermissionUncheckedCreateWithoutRolePermissionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -1040,6 +1065,7 @@ export type PermissionUpdateWithoutRolePermissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
@@ -1067,6 +1093,7 @@ export type PermissionUncheckedUpdateWithoutRolePermissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1086,6 +1113,7 @@ export type PermissionCreateWithoutUserPermissionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
@@ -1113,6 +1141,7 @@ export type PermissionUncheckedCreateWithoutUserPermissionsInput = {
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -1148,6 +1177,7 @@ export type PermissionUpdateWithoutUserPermissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
@@ -1175,6 +1205,7 @@ export type PermissionUncheckedUpdateWithoutUserPermissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1195,6 +1226,7 @@ export type PermissionCreateWithoutModuleInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
   action?: Prisma.ScreenActionCreateNestedOneWithoutPermissionsInput
@@ -1221,6 +1253,7 @@ export type PermissionUncheckedCreateWithoutModuleInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -1267,6 +1300,7 @@ export type PermissionCreateWithoutDefaultForScreensInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
@@ -1294,6 +1328,7 @@ export type PermissionUncheckedCreateWithoutDefaultForScreensInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
 }
 
 export type PermissionCreateOrConnectWithoutDefaultForScreensInput = {
@@ -1318,6 +1353,7 @@ export type PermissionCreateWithoutScreenInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   action?: Prisma.ScreenActionCreateNestedOneWithoutPermissionsInput
@@ -1344,6 +1380,7 @@ export type PermissionUncheckedCreateWithoutScreenInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -1385,6 +1422,7 @@ export type PermissionUpdateWithoutDefaultForScreensInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
@@ -1412,6 +1450,7 @@ export type PermissionUncheckedUpdateWithoutDefaultForScreensInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
 }
 
 export type PermissionUpsertWithWhereUniqueWithoutScreenInput = {
@@ -1447,6 +1486,7 @@ export type PermissionCreateWithoutActionInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionCreateNestedManyWithoutPermissionInput
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
   module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
   screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
@@ -1473,6 +1513,7 @@ export type PermissionUncheckedCreateWithoutActionInput = {
   deletedAt?: Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
   defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
 }
 
@@ -1500,6 +1541,118 @@ export type PermissionUpdateWithWhereUniqueWithoutActionInput = {
 export type PermissionUpdateManyWithWhereWithoutActionInput = {
   where: Prisma.PermissionScalarWhereInput
   data: Prisma.XOR<Prisma.PermissionUpdateManyMutationInput, Prisma.PermissionUncheckedUpdateManyWithoutActionInput>
+}
+
+export type PermissionCreateWithoutPlatUserOverridesInput = {
+  id?: string
+  code: string
+  name: string
+  moduleKey: string
+  actionKey: string
+  description?: string | null
+  kind?: $Enums.PermissionKind
+  httpMethod?: $Enums.HttpMethod | null
+  apiPath?: string | null
+  isSystem?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  rolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutPermissionInput
+  userPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutPermissionInput
+  tenant?: Prisma.TenantAccountCreateNestedOneWithoutPermissionsInput
+  module?: Prisma.ModuleCreateNestedOneWithoutPermissionsInput
+  screen?: Prisma.ScreenCreateNestedOneWithoutPermissionsInput
+  action?: Prisma.ScreenActionCreateNestedOneWithoutPermissionsInput
+  defaultForScreens?: Prisma.ScreenCreateNestedManyWithoutDefaultPermissionInput
+}
+
+export type PermissionUncheckedCreateWithoutPlatUserOverridesInput = {
+  id?: string
+  code: string
+  name: string
+  moduleKey: string
+  actionKey: string
+  description?: string | null
+  tenantId?: string | null
+  kind?: $Enums.PermissionKind
+  moduleId?: string | null
+  screenId?: string | null
+  actionId?: string | null
+  httpMethod?: $Enums.HttpMethod | null
+  apiPath?: string | null
+  isSystem?: boolean
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  rolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutPermissionInput
+  userPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutPermissionInput
+  defaultForScreens?: Prisma.ScreenUncheckedCreateNestedManyWithoutDefaultPermissionInput
+}
+
+export type PermissionCreateOrConnectWithoutPlatUserOverridesInput = {
+  where: Prisma.PermissionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PermissionCreateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedCreateWithoutPlatUserOverridesInput>
+}
+
+export type PermissionUpsertWithoutPlatUserOverridesInput = {
+  update: Prisma.XOR<Prisma.PermissionUpdateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedUpdateWithoutPlatUserOverridesInput>
+  create: Prisma.XOR<Prisma.PermissionCreateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedCreateWithoutPlatUserOverridesInput>
+  where?: Prisma.PermissionWhereInput
+}
+
+export type PermissionUpdateToOneWithWhereWithoutPlatUserOverridesInput = {
+  where?: Prisma.PermissionWhereInput
+  data: Prisma.XOR<Prisma.PermissionUpdateWithoutPlatUserOverridesInput, Prisma.PermissionUncheckedUpdateWithoutPlatUserOverridesInput>
+}
+
+export type PermissionUpdateWithoutPlatUserOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  moduleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  actionKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumPermissionKindFieldUpdateOperationsInput | $Enums.PermissionKind
+  httpMethod?: Prisma.NullableEnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod | null
+  apiPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
+  userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
+  module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
+  screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
+  action?: Prisma.ScreenActionUpdateOneWithoutPermissionsNestedInput
+  defaultForScreens?: Prisma.ScreenUpdateManyWithoutDefaultPermissionNestedInput
+}
+
+export type PermissionUncheckedUpdateWithoutPlatUserOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  moduleKey?: Prisma.StringFieldUpdateOperationsInput | string
+  actionKey?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  kind?: Prisma.EnumPermissionKindFieldUpdateOperationsInput | $Enums.PermissionKind
+  moduleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  screenId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  httpMethod?: Prisma.NullableEnumHttpMethodFieldUpdateOperationsInput | $Enums.HttpMethod | null
+  apiPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
 export type PermissionCreateManyTenantInput = {
@@ -1539,6 +1692,7 @@ export type PermissionUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
   action?: Prisma.ScreenActionUpdateOneWithoutPermissionsNestedInput
@@ -1565,6 +1719,7 @@ export type PermissionUncheckedUpdateWithoutTenantInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1625,6 +1780,7 @@ export type PermissionUpdateWithoutModuleInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
   action?: Prisma.ScreenActionUpdateOneWithoutPermissionsNestedInput
@@ -1651,6 +1807,7 @@ export type PermissionUncheckedUpdateWithoutModuleInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1711,6 +1868,7 @@ export type PermissionUpdateWithoutScreenInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   action?: Prisma.ScreenActionUpdateOneWithoutPermissionsNestedInput
@@ -1737,6 +1895,7 @@ export type PermissionUncheckedUpdateWithoutScreenInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1797,6 +1956,7 @@ export type PermissionUpdateWithoutActionInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUpdateManyWithoutPermissionNestedInput
   tenant?: Prisma.TenantAccountUpdateOneWithoutPermissionsNestedInput
   module?: Prisma.ModuleUpdateOneWithoutPermissionsNestedInput
   screen?: Prisma.ScreenUpdateOneWithoutPermissionsNestedInput
@@ -1823,6 +1983,7 @@ export type PermissionUncheckedUpdateWithoutActionInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutPermissionNestedInput
   userPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
+  platUserOverrides?: Prisma.PlatUserPermissionUncheckedUpdateManyWithoutPermissionNestedInput
   defaultForScreens?: Prisma.ScreenUncheckedUpdateManyWithoutDefaultPermissionNestedInput
 }
 
@@ -1854,12 +2015,14 @@ export type PermissionUncheckedUpdateManyWithoutActionInput = {
 export type PermissionCountOutputType = {
   rolePermissions: number
   userPermissions: number
+  platUserOverrides: number
   defaultForScreens: number
 }
 
 export type PermissionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rolePermissions?: boolean | PermissionCountOutputTypeCountRolePermissionsArgs
   userPermissions?: boolean | PermissionCountOutputTypeCountUserPermissionsArgs
+  platUserOverrides?: boolean | PermissionCountOutputTypeCountPlatUserOverridesArgs
   defaultForScreens?: boolean | PermissionCountOutputTypeCountDefaultForScreensArgs
 }
 
@@ -1885,6 +2048,13 @@ export type PermissionCountOutputTypeCountRolePermissionsArgs<ExtArgs extends ru
  */
 export type PermissionCountOutputTypeCountUserPermissionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.TenantUserPermissionWhereInput
+}
+
+/**
+ * PermissionCountOutputType without action
+ */
+export type PermissionCountOutputTypeCountPlatUserOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatUserPermissionWhereInput
 }
 
 /**
@@ -1916,6 +2086,7 @@ export type PermissionSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   deletedAt?: boolean
   rolePermissions?: boolean | Prisma.Permission$rolePermissionsArgs<ExtArgs>
   userPermissions?: boolean | Prisma.Permission$userPermissionsArgs<ExtArgs>
+  platUserOverrides?: boolean | Prisma.Permission$platUserOverridesArgs<ExtArgs>
   tenant?: boolean | Prisma.Permission$tenantArgs<ExtArgs>
   module?: boolean | Prisma.Permission$moduleArgs<ExtArgs>
   screen?: boolean | Prisma.Permission$screenArgs<ExtArgs>
@@ -1999,6 +2170,7 @@ export type PermissionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type PermissionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   rolePermissions?: boolean | Prisma.Permission$rolePermissionsArgs<ExtArgs>
   userPermissions?: boolean | Prisma.Permission$userPermissionsArgs<ExtArgs>
+  platUserOverrides?: boolean | Prisma.Permission$platUserOverridesArgs<ExtArgs>
   tenant?: boolean | Prisma.Permission$tenantArgs<ExtArgs>
   module?: boolean | Prisma.Permission$moduleArgs<ExtArgs>
   screen?: boolean | Prisma.Permission$screenArgs<ExtArgs>
@@ -2024,6 +2196,7 @@ export type $PermissionPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     rolePermissions: Prisma.$RolePermissionPayload<ExtArgs>[]
     userPermissions: Prisma.$TenantUserPermissionPayload<ExtArgs>[]
+    platUserOverrides: Prisma.$PlatUserPermissionPayload<ExtArgs>[]
     tenant: Prisma.$TenantAccountPayload<ExtArgs> | null
     module: Prisma.$ModulePayload<ExtArgs> | null
     screen: Prisma.$ScreenPayload<ExtArgs> | null
@@ -2445,6 +2618,7 @@ export interface Prisma__PermissionClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   rolePermissions<T extends Prisma.Permission$rolePermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$rolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   userPermissions<T extends Prisma.Permission$userPermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$userPermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantUserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platUserOverrides<T extends Prisma.Permission$platUserOverridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$platUserOverridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatUserPermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenant<T extends Prisma.Permission$tenantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$tenantArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   module<T extends Prisma.Permission$moduleArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$moduleArgs<ExtArgs>>): Prisma.Prisma__ModuleClient<runtime.Types.Result.GetResult<Prisma.$ModulePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   screen<T extends Prisma.Permission$screenArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Permission$screenArgs<ExtArgs>>): Prisma.Prisma__ScreenClient<runtime.Types.Result.GetResult<Prisma.$ScreenPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -2943,6 +3117,30 @@ export type Permission$userPermissionsArgs<ExtArgs extends runtime.Types.Extensi
   take?: number
   skip?: number
   distinct?: Prisma.TenantUserPermissionScalarFieldEnum | Prisma.TenantUserPermissionScalarFieldEnum[]
+}
+
+/**
+ * Permission.platUserOverrides
+ */
+export type Permission$platUserOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatUserPermission
+   */
+  select?: Prisma.PlatUserPermissionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatUserPermission
+   */
+  omit?: Prisma.PlatUserPermissionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatUserPermissionInclude<ExtArgs> | null
+  where?: Prisma.PlatUserPermissionWhereInput
+  orderBy?: Prisma.PlatUserPermissionOrderByWithRelationInput | Prisma.PlatUserPermissionOrderByWithRelationInput[]
+  cursor?: Prisma.PlatUserPermissionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatUserPermissionScalarFieldEnum | Prisma.PlatUserPermissionScalarFieldEnum[]
 }
 
 /**

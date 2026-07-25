@@ -168,6 +168,33 @@
     "systemModules": "Modules",
     "systemUsers": "Users & Roles",
     "systemNotifications": "Notifications",
-    "systemIntegrations": "Integrations"
+    "systemIntegrations": "Integrations",
+    "platformAdmin": "Platform Administration",
+    "platformDashboard": "Platform Dashboard",
+    "platformCustomers": "Customers",
+    "platformTenants": "Tenant Management",
+    "platformSubscriptions": "Subscriptions",
+    "platformPlans": "Subscription Plans",
+    "platformMarketplace": "Module Marketplace",
+    "platformEngagement": "Engagement",
+    "platformSupport": "Support Center",
+    "platformInquiries": "Inquiry Center",
+    "platformNotifications": "Notifications",
+    "platformAdministration": "Administration",
+    "platformUsers": "Platform Users",
+    "platformSettings": "Global Settings",
+    "platformFeatureFlags": "Feature Flags",
+    "platformInsight": "Insight & Security",
+    "platformMonitoring": "Monitoring",
+    "platformReports": "Reports",
+    "platformSecurity": "Security",
+    "platformAuditLogs": "Audit Logs"
+  },
+  "platform": {
+    "shellTitle": "SaaS Control Center",
+    "shellSubtitle": "Tenants, subscriptions, modules, and operations.",
+    "backToWorkspace": "Back to workspace",
+    "impersonating": "Impersonating tenant",
+    "exitImpersonation": "Exit impersonation"
   }
 }

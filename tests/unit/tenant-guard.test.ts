@@ -21,6 +21,8 @@ const activeContext: CurrentUserContext = {
   onboardingCompleted: true,
   tenantStatus: 'active',
   completionFlow: null,
+  platform: null,
+  impersonation: null,
 }
 
 describe('tenant guard helpers', () => {

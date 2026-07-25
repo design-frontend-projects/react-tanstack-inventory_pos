@@ -1,5 +1,11 @@
 import { prisma } from '#/server/db/client'
-import { PermissionKind } from '#/server/db/generated/prisma/client'
+import {
+  PermissionKind,
+  PlatModuleStatus,
+  PlatModuleTier,
+  PlatNotificationChannel,
+  PlatSettingValueType,
+} from '#/server/db/generated/prisma/client'
 import {
   PERMISSION_DEFINITIONS,
   ROLE_DEFINITIONS,
@@ -16,6 +22,11 @@ import {
   ACTIVITY_OPTION_DEFINITIONS,
   SUBSCRIPTION_PLAN_DEFINITIONS,
 } from '#/features/owner/owner-catalog'
+import {
+  PLATFORM_MODULE_DEFINITIONS,
+  PLATFORM_NOTIFICATION_TEMPLATE_DEFINITIONS,
+  PLATFORM_SETTING_DEFINITIONS,
+} from '#/features/platform/platform-catalog'
 
 const PERMISSION_KIND_BY_CODE: Record<PermissionKindCode, PermissionKind> = {
   screen: PermissionKind.SCREEN,
@@ -711,6 +722,207 @@ async function seedDefaultApprovalWorkflows() {
   }
 }
 
+const PLAT_MODULE_STATUS_BY_CODE: Record<string, PlatModuleStatus> = {
+  active: PlatModuleStatus.ACTIVE,
+  beta: PlatModuleStatus.BETA,
+  coming_soon: PlatModuleStatus.COMING_SOON,
+  deprecated: PlatModuleStatus.DEPRECATED,
+}
+
+const PLAT_MODULE_TIER_BY_CODE: Record<string, PlatModuleTier> = {
+  standard: PlatModuleTier.STANDARD,
+  premium: PlatModuleTier.PREMIUM,
+}
+
+const PLAT_SETTING_VALUE_TYPE_BY_CODE: Record<string, PlatSettingValueType> = {
+  string: PlatSettingValueType.STRING,
+  number: PlatSettingValueType.NUMBER,
+  boolean: PlatSettingValueType.BOOLEAN,
+  json: PlatSettingValueType.JSON,
+  secret: PlatSettingValueType.SECRET,
+}
+
+const PLAT_NOTIFICATION_CHANNEL_BY_CODE: Record<
+  string,
+  PlatNotificationChannel
+> = {
+  email: PlatNotificationChannel.EMAIL,
+  sms: PlatNotificationChannel.SMS,
+  push: PlatNotificationChannel.PUSH,
+  whatsapp: PlatNotificationChannel.WHATSAPP,
+  in_app: PlatNotificationChannel.IN_APP,
+  webhook: PlatNotificationChannel.WEBHOOK,
+}
+
+async function seedPlatformModules() {
+  for (const definition of PLATFORM_MODULE_DEFINITIONS) {
+    const data = {
+      name: definition.name,
+      nameAr: definition.nameAr,
+      description: definition.description,
+      category: definition.category,
+      icon: definition.icon,
+      status: PLAT_MODULE_STATUS_BY_CODE[definition.status],
+      tier: PLAT_MODULE_TIER_BY_CODE[definition.tier],
+      isMandatory: definition.isMandatory,
+      sortOrder: definition.sortOrder,
+      deletedAt: null,
+    }
+
+    await prisma.platModule.upsert({
+      where: {
+        code: definition.code,
+      },
+      update: data,
+      create: {
+        ...data,
+        code: definition.code,
+      },
+    })
+  }
+}
+
+// Settings are create-if-missing only: reseeding must never clobber values an
+// operator changed from the Global Settings screen. Metadata (description /
+// type / secrecy) is refreshed on every run.
+async function seedPlatformSettings() {
+  for (const definition of PLATFORM_SETTING_DEFINITIONS) {
+    const existingSetting = await prisma.platSetting.findFirst({
+      where: {
+        groupKey: definition.groupKey,
+        key: definition.key,
+      },
+      select: {
+        id: true,
+      },
+    })
+
+    if (existingSetting) {
+      await prisma.platSetting.update({
+        where: {
+          id: existingSetting.id,
+        },
+        data: {
+          description: definition.description,
+          valueType: PLAT_SETTING_VALUE_TYPE_BY_CODE[definition.valueType],
+          isSecret: definition.isSecret,
+        },
+      })
+      continue
+    }
+
+    await prisma.platSetting.create({
+      data: {
+        groupKey: definition.groupKey,
+        key: definition.key,
+        value: definition.defaultValue ?? undefined,
+        valueType: PLAT_SETTING_VALUE_TYPE_BY_CODE[definition.valueType],
+        isSecret: definition.isSecret,
+        description: definition.description,
+      },
+    })
+  }
+}
+
+// Create-if-missing so operator edits to template bodies survive reseeds.
+async function seedPlatformNotificationTemplates() {
+  for (const definition of PLATFORM_NOTIFICATION_TEMPLATE_DEFINITIONS) {
+    const existingTemplate = await prisma.platNotificationTemplate.findUnique({
+      where: {
+        key: definition.key,
+      },
+      select: {
+        id: true,
+      },
+    })
+
+    if (existingTemplate) {
+      continue
+    }
+
+    await prisma.platNotificationTemplate.create({
+      data: {
+        key: definition.key,
+        name: definition.name,
+        channel: PLAT_NOTIFICATION_CHANNEL_BY_CODE[definition.channel],
+        subject: definition.subject,
+        body: definition.body,
+        variables: [...definition.variables],
+      },
+    })
+  }
+}
+
+// Bootstrap the root platform owner from PLATFORM_OWNER_EMAIL. The profile must
+// already exist (the person has signed in at least once) because profiles are
+// keyed to Supabase auth users; until then this step just warns and skips.
+// process.env is read directly here (seed script, not feature code).
+async function seedPlatformOwner() {
+  const ownerEmail = process.env.PLATFORM_OWNER_EMAIL?.trim().toLowerCase()
+
+  if (!ownerEmail) {
+    console.warn(
+      'PLATFORM_OWNER_EMAIL is not set — skipping platform owner bootstrap.',
+    )
+    return
+  }
+
+  const profile = await prisma.profile.findFirst({
+    where: {
+      email: {
+        equals: ownerEmail,
+        mode: 'insensitive',
+      },
+    },
+    select: {
+      id: true,
+      email: true,
+    },
+  })
+
+  if (!profile) {
+    console.warn(
+      `No profile found for PLATFORM_OWNER_EMAIL "${ownerEmail}" — sign in with that account once, then re-run pnpm db:seed.`,
+    )
+    return
+  }
+
+  const ownerRole = await prisma.role.findFirst({
+    where: {
+      tenantId: null,
+      code: 'platform:owner',
+    },
+    select: {
+      id: true,
+    },
+  })
+
+  if (!ownerRole) {
+    throw new Error('Role "platform:owner" is missing — run the roles step first.')
+  }
+
+  await prisma.platUser.upsert({
+    where: {
+      profileId: profile.id,
+    },
+    update: {
+      roleId: ownerRole.id,
+      status: 'ACTIVE',
+      isOwner: true,
+      deletedAt: null,
+    },
+    create: {
+      profileId: profile.id,
+      roleId: ownerRole.id,
+      status: 'ACTIVE',
+      isOwner: true,
+      notes: 'Bootstrapped from PLATFORM_OWNER_EMAIL.',
+    },
+  })
+
+  console.log(`Platform owner bootstrapped for ${profile.email}.`)
+}
+
 // Every seed step is idempotent (upserts / insert-if-missing), so a step that
 // dies on a dropped pooler connection can simply run again — the pg pool
 // replaces the dead client on the next query. Non-connection errors rethrow.
@@ -752,8 +964,15 @@ async function main() {
   await runStep('owner activity options', seedOwnerActivityOptions)
   await runStep('owner subscription plans', seedOwnerSubscriptionPlans)
   await runStep('default approval workflows', seedDefaultApprovalWorkflows)
+  await runStep('platform modules', seedPlatformModules)
+  await runStep('platform settings', seedPlatformSettings)
+  await runStep(
+    'platform notification templates',
+    seedPlatformNotificationTemplates,
+  )
+  await runStep('platform owner', seedPlatformOwner)
 
-  console.log('Seeded auth/RBAC + owner-tier foundation data.')
+  console.log('Seeded auth/RBAC + owner-tier + platform foundation data.')
 }
 
 void main()

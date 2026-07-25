@@ -1942,3 +1942,138 @@ export type HrExpenseClaimLine = Prisma.HrExpenseClaimLineModel
  * 
  */
 export type HrExpenseReimbursement = Prisma.HrExpenseReimbursementModel
+/**
+ * Model PlatUser
+ * 
+ */
+export type PlatUser = Prisma.PlatUserModel
+/**
+ * Model PlatUserPermission
+ * 
+ */
+export type PlatUserPermission = Prisma.PlatUserPermissionModel
+/**
+ * Model PlatTenantDomain
+ * 
+ */
+export type PlatTenantDomain = Prisma.PlatTenantDomainModel
+/**
+ * Model PlatTenantLimitOverride
+ * 
+ */
+export type PlatTenantLimitOverride = Prisma.PlatTenantLimitOverrideModel
+/**
+ * Model PlatTenantUsageSnapshot
+ * 
+ */
+export type PlatTenantUsageSnapshot = Prisma.PlatTenantUsageSnapshotModel
+/**
+ * Model PlatImpersonationSession
+ * 
+ */
+export type PlatImpersonationSession = Prisma.PlatImpersonationSessionModel
+/**
+ * Model PlatSubscriptionEvent
+ * 
+ */
+export type PlatSubscriptionEvent = Prisma.PlatSubscriptionEventModel
+/**
+ * Model PlatInvoice
+ * 
+ */
+export type PlatInvoice = Prisma.PlatInvoiceModel
+/**
+ * Model PlatInvoiceLine
+ * 
+ */
+export type PlatInvoiceLine = Prisma.PlatInvoiceLineModel
+/**
+ * Model PlatPayment
+ * 
+ */
+export type PlatPayment = Prisma.PlatPaymentModel
+/**
+ * Model PlatModule
+ * 
+ */
+export type PlatModule = Prisma.PlatModuleModel
+/**
+ * Model PlatTenantModule
+ * 
+ */
+export type PlatTenantModule = Prisma.PlatTenantModuleModel
+/**
+ * Model PlatPlanModule
+ * 
+ */
+export type PlatPlanModule = Prisma.PlatPlanModuleModel
+/**
+ * Model PlatSetting
+ * 
+ */
+export type PlatSetting = Prisma.PlatSettingModel
+/**
+ * Model PlatFeatureFlag
+ * 
+ */
+export type PlatFeatureFlag = Prisma.PlatFeatureFlagModel
+/**
+ * Model PlatFeatureFlagAssignment
+ * 
+ */
+export type PlatFeatureFlagAssignment = Prisma.PlatFeatureFlagAssignmentModel
+/**
+ * Model PlatSupportTicket
+ * 
+ */
+export type PlatSupportTicket = Prisma.PlatSupportTicketModel
+/**
+ * Model PlatSupportMessage
+ * 
+ */
+export type PlatSupportMessage = Prisma.PlatSupportMessageModel
+/**
+ * Model PlatKbArticle
+ * 
+ */
+export type PlatKbArticle = Prisma.PlatKbArticleModel
+/**
+ * Model PlatInquiry
+ * 
+ */
+export type PlatInquiry = Prisma.PlatInquiryModel
+/**
+ * Model PlatNotificationTemplate
+ * 
+ */
+export type PlatNotificationTemplate = Prisma.PlatNotificationTemplateModel
+/**
+ * Model PlatCampaign
+ * 
+ */
+export type PlatCampaign = Prisma.PlatCampaignModel
+/**
+ * Model PlatNotificationDelivery
+ * 
+ */
+export type PlatNotificationDelivery = Prisma.PlatNotificationDeliveryModel
+/**
+ * Model PlatApiKey
+ * 
+ */
+export type PlatApiKey = Prisma.PlatApiKeyModel
+/**
+ * Model PlatIpRule
+ * 
+ */
+export type PlatIpRule = Prisma.PlatIpRuleModel
+/**
+ * Model PlatLoginEvent
+ * 
+ */
+export type PlatLoginEvent = Prisma.PlatLoginEventModel
+/**
+ * Model PlatSecurityEvent
+ * 
+ */
+export type PlatSecurityEvent = Prisma.PlatSecurityEventModel

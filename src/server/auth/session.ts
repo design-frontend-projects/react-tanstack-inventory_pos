@@ -1,9 +1,14 @@
 import type { JwtPayload, User, UserMetadata } from '@supabase/supabase-js'
-import { getRoleRank } from '#/features/auth/rbac-catalog'
+import {
+  TENANT_PERMISSION_CODES,
+  getRoleRank,
+} from '#/features/auth/rbac-catalog'
 import { mergePermissions } from '#/features/auth/permissions'
 import type {
   CompletionFlowContext,
   CurrentUserContext,
+  PlatformAccess,
+  PlatformImpersonation,
   SessionBootstrapPayload,
   SessionUser,
   WorkspaceMembership,
@@ -14,6 +19,10 @@ import { ServiceUnavailableError, UnauthorizedError } from '#/server/auth/errors
 import { buildDisplayName, normalizeEmail } from '#/server/auth/normalization'
 import { resolveActiveTenantId } from '#/server/db/tenant-context'
 import { listTenantUsersForProfile, findTenantUserByTenantAndProfile } from '#/server/repos/membership-repo'
+import {
+  findActiveImpersonationSession,
+  findPlatUserAccessByProfileId,
+} from '#/server/repos/plat-user-repo'
 import { ensurePreferenceProfile } from '#/server/repos/preference-repo'
 import { ensureProfile } from '#/server/repos/profile-repo'
 
@@ -99,7 +108,9 @@ function mapCurrentUserContext(
     | (Awaited<ReturnType<typeof findTenantUserByTenantAndProfile>> & {})
     | null,
   activeTenantId: string | null,
-  completionFlow: CompletionFlowContext | null
+  completionFlow: CompletionFlowContext | null,
+  platform: PlatformAccess | null = null,
+  impersonation: PlatformImpersonation | null = null
 ): CurrentUserContext {
   const roleCodes = tenantUser
     ? Array.from(
@@ -125,19 +136,33 @@ function mapCurrentUserContext(
       )
     : []
 
+  // An active impersonation session synthesizes tenant-owner-grade access for
+  // the target tenant without a TenantUser row. It never grants platform.*
+  // codes into the tenant permission set.
+  const isImpersonating =
+    impersonation !== null && impersonation.tenantId === activeTenantId
+
   return {
     authUserId: profile.authUserId,
     profileId: profile.id,
     email: profile.email,
     activeTenantId,
     tenantUserId: tenantUser?.id ?? null,
-    roles: roleCodes,
-    permissions: permissions,
+    roles: isImpersonating && !tenantUser ? ['super_admin'] : roleCodes,
+    permissions:
+      isImpersonating && !tenantUser
+        ? [...TENANT_PERMISSION_CODES]
+        : permissions,
     isOwner: tenantUser?.isOwner ?? false,
     profileCompleted: profile.profileCompleted,
     onboardingCompleted: profile.onboardingCompleted,
-    tenantStatus: tenantUser?.status.toLowerCase() as CurrentUserContext['tenantStatus'],
+    tenantStatus:
+      isImpersonating && !tenantUser
+        ? 'active'
+        : (tenantUser?.status.toLowerCase() as CurrentUserContext['tenantStatus']),
     completionFlow,
+    platform,
+    impersonation: isImpersonating ? impersonation : null,
   }
 }
 
@@ -282,13 +307,77 @@ export async function bootstrapSession(options: {
   const preferenceProfile = await ensurePreferenceProfile(profile.id)
   const tenantUsers = await listTenantUsersForProfile(profile.id)
   const memberships = mapMemberships(tenantUsers)
-  const activeTenantId = resolveActiveTenantId({
+  const platUser = await findPlatUserAccessByProfileId(profile.id)
+  const platform: PlatformAccess | null =
+    platUser && platUser.status === 'ACTIVE'
+      ? {
+          platUserId: platUser.id,
+          roleCode: platUser.role.code,
+          roleLabel: platUser.role.name,
+          isOwner: platUser.isOwner,
+          permissions: mergePermissions(
+            platUser.role.permissions.map(
+              (rolePermission) => rolePermission.permission.code
+            ),
+            platUser.permissionOverrides.map((override) => ({
+              code: override.permission.code,
+              isAllowed: override.isAllowed,
+            }))
+          ),
+        }
+      : null
+
+  let activeTenantId = resolveActiveTenantId({
     memberships,
     preferredTenantId: preferenceProfile.defaultTenantId,
     requestedTenantId: options.requestedTenantId,
   })
+
+  // Platform impersonation: a platform user may request a tenant they hold no
+  // membership in. Access is granted only through a live, unexpired
+  // impersonation session (started via the audited platform server function).
+  let impersonation: PlatformImpersonation | null = null
+  const requestedTenantId = options.requestedTenantId ?? null
+  if (
+    platform &&
+    requestedTenantId &&
+    platform.permissions.includes('platform.tenant_impersonate') &&
+    !memberships.some((membership) => membership.tenantId === requestedTenantId)
+  ) {
+    const impersonationSession = await findActiveImpersonationSession(
+      platform.platUserId,
+      requestedTenantId
+    )
+
+    if (impersonationSession) {
+      impersonation = {
+        sessionId: impersonationSession.id,
+        tenantId: impersonationSession.tenantId,
+        tenantName: impersonationSession.tenant.name,
+        expiresAt: impersonationSession.expiresAt.toISOString(),
+      }
+      activeTenantId = requestedTenantId
+    }
+  }
+
+  const effectiveMemberships = impersonation
+    ? [
+        ...memberships,
+        {
+          tenantId: impersonation.tenantId,
+          tenantName: impersonation.tenantName,
+          roleCode: 'super_admin',
+          roleLabel: 'Impersonation',
+          isOwner: false,
+          status: 'active' as const,
+          joinedAt: null,
+        },
+      ]
+    : memberships
   const activeMembership =
-    memberships.find((membership) => membership.tenantId === activeTenantId) ?? null
+    effectiveMemberships.find(
+      (membership) => membership.tenantId === activeTenantId
+    ) ?? null
   const tenantUser = activeTenantId
     ? await findTenantUserByTenantAndProfile(activeTenantId, profile.id)
     : null
@@ -300,14 +389,16 @@ export async function bootstrapSession(options: {
       ...profile,
       preferenceProfile,
     }),
-    memberships,
+    memberships: effectiveMemberships,
     activeTenantId,
     activeMembership,
     context: mapCurrentUserContext(
       profile,
       tenantUser,
       activeTenantId,
-      completionFlow
+      completionFlow,
+      platform,
+      impersonation
     ),
     completionFlow,
   }

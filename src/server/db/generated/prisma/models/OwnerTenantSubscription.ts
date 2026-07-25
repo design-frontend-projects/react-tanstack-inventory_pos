@@ -34,6 +34,10 @@ export type OwnerTenantSubscriptionMinAggregateOutputType = {
   trialEndsAt: Date | null
   currentPeriodEnd: Date | null
   canceledAt: Date | null
+  pausedAt: Date | null
+  cancelReason: string | null
+  autoRenew: boolean | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -48,6 +52,10 @@ export type OwnerTenantSubscriptionMaxAggregateOutputType = {
   trialEndsAt: Date | null
   currentPeriodEnd: Date | null
   canceledAt: Date | null
+  pausedAt: Date | null
+  cancelReason: string | null
+  autoRenew: boolean | null
+  notes: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -62,6 +70,10 @@ export type OwnerTenantSubscriptionCountAggregateOutputType = {
   trialEndsAt: number
   currentPeriodEnd: number
   canceledAt: number
+  pausedAt: number
+  cancelReason: number
+  autoRenew: number
+  notes: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -78,6 +90,10 @@ export type OwnerTenantSubscriptionMinAggregateInputType = {
   trialEndsAt?: true
   currentPeriodEnd?: true
   canceledAt?: true
+  pausedAt?: true
+  cancelReason?: true
+  autoRenew?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -92,6 +108,10 @@ export type OwnerTenantSubscriptionMaxAggregateInputType = {
   trialEndsAt?: true
   currentPeriodEnd?: true
   canceledAt?: true
+  pausedAt?: true
+  cancelReason?: true
+  autoRenew?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +126,10 @@ export type OwnerTenantSubscriptionCountAggregateInputType = {
   trialEndsAt?: true
   currentPeriodEnd?: true
   canceledAt?: true
+  pausedAt?: true
+  cancelReason?: true
+  autoRenew?: true
+  notes?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -193,6 +217,10 @@ export type OwnerTenantSubscriptionGroupByOutputType = {
   trialEndsAt: Date | null
   currentPeriodEnd: Date | null
   canceledAt: Date | null
+  pausedAt: Date | null
+  cancelReason: string | null
+  autoRenew: boolean
+  notes: string | null
   createdAt: Date
   updatedAt: Date
   _count: OwnerTenantSubscriptionCountAggregateOutputType | null
@@ -228,10 +256,16 @@ export type OwnerTenantSubscriptionWhereInput = {
   trialEndsAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   currentPeriodEnd?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   canceledAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  pausedAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  cancelReason?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
+  autoRenew?: Prisma.BoolFilter<"OwnerTenantSubscription"> | boolean
+  notes?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   plan?: Prisma.XOR<Prisma.OwnerSubscriptionPlanScalarRelationFilter, Prisma.OwnerSubscriptionPlanWhereInput>
+  events?: Prisma.PlatSubscriptionEventListRelationFilter
+  invoices?: Prisma.PlatInvoiceListRelationFilter
 }
 
 export type OwnerTenantSubscriptionOrderByWithRelationInput = {
@@ -244,10 +278,16 @@ export type OwnerTenantSubscriptionOrderByWithRelationInput = {
   trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   currentPeriodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   canceledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pausedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
   plan?: Prisma.OwnerSubscriptionPlanOrderByWithRelationInput
+  events?: Prisma.PlatSubscriptionEventOrderByRelationAggregateInput
+  invoices?: Prisma.PlatInvoiceOrderByRelationAggregateInput
 }
 
 export type OwnerTenantSubscriptionWhereUniqueInput = Prisma.AtLeast<{
@@ -263,10 +303,16 @@ export type OwnerTenantSubscriptionWhereUniqueInput = Prisma.AtLeast<{
   trialEndsAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   currentPeriodEnd?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   canceledAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  pausedAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  cancelReason?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
+  autoRenew?: Prisma.BoolFilter<"OwnerTenantSubscription"> | boolean
+  notes?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   plan?: Prisma.XOR<Prisma.OwnerSubscriptionPlanScalarRelationFilter, Prisma.OwnerSubscriptionPlanWhereInput>
+  events?: Prisma.PlatSubscriptionEventListRelationFilter
+  invoices?: Prisma.PlatInvoiceListRelationFilter
 }, "id" | "tenantId">
 
 export type OwnerTenantSubscriptionOrderByWithAggregationInput = {
@@ -279,6 +325,10 @@ export type OwnerTenantSubscriptionOrderByWithAggregationInput = {
   trialEndsAt?: Prisma.SortOrderInput | Prisma.SortOrder
   currentPeriodEnd?: Prisma.SortOrderInput | Prisma.SortOrder
   canceledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  pausedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  cancelReason?: Prisma.SortOrderInput | Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.OwnerTenantSubscriptionCountOrderByAggregateInput
@@ -299,6 +349,10 @@ export type OwnerTenantSubscriptionScalarWhereWithAggregatesInput = {
   trialEndsAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string | null
   currentPeriodEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string | null
   canceledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string | null
+  pausedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string | null
+  cancelReason?: Prisma.StringNullableWithAggregatesFilter<"OwnerTenantSubscription"> | string | null
+  autoRenew?: Prisma.BoolWithAggregatesFilter<"OwnerTenantSubscription"> | boolean
+  notes?: Prisma.StringNullableWithAggregatesFilter<"OwnerTenantSubscription"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OwnerTenantSubscription"> | Date | string
 }
@@ -311,10 +365,16 @@ export type OwnerTenantSubscriptionCreateInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutSubscriptionInput
   plan: Prisma.OwnerSubscriptionPlanCreateNestedOneWithoutSubscriptionsInput
+  events?: Prisma.PlatSubscriptionEventCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionUncheckedCreateInput = {
@@ -327,8 +387,14 @@ export type OwnerTenantSubscriptionUncheckedCreateInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceUncheckedCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionUpdateInput = {
@@ -339,10 +405,16 @@ export type OwnerTenantSubscriptionUpdateInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutSubscriptionNestedInput
   plan?: Prisma.OwnerSubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput
+  events?: Prisma.PlatSubscriptionEventUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionUncheckedUpdateInput = {
@@ -355,8 +427,14 @@ export type OwnerTenantSubscriptionUncheckedUpdateInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionCreateManyInput = {
@@ -369,6 +447,10 @@ export type OwnerTenantSubscriptionCreateManyInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -381,6 +463,10 @@ export type OwnerTenantSubscriptionUpdateManyMutationInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -395,6 +481,10 @@ export type OwnerTenantSubscriptionUncheckedUpdateManyInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -424,6 +514,10 @@ export type OwnerTenantSubscriptionCountOrderByAggregateInput = {
   trialEndsAt?: Prisma.SortOrder
   currentPeriodEnd?: Prisma.SortOrder
   canceledAt?: Prisma.SortOrder
+  pausedAt?: Prisma.SortOrder
+  cancelReason?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -438,6 +532,10 @@ export type OwnerTenantSubscriptionMaxOrderByAggregateInput = {
   trialEndsAt?: Prisma.SortOrder
   currentPeriodEnd?: Prisma.SortOrder
   canceledAt?: Prisma.SortOrder
+  pausedAt?: Prisma.SortOrder
+  cancelReason?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -452,8 +550,17 @@ export type OwnerTenantSubscriptionMinOrderByAggregateInput = {
   trialEndsAt?: Prisma.SortOrder
   currentPeriodEnd?: Prisma.SortOrder
   canceledAt?: Prisma.SortOrder
+  pausedAt?: Prisma.SortOrder
+  cancelReason?: Prisma.SortOrder
+  autoRenew?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type OwnerTenantSubscriptionScalarRelationFilter = {
+  is?: Prisma.OwnerTenantSubscriptionWhereInput
+  isNot?: Prisma.OwnerTenantSubscriptionWhereInput
 }
 
 export type OwnerTenantSubscriptionCreateNestedOneWithoutTenantInput = {
@@ -538,6 +645,36 @@ export type EnumOwnerBillingCycleFieldUpdateOperationsInput = {
   set?: $Enums.OwnerBillingCycle
 }
 
+export type OwnerTenantSubscriptionCreateNestedOneWithoutEventsInput = {
+  create?: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.OwnerTenantSubscriptionCreateOrConnectWithoutEventsInput
+  connect?: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+}
+
+export type OwnerTenantSubscriptionUpdateOneRequiredWithoutEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutEventsInput>
+  connectOrCreate?: Prisma.OwnerTenantSubscriptionCreateOrConnectWithoutEventsInput
+  upsert?: Prisma.OwnerTenantSubscriptionUpsertWithoutEventsInput
+  connect?: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateToOneWithWhereWithoutEventsInput, Prisma.OwnerTenantSubscriptionUpdateWithoutEventsInput>, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutEventsInput>
+}
+
+export type OwnerTenantSubscriptionCreateNestedOneWithoutInvoicesInput = {
+  create?: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.OwnerTenantSubscriptionCreateOrConnectWithoutInvoicesInput
+  connect?: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+}
+
+export type OwnerTenantSubscriptionUpdateOneWithoutInvoicesNestedInput = {
+  create?: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutInvoicesInput>
+  connectOrCreate?: Prisma.OwnerTenantSubscriptionCreateOrConnectWithoutInvoicesInput
+  upsert?: Prisma.OwnerTenantSubscriptionUpsertWithoutInvoicesInput
+  disconnect?: Prisma.OwnerTenantSubscriptionWhereInput | boolean
+  delete?: Prisma.OwnerTenantSubscriptionWhereInput | boolean
+  connect?: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateToOneWithWhereWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUpdateWithoutInvoicesInput>, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutInvoicesInput>
+}
+
 export type OwnerTenantSubscriptionCreateWithoutTenantInput = {
   id?: string
   status?: $Enums.OwnerSubscriptionStatus
@@ -546,9 +683,15 @@ export type OwnerTenantSubscriptionCreateWithoutTenantInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   plan: Prisma.OwnerSubscriptionPlanCreateNestedOneWithoutSubscriptionsInput
+  events?: Prisma.PlatSubscriptionEventCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionUncheckedCreateWithoutTenantInput = {
@@ -560,8 +703,14 @@ export type OwnerTenantSubscriptionUncheckedCreateWithoutTenantInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceUncheckedCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionCreateOrConnectWithoutTenantInput = {
@@ -588,9 +737,15 @@ export type OwnerTenantSubscriptionUpdateWithoutTenantInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   plan?: Prisma.OwnerSubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput
+  events?: Prisma.PlatSubscriptionEventUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionUncheckedUpdateWithoutTenantInput = {
@@ -602,8 +757,14 @@ export type OwnerTenantSubscriptionUncheckedUpdateWithoutTenantInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionCreateWithoutPlanInput = {
@@ -614,9 +775,15 @@ export type OwnerTenantSubscriptionCreateWithoutPlanInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutSubscriptionInput
+  events?: Prisma.PlatSubscriptionEventCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionUncheckedCreateWithoutPlanInput = {
@@ -628,8 +795,14 @@ export type OwnerTenantSubscriptionUncheckedCreateWithoutPlanInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput
+  invoices?: Prisma.PlatInvoiceUncheckedCreateNestedManyWithoutSubscriptionInput
 }
 
 export type OwnerTenantSubscriptionCreateOrConnectWithoutPlanInput = {
@@ -671,8 +844,196 @@ export type OwnerTenantSubscriptionScalarWhereInput = {
   trialEndsAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   currentPeriodEnd?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
   canceledAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  pausedAt?: Prisma.DateTimeNullableFilter<"OwnerTenantSubscription"> | Date | string | null
+  cancelReason?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
+  autoRenew?: Prisma.BoolFilter<"OwnerTenantSubscription"> | boolean
+  notes?: Prisma.StringNullableFilter<"OwnerTenantSubscription"> | string | null
   createdAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OwnerTenantSubscription"> | Date | string
+}
+
+export type OwnerTenantSubscriptionCreateWithoutEventsInput = {
+  id?: string
+  status?: $Enums.OwnerSubscriptionStatus
+  billingCycle?: $Enums.OwnerBillingCycle
+  startedAt?: Date | string
+  trialEndsAt?: Date | string | null
+  currentPeriodEnd?: Date | string | null
+  canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutSubscriptionInput
+  plan: Prisma.OwnerSubscriptionPlanCreateNestedOneWithoutSubscriptionsInput
+  invoices?: Prisma.PlatInvoiceCreateNestedManyWithoutSubscriptionInput
+}
+
+export type OwnerTenantSubscriptionUncheckedCreateWithoutEventsInput = {
+  id?: string
+  tenantId: string
+  planId: string
+  status?: $Enums.OwnerSubscriptionStatus
+  billingCycle?: $Enums.OwnerBillingCycle
+  startedAt?: Date | string
+  trialEndsAt?: Date | string | null
+  currentPeriodEnd?: Date | string | null
+  canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  invoices?: Prisma.PlatInvoiceUncheckedCreateNestedManyWithoutSubscriptionInput
+}
+
+export type OwnerTenantSubscriptionCreateOrConnectWithoutEventsInput = {
+  where: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+  create: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutEventsInput>
+}
+
+export type OwnerTenantSubscriptionUpsertWithoutEventsInput = {
+  update: Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutEventsInput>
+  create: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutEventsInput>
+  where?: Prisma.OwnerTenantSubscriptionWhereInput
+}
+
+export type OwnerTenantSubscriptionUpdateToOneWithWhereWithoutEventsInput = {
+  where?: Prisma.OwnerTenantSubscriptionWhereInput
+  data: Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateWithoutEventsInput, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutEventsInput>
+}
+
+export type OwnerTenantSubscriptionUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOwnerSubscriptionStatusFieldUpdateOperationsInput | $Enums.OwnerSubscriptionStatus
+  billingCycle?: Prisma.EnumOwnerBillingCycleFieldUpdateOperationsInput | $Enums.OwnerBillingCycle
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutSubscriptionNestedInput
+  plan?: Prisma.OwnerSubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput
+  invoices?: Prisma.PlatInvoiceUpdateManyWithoutSubscriptionNestedInput
+}
+
+export type OwnerTenantSubscriptionUncheckedUpdateWithoutEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  planId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOwnerSubscriptionStatusFieldUpdateOperationsInput | $Enums.OwnerSubscriptionStatus
+  billingCycle?: Prisma.EnumOwnerBillingCycleFieldUpdateOperationsInput | $Enums.OwnerBillingCycle
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  invoices?: Prisma.PlatInvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput
+}
+
+export type OwnerTenantSubscriptionCreateWithoutInvoicesInput = {
+  id?: string
+  status?: $Enums.OwnerSubscriptionStatus
+  billingCycle?: $Enums.OwnerBillingCycle
+  startedAt?: Date | string
+  trialEndsAt?: Date | string | null
+  currentPeriodEnd?: Date | string | null
+  canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutSubscriptionInput
+  plan: Prisma.OwnerSubscriptionPlanCreateNestedOneWithoutSubscriptionsInput
+  events?: Prisma.PlatSubscriptionEventCreateNestedManyWithoutSubscriptionInput
+}
+
+export type OwnerTenantSubscriptionUncheckedCreateWithoutInvoicesInput = {
+  id?: string
+  tenantId: string
+  planId: string
+  status?: $Enums.OwnerSubscriptionStatus
+  billingCycle?: $Enums.OwnerBillingCycle
+  startedAt?: Date | string
+  trialEndsAt?: Date | string | null
+  currentPeriodEnd?: Date | string | null
+  canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedCreateNestedManyWithoutSubscriptionInput
+}
+
+export type OwnerTenantSubscriptionCreateOrConnectWithoutInvoicesInput = {
+  where: Prisma.OwnerTenantSubscriptionWhereUniqueInput
+  create: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutInvoicesInput>
+}
+
+export type OwnerTenantSubscriptionUpsertWithoutInvoicesInput = {
+  update: Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutInvoicesInput>
+  create: Prisma.XOR<Prisma.OwnerTenantSubscriptionCreateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedCreateWithoutInvoicesInput>
+  where?: Prisma.OwnerTenantSubscriptionWhereInput
+}
+
+export type OwnerTenantSubscriptionUpdateToOneWithWhereWithoutInvoicesInput = {
+  where?: Prisma.OwnerTenantSubscriptionWhereInput
+  data: Prisma.XOR<Prisma.OwnerTenantSubscriptionUpdateWithoutInvoicesInput, Prisma.OwnerTenantSubscriptionUncheckedUpdateWithoutInvoicesInput>
+}
+
+export type OwnerTenantSubscriptionUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOwnerSubscriptionStatusFieldUpdateOperationsInput | $Enums.OwnerSubscriptionStatus
+  billingCycle?: Prisma.EnumOwnerBillingCycleFieldUpdateOperationsInput | $Enums.OwnerBillingCycle
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutSubscriptionNestedInput
+  plan?: Prisma.OwnerSubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInput
+  events?: Prisma.PlatSubscriptionEventUpdateManyWithoutSubscriptionNestedInput
+}
+
+export type OwnerTenantSubscriptionUncheckedUpdateWithoutInvoicesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  planId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumOwnerSubscriptionStatusFieldUpdateOperationsInput | $Enums.OwnerSubscriptionStatus
+  billingCycle?: Prisma.EnumOwnerBillingCycleFieldUpdateOperationsInput | $Enums.OwnerBillingCycle
+  startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionCreateManyPlanInput = {
@@ -684,6 +1045,10 @@ export type OwnerTenantSubscriptionCreateManyPlanInput = {
   trialEndsAt?: Date | string | null
   currentPeriodEnd?: Date | string | null
   canceledAt?: Date | string | null
+  pausedAt?: Date | string | null
+  cancelReason?: string | null
+  autoRenew?: boolean
+  notes?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -696,9 +1061,15 @@ export type OwnerTenantSubscriptionUpdateWithoutPlanInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutSubscriptionNestedInput
+  events?: Prisma.PlatSubscriptionEventUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionUncheckedUpdateWithoutPlanInput = {
@@ -710,8 +1081,14 @@ export type OwnerTenantSubscriptionUncheckedUpdateWithoutPlanInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  events?: Prisma.PlatSubscriptionEventUncheckedUpdateManyWithoutSubscriptionNestedInput
+  invoices?: Prisma.PlatInvoiceUncheckedUpdateManyWithoutSubscriptionNestedInput
 }
 
 export type OwnerTenantSubscriptionUncheckedUpdateManyWithoutPlanInput = {
@@ -723,10 +1100,52 @@ export type OwnerTenantSubscriptionUncheckedUpdateManyWithoutPlanInput = {
   trialEndsAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   currentPeriodEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   canceledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  pausedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  cancelReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  autoRenew?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type OwnerTenantSubscriptionCountOutputType
+ */
+
+export type OwnerTenantSubscriptionCountOutputType = {
+  events: number
+  invoices: number
+}
+
+export type OwnerTenantSubscriptionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  events?: boolean | OwnerTenantSubscriptionCountOutputTypeCountEventsArgs
+  invoices?: boolean | OwnerTenantSubscriptionCountOutputTypeCountInvoicesArgs
+}
+
+/**
+ * OwnerTenantSubscriptionCountOutputType without action
+ */
+export type OwnerTenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OwnerTenantSubscriptionCountOutputType
+   */
+  select?: Prisma.OwnerTenantSubscriptionCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * OwnerTenantSubscriptionCountOutputType without action
+ */
+export type OwnerTenantSubscriptionCountOutputTypeCountEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatSubscriptionEventWhereInput
+}
+
+/**
+ * OwnerTenantSubscriptionCountOutputType without action
+ */
+export type OwnerTenantSubscriptionCountOutputTypeCountInvoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatInvoiceWhereInput
+}
 
 
 export type OwnerTenantSubscriptionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -739,10 +1158,17 @@ export type OwnerTenantSubscriptionSelect<ExtArgs extends runtime.Types.Extensio
   trialEndsAt?: boolean
   currentPeriodEnd?: boolean
   canceledAt?: boolean
+  pausedAt?: boolean
+  cancelReason?: boolean
+  autoRenew?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.OwnerSubscriptionPlanDefaultArgs<ExtArgs>
+  events?: boolean | Prisma.OwnerTenantSubscription$eventsArgs<ExtArgs>
+  invoices?: boolean | Prisma.OwnerTenantSubscription$invoicesArgs<ExtArgs>
+  _count?: boolean | Prisma.OwnerTenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ownerTenantSubscription"]>
 
 export type OwnerTenantSubscriptionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -755,6 +1181,10 @@ export type OwnerTenantSubscriptionSelectCreateManyAndReturn<ExtArgs extends run
   trialEndsAt?: boolean
   currentPeriodEnd?: boolean
   canceledAt?: boolean
+  pausedAt?: boolean
+  cancelReason?: boolean
+  autoRenew?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
@@ -771,6 +1201,10 @@ export type OwnerTenantSubscriptionSelectUpdateManyAndReturn<ExtArgs extends run
   trialEndsAt?: boolean
   currentPeriodEnd?: boolean
   canceledAt?: boolean
+  pausedAt?: boolean
+  cancelReason?: boolean
+  autoRenew?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
@@ -787,14 +1221,21 @@ export type OwnerTenantSubscriptionSelectScalar = {
   trialEndsAt?: boolean
   currentPeriodEnd?: boolean
   canceledAt?: boolean
+  pausedAt?: boolean
+  cancelReason?: boolean
+  autoRenew?: boolean
+  notes?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type OwnerTenantSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "planId" | "status" | "billingCycle" | "startedAt" | "trialEndsAt" | "currentPeriodEnd" | "canceledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["ownerTenantSubscription"]>
+export type OwnerTenantSubscriptionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "planId" | "status" | "billingCycle" | "startedAt" | "trialEndsAt" | "currentPeriodEnd" | "canceledAt" | "pausedAt" | "cancelReason" | "autoRenew" | "notes" | "createdAt" | "updatedAt", ExtArgs["result"]["ownerTenantSubscription"]>
 export type OwnerTenantSubscriptionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   plan?: boolean | Prisma.OwnerSubscriptionPlanDefaultArgs<ExtArgs>
+  events?: boolean | Prisma.OwnerTenantSubscription$eventsArgs<ExtArgs>
+  invoices?: boolean | Prisma.OwnerTenantSubscription$invoicesArgs<ExtArgs>
+  _count?: boolean | Prisma.OwnerTenantSubscriptionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OwnerTenantSubscriptionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
@@ -810,6 +1251,8 @@ export type $OwnerTenantSubscriptionPayload<ExtArgs extends runtime.Types.Extens
   objects: {
     tenant: Prisma.$TenantAccountPayload<ExtArgs>
     plan: Prisma.$OwnerSubscriptionPlanPayload<ExtArgs>
+    events: Prisma.$PlatSubscriptionEventPayload<ExtArgs>[]
+    invoices: Prisma.$PlatInvoicePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -821,6 +1264,10 @@ export type $OwnerTenantSubscriptionPayload<ExtArgs extends runtime.Types.Extens
     trialEndsAt: Date | null
     currentPeriodEnd: Date | null
     canceledAt: Date | null
+    pausedAt: Date | null
+    cancelReason: string | null
+    autoRenew: boolean
+    notes: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["ownerTenantSubscription"]>
@@ -1219,6 +1666,8 @@ export interface Prisma__OwnerTenantSubscriptionClient<T, Null = never, ExtArgs 
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   plan<T extends Prisma.OwnerSubscriptionPlanDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerSubscriptionPlanDefaultArgs<ExtArgs>>): Prisma.Prisma__OwnerSubscriptionPlanClient<runtime.Types.Result.GetResult<Prisma.$OwnerSubscriptionPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  events<T extends Prisma.OwnerTenantSubscription$eventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerTenantSubscription$eventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatSubscriptionEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  invoices<T extends Prisma.OwnerTenantSubscription$invoicesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerTenantSubscription$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1257,6 +1706,10 @@ export interface OwnerTenantSubscriptionFieldRefs {
   readonly trialEndsAt: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
   readonly currentPeriodEnd: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
   readonly canceledAt: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
+  readonly pausedAt: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
+  readonly cancelReason: Prisma.FieldRef<"OwnerTenantSubscription", 'String'>
+  readonly autoRenew: Prisma.FieldRef<"OwnerTenantSubscription", 'Boolean'>
+  readonly notes: Prisma.FieldRef<"OwnerTenantSubscription", 'String'>
   readonly createdAt: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"OwnerTenantSubscription", 'DateTime'>
 }
@@ -1657,6 +2110,54 @@ export type OwnerTenantSubscriptionDeleteManyArgs<ExtArgs extends runtime.Types.
    * Limit how many OwnerTenantSubscriptions to delete.
    */
   limit?: number
+}
+
+/**
+ * OwnerTenantSubscription.events
+ */
+export type OwnerTenantSubscription$eventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatSubscriptionEvent
+   */
+  select?: Prisma.PlatSubscriptionEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatSubscriptionEvent
+   */
+  omit?: Prisma.PlatSubscriptionEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatSubscriptionEventInclude<ExtArgs> | null
+  where?: Prisma.PlatSubscriptionEventWhereInput
+  orderBy?: Prisma.PlatSubscriptionEventOrderByWithRelationInput | Prisma.PlatSubscriptionEventOrderByWithRelationInput[]
+  cursor?: Prisma.PlatSubscriptionEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatSubscriptionEventScalarFieldEnum | Prisma.PlatSubscriptionEventScalarFieldEnum[]
+}
+
+/**
+ * OwnerTenantSubscription.invoices
+ */
+export type OwnerTenantSubscription$invoicesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatInvoice
+   */
+  select?: Prisma.PlatInvoiceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatInvoice
+   */
+  omit?: Prisma.PlatInvoiceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatInvoiceInclude<ExtArgs> | null
+  where?: Prisma.PlatInvoiceWhereInput
+  orderBy?: Prisma.PlatInvoiceOrderByWithRelationInput | Prisma.PlatInvoiceOrderByWithRelationInput[]
+  cursor?: Prisma.PlatInvoiceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatInvoiceScalarFieldEnum | Prisma.PlatInvoiceScalarFieldEnum[]
 }
 
 /**

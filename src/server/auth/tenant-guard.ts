@@ -20,6 +20,13 @@ export function requireTenantAccess(
 ) {
   const resolvedContext = requireAuth(context)
 
+  // Platform impersonation: the session bootstrap only sets `impersonation`
+  // after verifying a live, audited impersonation session for this tenant, so
+  // the synthesized context (no TenantUser row) is allowed through here.
+  if (resolvedContext.impersonation?.tenantId === tenantId) {
+    return resolvedContext
+  }
+
   if (!resolvedContext.activeTenantId || resolvedContext.activeTenantId !== tenantId) {
     throw new ForbiddenError('You do not have access to this tenant.')
   }

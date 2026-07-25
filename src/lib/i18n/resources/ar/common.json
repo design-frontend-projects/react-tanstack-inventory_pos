@@ -168,6 +168,33 @@
     "systemModules": "الوحدات",
     "systemUsers": "المستخدمون والصلاحيات",
     "systemNotifications": "الإشعارات",
-    "systemIntegrations": "التكاملات"
+    "systemIntegrations": "التكاملات",
+    "platformAdmin": "إدارة المنصة",
+    "platformDashboard": "لوحة تحكم المنصة",
+    "platformCustomers": "العملاء",
+    "platformTenants": "إدارة المستأجرين",
+    "platformSubscriptions": "الاشتراكات",
+    "platformPlans": "خطط الاشتراك",
+    "platformMarketplace": "متجر الوحدات",
+    "platformEngagement": "التواصل",
+    "platformSupport": "مركز الدعم",
+    "platformInquiries": "مركز الاستفسارات",
+    "platformNotifications": "الإشعارات",
+    "platformAdministration": "الإدارة",
+    "platformUsers": "مستخدمو المنصة",
+    "platformSettings": "الإعدادات العامة",
+    "platformFeatureFlags": "خصائص التشغيل",
+    "platformInsight": "التحليلات والأمان",
+    "platformMonitoring": "المراقبة",
+    "platformReports": "التقارير",
+    "platformSecurity": "الأمان",
+    "platformAuditLogs": "سجلات التدقيق"
+  },
+  "platform": {
+    "shellTitle": "مركز التحكم بالمنصة",
+    "shellSubtitle": "المستأجرون والاشتراكات والوحدات والعمليات.",
+    "backToWorkspace": "العودة إلى مساحة العمل",
+    "impersonating": "انتحال مستأجر",
+    "exitImpersonation": "إنهاء الانتحال"
   }
 }

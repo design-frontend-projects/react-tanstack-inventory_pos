@@ -29,6 +29,11 @@ function AppLayout() {
     }
 
     if (!memberships.length) {
+      // Platform staff can hold zero tenant memberships — their home is the
+      // platform administration shell, not the tenant workspace.
+      if (context?.platform) {
+        void navigate({ to: '/platform/dashboard' })
+      }
       return
     }
 
@@ -42,6 +47,7 @@ function AppLayout() {
     }
   }, [
     activeTenantId,
+    context?.platform,
     context?.tenantStatus,
     isAuthenticated,
     isPending,

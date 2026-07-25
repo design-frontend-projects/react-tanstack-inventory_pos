@@ -133,6 +133,7 @@ model Profile {
   auditLogs            AuditLog[]                  @relation("AuditActor")
   preferenceProfile    PreferenceProfile?
   registrationRequests TenantRegistrationRequest[] @relation("RegistrationLinkedProfile")
+  platUser             PlatUser?
 
   @@index([email], map: "profiles_email_idx")
   @@map("profiles")
@@ -147,6 +148,21 @@ model TenantAccount {
   timezone                      String?
   status                        TenantAccountStatus            @default(ACTIVE)
   ownerProfileId                String?                        @map("owner_profile_id") @db.Uuid
+  country                       String?
+  defaultCurrency               String?                        @map("default_currency")
+  defaultLocale                 String?                        @map("default_locale")
+  industry                      String?
+  taxNumber                     String?                        @map("tax_number")
+  registrationNumber            String?                        @map("registration_number")
+  logoUrl                       String?                        @map("logo_url")
+  contactEmail                  String?                        @map("contact_email")
+  contactPhone                  String?                        @map("contact_phone")
+  website                       String?
+  notes                         String?
+  suspendedAt                   DateTime?                      @map("suspended_at")
+  suspendReason                 String?                        @map("suspend_reason")
+  archivedAt                    DateTime?                      @map("archived_at")
+  deletedAt                     DateTime?                      @map("deleted_at")
   createdAt                     DateTime                       @default(now()) @map("created_at")
   updatedAt                     DateTime                       @updatedAt @map("updated_at")
   ownerProfile                  Profile?                       @relation("TenantOwnerProfile", fields: [ownerProfileId], references: [id], onDelete: SetNull, onUpdate: Cascade)
@@ -527,6 +543,16 @@ model TenantAccount {
   hrExpenseClaims               HrExpenseClaim[]
   hrExpenseClaimLines           HrExpenseClaimLine[]
   hrExpenseReimbursements       HrExpenseReimbursement[]
+  platDomains                   PlatTenantDomain[]
+  platLimitOverrides            PlatTenantLimitOverride[]
+  platUsageSnapshots            PlatTenantUsageSnapshot[]
+  platTenantModules             PlatTenantModule[]
+  platInvoices                  PlatInvoice[]
+  platPayments                  PlatPayment[]
+  platSupportTickets            PlatSupportTicket[]
+  platNotificationDeliveries    PlatNotificationDelivery[]
+  platSecurityEvents            PlatSecurityEvent[]
+  platImpersonationSessions     PlatImpersonationSession[]
 
   @@map("tenant_accounts")
 }
@@ -574,6 +600,7 @@ model Role {
   permissions     RolePermission[]
   tenantUserRoles TenantUserRole[]
   invitations     user_invitations[]
+  platUsers       PlatUser[]
 
   @@unique([tenantId, code], map: "roles_tenant_code_unique")
   @@index([code], map: "roles_code_idx")
@@ -602,6 +629,7 @@ model Permission {
   deletedAt         DateTime?              @map("deleted_at")
   rolePermissions   RolePermission[]
   userPermissions   TenantUserPermission[]
+  platUserOverrides PlatUserPermission[]
   tenant            TenantAccount?         @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   module            Module?                @relation(fields: [moduleId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   screen            Screen?                @relation("ScreenPermissions", fields: [screenId], references: [id], onDelete: SetNull, onUpdate: Cascade)
@@ -1909,12 +1937,16 @@ model OwnerSubscriptionPlan {
   trialDays     Int                            @default(0) @map("trial_days")
   isActive      Boolean                        @default(true) @map("is_active")
   isDefault     Boolean                        @default(false) @map("is_default")
+  isArchived    Boolean                        @default(false) @map("is_archived")
+  isPublic      Boolean                        @default(true) @map("is_public")
+  badge         String?
   displayOrder  Int                            @default(0) @map("display_order")
   createdAt     DateTime                       @default(now()) @map("created_at")
   updatedAt     DateTime                       @updatedAt @map("updated_at")
   deletedAt     DateTime?                      @map("deleted_at")
   features      OwnerSubscriptionPlanFeature[]
   subscriptions OwnerTenantSubscription[]
+  planModules   PlatPlanModule[]
 
   @@index([isActive, displayOrder], map: "owner_subscription_plans_active_order_idx")
   @@map("owner_subscription_plans")
@@ -1947,10 +1979,16 @@ model OwnerTenantSubscription {
   trialEndsAt      DateTime?               @map("trial_ends_at")
   currentPeriodEnd DateTime?               @map("current_period_end")
   canceledAt       DateTime?               @map("canceled_at")
+  pausedAt         DateTime?               @map("paused_at")
+  cancelReason     String?                 @map("cancel_reason")
+  autoRenew        Boolean                 @default(true) @map("auto_renew")
+  notes            String?
   createdAt        DateTime                @default(now()) @map("created_at")
   updatedAt        DateTime                @updatedAt @map("updated_at")
   tenant           TenantAccount           @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   plan             OwnerSubscriptionPlan   @relation(fields: [planId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  events           PlatSubscriptionEvent[]
+  invoices         PlatInvoice[]
 
   @@index([planId], map: "owner_tenant_subscriptions_plan_idx")
   @@map("owner_tenant_subscriptions")
@@ -10643,3 +10681,811 @@ model HrExpenseReimbursement {
   @@index([tenantId, claimId], map: "hr_expense_reimbursements_tenant_claim_idx")
   @@map("hr_expense_reimbursements")
 }
+
+// ============================================================================
+// PLATFORM ADMINISTRATION (plat_) — SaaS super-owner tier.
+// These tables are global: they carry no tenant_id scoping of their own and are
+// operated exclusively by platform users (profiles with a plat_users row, who
+// belong to no tenant). Where a row targets a specific tenant it references
+// TenantAccount explicitly. RBAC reuses the global roles/permissions tables
+// (platform roles are seeded from `src/features/auth/rbac-catalog.ts` with the
+// `platform:` prefix; marketplace/settings catalogs come from
+// `src/features/platform/platform-catalog.ts`).
+// ============================================================================
+
+enum PlatUserStatus {
+  ACTIVE    @map("active")
+  SUSPENDED @map("suspended")
+  DISABLED  @map("disabled")
+
+  @@map("PlatUserStatus")
+}
+
+enum PlatDomainStatus {
+  PENDING  @map("pending")
+  VERIFIED @map("verified")
+  DISABLED @map("disabled")
+
+  @@map("PlatDomainStatus")
+}
+
+enum PlatModuleStatus {
+  ACTIVE      @map("active")
+  BETA        @map("beta")
+  COMING_SOON @map("coming_soon")
+  DEPRECATED  @map("deprecated")
+
+  @@map("PlatModuleStatus")
+}
+
+enum PlatModuleTier {
+  STANDARD @map("standard")
+  PREMIUM  @map("premium")
+
+  @@map("PlatModuleTier")
+}
+
+enum PlatTenantModuleState {
+  ENABLED  @map("enabled")
+  DISABLED @map("disabled")
+  TRIAL    @map("trial")
+
+  @@map("PlatTenantModuleState")
+}
+
+enum PlatSubscriptionEventType {
+  CREATED        @map("created")
+  RENEWED        @map("renewed")
+  UPGRADED       @map("upgraded")
+  DOWNGRADED     @map("downgraded")
+  CANCELED       @map("canceled")
+  PAUSED         @map("paused")
+  RESUMED        @map("resumed")
+  EXTENDED       @map("extended")
+  REFUNDED       @map("refunded")
+  TRIAL_STARTED  @map("trial_started")
+  TRIAL_ENDED    @map("trial_ended")
+  STATUS_CHANGED @map("status_changed")
+
+  @@map("PlatSubscriptionEventType")
+}
+
+enum PlatInvoiceStatus {
+  DRAFT    @map("draft")
+  ISSUED   @map("issued")
+  PAID     @map("paid")
+  OVERDUE  @map("overdue")
+  VOID     @map("void")
+  REFUNDED @map("refunded")
+
+  @@map("PlatInvoiceStatus")
+}
+
+enum PlatPaymentMethod {
+  MANUAL        @map("manual")
+  BANK_TRANSFER @map("bank_transfer")
+  CARD          @map("card")
+  CASH          @map("cash")
+  OTHER         @map("other")
+
+  @@map("PlatPaymentMethod")
+}
+
+enum PlatPaymentStatus {
+  PENDING   @map("pending")
+  COMPLETED @map("completed")
+  FAILED    @map("failed")
+  REFUNDED  @map("refunded")
+
+  @@map("PlatPaymentStatus")
+}
+
+enum PlatSettingValueType {
+  STRING  @map("string")
+  NUMBER  @map("number")
+  BOOLEAN @map("boolean")
+  JSON    @map("json")
+  SECRET  @map("secret")
+
+  @@map("PlatSettingValueType")
+}
+
+enum PlatFlagScopeType {
+  TENANT  @map("tenant")
+  PLAN    @map("plan")
+  COUNTRY @map("country")
+
+  @@map("PlatFlagScopeType")
+}
+
+enum PlatFlagEnvironment {
+  ALL         @map("all")
+  PRODUCTION  @map("production")
+  STAGING     @map("staging")
+  DEVELOPMENT @map("development")
+
+  @@map("PlatFlagEnvironment")
+}
+
+enum PlatTicketStatus {
+  OPEN             @map("open")
+  IN_PROGRESS      @map("in_progress")
+  PENDING_CUSTOMER @map("pending_customer")
+  ESCALATED        @map("escalated")
+  RESOLVED         @map("resolved")
+  CLOSED           @map("closed")
+
+  @@map("PlatTicketStatus")
+}
+
+enum PlatTicketPriority {
+  LOW    @map("low")
+  MEDIUM @map("medium")
+  HIGH   @map("high")
+  URGENT @map("urgent")
+
+  @@map("PlatTicketPriority")
+}
+
+enum PlatTicketType {
+  QUESTION        @map("question")
+  INCIDENT        @map("incident")
+  PROBLEM         @map("problem")
+  FEATURE_REQUEST @map("feature_request")
+  BILLING         @map("billing")
+
+  @@map("PlatTicketType")
+}
+
+enum PlatMessageAuthorType {
+  PLATFORM @map("platform")
+  CUSTOMER @map("customer")
+  SYSTEM   @map("system")
+
+  @@map("PlatMessageAuthorType")
+}
+
+enum PlatKbArticleStatus {
+  DRAFT     @map("draft")
+  PUBLISHED @map("published")
+  ARCHIVED  @map("archived")
+
+  @@map("PlatKbArticleStatus")
+}
+
+enum PlatInquiryType {
+  SALES           @map("sales")
+  DEMO            @map("demo")
+  SUPPORT         @map("support")
+  FEATURE_REQUEST @map("feature_request")
+  PARTNERSHIP     @map("partnership")
+  CONTACT         @map("contact")
+  RESELLER        @map("reseller")
+  CONSULTATION    @map("consultation")
+
+  @@map("PlatInquiryType")
+}
+
+enum PlatInquiryStatus {
+  NEW       @map("new")
+  IN_REVIEW @map("in_review")
+  QUALIFIED @map("qualified")
+  CONVERTED @map("converted")
+  CLOSED    @map("closed")
+  SPAM      @map("spam")
+
+  @@map("PlatInquiryStatus")
+}
+
+enum PlatNotificationChannel {
+  EMAIL    @map("email")
+  SMS      @map("sms")
+  PUSH     @map("push")
+  WHATSAPP @map("whatsapp")
+  IN_APP   @map("in_app")
+  WEBHOOK  @map("webhook")
+
+  @@map("PlatNotificationChannel")
+}
+
+enum PlatCampaignAudience {
+  ALL_TENANTS    @map("all_tenants")
+  PLAN           @map("plan")
+  TENANT_LIST    @map("tenant_list")
+  PLATFORM_USERS @map("platform_users")
+
+  @@map("PlatCampaignAudience")
+}
+
+enum PlatCampaignStatus {
+  DRAFT     @map("draft")
+  SCHEDULED @map("scheduled")
+  SENDING   @map("sending")
+  SENT      @map("sent")
+  CANCELED  @map("canceled")
+  FAILED    @map("failed")
+
+  @@map("PlatCampaignStatus")
+}
+
+enum PlatDeliveryStatus {
+  PENDING @map("pending")
+  SENT    @map("sent")
+  FAILED  @map("failed")
+  READ    @map("read")
+
+  @@map("PlatDeliveryStatus")
+}
+
+enum PlatIpRuleType {
+  ALLOW @map("allow")
+  BLOCK @map("block")
+
+  @@map("PlatIpRuleType")
+}
+
+enum PlatLoginEventType {
+  SIGN_IN        @map("sign_in")
+  SIGN_OUT       @map("sign_out")
+  FAILED         @map("failed")
+  PASSWORD_RESET @map("password_reset")
+  FORCED_LOGOUT  @map("forced_logout")
+
+  @@map("PlatLoginEventType")
+}
+
+enum PlatSecuritySeverity {
+  INFO     @map("info")
+  WARNING  @map("warning")
+  CRITICAL @map("critical")
+
+  @@map("PlatSecuritySeverity")
+}
+
+enum PlatSecurityCategory {
+  AUTH   @map("auth")
+  ACCESS @map("access")
+  CONFIG @map("config")
+  DATA   @map("data")
+  THREAT @map("threat")
+
+  @@map("PlatSecurityCategory")
+}
+
+model PlatUser {
+  id                    String                     @id @default(uuid()) @db.Uuid
+  profileId             String                     @unique @map("profile_id") @db.Uuid
+  roleId                String                     @map("role_id") @db.Uuid
+  status                PlatUserStatus             @default(ACTIVE)
+  isOwner               Boolean                    @default(false) @map("is_owner")
+  notes                 String?
+  lastSeenAt            DateTime?                  @map("last_seen_at")
+  createdBy             String?                    @map("created_by") @db.Uuid
+  updatedBy             String?                    @map("updated_by") @db.Uuid
+  createdAt             DateTime                   @default(now()) @map("created_at")
+  updatedAt             DateTime                   @updatedAt @map("updated_at")
+  deletedAt             DateTime?                  @map("deleted_at")
+  profile               Profile                    @relation(fields: [profileId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  role                  Role                       @relation(fields: [roleId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  permissionOverrides   PlatUserPermission[]
+  assignedTickets       PlatSupportTicket[]        @relation("PlatTicketAssignee")
+  assignedInquiries     PlatInquiry[]              @relation("PlatInquiryAssignee")
+  impersonationSessions PlatImpersonationSession[]
+
+  @@index([roleId], map: "plat_users_role_idx")
+  @@index([status], map: "plat_users_status_idx")
+  @@map("plat_users")
+}
+
+model PlatUserPermission {
+  id           String     @id @default(uuid()) @db.Uuid
+  platUserId   String     @map("plat_user_id") @db.Uuid
+  permissionId String     @map("permission_id") @db.Uuid
+  isAllowed    Boolean    @map("is_allowed")
+  assignedBy   String?    @map("assigned_by") @db.Uuid
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  platUser     PlatUser   @relation(fields: [platUserId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([platUserId, permissionId], map: "plat_user_permissions_user_permission_unique")
+  @@index([permissionId], map: "plat_user_permissions_permission_idx")
+  @@map("plat_user_permissions")
+}
+
+model PlatTenantDomain {
+  id         String           @id @default(uuid()) @db.Uuid
+  tenantId   String           @map("tenant_id") @db.Uuid
+  domain     String           @unique
+  isPrimary  Boolean          @default(false) @map("is_primary")
+  status     PlatDomainStatus @default(PENDING)
+  verifiedAt DateTime?        @map("verified_at")
+  notes      String?
+  createdBy  String?          @map("created_by") @db.Uuid
+  createdAt  DateTime         @default(now()) @map("created_at")
+  updatedAt  DateTime         @updatedAt @map("updated_at")
+  deletedAt  DateTime?        @map("deleted_at")
+  tenant     TenantAccount    @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, status], map: "plat_tenant_domains_tenant_status_idx")
+  @@map("plat_tenant_domains")
+}
+
+model PlatTenantLimitOverride {
+  id         String        @id @default(uuid()) @db.Uuid
+  tenantId   String        @map("tenant_id") @db.Uuid
+  limitCode  String        @map("limit_code")
+  limitValue Int?          @map("limit_value")
+  note       String?
+  updatedBy  String?       @map("updated_by") @db.Uuid
+  createdAt  DateTime      @default(now()) @map("created_at")
+  updatedAt  DateTime      @updatedAt @map("updated_at")
+  tenant     TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, limitCode], map: "plat_tenant_limit_overrides_tenant_code_unique")
+  @@map("plat_tenant_limit_overrides")
+}
+
+model PlatTenantUsageSnapshot {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  snapshotDate   DateTime      @map("snapshot_date") @db.Date
+  usersCount     Int           @default(0) @map("users_count")
+  productsCount  Int           @default(0) @map("products_count")
+  ordersCount    Int           @default(0) @map("orders_count")
+  employeesCount Int           @default(0) @map("employees_count")
+  storageBytes   BigInt        @default(0) @map("storage_bytes")
+  apiCalls       Int           @default(0) @map("api_calls")
+  metadata       Json          @default("{}")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, snapshotDate], map: "plat_tenant_usage_snapshots_tenant_date_unique")
+  @@index([snapshotDate], map: "plat_tenant_usage_snapshots_date_idx")
+  @@map("plat_tenant_usage_snapshots")
+}
+
+model PlatImpersonationSession {
+  id         String        @id @default(uuid()) @db.Uuid
+  platUserId String        @map("plat_user_id") @db.Uuid
+  tenantId   String        @map("tenant_id") @db.Uuid
+  reason     String?
+  startedAt  DateTime      @default(now()) @map("started_at")
+  expiresAt  DateTime      @map("expires_at")
+  endedAt    DateTime?     @map("ended_at")
+  createdAt  DateTime      @default(now()) @map("created_at")
+  platUser   PlatUser      @relation(fields: [platUserId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  tenant     TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([platUserId, endedAt], map: "plat_impersonation_sessions_user_ended_idx")
+  @@index([tenantId], map: "plat_impersonation_sessions_tenant_idx")
+  @@map("plat_impersonation_sessions")
+}
+
+model PlatSubscriptionEvent {
+  id             String                    @id @default(uuid()) @db.Uuid
+  subscriptionId String                    @map("subscription_id") @db.Uuid
+  eventType      PlatSubscriptionEventType @map("event_type")
+  fromPlanId     String?                   @map("from_plan_id") @db.Uuid
+  toPlanId       String?                   @map("to_plan_id") @db.Uuid
+  effectiveAt    DateTime                  @default(now()) @map("effective_at")
+  amount         Decimal?                  @db.Decimal(12, 2)
+  currency       String?
+  notes          String?
+  actorProfileId String?                   @map("actor_profile_id") @db.Uuid
+  createdAt      DateTime                  @default(now()) @map("created_at")
+  subscription   OwnerTenantSubscription   @relation(fields: [subscriptionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([subscriptionId, createdAt], map: "plat_subscription_events_subscription_created_idx")
+  @@map("plat_subscription_events")
+}
+
+model PlatInvoice {
+  id             String                   @id @default(uuid()) @db.Uuid
+  number         String                   @unique
+  tenantId       String                   @map("tenant_id") @db.Uuid
+  subscriptionId String?                  @map("subscription_id") @db.Uuid
+  status         PlatInvoiceStatus        @default(DRAFT)
+  currency       String                   @default("USD")
+  subtotal       Decimal                  @default(0) @db.Decimal(12, 2)
+  taxAmount      Decimal                  @default(0) @map("tax_amount") @db.Decimal(12, 2)
+  totalAmount    Decimal                  @default(0) @map("total_amount") @db.Decimal(12, 2)
+  amountPaid     Decimal                  @default(0) @map("amount_paid") @db.Decimal(12, 2)
+  issueDate      DateTime?                @map("issue_date")
+  dueDate        DateTime?                @map("due_date")
+  paidAt         DateTime?                @map("paid_at")
+  periodStart    DateTime?                @map("period_start")
+  periodEnd      DateTime?                @map("period_end")
+  notes          String?
+  createdBy      String?                  @map("created_by") @db.Uuid
+  updatedBy      String?                  @map("updated_by") @db.Uuid
+  createdAt      DateTime                 @default(now()) @map("created_at")
+  updatedAt      DateTime                 @updatedAt @map("updated_at")
+  deletedAt      DateTime?                @map("deleted_at")
+  tenant         TenantAccount            @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  subscription   OwnerTenantSubscription? @relation(fields: [subscriptionId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  lines          PlatInvoiceLine[]
+  payments       PlatPayment[]
+
+  @@index([tenantId, status], map: "plat_invoices_tenant_status_idx")
+  @@index([status, dueDate], map: "plat_invoices_status_due_idx")
+  @@map("plat_invoices")
+}
+
+model PlatInvoiceLine {
+  id          String      @id @default(uuid()) @db.Uuid
+  invoiceId   String      @map("invoice_id") @db.Uuid
+  description String
+  quantity    Decimal     @default(1) @db.Decimal(12, 2)
+  unitPrice   Decimal     @default(0) @map("unit_price") @db.Decimal(12, 2)
+  amount      Decimal     @default(0) @db.Decimal(12, 2)
+  sortOrder   Int         @default(0) @map("sort_order")
+  createdAt   DateTime    @default(now()) @map("created_at")
+  invoice     PlatInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([invoiceId], map: "plat_invoice_lines_invoice_idx")
+  @@map("plat_invoice_lines")
+}
+
+model PlatPayment {
+  id         String            @id @default(uuid()) @db.Uuid
+  tenantId   String            @map("tenant_id") @db.Uuid
+  invoiceId  String?           @map("invoice_id") @db.Uuid
+  method     PlatPaymentMethod @default(MANUAL)
+  status     PlatPaymentStatus @default(COMPLETED)
+  amount     Decimal           @db.Decimal(12, 2)
+  currency   String            @default("USD")
+  reference  String?
+  paidAt     DateTime          @default(now()) @map("paid_at")
+  refundedAt DateTime?         @map("refunded_at")
+  notes      String?
+  createdBy  String?           @map("created_by") @db.Uuid
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+  deletedAt  DateTime?         @map("deleted_at")
+  tenant     TenantAccount     @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  invoice    PlatInvoice?      @relation(fields: [invoiceId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([tenantId, paidAt], map: "plat_payments_tenant_paid_idx")
+  @@index([status, paidAt], map: "plat_payments_status_paid_idx")
+  @@map("plat_payments")
+}
+
+model PlatModule {
+  id                String                @id @default(uuid()) @db.Uuid
+  code              String                @unique
+  name              String
+  nameAr            String?               @map("name_ar")
+  description       String?
+  category          String?
+  icon              String?
+  status            PlatModuleStatus      @default(ACTIVE)
+  tier              PlatModuleTier        @default(STANDARD)
+  isMandatory       Boolean               @default(false) @map("is_mandatory")
+  isGloballyEnabled Boolean               @default(true) @map("is_globally_enabled")
+  sortOrder         Int                   @default(0) @map("sort_order")
+  metadata          Json                  @default("{}")
+  createdAt         DateTime              @default(now()) @map("created_at")
+  updatedAt         DateTime              @updatedAt @map("updated_at")
+  deletedAt         DateTime?             @map("deleted_at")
+  tenantModules     PlatTenantModule[]
+  planModules       PlatPlanModule[]
+
+  @@index([status, sortOrder], map: "plat_modules_status_order_idx")
+  @@map("plat_modules")
+}
+
+model PlatTenantModule {
+  id                  String                @id @default(uuid()) @db.Uuid
+  tenantId            String                @map("tenant_id") @db.Uuid
+  platModuleId        String                @map("plat_module_id") @db.Uuid
+  state               PlatTenantModuleState @default(ENABLED)
+  trialEndsAt         DateTime?             @map("trial_ends_at")
+  scheduledEnableAt   DateTime?             @map("scheduled_enable_at")
+  scheduledDisableAt  DateTime?             @map("scheduled_disable_at")
+  note                String?
+  updatedBy           String?               @map("updated_by") @db.Uuid
+  createdAt           DateTime              @default(now()) @map("created_at")
+  updatedAt           DateTime              @updatedAt @map("updated_at")
+  tenant              TenantAccount         @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  platModule          PlatModule            @relation(fields: [platModuleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, platModuleId], map: "plat_tenant_modules_tenant_module_unique")
+  @@index([platModuleId, state], map: "plat_tenant_modules_module_state_idx")
+  @@map("plat_tenant_modules")
+}
+
+model PlatPlanModule {
+  id           String                @id @default(uuid()) @db.Uuid
+  planId       String                @map("plan_id") @db.Uuid
+  platModuleId String                @map("plat_module_id") @db.Uuid
+  isIncluded   Boolean               @default(true) @map("is_included")
+  createdAt    DateTime              @default(now()) @map("created_at")
+  updatedAt    DateTime              @updatedAt @map("updated_at")
+  plan         OwnerSubscriptionPlan @relation(fields: [planId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  platModule   PlatModule            @relation(fields: [platModuleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([planId, platModuleId], map: "plat_plan_modules_plan_module_unique")
+  @@index([platModuleId], map: "plat_plan_modules_module_idx")
+  @@map("plat_plan_modules")
+}
+
+model PlatSetting {
+  id          String               @id @default(uuid()) @db.Uuid
+  groupKey    String               @map("group_key")
+  key         String
+  value       Json                 @default("null")
+  valueType   PlatSettingValueType @default(STRING) @map("value_type")
+  isSecret    Boolean              @default(false) @map("is_secret")
+  description String?
+  updatedBy   String?              @map("updated_by") @db.Uuid
+  createdAt   DateTime             @default(now()) @map("created_at")
+  updatedAt   DateTime             @updatedAt @map("updated_at")
+
+  @@unique([groupKey, key], map: "plat_settings_group_key_unique")
+  @@index([groupKey], map: "plat_settings_group_idx")
+  @@map("plat_settings")
+}
+
+model PlatFeatureFlag {
+  id                 String                    @id @default(uuid()) @db.Uuid
+  key                String                    @unique
+  name               String
+  description        String?
+  isEnabled          Boolean                   @default(false) @map("is_enabled")
+  rolloutPercentage  Int                       @default(100) @map("rollout_percentage")
+  environment        PlatFlagEnvironment       @default(ALL)
+  minVersion         String?                   @map("min_version")
+  scheduledEnableAt  DateTime?                 @map("scheduled_enable_at")
+  scheduledDisableAt DateTime?                 @map("scheduled_disable_at")
+  metadata           Json                      @default("{}")
+  updatedBy          String?                   @map("updated_by") @db.Uuid
+  createdAt          DateTime                  @default(now()) @map("created_at")
+  updatedAt          DateTime                  @updatedAt @map("updated_at")
+  deletedAt          DateTime?                 @map("deleted_at")
+  assignments        PlatFeatureFlagAssignment[]
+
+  @@map("plat_feature_flags")
+}
+
+model PlatFeatureFlagAssignment {
+  id         String            @id @default(uuid()) @db.Uuid
+  flagId     String            @map("flag_id") @db.Uuid
+  scopeType  PlatFlagScopeType @map("scope_type")
+  scopeValue String            @map("scope_value")
+  isEnabled  Boolean           @default(true) @map("is_enabled")
+  createdAt  DateTime          @default(now()) @map("created_at")
+  updatedAt  DateTime          @updatedAt @map("updated_at")
+  flag       PlatFeatureFlag   @relation(fields: [flagId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([flagId, scopeType, scopeValue], map: "plat_feature_flag_assignments_flag_scope_unique")
+  @@map("plat_feature_flag_assignments")
+}
+
+model PlatSupportTicket {
+  id                 String               @id @default(uuid()) @db.Uuid
+  number             String               @unique
+  tenantId           String?              @map("tenant_id") @db.Uuid
+  requesterProfileId String?              @map("requester_profile_id") @db.Uuid
+  requesterEmail     String?              @map("requester_email")
+  requesterName      String?              @map("requester_name")
+  subject            String
+  description        String
+  type               PlatTicketType       @default(QUESTION)
+  priority           PlatTicketPriority   @default(MEDIUM)
+  status             PlatTicketStatus     @default(OPEN)
+  assignedPlatUserId String?              @map("assigned_plat_user_id") @db.Uuid
+  tags               String[]             @default([])
+  firstResponseAt    DateTime?            @map("first_response_at")
+  escalatedAt        DateTime?            @map("escalated_at")
+  resolvedAt         DateTime?            @map("resolved_at")
+  closedAt           DateTime?            @map("closed_at")
+  createdBy          String?              @map("created_by") @db.Uuid
+  updatedBy          String?              @map("updated_by") @db.Uuid
+  createdAt          DateTime             @default(now()) @map("created_at")
+  updatedAt          DateTime             @updatedAt @map("updated_at")
+  deletedAt          DateTime?            @map("deleted_at")
+  tenant             TenantAccount?       @relation(fields: [tenantId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  assignedPlatUser   PlatUser?            @relation("PlatTicketAssignee", fields: [assignedPlatUserId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  messages           PlatSupportMessage[]
+
+  @@index([status, priority, createdAt], map: "plat_support_tickets_status_priority_idx")
+  @@index([tenantId, createdAt], map: "plat_support_tickets_tenant_created_idx")
+  @@index([assignedPlatUserId, status], map: "plat_support_tickets_assignee_status_idx")
+  @@map("plat_support_tickets")
+}
+
+model PlatSupportMessage {
+  id              String                @id @default(uuid()) @db.Uuid
+  ticketId        String                @map("ticket_id") @db.Uuid
+  authorType      PlatMessageAuthorType @default(PLATFORM) @map("author_type")
+  authorProfileId String?               @map("author_profile_id") @db.Uuid
+  authorName      String?               @map("author_name")
+  body            String
+  isInternal      Boolean               @default(false) @map("is_internal")
+  attachments     Json                  @default("[]")
+  createdAt       DateTime              @default(now()) @map("created_at")
+  ticket          PlatSupportTicket     @relation(fields: [ticketId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([ticketId, createdAt], map: "plat_support_messages_ticket_created_idx")
+  @@map("plat_support_messages")
+}
+
+model PlatKbArticle {
+  id              String              @id @default(uuid()) @db.Uuid
+  slug            String              @unique
+  title           String
+  body            String
+  category        String?
+  tags            String[]            @default([])
+  status          PlatKbArticleStatus @default(DRAFT)
+  authorProfileId String?             @map("author_profile_id") @db.Uuid
+  publishedAt     DateTime?           @map("published_at")
+  createdAt       DateTime            @default(now()) @map("created_at")
+  updatedAt       DateTime            @updatedAt @map("updated_at")
+  deletedAt       DateTime?           @map("deleted_at")
+
+  @@index([status, category], map: "plat_kb_articles_status_category_idx")
+  @@map("plat_kb_articles")
+}
+
+model PlatInquiry {
+  id                  String            @id @default(uuid()) @db.Uuid
+  type                PlatInquiryType   @default(CONTACT)
+  name                String
+  email               String
+  phone               String?
+  company             String?
+  country             String?
+  subject             String?
+  message             String
+  status              PlatInquiryStatus @default(NEW)
+  source              String?
+  assignedPlatUserId  String?           @map("assigned_plat_user_id") @db.Uuid
+  convertedEntityType String?           @map("converted_entity_type")
+  convertedEntityId   String?           @map("converted_entity_id") @db.Uuid
+  convertedAt         DateTime?         @map("converted_at")
+  notes               String?
+  createdAt           DateTime          @default(now()) @map("created_at")
+  updatedAt           DateTime          @updatedAt @map("updated_at")
+  deletedAt           DateTime?         @map("deleted_at")
+  assignedPlatUser    PlatUser?         @relation("PlatInquiryAssignee", fields: [assignedPlatUserId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([status, type, createdAt], map: "plat_inquiries_status_type_idx")
+  @@index([email], map: "plat_inquiries_email_idx")
+  @@map("plat_inquiries")
+}
+
+model PlatNotificationTemplate {
+  id        String                  @id @default(uuid()) @db.Uuid
+  key       String                  @unique
+  name      String
+  channel   PlatNotificationChannel @default(IN_APP)
+  subject   String?
+  body      String
+  locale    String                  @default("en")
+  variables Json                    @default("[]")
+  isActive  Boolean                 @default(true) @map("is_active")
+  createdAt DateTime                @default(now()) @map("created_at")
+  updatedAt DateTime                @updatedAt @map("updated_at")
+  deletedAt DateTime?               @map("deleted_at")
+  campaigns PlatCampaign[]
+
+  @@map("plat_notification_templates")
+}
+
+model PlatCampaign {
+  id              String                     @id @default(uuid()) @db.Uuid
+  name            String
+  channel         PlatNotificationChannel    @default(IN_APP)
+  templateId      String?                    @map("template_id") @db.Uuid
+  subject         String?
+  body            String?
+  audienceType    PlatCampaignAudience       @default(ALL_TENANTS) @map("audience_type")
+  audienceFilter  Json                       @default("{}") @map("audience_filter")
+  status          PlatCampaignStatus         @default(DRAFT)
+  scheduledAt     DateTime?                  @map("scheduled_at")
+  startedAt       DateTime?                  @map("started_at")
+  completedAt     DateTime?                  @map("completed_at")
+  totalRecipients Int                        @default(0) @map("total_recipients")
+  sentCount       Int                        @default(0) @map("sent_count")
+  failedCount     Int                        @default(0) @map("failed_count")
+  createdBy       String?                    @map("created_by") @db.Uuid
+  createdAt       DateTime                   @default(now()) @map("created_at")
+  updatedAt       DateTime                   @updatedAt @map("updated_at")
+  deletedAt       DateTime?                  @map("deleted_at")
+  template        PlatNotificationTemplate?  @relation(fields: [templateId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  deliveries      PlatNotificationDelivery[]
+
+  @@index([status, scheduledAt], map: "plat_campaigns_status_scheduled_idx")
+  @@map("plat_campaigns")
+}
+
+model PlatNotificationDelivery {
+  id                 String                  @id @default(uuid()) @db.Uuid
+  campaignId         String?                 @map("campaign_id") @db.Uuid
+  channel            PlatNotificationChannel @default(IN_APP)
+  tenantId           String?                 @map("tenant_id") @db.Uuid
+  recipientProfileId String?                 @map("recipient_profile_id") @db.Uuid
+  recipientAddress   String?                 @map("recipient_address")
+  title              String?
+  body               String
+  status             PlatDeliveryStatus      @default(PENDING)
+  error              String?
+  sentAt             DateTime?               @map("sent_at")
+  readAt             DateTime?               @map("read_at")
+  createdAt          DateTime                @default(now()) @map("created_at")
+  campaign           PlatCampaign?           @relation(fields: [campaignId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  tenant             TenantAccount?          @relation(fields: [tenantId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([recipientProfileId, status, createdAt], map: "plat_notification_deliveries_recipient_idx")
+  @@index([campaignId, status], map: "plat_notification_deliveries_campaign_idx")
+  @@map("plat_notification_deliveries")
+}
+
+model PlatApiKey {
+  id         String    @id @default(uuid()) @db.Uuid
+  name       String
+  prefix     String
+  hashedKey  String    @unique @map("hashed_key")
+  scopes     String[]  @default([])
+  lastUsedAt DateTime? @map("last_used_at")
+  expiresAt  DateTime? @map("expires_at")
+  revokedAt  DateTime? @map("revoked_at")
+  createdBy  String?   @map("created_by") @db.Uuid
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  @@index([prefix], map: "plat_api_keys_prefix_idx")
+  @@map("plat_api_keys")
+}
+
+model PlatIpRule {
+  id        String         @id @default(uuid()) @db.Uuid
+  type      PlatIpRuleType @default(BLOCK)
+  cidr      String
+  reason    String?
+  expiresAt DateTime?      @map("expires_at")
+  createdBy String?        @map("created_by") @db.Uuid
+  createdAt DateTime       @default(now()) @map("created_at")
+  updatedAt DateTime       @updatedAt @map("updated_at")
+  deletedAt DateTime?      @map("deleted_at")
+
+  @@index([type], map: "plat_ip_rules_type_idx")
+  @@map("plat_ip_rules")
+}
+
+model PlatLoginEvent {
+  id        String             @id @default(uuid()) @db.Uuid
+  profileId String?            @map("profile_id") @db.Uuid
+  email     String
+  eventType PlatLoginEventType @default(SIGN_IN) @map("event_type")
+  ipAddress String?            @map("ip_address")
+  userAgent String?            @map("user_agent")
+  metadata  Json               @default("{}")
+  createdAt DateTime           @default(now()) @map("created_at")
+
+  @@index([email, createdAt], map: "plat_login_events_email_created_idx")
+  @@index([createdAt], map: "plat_login_events_created_idx")
+  @@map("plat_login_events")
+}
+
+model PlatSecurityEvent {
+  id          String               @id @default(uuid()) @db.Uuid
+  severity    PlatSecuritySeverity @default(INFO)
+  category    PlatSecurityCategory @default(AUTH)
+  title       String
+  description String?
+  metadata    Json                 @default("{}")
+  profileId   String?              @map("profile_id") @db.Uuid
+  tenantId    String?              @map("tenant_id") @db.Uuid
+  resolvedAt  DateTime?            @map("resolved_at")
+  resolvedBy  String?              @map("resolved_by") @db.Uuid
+  createdAt   DateTime             @default(now()) @map("created_at")
+  tenant      TenantAccount?       @relation(fields: [tenantId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([severity, createdAt], map: "plat_security_events_severity_created_idx")
+  @@index([category, createdAt], map: "plat_security_events_category_created_idx")
+  @@map("plat_security_events")
+}
+

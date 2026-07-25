@@ -630,10 +630,6 @@ export type EnumTenantUserStatusFieldUpdateOperationsInput = {
   set?: $Enums.TenantUserStatus
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type TenantUserCreateNestedOneWithoutRolesInput = {
   create?: Prisma.XOR<Prisma.TenantUserCreateWithoutRolesInput, Prisma.TenantUserUncheckedCreateWithoutRolesInput>
   connectOrCreate?: Prisma.TenantUserCreateOrConnectWithoutRolesInput

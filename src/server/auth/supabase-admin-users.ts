@@ -69,3 +69,33 @@ export async function setAuthUserPassword(authUserId: string, password: string) 
     throw new ValidationError(error.message)
   }
 }
+
+// Provisions an auth user directly (platform staff onboarding). The account is
+// created confirmed with a temporary password the caller hands over out-of-band.
+export async function createAuthUser(email: string, password: string) {
+  const adminClient = createAdminSupabaseClient()
+  const { data, error } = await adminClient.auth.admin.createUser({
+    email: normalizeEmail(email),
+    password,
+    email_confirm: true,
+  })
+
+  if (error) {
+    throw new ValidationError(error.message)
+  }
+
+  return data.user
+}
+
+// "Force logout": Supabase revokes sessions at token refresh, so a short ban
+// invalidates the refresh token chain. Pass 'none' to lift the ban.
+export async function banAuthUser(authUserId: string, banDuration: string) {
+  const adminClient = createAdminSupabaseClient()
+  const { error } = await adminClient.auth.admin.updateUserById(authUserId, {
+    ban_duration: banDuration,
+  })
+
+  if (error) {
+    throw new ValidationError(error.message)
+  }
+}

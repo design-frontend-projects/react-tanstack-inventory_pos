@@ -1199,3 +1199,289 @@ export const ResCateringStatus = {
 } as const
 
 export type ResCateringStatus = (typeof ResCateringStatus)[keyof typeof ResCateringStatus]
+
+
+export const PlatUserStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  DISABLED: 'DISABLED'
+} as const
+
+export type PlatUserStatus = (typeof PlatUserStatus)[keyof typeof PlatUserStatus]
+
+
+export const PlatDomainStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  DISABLED: 'DISABLED'
+} as const
+
+export type PlatDomainStatus = (typeof PlatDomainStatus)[keyof typeof PlatDomainStatus]
+
+
+export const PlatModuleStatus = {
+  ACTIVE: 'ACTIVE',
+  BETA: 'BETA',
+  COMING_SOON: 'COMING_SOON',
+  DEPRECATED: 'DEPRECATED'
+} as const
+
+export type PlatModuleStatus = (typeof PlatModuleStatus)[keyof typeof PlatModuleStatus]
+
+
+export const PlatModuleTier = {
+  STANDARD: 'STANDARD',
+  PREMIUM: 'PREMIUM'
+} as const
+
+export type PlatModuleTier = (typeof PlatModuleTier)[keyof typeof PlatModuleTier]
+
+
+export const PlatTenantModuleState = {
+  ENABLED: 'ENABLED',
+  DISABLED: 'DISABLED',
+  TRIAL: 'TRIAL'
+} as const
+
+export type PlatTenantModuleState = (typeof PlatTenantModuleState)[keyof typeof PlatTenantModuleState]
+
+
+export const PlatSubscriptionEventType = {
+  CREATED: 'CREATED',
+  RENEWED: 'RENEWED',
+  UPGRADED: 'UPGRADED',
+  DOWNGRADED: 'DOWNGRADED',
+  CANCELED: 'CANCELED',
+  PAUSED: 'PAUSED',
+  RESUMED: 'RESUMED',
+  EXTENDED: 'EXTENDED',
+  REFUNDED: 'REFUNDED',
+  TRIAL_STARTED: 'TRIAL_STARTED',
+  TRIAL_ENDED: 'TRIAL_ENDED',
+  STATUS_CHANGED: 'STATUS_CHANGED'
+} as const
+
+export type PlatSubscriptionEventType = (typeof PlatSubscriptionEventType)[keyof typeof PlatSubscriptionEventType]
+
+
+export const PlatInvoiceStatus = {
+  DRAFT: 'DRAFT',
+  ISSUED: 'ISSUED',
+  PAID: 'PAID',
+  OVERDUE: 'OVERDUE',
+  VOID: 'VOID',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PlatInvoiceStatus = (typeof PlatInvoiceStatus)[keyof typeof PlatInvoiceStatus]
+
+
+export const PlatPaymentMethod = {
+  MANUAL: 'MANUAL',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  CARD: 'CARD',
+  CASH: 'CASH',
+  OTHER: 'OTHER'
+} as const
+
+export type PlatPaymentMethod = (typeof PlatPaymentMethod)[keyof typeof PlatPaymentMethod]
+
+
+export const PlatPaymentStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  FAILED: 'FAILED',
+  REFUNDED: 'REFUNDED'
+} as const
+
+export type PlatPaymentStatus = (typeof PlatPaymentStatus)[keyof typeof PlatPaymentStatus]
+
+
+export const PlatSettingValueType = {
+  STRING: 'STRING',
+  NUMBER: 'NUMBER',
+  BOOLEAN: 'BOOLEAN',
+  JSON: 'JSON',
+  SECRET: 'SECRET'
+} as const
+
+export type PlatSettingValueType = (typeof PlatSettingValueType)[keyof typeof PlatSettingValueType]
+
+
+export const PlatFlagScopeType = {
+  TENANT: 'TENANT',
+  PLAN: 'PLAN',
+  COUNTRY: 'COUNTRY'
+} as const
+
+export type PlatFlagScopeType = (typeof PlatFlagScopeType)[keyof typeof PlatFlagScopeType]
+
+
+export const PlatFlagEnvironment = {
+  ALL: 'ALL',
+  PRODUCTION: 'PRODUCTION',
+  STAGING: 'STAGING',
+  DEVELOPMENT: 'DEVELOPMENT'
+} as const
+
+export type PlatFlagEnvironment = (typeof PlatFlagEnvironment)[keyof typeof PlatFlagEnvironment]
+
+
+export const PlatTicketStatus = {
+  OPEN: 'OPEN',
+  IN_PROGRESS: 'IN_PROGRESS',
+  PENDING_CUSTOMER: 'PENDING_CUSTOMER',
+  ESCALATED: 'ESCALATED',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
+} as const
+
+export type PlatTicketStatus = (typeof PlatTicketStatus)[keyof typeof PlatTicketStatus]
+
+
+export const PlatTicketPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
+} as const
+
+export type PlatTicketPriority = (typeof PlatTicketPriority)[keyof typeof PlatTicketPriority]
+
+
+export const PlatTicketType = {
+  QUESTION: 'QUESTION',
+  INCIDENT: 'INCIDENT',
+  PROBLEM: 'PROBLEM',
+  FEATURE_REQUEST: 'FEATURE_REQUEST',
+  BILLING: 'BILLING'
+} as const
+
+export type PlatTicketType = (typeof PlatTicketType)[keyof typeof PlatTicketType]
+
+
+export const PlatMessageAuthorType = {
+  PLATFORM: 'PLATFORM',
+  CUSTOMER: 'CUSTOMER',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type PlatMessageAuthorType = (typeof PlatMessageAuthorType)[keyof typeof PlatMessageAuthorType]
+
+
+export const PlatKbArticleStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  ARCHIVED: 'ARCHIVED'
+} as const
+
+export type PlatKbArticleStatus = (typeof PlatKbArticleStatus)[keyof typeof PlatKbArticleStatus]
+
+
+export const PlatInquiryType = {
+  SALES: 'SALES',
+  DEMO: 'DEMO',
+  SUPPORT: 'SUPPORT',
+  FEATURE_REQUEST: 'FEATURE_REQUEST',
+  PARTNERSHIP: 'PARTNERSHIP',
+  CONTACT: 'CONTACT',
+  RESELLER: 'RESELLER',
+  CONSULTATION: 'CONSULTATION'
+} as const
+
+export type PlatInquiryType = (typeof PlatInquiryType)[keyof typeof PlatInquiryType]
+
+
+export const PlatInquiryStatus = {
+  NEW: 'NEW',
+  IN_REVIEW: 'IN_REVIEW',
+  QUALIFIED: 'QUALIFIED',
+  CONVERTED: 'CONVERTED',
+  CLOSED: 'CLOSED',
+  SPAM: 'SPAM'
+} as const
+
+export type PlatInquiryStatus = (typeof PlatInquiryStatus)[keyof typeof PlatInquiryStatus]
+
+
+export const PlatNotificationChannel = {
+  EMAIL: 'EMAIL',
+  SMS: 'SMS',
+  PUSH: 'PUSH',
+  WHATSAPP: 'WHATSAPP',
+  IN_APP: 'IN_APP',
+  WEBHOOK: 'WEBHOOK'
+} as const
+
+export type PlatNotificationChannel = (typeof PlatNotificationChannel)[keyof typeof PlatNotificationChannel]
+
+
+export const PlatCampaignAudience = {
+  ALL_TENANTS: 'ALL_TENANTS',
+  PLAN: 'PLAN',
+  TENANT_LIST: 'TENANT_LIST',
+  PLATFORM_USERS: 'PLATFORM_USERS'
+} as const
+
+export type PlatCampaignAudience = (typeof PlatCampaignAudience)[keyof typeof PlatCampaignAudience]
+
+
+export const PlatCampaignStatus = {
+  DRAFT: 'DRAFT',
+  SCHEDULED: 'SCHEDULED',
+  SENDING: 'SENDING',
+  SENT: 'SENT',
+  CANCELED: 'CANCELED',
+  FAILED: 'FAILED'
+} as const
+
+export type PlatCampaignStatus = (typeof PlatCampaignStatus)[keyof typeof PlatCampaignStatus]
+
+
+export const PlatDeliveryStatus = {
+  PENDING: 'PENDING',
+  SENT: 'SENT',
+  FAILED: 'FAILED',
+  READ: 'READ'
+} as const
+
+export type PlatDeliveryStatus = (typeof PlatDeliveryStatus)[keyof typeof PlatDeliveryStatus]
+
+
+export const PlatIpRuleType = {
+  ALLOW: 'ALLOW',
+  BLOCK: 'BLOCK'
+} as const
+
+export type PlatIpRuleType = (typeof PlatIpRuleType)[keyof typeof PlatIpRuleType]
+
+
+export const PlatLoginEventType = {
+  SIGN_IN: 'SIGN_IN',
+  SIGN_OUT: 'SIGN_OUT',
+  FAILED: 'FAILED',
+  PASSWORD_RESET: 'PASSWORD_RESET',
+  FORCED_LOGOUT: 'FORCED_LOGOUT'
+} as const
+
+export type PlatLoginEventType = (typeof PlatLoginEventType)[keyof typeof PlatLoginEventType]
+
+
+export const PlatSecuritySeverity = {
+  INFO: 'INFO',
+  WARNING: 'WARNING',
+  CRITICAL: 'CRITICAL'
+} as const
+
+export type PlatSecuritySeverity = (typeof PlatSecuritySeverity)[keyof typeof PlatSecuritySeverity]
+
+
+export const PlatSecurityCategory = {
+  AUTH: 'AUTH',
+  ACCESS: 'ACCESS',
+  CONFIG: 'CONFIG',
+  DATA: 'DATA',
+  THREAT: 'THREAT'
+} as const
+
+export type PlatSecurityCategory = (typeof PlatSecurityCategory)[keyof typeof PlatSecurityCategory]

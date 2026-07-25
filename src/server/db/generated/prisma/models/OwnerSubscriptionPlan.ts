@@ -51,6 +51,9 @@ export type OwnerSubscriptionPlanMinAggregateOutputType = {
   trialDays: number | null
   isActive: boolean | null
   isDefault: boolean | null
+  isArchived: boolean | null
+  isPublic: boolean | null
+  badge: string | null
   displayOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -68,6 +71,9 @@ export type OwnerSubscriptionPlanMaxAggregateOutputType = {
   trialDays: number | null
   isActive: boolean | null
   isDefault: boolean | null
+  isArchived: boolean | null
+  isPublic: boolean | null
+  badge: string | null
   displayOrder: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -85,6 +91,9 @@ export type OwnerSubscriptionPlanCountAggregateOutputType = {
   trialDays: number
   isActive: number
   isDefault: number
+  isArchived: number
+  isPublic: number
+  badge: number
   displayOrder: number
   createdAt: number
   updatedAt: number
@@ -118,6 +127,9 @@ export type OwnerSubscriptionPlanMinAggregateInputType = {
   trialDays?: true
   isActive?: true
   isDefault?: true
+  isArchived?: true
+  isPublic?: true
+  badge?: true
   displayOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -135,6 +147,9 @@ export type OwnerSubscriptionPlanMaxAggregateInputType = {
   trialDays?: true
   isActive?: true
   isDefault?: true
+  isArchived?: true
+  isPublic?: true
+  badge?: true
   displayOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -152,6 +167,9 @@ export type OwnerSubscriptionPlanCountAggregateInputType = {
   trialDays?: true
   isActive?: true
   isDefault?: true
+  isArchived?: true
+  isPublic?: true
+  badge?: true
   displayOrder?: true
   createdAt?: true
   updatedAt?: true
@@ -256,6 +274,9 @@ export type OwnerSubscriptionPlanGroupByOutputType = {
   trialDays: number
   isActive: boolean
   isDefault: boolean
+  isArchived: boolean
+  isPublic: boolean
+  badge: string | null
   displayOrder: number
   createdAt: Date
   updatedAt: Date
@@ -296,12 +317,16 @@ export type OwnerSubscriptionPlanWhereInput = {
   trialDays?: Prisma.IntFilter<"OwnerSubscriptionPlan"> | number
   isActive?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
   isDefault?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  isArchived?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  isPublic?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  badge?: Prisma.StringNullableFilter<"OwnerSubscriptionPlan"> | string | null
   displayOrder?: Prisma.IntFilter<"OwnerSubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeFilter<"OwnerSubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OwnerSubscriptionPlan"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"OwnerSubscriptionPlan"> | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureListRelationFilter
   subscriptions?: Prisma.OwnerTenantSubscriptionListRelationFilter
+  planModules?: Prisma.PlatPlanModuleListRelationFilter
 }
 
 export type OwnerSubscriptionPlanOrderByWithRelationInput = {
@@ -315,12 +340,16 @@ export type OwnerSubscriptionPlanOrderByWithRelationInput = {
   trialDays?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
+  badge?: Prisma.SortOrderInput | Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   features?: Prisma.OwnerSubscriptionPlanFeatureOrderByRelationAggregateInput
   subscriptions?: Prisma.OwnerTenantSubscriptionOrderByRelationAggregateInput
+  planModules?: Prisma.PlatPlanModuleOrderByRelationAggregateInput
 }
 
 export type OwnerSubscriptionPlanWhereUniqueInput = Prisma.AtLeast<{
@@ -337,12 +366,16 @@ export type OwnerSubscriptionPlanWhereUniqueInput = Prisma.AtLeast<{
   trialDays?: Prisma.IntFilter<"OwnerSubscriptionPlan"> | number
   isActive?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
   isDefault?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  isArchived?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  isPublic?: Prisma.BoolFilter<"OwnerSubscriptionPlan"> | boolean
+  badge?: Prisma.StringNullableFilter<"OwnerSubscriptionPlan"> | string | null
   displayOrder?: Prisma.IntFilter<"OwnerSubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeFilter<"OwnerSubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"OwnerSubscriptionPlan"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"OwnerSubscriptionPlan"> | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureListRelationFilter
   subscriptions?: Prisma.OwnerTenantSubscriptionListRelationFilter
+  planModules?: Prisma.PlatPlanModuleListRelationFilter
 }, "id" | "code">
 
 export type OwnerSubscriptionPlanOrderByWithAggregationInput = {
@@ -356,6 +389,9 @@ export type OwnerSubscriptionPlanOrderByWithAggregationInput = {
   trialDays?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
+  badge?: Prisma.SortOrderInput | Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -381,6 +417,9 @@ export type OwnerSubscriptionPlanScalarWhereWithAggregatesInput = {
   trialDays?: Prisma.IntWithAggregatesFilter<"OwnerSubscriptionPlan"> | number
   isActive?: Prisma.BoolWithAggregatesFilter<"OwnerSubscriptionPlan"> | boolean
   isDefault?: Prisma.BoolWithAggregatesFilter<"OwnerSubscriptionPlan"> | boolean
+  isArchived?: Prisma.BoolWithAggregatesFilter<"OwnerSubscriptionPlan"> | boolean
+  isPublic?: Prisma.BoolWithAggregatesFilter<"OwnerSubscriptionPlan"> | boolean
+  badge?: Prisma.StringNullableWithAggregatesFilter<"OwnerSubscriptionPlan"> | string | null
   displayOrder?: Prisma.IntWithAggregatesFilter<"OwnerSubscriptionPlan"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"OwnerSubscriptionPlan"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"OwnerSubscriptionPlan"> | Date | string
@@ -398,12 +437,16 @@ export type OwnerSubscriptionPlanCreateInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureCreateNestedManyWithoutPlanInput
   subscriptions?: Prisma.OwnerTenantSubscriptionCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanUncheckedCreateInput = {
@@ -417,12 +460,16 @@ export type OwnerSubscriptionPlanUncheckedCreateInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedCreateNestedManyWithoutPlanInput
   subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleUncheckedCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanUpdateInput = {
@@ -436,12 +483,16 @@ export type OwnerSubscriptionPlanUpdateInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUpdateManyWithoutPlanNestedInput
   subscriptions?: Prisma.OwnerTenantSubscriptionUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUpdateManyWithoutPlanNestedInput
 }
 
 export type OwnerSubscriptionPlanUncheckedUpdateInput = {
@@ -455,12 +506,16 @@ export type OwnerSubscriptionPlanUncheckedUpdateInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
   subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 export type OwnerSubscriptionPlanCreateManyInput = {
@@ -474,6 +529,9 @@ export type OwnerSubscriptionPlanCreateManyInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -491,6 +549,9 @@ export type OwnerSubscriptionPlanUpdateManyMutationInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -508,6 +569,9 @@ export type OwnerSubscriptionPlanUncheckedUpdateManyInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -525,6 +589,9 @@ export type OwnerSubscriptionPlanCountOrderByAggregateInput = {
   trialDays?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
+  badge?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -549,6 +616,9 @@ export type OwnerSubscriptionPlanMaxOrderByAggregateInput = {
   trialDays?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
+  badge?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -566,6 +636,9 @@ export type OwnerSubscriptionPlanMinOrderByAggregateInput = {
   trialDays?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   isDefault?: Prisma.SortOrder
+  isArchived?: Prisma.SortOrder
+  isPublic?: Prisma.SortOrder
+  badge?: Prisma.SortOrder
   displayOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -612,6 +685,20 @@ export type OwnerSubscriptionPlanUpdateOneRequiredWithoutSubscriptionsNestedInpu
   update?: Prisma.XOR<Prisma.XOR<Prisma.OwnerSubscriptionPlanUpdateToOneWithWhereWithoutSubscriptionsInput, Prisma.OwnerSubscriptionPlanUpdateWithoutSubscriptionsInput>, Prisma.OwnerSubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput>
 }
 
+export type OwnerSubscriptionPlanCreateNestedOneWithoutPlanModulesInput = {
+  create?: Prisma.XOR<Prisma.OwnerSubscriptionPlanCreateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedCreateWithoutPlanModulesInput>
+  connectOrCreate?: Prisma.OwnerSubscriptionPlanCreateOrConnectWithoutPlanModulesInput
+  connect?: Prisma.OwnerSubscriptionPlanWhereUniqueInput
+}
+
+export type OwnerSubscriptionPlanUpdateOneRequiredWithoutPlanModulesNestedInput = {
+  create?: Prisma.XOR<Prisma.OwnerSubscriptionPlanCreateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedCreateWithoutPlanModulesInput>
+  connectOrCreate?: Prisma.OwnerSubscriptionPlanCreateOrConnectWithoutPlanModulesInput
+  upsert?: Prisma.OwnerSubscriptionPlanUpsertWithoutPlanModulesInput
+  connect?: Prisma.OwnerSubscriptionPlanWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OwnerSubscriptionPlanUpdateToOneWithWhereWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUpdateWithoutPlanModulesInput>, Prisma.OwnerSubscriptionPlanUncheckedUpdateWithoutPlanModulesInput>
+}
+
 export type OwnerSubscriptionPlanCreateWithoutFeaturesInput = {
   id?: string
   code: string
@@ -623,11 +710,15 @@ export type OwnerSubscriptionPlanCreateWithoutFeaturesInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   subscriptions?: Prisma.OwnerTenantSubscriptionCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanUncheckedCreateWithoutFeaturesInput = {
@@ -641,11 +732,15 @@ export type OwnerSubscriptionPlanUncheckedCreateWithoutFeaturesInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleUncheckedCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanCreateOrConnectWithoutFeaturesInput = {
@@ -675,11 +770,15 @@ export type OwnerSubscriptionPlanUpdateWithoutFeaturesInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subscriptions?: Prisma.OwnerTenantSubscriptionUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUpdateManyWithoutPlanNestedInput
 }
 
 export type OwnerSubscriptionPlanUncheckedUpdateWithoutFeaturesInput = {
@@ -693,11 +792,15 @@ export type OwnerSubscriptionPlanUncheckedUpdateWithoutFeaturesInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 export type OwnerSubscriptionPlanCreateWithoutSubscriptionsInput = {
@@ -711,11 +814,15 @@ export type OwnerSubscriptionPlanCreateWithoutSubscriptionsInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanUncheckedCreateWithoutSubscriptionsInput = {
@@ -729,11 +836,15 @@ export type OwnerSubscriptionPlanUncheckedCreateWithoutSubscriptionsInput = {
   trialDays?: number
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
   displayOrder?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedCreateNestedManyWithoutPlanInput
+  planModules?: Prisma.PlatPlanModuleUncheckedCreateNestedManyWithoutPlanInput
 }
 
 export type OwnerSubscriptionPlanCreateOrConnectWithoutSubscriptionsInput = {
@@ -763,11 +874,15 @@ export type OwnerSubscriptionPlanUpdateWithoutSubscriptionsInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUpdateManyWithoutPlanNestedInput
 }
 
 export type OwnerSubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput = {
@@ -781,11 +896,119 @@ export type OwnerSubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput = {
   trialDays?: Prisma.IntFieldUpdateOperationsInput | number
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
+  planModules?: Prisma.PlatPlanModuleUncheckedUpdateManyWithoutPlanNestedInput
+}
+
+export type OwnerSubscriptionPlanCreateWithoutPlanModulesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  priceMonthly?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceYearly?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  trialDays?: number
+  isActive?: boolean
+  isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  features?: Prisma.OwnerSubscriptionPlanFeatureCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.OwnerTenantSubscriptionCreateNestedManyWithoutPlanInput
+}
+
+export type OwnerSubscriptionPlanUncheckedCreateWithoutPlanModulesInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  priceMonthly?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceYearly?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: string
+  trialDays?: number
+  isActive?: boolean
+  isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: string | null
+  displayOrder?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedCreateNestedManyWithoutPlanInput
+  subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedCreateNestedManyWithoutPlanInput
+}
+
+export type OwnerSubscriptionPlanCreateOrConnectWithoutPlanModulesInput = {
+  where: Prisma.OwnerSubscriptionPlanWhereUniqueInput
+  create: Prisma.XOR<Prisma.OwnerSubscriptionPlanCreateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedCreateWithoutPlanModulesInput>
+}
+
+export type OwnerSubscriptionPlanUpsertWithoutPlanModulesInput = {
+  update: Prisma.XOR<Prisma.OwnerSubscriptionPlanUpdateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedUpdateWithoutPlanModulesInput>
+  create: Prisma.XOR<Prisma.OwnerSubscriptionPlanCreateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedCreateWithoutPlanModulesInput>
+  where?: Prisma.OwnerSubscriptionPlanWhereInput
+}
+
+export type OwnerSubscriptionPlanUpdateToOneWithWhereWithoutPlanModulesInput = {
+  where?: Prisma.OwnerSubscriptionPlanWhereInput
+  data: Prisma.XOR<Prisma.OwnerSubscriptionPlanUpdateWithoutPlanModulesInput, Prisma.OwnerSubscriptionPlanUncheckedUpdateWithoutPlanModulesInput>
+}
+
+export type OwnerSubscriptionPlanUpdateWithoutPlanModulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceMonthly?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceYearly?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  features?: Prisma.OwnerSubscriptionPlanFeatureUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.OwnerTenantSubscriptionUpdateManyWithoutPlanNestedInput
+}
+
+export type OwnerSubscriptionPlanUncheckedUpdateWithoutPlanModulesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceMonthly?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceYearly?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  trialDays?: Prisma.IntFieldUpdateOperationsInput | number
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isArchived?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isPublic?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  displayOrder?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  features?: Prisma.OwnerSubscriptionPlanFeatureUncheckedUpdateManyWithoutPlanNestedInput
+  subscriptions?: Prisma.OwnerTenantSubscriptionUncheckedUpdateManyWithoutPlanNestedInput
 }
 
 
@@ -796,11 +1019,13 @@ export type OwnerSubscriptionPlanUncheckedUpdateWithoutSubscriptionsInput = {
 export type OwnerSubscriptionPlanCountOutputType = {
   features: number
   subscriptions: number
+  planModules: number
 }
 
 export type OwnerSubscriptionPlanCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   features?: boolean | OwnerSubscriptionPlanCountOutputTypeCountFeaturesArgs
   subscriptions?: boolean | OwnerSubscriptionPlanCountOutputTypeCountSubscriptionsArgs
+  planModules?: boolean | OwnerSubscriptionPlanCountOutputTypeCountPlanModulesArgs
 }
 
 /**
@@ -827,6 +1052,13 @@ export type OwnerSubscriptionPlanCountOutputTypeCountSubscriptionsArgs<ExtArgs e
   where?: Prisma.OwnerTenantSubscriptionWhereInput
 }
 
+/**
+ * OwnerSubscriptionPlanCountOutputType without action
+ */
+export type OwnerSubscriptionPlanCountOutputTypeCountPlanModulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatPlanModuleWhereInput
+}
+
 
 export type OwnerSubscriptionPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -839,12 +1071,16 @@ export type OwnerSubscriptionPlanSelect<ExtArgs extends runtime.Types.Extensions
   trialDays?: boolean
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: boolean
   displayOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
   features?: boolean | Prisma.OwnerSubscriptionPlan$featuresArgs<ExtArgs>
   subscriptions?: boolean | Prisma.OwnerSubscriptionPlan$subscriptionsArgs<ExtArgs>
+  planModules?: boolean | Prisma.OwnerSubscriptionPlan$planModulesArgs<ExtArgs>
   _count?: boolean | Prisma.OwnerSubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["ownerSubscriptionPlan"]>
 
@@ -859,6 +1095,9 @@ export type OwnerSubscriptionPlanSelectCreateManyAndReturn<ExtArgs extends runti
   trialDays?: boolean
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: boolean
   displayOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -876,6 +1115,9 @@ export type OwnerSubscriptionPlanSelectUpdateManyAndReturn<ExtArgs extends runti
   trialDays?: boolean
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: boolean
   displayOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -893,16 +1135,20 @@ export type OwnerSubscriptionPlanSelectScalar = {
   trialDays?: boolean
   isActive?: boolean
   isDefault?: boolean
+  isArchived?: boolean
+  isPublic?: boolean
+  badge?: boolean
   displayOrder?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type OwnerSubscriptionPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "priceMonthly" | "priceYearly" | "currency" | "trialDays" | "isActive" | "isDefault" | "displayOrder" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["ownerSubscriptionPlan"]>
+export type OwnerSubscriptionPlanOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "code" | "name" | "description" | "priceMonthly" | "priceYearly" | "currency" | "trialDays" | "isActive" | "isDefault" | "isArchived" | "isPublic" | "badge" | "displayOrder" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["ownerSubscriptionPlan"]>
 export type OwnerSubscriptionPlanInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   features?: boolean | Prisma.OwnerSubscriptionPlan$featuresArgs<ExtArgs>
   subscriptions?: boolean | Prisma.OwnerSubscriptionPlan$subscriptionsArgs<ExtArgs>
+  planModules?: boolean | Prisma.OwnerSubscriptionPlan$planModulesArgs<ExtArgs>
   _count?: boolean | Prisma.OwnerSubscriptionPlanCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OwnerSubscriptionPlanIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -913,6 +1159,7 @@ export type $OwnerSubscriptionPlanPayload<ExtArgs extends runtime.Types.Extensio
   objects: {
     features: Prisma.$OwnerSubscriptionPlanFeaturePayload<ExtArgs>[]
     subscriptions: Prisma.$OwnerTenantSubscriptionPayload<ExtArgs>[]
+    planModules: Prisma.$PlatPlanModulePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -925,6 +1172,9 @@ export type $OwnerSubscriptionPlanPayload<ExtArgs extends runtime.Types.Extensio
     trialDays: number
     isActive: boolean
     isDefault: boolean
+    isArchived: boolean
+    isPublic: boolean
+    badge: string | null
     displayOrder: number
     createdAt: Date
     updatedAt: Date
@@ -1325,6 +1575,7 @@ export interface Prisma__OwnerSubscriptionPlanClient<T, Null = never, ExtArgs ex
   readonly [Symbol.toStringTag]: "PrismaPromise"
   features<T extends Prisma.OwnerSubscriptionPlan$featuresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerSubscriptionPlan$featuresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerSubscriptionPlanFeaturePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.OwnerSubscriptionPlan$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerSubscriptionPlan$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OwnerTenantSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  planModules<T extends Prisma.OwnerSubscriptionPlan$planModulesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OwnerSubscriptionPlan$planModulesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatPlanModulePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1364,6 +1615,9 @@ export interface OwnerSubscriptionPlanFieldRefs {
   readonly trialDays: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Int'>
   readonly isActive: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Boolean'>
   readonly isDefault: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Boolean'>
+  readonly isArchived: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Boolean'>
+  readonly isPublic: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Boolean'>
+  readonly badge: Prisma.FieldRef<"OwnerSubscriptionPlan", 'String'>
   readonly displayOrder: Prisma.FieldRef<"OwnerSubscriptionPlan", 'Int'>
   readonly createdAt: Prisma.FieldRef<"OwnerSubscriptionPlan", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"OwnerSubscriptionPlan", 'DateTime'>
@@ -1806,6 +2060,30 @@ export type OwnerSubscriptionPlan$subscriptionsArgs<ExtArgs extends runtime.Type
   take?: number
   skip?: number
   distinct?: Prisma.OwnerTenantSubscriptionScalarFieldEnum | Prisma.OwnerTenantSubscriptionScalarFieldEnum[]
+}
+
+/**
+ * OwnerSubscriptionPlan.planModules
+ */
+export type OwnerSubscriptionPlan$planModulesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatPlanModule
+   */
+  select?: Prisma.PlatPlanModuleSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatPlanModule
+   */
+  omit?: Prisma.PlatPlanModuleOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatPlanModuleInclude<ExtArgs> | null
+  where?: Prisma.PlatPlanModuleWhereInput
+  orderBy?: Prisma.PlatPlanModuleOrderByWithRelationInput | Prisma.PlatPlanModuleOrderByWithRelationInput[]
+  cursor?: Prisma.PlatPlanModuleWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatPlanModuleScalarFieldEnum | Prisma.PlatPlanModuleScalarFieldEnum[]
 }
 
 /**

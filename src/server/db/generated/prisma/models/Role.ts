@@ -284,6 +284,7 @@ export type RoleWhereInput = {
   permissions?: Prisma.RolePermissionListRelationFilter
   tenantUserRoles?: Prisma.TenantUserRoleListRelationFilter
   invitations?: Prisma.User_invitationsListRelationFilter
+  platUsers?: Prisma.PlatUserListRelationFilter
 }
 
 export type RoleOrderByWithRelationInput = {
@@ -304,6 +305,7 @@ export type RoleOrderByWithRelationInput = {
   permissions?: Prisma.RolePermissionOrderByRelationAggregateInput
   tenantUserRoles?: Prisma.TenantUserRoleOrderByRelationAggregateInput
   invitations?: Prisma.user_invitationsOrderByRelationAggregateInput
+  platUsers?: Prisma.PlatUserOrderByRelationAggregateInput
 }
 
 export type RoleWhereUniqueInput = Prisma.AtLeast<{
@@ -328,6 +330,7 @@ export type RoleWhereUniqueInput = Prisma.AtLeast<{
   permissions?: Prisma.RolePermissionListRelationFilter
   tenantUserRoles?: Prisma.TenantUserRoleListRelationFilter
   invitations?: Prisma.User_invitationsListRelationFilter
+  platUsers?: Prisma.PlatUserListRelationFilter
 }, "id" | "tenantId_code">
 
 export type RoleOrderByWithAggregationInput = {
@@ -387,6 +390,7 @@ export type RoleCreateInput = {
   permissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateInput = {
@@ -406,6 +410,7 @@ export type RoleUncheckedCreateInput = {
   permissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUpdateInput = {
@@ -425,6 +430,7 @@ export type RoleUpdateInput = {
   permissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateInput = {
@@ -444,6 +450,7 @@ export type RoleUncheckedUpdateInput = {
   permissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleCreateManyInput = {
@@ -661,6 +668,20 @@ export type RoleUpdateOneRequiredWithoutInvitationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RoleUpdateToOneWithWhereWithoutInvitationsInput, Prisma.RoleUpdateWithoutInvitationsInput>, Prisma.RoleUncheckedUpdateWithoutInvitationsInput>
 }
 
+export type RoleCreateNestedOneWithoutPlatUsersInput = {
+  create?: Prisma.XOR<Prisma.RoleCreateWithoutPlatUsersInput, Prisma.RoleUncheckedCreateWithoutPlatUsersInput>
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutPlatUsersInput
+  connect?: Prisma.RoleWhereUniqueInput
+}
+
+export type RoleUpdateOneRequiredWithoutPlatUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.RoleCreateWithoutPlatUsersInput, Prisma.RoleUncheckedCreateWithoutPlatUsersInput>
+  connectOrCreate?: Prisma.RoleCreateOrConnectWithoutPlatUsersInput
+  upsert?: Prisma.RoleUpsertWithoutPlatUsersInput
+  connect?: Prisma.RoleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RoleUpdateToOneWithWhereWithoutPlatUsersInput, Prisma.RoleUpdateWithoutPlatUsersInput>, Prisma.RoleUncheckedUpdateWithoutPlatUsersInput>
+}
+
 export type RoleCreateWithoutTenantInput = {
   id?: string
   code: string
@@ -677,6 +698,7 @@ export type RoleCreateWithoutTenantInput = {
   permissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateWithoutTenantInput = {
@@ -695,6 +717,7 @@ export type RoleUncheckedCreateWithoutTenantInput = {
   permissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleCreateOrConnectWithoutTenantInput = {
@@ -758,6 +781,7 @@ export type RoleCreateWithoutPermissionsInput = {
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutRolesInput
   tenantUserRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateWithoutPermissionsInput = {
@@ -776,6 +800,7 @@ export type RoleUncheckedCreateWithoutPermissionsInput = {
   deletedAt?: Date | string | null
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleCreateOrConnectWithoutPermissionsInput = {
@@ -810,6 +835,7 @@ export type RoleUpdateWithoutPermissionsInput = {
   tenant?: Prisma.TenantAccountUpdateOneWithoutRolesNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateWithoutPermissionsInput = {
@@ -828,6 +854,7 @@ export type RoleUncheckedUpdateWithoutPermissionsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleCreateWithoutTenantUserRolesInput = {
@@ -846,6 +873,7 @@ export type RoleCreateWithoutTenantUserRolesInput = {
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutRolesInput
   permissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateWithoutTenantUserRolesInput = {
@@ -864,6 +892,7 @@ export type RoleUncheckedCreateWithoutTenantUserRolesInput = {
   deletedAt?: Date | string | null
   permissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   invitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleCreateOrConnectWithoutTenantUserRolesInput = {
@@ -898,6 +927,7 @@ export type RoleUpdateWithoutTenantUserRolesInput = {
   tenant?: Prisma.TenantAccountUpdateOneWithoutRolesNestedInput
   permissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateWithoutTenantUserRolesInput = {
@@ -916,6 +946,7 @@ export type RoleUncheckedUpdateWithoutTenantUserRolesInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleCreateWithoutInvitationsInput = {
@@ -934,6 +965,7 @@ export type RoleCreateWithoutInvitationsInput = {
   tenant?: Prisma.TenantAccountCreateNestedOneWithoutRolesInput
   permissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserCreateNestedManyWithoutRoleInput
 }
 
 export type RoleUncheckedCreateWithoutInvitationsInput = {
@@ -952,6 +984,7 @@ export type RoleUncheckedCreateWithoutInvitationsInput = {
   deletedAt?: Date | string | null
   permissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutRoleInput
+  platUsers?: Prisma.PlatUserUncheckedCreateNestedManyWithoutRoleInput
 }
 
 export type RoleCreateOrConnectWithoutInvitationsInput = {
@@ -986,6 +1019,7 @@ export type RoleUpdateWithoutInvitationsInput = {
   tenant?: Prisma.TenantAccountUpdateOneWithoutRolesNestedInput
   permissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateWithoutInvitationsInput = {
@@ -1004,6 +1038,99 @@ export type RoleUncheckedUpdateWithoutInvitationsInput = {
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   permissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUncheckedUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleCreateWithoutPlatUsersInput = {
+  id?: string
+  code: string
+  name: string
+  description?: string | null
+  activityScope?: string | null
+  isSystem?: boolean
+  isActive?: boolean
+  isDefault?: boolean
+  rank: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  tenant?: Prisma.TenantAccountCreateNestedOneWithoutRolesInput
+  permissions?: Prisma.RolePermissionCreateNestedManyWithoutRoleInput
+  tenantUserRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutRoleInput
+  invitations?: Prisma.user_invitationsCreateNestedManyWithoutRoleInput
+}
+
+export type RoleUncheckedCreateWithoutPlatUsersInput = {
+  id?: string
+  tenantId?: string | null
+  code: string
+  name: string
+  description?: string | null
+  activityScope?: string | null
+  isSystem?: boolean
+  isActive?: boolean
+  isDefault?: boolean
+  rank: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  deletedAt?: Date | string | null
+  permissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutRoleInput
+  tenantUserRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutRoleInput
+  invitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutRoleInput
+}
+
+export type RoleCreateOrConnectWithoutPlatUsersInput = {
+  where: Prisma.RoleWhereUniqueInput
+  create: Prisma.XOR<Prisma.RoleCreateWithoutPlatUsersInput, Prisma.RoleUncheckedCreateWithoutPlatUsersInput>
+}
+
+export type RoleUpsertWithoutPlatUsersInput = {
+  update: Prisma.XOR<Prisma.RoleUpdateWithoutPlatUsersInput, Prisma.RoleUncheckedUpdateWithoutPlatUsersInput>
+  create: Prisma.XOR<Prisma.RoleCreateWithoutPlatUsersInput, Prisma.RoleUncheckedCreateWithoutPlatUsersInput>
+  where?: Prisma.RoleWhereInput
+}
+
+export type RoleUpdateToOneWithWhereWithoutPlatUsersInput = {
+  where?: Prisma.RoleWhereInput
+  data: Prisma.XOR<Prisma.RoleUpdateWithoutPlatUsersInput, Prisma.RoleUncheckedUpdateWithoutPlatUsersInput>
+}
+
+export type RoleUpdateWithoutPlatUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rank?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  tenant?: Prisma.TenantAccountUpdateOneWithoutRolesNestedInput
+  permissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
+  tenantUserRoles?: Prisma.TenantUserRoleUpdateManyWithoutRoleNestedInput
+  invitations?: Prisma.user_invitationsUpdateManyWithoutRoleNestedInput
+}
+
+export type RoleUncheckedUpdateWithoutPlatUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  activityScope?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isSystem?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isDefault?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rank?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  permissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
+  tenantUserRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutRoleNestedInput
+  invitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleCreateManyTenantInput = {
@@ -1037,6 +1164,7 @@ export type RoleUpdateWithoutTenantInput = {
   permissions?: Prisma.RolePermissionUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateWithoutTenantInput = {
@@ -1055,6 +1183,7 @@ export type RoleUncheckedUpdateWithoutTenantInput = {
   permissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutRoleNestedInput
   tenantUserRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutRoleNestedInput
   invitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutRoleNestedInput
+  platUsers?: Prisma.PlatUserUncheckedUpdateManyWithoutRoleNestedInput
 }
 
 export type RoleUncheckedUpdateManyWithoutTenantInput = {
@@ -1081,12 +1210,14 @@ export type RoleCountOutputType = {
   permissions: number
   tenantUserRoles: number
   invitations: number
+  platUsers: number
 }
 
 export type RoleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   permissions?: boolean | RoleCountOutputTypeCountPermissionsArgs
   tenantUserRoles?: boolean | RoleCountOutputTypeCountTenantUserRolesArgs
   invitations?: boolean | RoleCountOutputTypeCountInvitationsArgs
+  platUsers?: boolean | RoleCountOutputTypeCountPlatUsersArgs
 }
 
 /**
@@ -1120,6 +1251,13 @@ export type RoleCountOutputTypeCountInvitationsArgs<ExtArgs extends runtime.Type
   where?: Prisma.user_invitationsWhereInput
 }
 
+/**
+ * RoleCountOutputType without action
+ */
+export type RoleCountOutputTypeCountPlatUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatUserWhereInput
+}
+
 
 export type RoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1139,6 +1277,7 @@ export type RoleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   permissions?: boolean | Prisma.Role$permissionsArgs<ExtArgs>
   tenantUserRoles?: boolean | Prisma.Role$tenantUserRolesArgs<ExtArgs>
   invitations?: boolean | Prisma.Role$invitationsArgs<ExtArgs>
+  platUsers?: boolean | Prisma.Role$platUsersArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["role"]>
 
@@ -1198,6 +1337,7 @@ export type RoleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   permissions?: boolean | Prisma.Role$permissionsArgs<ExtArgs>
   tenantUserRoles?: boolean | Prisma.Role$tenantUserRolesArgs<ExtArgs>
   invitations?: boolean | Prisma.Role$invitationsArgs<ExtArgs>
+  platUsers?: boolean | Prisma.Role$platUsersArgs<ExtArgs>
   _count?: boolean | Prisma.RoleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RoleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1214,6 +1354,7 @@ export type $RolePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     permissions: Prisma.$RolePermissionPayload<ExtArgs>[]
     tenantUserRoles: Prisma.$TenantUserRolePayload<ExtArgs>[]
     invitations: Prisma.$user_invitationsPayload<ExtArgs>[]
+    platUsers: Prisma.$PlatUserPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1627,6 +1768,7 @@ export interface Prisma__RoleClient<T, Null = never, ExtArgs extends runtime.Typ
   permissions<T extends Prisma.Role$permissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$permissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tenantUserRoles<T extends Prisma.Role$tenantUserRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$tenantUserRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantUserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   invitations<T extends Prisma.Role$invitationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$invitationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$user_invitationsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platUsers<T extends Prisma.Role$platUsersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Role$platUsersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatUserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2158,6 +2300,30 @@ export type Role$invitationsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.User_invitationsScalarFieldEnum | Prisma.User_invitationsScalarFieldEnum[]
+}
+
+/**
+ * Role.platUsers
+ */
+export type Role$platUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatUser
+   */
+  select?: Prisma.PlatUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatUser
+   */
+  omit?: Prisma.PlatUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatUserInclude<ExtArgs> | null
+  where?: Prisma.PlatUserWhereInput
+  orderBy?: Prisma.PlatUserOrderByWithRelationInput | Prisma.PlatUserOrderByWithRelationInput[]
+  cursor?: Prisma.PlatUserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatUserScalarFieldEnum | Prisma.PlatUserScalarFieldEnum[]
 }
 
 /**

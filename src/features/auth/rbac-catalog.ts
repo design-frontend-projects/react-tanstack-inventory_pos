@@ -163,6 +163,80 @@ export const ROLE_DEFINITIONS = [
     isSystem: true,
     rank: 55,
   },
+  // Platform-tier roles (SaaS operator staff). These are NOT tenant-assignable:
+  // they are granted through `plat_users` rows and rank above every tenant role.
+  {
+    code: 'platform:owner',
+    name: 'Platform Owner',
+    description:
+      'Root SaaS owner with unrestricted access to every platform administration capability.',
+    isSystem: true,
+    rank: 200,
+  },
+  {
+    code: 'platform:admin',
+    name: 'Platform Admin',
+    description:
+      'Platform administrator managing tenants, subscriptions, modules, and staff.',
+    isSystem: true,
+    rank: 190,
+  },
+  {
+    code: 'platform:security',
+    name: 'Platform Security',
+    description:
+      'Security officer: audit logs, login history, IP rules, API keys, and threat response.',
+    isSystem: true,
+    rank: 185,
+  },
+  {
+    code: 'platform:operations',
+    name: 'Platform Operations',
+    description:
+      'Operations staff: tenant lifecycle, monitoring, and marketplace scheduling.',
+    isSystem: true,
+    rank: 180,
+  },
+  {
+    code: 'platform:billing',
+    name: 'Platform Billing',
+    description:
+      'Billing staff: subscriptions, plans, invoices, payments, refunds, and revenue reports.',
+    isSystem: true,
+    rank: 175,
+  },
+  {
+    code: 'platform:sales',
+    name: 'Platform Sales',
+    description:
+      'Sales staff: inquiries, demo requests, conversions, and tenant onboarding.',
+    isSystem: true,
+    rank: 170,
+  },
+  {
+    code: 'platform:support',
+    name: 'Platform Support',
+    description:
+      'Support agents: tickets, replies, escalations, knowledge base, and tenant lookups.',
+    isSystem: true,
+    rank: 165,
+  },
+  {
+    code: 'platform:developer',
+    name: 'Platform Developer',
+    description:
+      'Developer access: monitoring, feature flags, API keys, and diagnostics.',
+    isSystem: true,
+    rank: 160,
+  },
+  {
+    code: 'platform:read_only',
+    name: 'Platform Read Only',
+    description:
+      'Read-only visibility across all platform administration screens.',
+    isSystem: true,
+    rank: 150,
+  },
 ] as const
 
 export const PERMISSION_DEFINITIONS = [
@@ -1345,6 +1419,285 @@ export const PERMISSION_DEFINITIONS = [
     description:
       'Configure HR settings: salary components, leave policies, shift definitions, and templates.',
   },
+  // Platform administration permissions (SaaS operator tier). These are NEVER
+  // granted to tenant roles — see PLATFORM_PERMISSION_CODES / the super_admin
+  // exclusion in ROLE_PERMISSION_MAP below.
+  {
+    code: 'platform.dashboard_view',
+    name: 'View Platform Dashboard',
+    moduleKey: 'platform',
+    actionKey: 'dashboard_view',
+    description: 'View the platform administration dashboard and KPIs.',
+  },
+  {
+    code: 'platform.tenant_view',
+    name: 'View Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_view',
+    description: 'View tenant workspaces, details, usage, and timelines.',
+  },
+  {
+    code: 'platform.tenant_create',
+    name: 'Create Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_create',
+    description: 'Provision new tenant workspaces.',
+  },
+  {
+    code: 'platform.tenant_update',
+    name: 'Update Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_update',
+    description: 'Edit tenant workspace information, limits, and domains.',
+  },
+  {
+    code: 'platform.tenant_suspend',
+    name: 'Suspend / Activate Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_suspend',
+    description: 'Suspend or reactivate tenant workspaces.',
+  },
+  {
+    code: 'platform.tenant_archive',
+    name: 'Archive / Restore Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_archive',
+    description: 'Archive or restore tenant workspaces.',
+  },
+  {
+    code: 'platform.tenant_delete',
+    name: 'Delete Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_delete',
+    description: 'Soft-delete tenant workspaces (destructive lifecycle action).',
+  },
+  {
+    code: 'platform.tenant_transfer',
+    name: 'Transfer Tenant Ownership',
+    moduleKey: 'platform',
+    actionKey: 'tenant_transfer',
+    description: 'Transfer tenant ownership to another member profile.',
+  },
+  {
+    code: 'platform.tenant_impersonate',
+    name: 'Impersonate Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_impersonate',
+    description:
+      'Enter a tenant workspace with full access for support purposes (audited).',
+  },
+  {
+    code: 'platform.tenant_export',
+    name: 'Export Tenants',
+    moduleKey: 'platform',
+    actionKey: 'tenant_export',
+    description: 'Export tenant lists and reports.',
+  },
+  {
+    code: 'platform.subscription_view',
+    name: 'View Subscriptions',
+    moduleKey: 'platform',
+    actionKey: 'subscription_view',
+    description: 'View tenant subscriptions, invoices, and payment history.',
+  },
+  {
+    code: 'platform.subscription_manage',
+    name: 'Manage Subscriptions',
+    moduleKey: 'platform',
+    actionKey: 'subscription_manage',
+    description:
+      'Renew, upgrade, downgrade, cancel, pause, resume, or extend subscriptions and manage invoices/payments.',
+  },
+  {
+    code: 'platform.subscription_refund',
+    name: 'Refund Subscriptions',
+    moduleKey: 'platform',
+    actionKey: 'subscription_refund',
+    description: 'Issue subscription refunds (sensitive billing action).',
+  },
+  {
+    code: 'platform.plan_view',
+    name: 'View Subscription Plans',
+    moduleKey: 'platform',
+    actionKey: 'plan_view',
+    description: 'View subscription plans, pricing, and comparisons.',
+  },
+  {
+    code: 'platform.plan_manage',
+    name: 'Manage Subscription Plans',
+    moduleKey: 'platform',
+    actionKey: 'plan_manage',
+    description:
+      'Create, edit, clone, and archive subscription plans, features, limits, and modules.',
+  },
+  {
+    code: 'platform.module_view',
+    name: 'View Module Marketplace',
+    moduleKey: 'platform',
+    actionKey: 'module_view',
+    description: 'View the ERP module marketplace registry.',
+  },
+  {
+    code: 'platform.module_manage',
+    name: 'Manage Module Marketplace',
+    moduleKey: 'platform',
+    actionKey: 'module_manage',
+    description:
+      'Enable/disable modules globally or per tenant, set tiers, and schedule activation.',
+  },
+  {
+    code: 'platform.user_view',
+    name: 'View Platform Users',
+    moduleKey: 'platform',
+    actionKey: 'user_view',
+    description: 'View platform staff accounts, roles, and sessions.',
+  },
+  {
+    code: 'platform.user_manage',
+    name: 'Manage Platform Users',
+    moduleKey: 'platform',
+    actionKey: 'user_manage',
+    description:
+      'Create, edit, suspend, and delete platform staff and their permission overrides.',
+  },
+  {
+    code: 'platform.user_reset_password',
+    name: 'Reset Platform User Passwords',
+    moduleKey: 'platform',
+    actionKey: 'user_reset_password',
+    description: 'Trigger password resets for platform staff accounts.',
+  },
+  {
+    code: 'platform.user_force_logout',
+    name: 'Force Logout Platform Users',
+    moduleKey: 'platform',
+    actionKey: 'user_force_logout',
+    description: 'Force sign-out of platform staff sessions.',
+  },
+  {
+    code: 'platform.settings_view',
+    name: 'View Global Settings',
+    moduleKey: 'platform',
+    actionKey: 'settings_view',
+    description: 'View platform-wide global settings.',
+  },
+  {
+    code: 'platform.settings_manage',
+    name: 'Manage Global Settings',
+    moduleKey: 'platform',
+    actionKey: 'settings_manage',
+    description: 'Change platform-wide global settings and integrations.',
+  },
+  {
+    code: 'platform.flag_view',
+    name: 'View Feature Flags',
+    moduleKey: 'platform',
+    actionKey: 'flag_view',
+    description: 'View feature flags, rollouts, and assignments.',
+  },
+  {
+    code: 'platform.flag_manage',
+    name: 'Manage Feature Flags',
+    moduleKey: 'platform',
+    actionKey: 'flag_manage',
+    description:
+      'Create and edit feature flags, rollout percentages, scopes, and schedules.',
+  },
+  {
+    code: 'platform.support_view',
+    name: 'View Support Center',
+    moduleKey: 'platform',
+    actionKey: 'support_view',
+    description: 'View support tickets and the knowledge base.',
+  },
+  {
+    code: 'platform.support_manage',
+    name: 'Manage Support Tickets',
+    moduleKey: 'platform',
+    actionKey: 'support_manage',
+    description:
+      'Reply to, assign, escalate, resolve, and close support tickets; manage KB articles.',
+  },
+  {
+    code: 'platform.inquiry_view',
+    name: 'View Inquiries',
+    moduleKey: 'platform',
+    actionKey: 'inquiry_view',
+    description: 'View sales/demo/partnership inquiries.',
+  },
+  {
+    code: 'platform.inquiry_manage',
+    name: 'Manage Inquiries',
+    moduleKey: 'platform',
+    actionKey: 'inquiry_manage',
+    description:
+      'Qualify, assign, convert (to tenant/lead/ticket), and close inquiries.',
+  },
+  {
+    code: 'platform.notification_view',
+    name: 'View Notification Center',
+    moduleKey: 'platform',
+    actionKey: 'notification_view',
+    description: 'View notification templates, campaigns, and delivery history.',
+  },
+  {
+    code: 'platform.notification_send',
+    name: 'Send Notifications',
+    moduleKey: 'platform',
+    actionKey: 'notification_send',
+    description: 'Create templates and launch notification campaigns.',
+  },
+  {
+    code: 'platform.monitoring_view',
+    name: 'View Monitoring',
+    moduleKey: 'platform',
+    actionKey: 'monitoring_view',
+    description: 'View platform health, database, queues, and error metrics.',
+  },
+  {
+    code: 'platform.report_view',
+    name: 'View Platform Reports',
+    moduleKey: 'platform',
+    actionKey: 'report_view',
+    description: 'View revenue, growth, retention, churn, and usage reports.',
+  },
+  {
+    code: 'platform.report_export',
+    name: 'Export Platform Reports',
+    moduleKey: 'platform',
+    actionKey: 'report_export',
+    description: 'Export platform reports (CSV).',
+  },
+  {
+    code: 'platform.security_view',
+    name: 'View Security Center',
+    moduleKey: 'platform',
+    actionKey: 'security_view',
+    description:
+      'View login history, sessions, IP rules, API keys, and security events.',
+  },
+  {
+    code: 'platform.security_manage',
+    name: 'Manage Security',
+    moduleKey: 'platform',
+    actionKey: 'security_manage',
+    description:
+      'Manage IP restrictions, security events, and threat responses.',
+  },
+  {
+    code: 'platform.api_key_manage',
+    name: 'Manage API Keys',
+    moduleKey: 'platform',
+    actionKey: 'api_key_manage',
+    description: 'Create, rotate, and revoke platform API keys and secrets.',
+  },
+  {
+    code: 'platform.audit_view',
+    name: 'View Platform Audit Logs',
+    moduleKey: 'platform',
+    actionKey: 'audit_view',
+    description: 'View cross-tenant and platform-level audit logs.',
+  },
 ] as const
 
 export type RoleCode = (typeof ROLE_DEFINITIONS)[number]['code']
@@ -1364,11 +1717,37 @@ export const ROLE_RANKS: Record<string, number> = Object.fromEntries(
   ROLE_DEFINITIONS.map((definition) => [definition.code, definition.rank]),
 ) as Record<string, number>
 
+export const PLATFORM_ROLE_PREFIX = 'platform:'
+export const PLATFORM_PERMISSION_PREFIX = 'platform.'
+
+export const PLATFORM_ROLE_CODES: Array<RoleCode> = ROLE_DEFINITIONS.filter(
+  (definition) => definition.code.startsWith(PLATFORM_ROLE_PREFIX),
+).map((definition) => definition.code)
+
+export const PLATFORM_PERMISSION_CODES: Array<PermissionCode> =
+  PERMISSION_DEFINITIONS.filter((definition) =>
+    definition.code.startsWith(PLATFORM_PERMISSION_PREFIX),
+  ).map((definition) => definition.code)
+
+// Platform roles are granted exclusively through `plat_users` rows and must
+// never be assignable inside a tenant workspace.
 export const TENANT_ASSIGNABLE_ROLE_CODES: Array<RoleCode> =
-  ROLE_DEFINITIONS.map((definition) => definition.code)
+  ROLE_DEFINITIONS.filter(
+    (definition) => !definition.code.startsWith(PLATFORM_ROLE_PREFIX),
+  ).map((definition) => definition.code)
+
+export const TENANT_PERMISSION_CODES: Array<PermissionCode> =
+  PERMISSION_DEFINITIONS.filter(
+    (definition) => !definition.code.startsWith(PLATFORM_PERMISSION_PREFIX),
+  ).map((definition) => definition.code)
+
+const PLATFORM_VIEW_PERMISSION_CODES: Array<PermissionCode> =
+  PLATFORM_PERMISSION_CODES.filter((code) => code.endsWith('_view'))
 
 export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
-  super_admin: PERMISSION_DEFINITIONS.map((permission) => permission.code),
+  // Tenant super admins get every TENANT permission — never platform.* codes,
+  // which would otherwise leak SaaS-operator access to every tenant owner.
+  super_admin: TENANT_PERMISSION_CODES,
   admin: [
     'tenant.view',
     'tenant.update',
@@ -1905,6 +2284,82 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'crm.analytics_view',
     'crm.settings_manage',
   ],
+  'platform:owner': PLATFORM_PERMISSION_CODES,
+  'platform:admin': PLATFORM_PERMISSION_CODES.filter(
+    (code) => code !== 'platform.api_key_manage',
+  ),
+  'platform:security': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.user_view',
+    'platform.user_force_logout',
+    'platform.settings_view',
+    'platform.monitoring_view',
+    'platform.security_view',
+    'platform.security_manage',
+    'platform.api_key_manage',
+    'platform.audit_view',
+  ],
+  'platform:operations': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.tenant_create',
+    'platform.tenant_update',
+    'platform.tenant_suspend',
+    'platform.tenant_archive',
+    'platform.tenant_export',
+    'platform.subscription_view',
+    'platform.module_view',
+    'platform.module_manage',
+    'platform.monitoring_view',
+    'platform.report_view',
+    'platform.report_export',
+    'platform.audit_view',
+  ],
+  'platform:billing': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.subscription_view',
+    'platform.subscription_manage',
+    'platform.subscription_refund',
+    'platform.plan_view',
+    'platform.plan_manage',
+    'platform.report_view',
+    'platform.report_export',
+  ],
+  'platform:sales': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.tenant_create',
+    'platform.subscription_view',
+    'platform.plan_view',
+    'platform.inquiry_view',
+    'platform.inquiry_manage',
+    'platform.notification_view',
+    'platform.report_view',
+  ],
+  'platform:support': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.subscription_view',
+    'platform.support_view',
+    'platform.support_manage',
+    'platform.inquiry_view',
+    'platform.notification_view',
+    'platform.audit_view',
+  ],
+  'platform:developer': [
+    'platform.dashboard_view',
+    'platform.tenant_view',
+    'platform.module_view',
+    'platform.settings_view',
+    'platform.flag_view',
+    'platform.flag_manage',
+    'platform.monitoring_view',
+    'platform.api_key_manage',
+    'platform.audit_view',
+  ],
+  'platform:read_only': PLATFORM_VIEW_PERMISSION_CODES,
 }
 
 export function getRoleDefinition(roleCode: string) {

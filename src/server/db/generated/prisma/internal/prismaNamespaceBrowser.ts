@@ -435,7 +435,34 @@ export const ModelName = {
   HrTravelRequest: 'HrTravelRequest',
   HrExpenseClaim: 'HrExpenseClaim',
   HrExpenseClaimLine: 'HrExpenseClaimLine',
-  HrExpenseReimbursement: 'HrExpenseReimbursement'
+  HrExpenseReimbursement: 'HrExpenseReimbursement',
+  PlatUser: 'PlatUser',
+  PlatUserPermission: 'PlatUserPermission',
+  PlatTenantDomain: 'PlatTenantDomain',
+  PlatTenantLimitOverride: 'PlatTenantLimitOverride',
+  PlatTenantUsageSnapshot: 'PlatTenantUsageSnapshot',
+  PlatImpersonationSession: 'PlatImpersonationSession',
+  PlatSubscriptionEvent: 'PlatSubscriptionEvent',
+  PlatInvoice: 'PlatInvoice',
+  PlatInvoiceLine: 'PlatInvoiceLine',
+  PlatPayment: 'PlatPayment',
+  PlatModule: 'PlatModule',
+  PlatTenantModule: 'PlatTenantModule',
+  PlatPlanModule: 'PlatPlanModule',
+  PlatSetting: 'PlatSetting',
+  PlatFeatureFlag: 'PlatFeatureFlag',
+  PlatFeatureFlagAssignment: 'PlatFeatureFlagAssignment',
+  PlatSupportTicket: 'PlatSupportTicket',
+  PlatSupportMessage: 'PlatSupportMessage',
+  PlatKbArticle: 'PlatKbArticle',
+  PlatInquiry: 'PlatInquiry',
+  PlatNotificationTemplate: 'PlatNotificationTemplate',
+  PlatCampaign: 'PlatCampaign',
+  PlatNotificationDelivery: 'PlatNotificationDelivery',
+  PlatApiKey: 'PlatApiKey',
+  PlatIpRule: 'PlatIpRule',
+  PlatLoginEvent: 'PlatLoginEvent',
+  PlatSecurityEvent: 'PlatSecurityEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -481,6 +508,21 @@ export const TenantAccountScalarFieldEnum = {
   timezone: 'timezone',
   status: 'status',
   ownerProfileId: 'ownerProfileId',
+  country: 'country',
+  defaultCurrency: 'defaultCurrency',
+  defaultLocale: 'defaultLocale',
+  industry: 'industry',
+  taxNumber: 'taxNumber',
+  registrationNumber: 'registrationNumber',
+  logoUrl: 'logoUrl',
+  contactEmail: 'contactEmail',
+  contactPhone: 'contactPhone',
+  website: 'website',
+  notes: 'notes',
+  suspendedAt: 'suspendedAt',
+  suspendReason: 'suspendReason',
+  archivedAt: 'archivedAt',
+  deletedAt: 'deletedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1392,6 +1434,9 @@ export const OwnerSubscriptionPlanScalarFieldEnum = {
   trialDays: 'trialDays',
   isActive: 'isActive',
   isDefault: 'isDefault',
+  isArchived: 'isArchived',
+  isPublic: 'isPublic',
+  badge: 'badge',
   displayOrder: 'displayOrder',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1427,6 +1472,10 @@ export const OwnerTenantSubscriptionScalarFieldEnum = {
   trialEndsAt: 'trialEndsAt',
   currentPeriodEnd: 'currentPeriodEnd',
   canceledAt: 'canceledAt',
+  pausedAt: 'pausedAt',
+  cancelReason: 'cancelReason',
+  autoRenew: 'autoRenew',
+  notes: 'notes',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -8347,6 +8396,490 @@ export const HrExpenseReimbursementScalarFieldEnum = {
 } as const
 
 export type HrExpenseReimbursementScalarFieldEnum = (typeof HrExpenseReimbursementScalarFieldEnum)[keyof typeof HrExpenseReimbursementScalarFieldEnum]
+
+
+export const PlatUserScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  roleId: 'roleId',
+  status: 'status',
+  isOwner: 'isOwner',
+  notes: 'notes',
+  lastSeenAt: 'lastSeenAt',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatUserScalarFieldEnum = (typeof PlatUserScalarFieldEnum)[keyof typeof PlatUserScalarFieldEnum]
+
+
+export const PlatUserPermissionScalarFieldEnum = {
+  id: 'id',
+  platUserId: 'platUserId',
+  permissionId: 'permissionId',
+  isAllowed: 'isAllowed',
+  assignedBy: 'assignedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatUserPermissionScalarFieldEnum = (typeof PlatUserPermissionScalarFieldEnum)[keyof typeof PlatUserPermissionScalarFieldEnum]
+
+
+export const PlatTenantDomainScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  domain: 'domain',
+  isPrimary: 'isPrimary',
+  status: 'status',
+  verifiedAt: 'verifiedAt',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatTenantDomainScalarFieldEnum = (typeof PlatTenantDomainScalarFieldEnum)[keyof typeof PlatTenantDomainScalarFieldEnum]
+
+
+export const PlatTenantLimitOverrideScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  limitCode: 'limitCode',
+  limitValue: 'limitValue',
+  note: 'note',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatTenantLimitOverrideScalarFieldEnum = (typeof PlatTenantLimitOverrideScalarFieldEnum)[keyof typeof PlatTenantLimitOverrideScalarFieldEnum]
+
+
+export const PlatTenantUsageSnapshotScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  snapshotDate: 'snapshotDate',
+  usersCount: 'usersCount',
+  productsCount: 'productsCount',
+  ordersCount: 'ordersCount',
+  employeesCount: 'employeesCount',
+  storageBytes: 'storageBytes',
+  apiCalls: 'apiCalls',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatTenantUsageSnapshotScalarFieldEnum = (typeof PlatTenantUsageSnapshotScalarFieldEnum)[keyof typeof PlatTenantUsageSnapshotScalarFieldEnum]
+
+
+export const PlatImpersonationSessionScalarFieldEnum = {
+  id: 'id',
+  platUserId: 'platUserId',
+  tenantId: 'tenantId',
+  reason: 'reason',
+  startedAt: 'startedAt',
+  expiresAt: 'expiresAt',
+  endedAt: 'endedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatImpersonationSessionScalarFieldEnum = (typeof PlatImpersonationSessionScalarFieldEnum)[keyof typeof PlatImpersonationSessionScalarFieldEnum]
+
+
+export const PlatSubscriptionEventScalarFieldEnum = {
+  id: 'id',
+  subscriptionId: 'subscriptionId',
+  eventType: 'eventType',
+  fromPlanId: 'fromPlanId',
+  toPlanId: 'toPlanId',
+  effectiveAt: 'effectiveAt',
+  amount: 'amount',
+  currency: 'currency',
+  notes: 'notes',
+  actorProfileId: 'actorProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatSubscriptionEventScalarFieldEnum = (typeof PlatSubscriptionEventScalarFieldEnum)[keyof typeof PlatSubscriptionEventScalarFieldEnum]
+
+
+export const PlatInvoiceScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  tenantId: 'tenantId',
+  subscriptionId: 'subscriptionId',
+  status: 'status',
+  currency: 'currency',
+  subtotal: 'subtotal',
+  taxAmount: 'taxAmount',
+  totalAmount: 'totalAmount',
+  amountPaid: 'amountPaid',
+  issueDate: 'issueDate',
+  dueDate: 'dueDate',
+  paidAt: 'paidAt',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatInvoiceScalarFieldEnum = (typeof PlatInvoiceScalarFieldEnum)[keyof typeof PlatInvoiceScalarFieldEnum]
+
+
+export const PlatInvoiceLineScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  description: 'description',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  amount: 'amount',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatInvoiceLineScalarFieldEnum = (typeof PlatInvoiceLineScalarFieldEnum)[keyof typeof PlatInvoiceLineScalarFieldEnum]
+
+
+export const PlatPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  invoiceId: 'invoiceId',
+  method: 'method',
+  status: 'status',
+  amount: 'amount',
+  currency: 'currency',
+  reference: 'reference',
+  paidAt: 'paidAt',
+  refundedAt: 'refundedAt',
+  notes: 'notes',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatPaymentScalarFieldEnum = (typeof PlatPaymentScalarFieldEnum)[keyof typeof PlatPaymentScalarFieldEnum]
+
+
+export const PlatModuleScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  description: 'description',
+  category: 'category',
+  icon: 'icon',
+  status: 'status',
+  tier: 'tier',
+  isMandatory: 'isMandatory',
+  isGloballyEnabled: 'isGloballyEnabled',
+  sortOrder: 'sortOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatModuleScalarFieldEnum = (typeof PlatModuleScalarFieldEnum)[keyof typeof PlatModuleScalarFieldEnum]
+
+
+export const PlatTenantModuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  platModuleId: 'platModuleId',
+  state: 'state',
+  trialEndsAt: 'trialEndsAt',
+  scheduledEnableAt: 'scheduledEnableAt',
+  scheduledDisableAt: 'scheduledDisableAt',
+  note: 'note',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatTenantModuleScalarFieldEnum = (typeof PlatTenantModuleScalarFieldEnum)[keyof typeof PlatTenantModuleScalarFieldEnum]
+
+
+export const PlatPlanModuleScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  platModuleId: 'platModuleId',
+  isIncluded: 'isIncluded',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatPlanModuleScalarFieldEnum = (typeof PlatPlanModuleScalarFieldEnum)[keyof typeof PlatPlanModuleScalarFieldEnum]
+
+
+export const PlatSettingScalarFieldEnum = {
+  id: 'id',
+  groupKey: 'groupKey',
+  key: 'key',
+  value: 'value',
+  valueType: 'valueType',
+  isSecret: 'isSecret',
+  description: 'description',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatSettingScalarFieldEnum = (typeof PlatSettingScalarFieldEnum)[keyof typeof PlatSettingScalarFieldEnum]
+
+
+export const PlatFeatureFlagScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  name: 'name',
+  description: 'description',
+  isEnabled: 'isEnabled',
+  rolloutPercentage: 'rolloutPercentage',
+  environment: 'environment',
+  minVersion: 'minVersion',
+  scheduledEnableAt: 'scheduledEnableAt',
+  scheduledDisableAt: 'scheduledDisableAt',
+  metadata: 'metadata',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatFeatureFlagScalarFieldEnum = (typeof PlatFeatureFlagScalarFieldEnum)[keyof typeof PlatFeatureFlagScalarFieldEnum]
+
+
+export const PlatFeatureFlagAssignmentScalarFieldEnum = {
+  id: 'id',
+  flagId: 'flagId',
+  scopeType: 'scopeType',
+  scopeValue: 'scopeValue',
+  isEnabled: 'isEnabled',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatFeatureFlagAssignmentScalarFieldEnum = (typeof PlatFeatureFlagAssignmentScalarFieldEnum)[keyof typeof PlatFeatureFlagAssignmentScalarFieldEnum]
+
+
+export const PlatSupportTicketScalarFieldEnum = {
+  id: 'id',
+  number: 'number',
+  tenantId: 'tenantId',
+  requesterProfileId: 'requesterProfileId',
+  requesterEmail: 'requesterEmail',
+  requesterName: 'requesterName',
+  subject: 'subject',
+  description: 'description',
+  type: 'type',
+  priority: 'priority',
+  status: 'status',
+  assignedPlatUserId: 'assignedPlatUserId',
+  tags: 'tags',
+  firstResponseAt: 'firstResponseAt',
+  escalatedAt: 'escalatedAt',
+  resolvedAt: 'resolvedAt',
+  closedAt: 'closedAt',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatSupportTicketScalarFieldEnum = (typeof PlatSupportTicketScalarFieldEnum)[keyof typeof PlatSupportTicketScalarFieldEnum]
+
+
+export const PlatSupportMessageScalarFieldEnum = {
+  id: 'id',
+  ticketId: 'ticketId',
+  authorType: 'authorType',
+  authorProfileId: 'authorProfileId',
+  authorName: 'authorName',
+  body: 'body',
+  isInternal: 'isInternal',
+  attachments: 'attachments',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatSupportMessageScalarFieldEnum = (typeof PlatSupportMessageScalarFieldEnum)[keyof typeof PlatSupportMessageScalarFieldEnum]
+
+
+export const PlatKbArticleScalarFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  body: 'body',
+  category: 'category',
+  tags: 'tags',
+  status: 'status',
+  authorProfileId: 'authorProfileId',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatKbArticleScalarFieldEnum = (typeof PlatKbArticleScalarFieldEnum)[keyof typeof PlatKbArticleScalarFieldEnum]
+
+
+export const PlatInquiryScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  company: 'company',
+  country: 'country',
+  subject: 'subject',
+  message: 'message',
+  status: 'status',
+  source: 'source',
+  assignedPlatUserId: 'assignedPlatUserId',
+  convertedEntityType: 'convertedEntityType',
+  convertedEntityId: 'convertedEntityId',
+  convertedAt: 'convertedAt',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatInquiryScalarFieldEnum = (typeof PlatInquiryScalarFieldEnum)[keyof typeof PlatInquiryScalarFieldEnum]
+
+
+export const PlatNotificationTemplateScalarFieldEnum = {
+  id: 'id',
+  key: 'key',
+  name: 'name',
+  channel: 'channel',
+  subject: 'subject',
+  body: 'body',
+  locale: 'locale',
+  variables: 'variables',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatNotificationTemplateScalarFieldEnum = (typeof PlatNotificationTemplateScalarFieldEnum)[keyof typeof PlatNotificationTemplateScalarFieldEnum]
+
+
+export const PlatCampaignScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  channel: 'channel',
+  templateId: 'templateId',
+  subject: 'subject',
+  body: 'body',
+  audienceType: 'audienceType',
+  audienceFilter: 'audienceFilter',
+  status: 'status',
+  scheduledAt: 'scheduledAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  totalRecipients: 'totalRecipients',
+  sentCount: 'sentCount',
+  failedCount: 'failedCount',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatCampaignScalarFieldEnum = (typeof PlatCampaignScalarFieldEnum)[keyof typeof PlatCampaignScalarFieldEnum]
+
+
+export const PlatNotificationDeliveryScalarFieldEnum = {
+  id: 'id',
+  campaignId: 'campaignId',
+  channel: 'channel',
+  tenantId: 'tenantId',
+  recipientProfileId: 'recipientProfileId',
+  recipientAddress: 'recipientAddress',
+  title: 'title',
+  body: 'body',
+  status: 'status',
+  error: 'error',
+  sentAt: 'sentAt',
+  readAt: 'readAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatNotificationDeliveryScalarFieldEnum = (typeof PlatNotificationDeliveryScalarFieldEnum)[keyof typeof PlatNotificationDeliveryScalarFieldEnum]
+
+
+export const PlatApiKeyScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  prefix: 'prefix',
+  hashedKey: 'hashedKey',
+  scopes: 'scopes',
+  lastUsedAt: 'lastUsedAt',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatApiKeyScalarFieldEnum = (typeof PlatApiKeyScalarFieldEnum)[keyof typeof PlatApiKeyScalarFieldEnum]
+
+
+export const PlatIpRuleScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  cidr: 'cidr',
+  reason: 'reason',
+  expiresAt: 'expiresAt',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PlatIpRuleScalarFieldEnum = (typeof PlatIpRuleScalarFieldEnum)[keyof typeof PlatIpRuleScalarFieldEnum]
+
+
+export const PlatLoginEventScalarFieldEnum = {
+  id: 'id',
+  profileId: 'profileId',
+  email: 'email',
+  eventType: 'eventType',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatLoginEventScalarFieldEnum = (typeof PlatLoginEventScalarFieldEnum)[keyof typeof PlatLoginEventScalarFieldEnum]
+
+
+export const PlatSecurityEventScalarFieldEnum = {
+  id: 'id',
+  severity: 'severity',
+  category: 'category',
+  title: 'title',
+  description: 'description',
+  metadata: 'metadata',
+  profileId: 'profileId',
+  tenantId: 'tenantId',
+  resolvedAt: 'resolvedAt',
+  resolvedBy: 'resolvedBy',
+  createdAt: 'createdAt'
+} as const
+
+export type PlatSecurityEventScalarFieldEnum = (typeof PlatSecurityEventScalarFieldEnum)[keyof typeof PlatSecurityEventScalarFieldEnum]
 
 
 export const SortOrder = {

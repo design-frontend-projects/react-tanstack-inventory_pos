@@ -33,6 +33,7 @@ const serverEnvSchema = z.object({
   VITE_SUPABASE_SECRET_KEY: optionalEnv,
   ONESIGNAL_APP_ID: optionalEnv,
   ONESIGNAL_APP_API_KEY: optionalEnv,
+  PLATFORM_OWNER_EMAIL: optionalEnv,
 })
 
 export const serverEnv = serverEnvSchema.parse({
@@ -43,4 +44,5 @@ export const serverEnv = serverEnvSchema.parse({
   VITE_SUPABASE_SECRET_KEY: process.env.VITE_SUPABASE_SECRET_KEY,
   ONESIGNAL_APP_ID: process.env.ONESIGNAL_APP_ID,
   ONESIGNAL_APP_API_KEY: process.env.ONESIGNAL_APP_API_KEY,
+  PLATFORM_OWNER_EMAIL: process.env.PLATFORM_OWNER_EMAIL,
 })

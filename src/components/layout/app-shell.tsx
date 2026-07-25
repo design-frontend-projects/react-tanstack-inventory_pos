@@ -1,8 +1,8 @@
 'use client'
 
 import { useTranslation } from 'react-i18next'
-import { useNavigate, useRouterState } from '@tanstack/react-router'
-import { LogOut } from 'lucide-react'
+import { Link, useNavigate, useRouterState } from '@tanstack/react-router'
+import { LogOut, ShieldCheck } from 'lucide-react'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
 import { Badge } from '#/components/ui/badge'
 import {
@@ -22,6 +22,7 @@ import { LanguageSwitcher } from '#/components/layout/language-switcher'
 import { ThemeToggle } from '#/components/layout/theme-toggle'
 import { useSessionBootstrap } from '#/features/auth/use-session-bootstrap'
 import { signOut } from '#/features/auth/browser-auth'
+import { ImpersonationBanner } from '#/features/platform/impersonation-banner'
 import { useLayoutStore } from '#/features/layout/layout-store'
 import { useNavigationTree } from '#/features/layout/use-navigation-tree'
 import { findActiveNavFromTree } from '#/features/layout/navigation-view'
@@ -31,7 +32,7 @@ import { Button } from '#/components/ui/button'
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const { user, memberships, activeMembership, setActiveTenantId } =
+  const { user, memberships, activeMembership, context, setActiveTenantId } =
     useSessionBootstrap()
   const direction = useLayoutStore((state) => state.direction)
   const sidebarOpen = useLayoutStore((state) => state.sidebarOpen)
@@ -129,10 +130,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {activeTenantName}
                 </span>
               </div>
+              {context?.platform ? (
+                <Button
+                  asChild
+                  variant="ghost"
+                  className="mt-3 w-full justify-between text-sidebar-foreground/80 hover:bg-sidebar-accent-foreground/5 hover:text-sidebar-foreground"
+                >
+                  <Link to="/platform/dashboard">
+                    {t('nav.platformAdmin', 'Platform Administration')}
+                    <ShieldCheck className="size-4" />
+                  </Link>
+                </Button>
+              ) : null}
               <Button
                 type="button"
                 variant="ghost"
-                className="mt-3 w-full justify-between text-sidebar-foreground/80 hover:bg-sidebar-accent-foreground/5 hover:text-sidebar-foreground"
+                className="mt-1 w-full justify-between text-sidebar-foreground/80 hover:bg-sidebar-accent-foreground/5 hover:text-sidebar-foreground"
                 onClick={async () => {
                   await signOut()
                   void navigate({ to: '/sign-in' })
@@ -149,6 +162,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sidebar>
 
       <SidebarInset className="min-h-svh bg-transparent">
+        <ImpersonationBanner />
         <header className="ops-topbar sticky top-0 z-20 px-4 py-3 md:px-8 md:py-4">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,30rem)_auto]">
             <div className="flex min-w-0 items-center gap-3">

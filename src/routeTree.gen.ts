@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as PlatformRouteImport } from './routes/_platform'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
@@ -27,6 +28,21 @@ import { Route as AppPosIndexRouteImport } from './routes/_app/pos/index'
 import { Route as AppOutletsIndexRouteImport } from './routes/_app/outlets/index'
 import { Route as AppInventoryIndexRouteImport } from './routes/_app/inventory/index'
 import { Route as AppHrIndexRouteImport } from './routes/_app/hr/index'
+import { Route as PlatformPlatformUsersRouteImport } from './routes/_platform/platform/users'
+import { Route as PlatformPlatformTenantsRouteImport } from './routes/_platform/platform/tenants'
+import { Route as PlatformPlatformSupportRouteImport } from './routes/_platform/platform/support'
+import { Route as PlatformPlatformSubscriptionsRouteImport } from './routes/_platform/platform/subscriptions'
+import { Route as PlatformPlatformSettingsRouteImport } from './routes/_platform/platform/settings'
+import { Route as PlatformPlatformSecurityRouteImport } from './routes/_platform/platform/security'
+import { Route as PlatformPlatformReportsRouteImport } from './routes/_platform/platform/reports'
+import { Route as PlatformPlatformPlansRouteImport } from './routes/_platform/platform/plans'
+import { Route as PlatformPlatformNotificationsRouteImport } from './routes/_platform/platform/notifications'
+import { Route as PlatformPlatformMonitoringRouteImport } from './routes/_platform/platform/monitoring'
+import { Route as PlatformPlatformMarketplaceRouteImport } from './routes/_platform/platform/marketplace'
+import { Route as PlatformPlatformInquiriesRouteImport } from './routes/_platform/platform/inquiries'
+import { Route as PlatformPlatformFeatureFlagsRouteImport } from './routes/_platform/platform/feature-flags'
+import { Route as PlatformPlatformDashboardRouteImport } from './routes/_platform/platform/dashboard'
+import { Route as PlatformPlatformAuditLogsRouteImport } from './routes/_platform/platform/audit-logs'
 import { Route as AppSettingsUsersRouteImport } from './routes/_app/settings/users'
 import { Route as AppSettingsSecurityRouteImport } from './routes/_app/settings/security'
 import { Route as AppSettingsRolesRouteImport } from './routes/_app/settings/roles'
@@ -113,6 +129,9 @@ import { Route as AppCrmDashboardRouteImport } from './routes/_app/crm/dashboard
 import { Route as AppCrmCustomersRouteImport } from './routes/_app/crm/customers'
 import { Route as AppCrmAnalyticsRouteImport } from './routes/_app/crm/analytics'
 import { Route as AppRestaurantOrdersIndexRouteImport } from './routes/_app/restaurant/orders/index'
+import { Route as PlatformPlatformTenantsNewRouteImport } from './routes/_platform/platform/tenants_.new'
+import { Route as PlatformPlatformTenantsTenantIdRouteImport } from './routes/_platform/platform/tenants_.$tenantId'
+import { Route as PlatformPlatformSubscriptionsSubscriptionIdRouteImport } from './routes/_platform/platform/subscriptions_.$subscriptionId'
 import { Route as AppRestaurantOrdersOrderIdRouteImport } from './routes/_app/restaurant/orders/$orderId'
 import { Route as AppInventoryCatalogProductIdRouteImport } from './routes/_app/inventory/catalog_.$productId'
 import { Route as AppHrEmployeesEmployeeIdRouteImport } from './routes/_app/hr/employees_.$employeeId'
@@ -150,6 +169,10 @@ import { Route as AppFinanceJournalsEntryIdEditRouteImport } from './routes/_app
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlatformRoute = PlatformRouteImport.update({
+  id: '/_platform',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -235,6 +258,91 @@ const AppHrIndexRoute = AppHrIndexRouteImport.update({
   path: '/hr/',
   getParentRoute: () => AppRoute,
 } as any)
+const PlatformPlatformUsersRoute = PlatformPlatformUsersRouteImport.update({
+  id: '/platform/users',
+  path: '/platform/users',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformPlatformTenantsRoute = PlatformPlatformTenantsRouteImport.update({
+  id: '/platform/tenants',
+  path: '/platform/tenants',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformPlatformSupportRoute = PlatformPlatformSupportRouteImport.update({
+  id: '/platform/support',
+  path: '/platform/support',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformPlatformSubscriptionsRoute =
+  PlatformPlatformSubscriptionsRouteImport.update({
+    id: '/platform/subscriptions',
+    path: '/platform/subscriptions',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformSettingsRoute =
+  PlatformPlatformSettingsRouteImport.update({
+    id: '/platform/settings',
+    path: '/platform/settings',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformSecurityRoute =
+  PlatformPlatformSecurityRouteImport.update({
+    id: '/platform/security',
+    path: '/platform/security',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformReportsRoute = PlatformPlatformReportsRouteImport.update({
+  id: '/platform/reports',
+  path: '/platform/reports',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformPlatformPlansRoute = PlatformPlatformPlansRouteImport.update({
+  id: '/platform/plans',
+  path: '/platform/plans',
+  getParentRoute: () => PlatformRoute,
+} as any)
+const PlatformPlatformNotificationsRoute =
+  PlatformPlatformNotificationsRouteImport.update({
+    id: '/platform/notifications',
+    path: '/platform/notifications',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformMonitoringRoute =
+  PlatformPlatformMonitoringRouteImport.update({
+    id: '/platform/monitoring',
+    path: '/platform/monitoring',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformMarketplaceRoute =
+  PlatformPlatformMarketplaceRouteImport.update({
+    id: '/platform/marketplace',
+    path: '/platform/marketplace',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformInquiriesRoute =
+  PlatformPlatformInquiriesRouteImport.update({
+    id: '/platform/inquiries',
+    path: '/platform/inquiries',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformFeatureFlagsRoute =
+  PlatformPlatformFeatureFlagsRouteImport.update({
+    id: '/platform/feature-flags',
+    path: '/platform/feature-flags',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformDashboardRoute =
+  PlatformPlatformDashboardRouteImport.update({
+    id: '/platform/dashboard',
+    path: '/platform/dashboard',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformAuditLogsRoute =
+  PlatformPlatformAuditLogsRouteImport.update({
+    id: '/platform/audit-logs',
+    path: '/platform/audit-logs',
+    getParentRoute: () => PlatformRoute,
+  } as any)
 const AppSettingsUsersRoute = AppSettingsUsersRouteImport.update({
   id: '/settings/users',
   path: '/settings/users',
@@ -670,6 +778,24 @@ const AppRestaurantOrdersIndexRoute =
     path: '/restaurant/orders/',
     getParentRoute: () => AppRoute,
   } as any)
+const PlatformPlatformTenantsNewRoute =
+  PlatformPlatformTenantsNewRouteImport.update({
+    id: '/platform/tenants_/new',
+    path: '/platform/tenants/new',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformTenantsTenantIdRoute =
+  PlatformPlatformTenantsTenantIdRouteImport.update({
+    id: '/platform/tenants_/$tenantId',
+    path: '/platform/tenants/$tenantId',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformSubscriptionsSubscriptionIdRoute =
+  PlatformPlatformSubscriptionsSubscriptionIdRouteImport.update({
+    id: '/platform/subscriptions_/$subscriptionId',
+    path: '/platform/subscriptions/$subscriptionId',
+    getParentRoute: () => PlatformRoute,
+  } as any)
 const AppRestaurantOrdersOrderIdRoute =
   AppRestaurantOrdersOrderIdRouteImport.update({
     id: '/restaurant/orders/$orderId',
@@ -959,6 +1085,21 @@ export interface FileRoutesByFullPath {
   '/settings/roles': typeof AppSettingsRolesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/users': typeof AppSettingsUsersRoute
+  '/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
+  '/platform/dashboard': typeof PlatformPlatformDashboardRoute
+  '/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
+  '/platform/monitoring': typeof PlatformPlatformMonitoringRoute
+  '/platform/notifications': typeof PlatformPlatformNotificationsRoute
+  '/platform/plans': typeof PlatformPlatformPlansRoute
+  '/platform/reports': typeof PlatformPlatformReportsRoute
+  '/platform/security': typeof PlatformPlatformSecurityRoute
+  '/platform/settings': typeof PlatformPlatformSettingsRoute
+  '/platform/subscriptions': typeof PlatformPlatformSubscriptionsRoute
+  '/platform/support': typeof PlatformPlatformSupportRoute
+  '/platform/tenants': typeof PlatformPlatformTenantsRoute
+  '/platform/users': typeof PlatformPlatformUsersRoute
   '/hr/': typeof AppHrIndexRoute
   '/inventory/': typeof AppInventoryIndexRoute
   '/outlets/': typeof AppOutletsIndexRoute
@@ -996,6 +1137,9 @@ export interface FileRoutesByFullPath {
   '/hr/employees/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/inventory/catalog/$productId': typeof AppInventoryCatalogProductIdRoute
   '/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/platform/subscriptions/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
+  '/platform/tenants/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
+  '/platform/tenants/new': typeof PlatformPlatformTenantsNewRoute
   '/restaurant/orders/': typeof AppRestaurantOrdersIndexRoute
   '/finance/journals/$entryId/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
@@ -1096,6 +1240,21 @@ export interface FileRoutesByTo {
   '/settings/roles': typeof AppSettingsRolesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/users': typeof AppSettingsUsersRoute
+  '/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
+  '/platform/dashboard': typeof PlatformPlatformDashboardRoute
+  '/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
+  '/platform/monitoring': typeof PlatformPlatformMonitoringRoute
+  '/platform/notifications': typeof PlatformPlatformNotificationsRoute
+  '/platform/plans': typeof PlatformPlatformPlansRoute
+  '/platform/reports': typeof PlatformPlatformReportsRoute
+  '/platform/security': typeof PlatformPlatformSecurityRoute
+  '/platform/settings': typeof PlatformPlatformSettingsRoute
+  '/platform/subscriptions': typeof PlatformPlatformSubscriptionsRoute
+  '/platform/support': typeof PlatformPlatformSupportRoute
+  '/platform/tenants': typeof PlatformPlatformTenantsRoute
+  '/platform/users': typeof PlatformPlatformUsersRoute
   '/hr': typeof AppHrIndexRoute
   '/inventory': typeof AppInventoryIndexRoute
   '/outlets': typeof AppOutletsIndexRoute
@@ -1133,6 +1292,9 @@ export interface FileRoutesByTo {
   '/hr/employees/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/inventory/catalog/$productId': typeof AppInventoryCatalogProductIdRoute
   '/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/platform/subscriptions/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
+  '/platform/tenants/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
+  '/platform/tenants/new': typeof PlatformPlatformTenantsNewRoute
   '/restaurant/orders': typeof AppRestaurantOrdersIndexRoute
   '/finance/journals/$entryId/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
@@ -1141,6 +1303,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_app': typeof AppRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
+  '/_platform': typeof PlatformRouteWithChildren
   '/about': typeof AboutRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/profile': typeof AppProfileRoute
@@ -1236,6 +1399,21 @@ export interface FileRoutesById {
   '/_app/settings/roles': typeof AppSettingsRolesRoute
   '/_app/settings/security': typeof AppSettingsSecurityRoute
   '/_app/settings/users': typeof AppSettingsUsersRoute
+  '/_platform/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
+  '/_platform/platform/dashboard': typeof PlatformPlatformDashboardRoute
+  '/_platform/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/_platform/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/_platform/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
+  '/_platform/platform/monitoring': typeof PlatformPlatformMonitoringRoute
+  '/_platform/platform/notifications': typeof PlatformPlatformNotificationsRoute
+  '/_platform/platform/plans': typeof PlatformPlatformPlansRoute
+  '/_platform/platform/reports': typeof PlatformPlatformReportsRoute
+  '/_platform/platform/security': typeof PlatformPlatformSecurityRoute
+  '/_platform/platform/settings': typeof PlatformPlatformSettingsRoute
+  '/_platform/platform/subscriptions': typeof PlatformPlatformSubscriptionsRoute
+  '/_platform/platform/support': typeof PlatformPlatformSupportRoute
+  '/_platform/platform/tenants': typeof PlatformPlatformTenantsRoute
+  '/_platform/platform/users': typeof PlatformPlatformUsersRoute
   '/_app/hr/': typeof AppHrIndexRoute
   '/_app/inventory/': typeof AppInventoryIndexRoute
   '/_app/outlets/': typeof AppOutletsIndexRoute
@@ -1273,6 +1451,9 @@ export interface FileRoutesById {
   '/_app/hr/employees_/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/_app/inventory/catalog_/$productId': typeof AppInventoryCatalogProductIdRoute
   '/_app/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/_platform/platform/subscriptions_/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
+  '/_platform/platform/tenants_/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
+  '/_platform/platform/tenants_/new': typeof PlatformPlatformTenantsNewRoute
   '/_app/restaurant/orders/': typeof AppRestaurantOrdersIndexRoute
   '/_app/finance/journals_/$entryId_/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
@@ -1375,6 +1556,21 @@ export interface FileRouteTypes {
     | '/settings/roles'
     | '/settings/security'
     | '/settings/users'
+    | '/platform/audit-logs'
+    | '/platform/dashboard'
+    | '/platform/feature-flags'
+    | '/platform/inquiries'
+    | '/platform/marketplace'
+    | '/platform/monitoring'
+    | '/platform/notifications'
+    | '/platform/plans'
+    | '/platform/reports'
+    | '/platform/security'
+    | '/platform/settings'
+    | '/platform/subscriptions'
+    | '/platform/support'
+    | '/platform/tenants'
+    | '/platform/users'
     | '/hr/'
     | '/inventory/'
     | '/outlets/'
@@ -1412,6 +1608,9 @@ export interface FileRouteTypes {
     | '/hr/employees/$employeeId'
     | '/inventory/catalog/$productId'
     | '/restaurant/orders/$orderId'
+    | '/platform/subscriptions/$subscriptionId'
+    | '/platform/tenants/$tenantId'
+    | '/platform/tenants/new'
     | '/restaurant/orders/'
     | '/finance/journals/$entryId/edit'
   fileRoutesByTo: FileRoutesByTo
@@ -1512,6 +1711,21 @@ export interface FileRouteTypes {
     | '/settings/roles'
     | '/settings/security'
     | '/settings/users'
+    | '/platform/audit-logs'
+    | '/platform/dashboard'
+    | '/platform/feature-flags'
+    | '/platform/inquiries'
+    | '/platform/marketplace'
+    | '/platform/monitoring'
+    | '/platform/notifications'
+    | '/platform/plans'
+    | '/platform/reports'
+    | '/platform/security'
+    | '/platform/settings'
+    | '/platform/subscriptions'
+    | '/platform/support'
+    | '/platform/tenants'
+    | '/platform/users'
     | '/hr'
     | '/inventory'
     | '/outlets'
@@ -1549,6 +1763,9 @@ export interface FileRouteTypes {
     | '/hr/employees/$employeeId'
     | '/inventory/catalog/$productId'
     | '/restaurant/orders/$orderId'
+    | '/platform/subscriptions/$subscriptionId'
+    | '/platform/tenants/$tenantId'
+    | '/platform/tenants/new'
     | '/restaurant/orders'
     | '/finance/journals/$entryId/edit'
   id:
@@ -1556,6 +1773,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_app'
     | '/_auth'
+    | '/_platform'
     | '/about'
     | '/_app/dashboard'
     | '/_app/profile'
@@ -1651,6 +1869,21 @@ export interface FileRouteTypes {
     | '/_app/settings/roles'
     | '/_app/settings/security'
     | '/_app/settings/users'
+    | '/_platform/platform/audit-logs'
+    | '/_platform/platform/dashboard'
+    | '/_platform/platform/feature-flags'
+    | '/_platform/platform/inquiries'
+    | '/_platform/platform/marketplace'
+    | '/_platform/platform/monitoring'
+    | '/_platform/platform/notifications'
+    | '/_platform/platform/plans'
+    | '/_platform/platform/reports'
+    | '/_platform/platform/security'
+    | '/_platform/platform/settings'
+    | '/_platform/platform/subscriptions'
+    | '/_platform/platform/support'
+    | '/_platform/platform/tenants'
+    | '/_platform/platform/users'
     | '/_app/hr/'
     | '/_app/inventory/'
     | '/_app/outlets/'
@@ -1688,6 +1921,9 @@ export interface FileRouteTypes {
     | '/_app/hr/employees_/$employeeId'
     | '/_app/inventory/catalog_/$productId'
     | '/_app/restaurant/orders/$orderId'
+    | '/_platform/platform/subscriptions_/$subscriptionId'
+    | '/_platform/platform/tenants_/$tenantId'
+    | '/_platform/platform/tenants_/new'
     | '/_app/restaurant/orders/'
     | '/_app/finance/journals_/$entryId_/edit'
   fileRoutesById: FileRoutesById
@@ -1696,6 +1932,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRoute: typeof AppRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
+  PlatformRoute: typeof PlatformRouteWithChildren
   AboutRoute: typeof AboutRoute
 }
 
@@ -1706,6 +1943,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_platform': {
+      id: '/_platform'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PlatformRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth': {
@@ -1826,6 +2070,111 @@ declare module '@tanstack/react-router' {
       fullPath: '/hr/'
       preLoaderRoute: typeof AppHrIndexRouteImport
       parentRoute: typeof AppRoute
+    }
+    '/_platform/platform/users': {
+      id: '/_platform/platform/users'
+      path: '/platform/users'
+      fullPath: '/platform/users'
+      preLoaderRoute: typeof PlatformPlatformUsersRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/tenants': {
+      id: '/_platform/platform/tenants'
+      path: '/platform/tenants'
+      fullPath: '/platform/tenants'
+      preLoaderRoute: typeof PlatformPlatformTenantsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/support': {
+      id: '/_platform/platform/support'
+      path: '/platform/support'
+      fullPath: '/platform/support'
+      preLoaderRoute: typeof PlatformPlatformSupportRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/subscriptions': {
+      id: '/_platform/platform/subscriptions'
+      path: '/platform/subscriptions'
+      fullPath: '/platform/subscriptions'
+      preLoaderRoute: typeof PlatformPlatformSubscriptionsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/settings': {
+      id: '/_platform/platform/settings'
+      path: '/platform/settings'
+      fullPath: '/platform/settings'
+      preLoaderRoute: typeof PlatformPlatformSettingsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/security': {
+      id: '/_platform/platform/security'
+      path: '/platform/security'
+      fullPath: '/platform/security'
+      preLoaderRoute: typeof PlatformPlatformSecurityRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/reports': {
+      id: '/_platform/platform/reports'
+      path: '/platform/reports'
+      fullPath: '/platform/reports'
+      preLoaderRoute: typeof PlatformPlatformReportsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/plans': {
+      id: '/_platform/platform/plans'
+      path: '/platform/plans'
+      fullPath: '/platform/plans'
+      preLoaderRoute: typeof PlatformPlatformPlansRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/notifications': {
+      id: '/_platform/platform/notifications'
+      path: '/platform/notifications'
+      fullPath: '/platform/notifications'
+      preLoaderRoute: typeof PlatformPlatformNotificationsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/monitoring': {
+      id: '/_platform/platform/monitoring'
+      path: '/platform/monitoring'
+      fullPath: '/platform/monitoring'
+      preLoaderRoute: typeof PlatformPlatformMonitoringRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/marketplace': {
+      id: '/_platform/platform/marketplace'
+      path: '/platform/marketplace'
+      fullPath: '/platform/marketplace'
+      preLoaderRoute: typeof PlatformPlatformMarketplaceRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/inquiries': {
+      id: '/_platform/platform/inquiries'
+      path: '/platform/inquiries'
+      fullPath: '/platform/inquiries'
+      preLoaderRoute: typeof PlatformPlatformInquiriesRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/feature-flags': {
+      id: '/_platform/platform/feature-flags'
+      path: '/platform/feature-flags'
+      fullPath: '/platform/feature-flags'
+      preLoaderRoute: typeof PlatformPlatformFeatureFlagsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/dashboard': {
+      id: '/_platform/platform/dashboard'
+      path: '/platform/dashboard'
+      fullPath: '/platform/dashboard'
+      preLoaderRoute: typeof PlatformPlatformDashboardRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/audit-logs': {
+      id: '/_platform/platform/audit-logs'
+      path: '/platform/audit-logs'
+      fullPath: '/platform/audit-logs'
+      preLoaderRoute: typeof PlatformPlatformAuditLogsRouteImport
+      parentRoute: typeof PlatformRoute
     }
     '/_app/settings/users': {
       id: '/_app/settings/users'
@@ -2429,6 +2778,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRestaurantOrdersIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_platform/platform/tenants_/new': {
+      id: '/_platform/platform/tenants_/new'
+      path: '/platform/tenants/new'
+      fullPath: '/platform/tenants/new'
+      preLoaderRoute: typeof PlatformPlatformTenantsNewRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/tenants_/$tenantId': {
+      id: '/_platform/platform/tenants_/$tenantId'
+      path: '/platform/tenants/$tenantId'
+      fullPath: '/platform/tenants/$tenantId'
+      preLoaderRoute: typeof PlatformPlatformTenantsTenantIdRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/subscriptions_/$subscriptionId': {
+      id: '/_platform/platform/subscriptions_/$subscriptionId'
+      path: '/platform/subscriptions/$subscriptionId'
+      fullPath: '/platform/subscriptions/$subscriptionId'
+      preLoaderRoute: typeof PlatformPlatformSubscriptionsSubscriptionIdRouteImport
+      parentRoute: typeof PlatformRoute
+    }
     '/_app/restaurant/orders/$orderId': {
       id: '/_app/restaurant/orders/$orderId'
       path: '/restaurant/orders/$orderId'
@@ -2945,10 +3315,58 @@ const AuthRouteChildren: AuthRouteChildren = {
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
+interface PlatformRouteChildren {
+  PlatformPlatformAuditLogsRoute: typeof PlatformPlatformAuditLogsRoute
+  PlatformPlatformDashboardRoute: typeof PlatformPlatformDashboardRoute
+  PlatformPlatformFeatureFlagsRoute: typeof PlatformPlatformFeatureFlagsRoute
+  PlatformPlatformInquiriesRoute: typeof PlatformPlatformInquiriesRoute
+  PlatformPlatformMarketplaceRoute: typeof PlatformPlatformMarketplaceRoute
+  PlatformPlatformMonitoringRoute: typeof PlatformPlatformMonitoringRoute
+  PlatformPlatformNotificationsRoute: typeof PlatformPlatformNotificationsRoute
+  PlatformPlatformPlansRoute: typeof PlatformPlatformPlansRoute
+  PlatformPlatformReportsRoute: typeof PlatformPlatformReportsRoute
+  PlatformPlatformSecurityRoute: typeof PlatformPlatformSecurityRoute
+  PlatformPlatformSettingsRoute: typeof PlatformPlatformSettingsRoute
+  PlatformPlatformSubscriptionsRoute: typeof PlatformPlatformSubscriptionsRoute
+  PlatformPlatformSupportRoute: typeof PlatformPlatformSupportRoute
+  PlatformPlatformTenantsRoute: typeof PlatformPlatformTenantsRoute
+  PlatformPlatformUsersRoute: typeof PlatformPlatformUsersRoute
+  PlatformPlatformSubscriptionsSubscriptionIdRoute: typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
+  PlatformPlatformTenantsTenantIdRoute: typeof PlatformPlatformTenantsTenantIdRoute
+  PlatformPlatformTenantsNewRoute: typeof PlatformPlatformTenantsNewRoute
+}
+
+const PlatformRouteChildren: PlatformRouteChildren = {
+  PlatformPlatformAuditLogsRoute: PlatformPlatformAuditLogsRoute,
+  PlatformPlatformDashboardRoute: PlatformPlatformDashboardRoute,
+  PlatformPlatformFeatureFlagsRoute: PlatformPlatformFeatureFlagsRoute,
+  PlatformPlatformInquiriesRoute: PlatformPlatformInquiriesRoute,
+  PlatformPlatformMarketplaceRoute: PlatformPlatformMarketplaceRoute,
+  PlatformPlatformMonitoringRoute: PlatformPlatformMonitoringRoute,
+  PlatformPlatformNotificationsRoute: PlatformPlatformNotificationsRoute,
+  PlatformPlatformPlansRoute: PlatformPlatformPlansRoute,
+  PlatformPlatformReportsRoute: PlatformPlatformReportsRoute,
+  PlatformPlatformSecurityRoute: PlatformPlatformSecurityRoute,
+  PlatformPlatformSettingsRoute: PlatformPlatformSettingsRoute,
+  PlatformPlatformSubscriptionsRoute: PlatformPlatformSubscriptionsRoute,
+  PlatformPlatformSupportRoute: PlatformPlatformSupportRoute,
+  PlatformPlatformTenantsRoute: PlatformPlatformTenantsRoute,
+  PlatformPlatformUsersRoute: PlatformPlatformUsersRoute,
+  PlatformPlatformSubscriptionsSubscriptionIdRoute:
+    PlatformPlatformSubscriptionsSubscriptionIdRoute,
+  PlatformPlatformTenantsTenantIdRoute: PlatformPlatformTenantsTenantIdRoute,
+  PlatformPlatformTenantsNewRoute: PlatformPlatformTenantsNewRoute,
+}
+
+const PlatformRouteWithChildren = PlatformRoute._addFileChildren(
+  PlatformRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRoute: AppRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
+  PlatformRoute: PlatformRouteWithChildren,
   AboutRoute: AboutRoute,
 }
 export const routeTree = rootRouteImport

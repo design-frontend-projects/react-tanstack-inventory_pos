@@ -49,6 +49,26 @@ export type WorkspaceMembership = {
   joinedAt: string | null
 }
 
+// Platform-tier (SaaS operator) access attached to a session. Platform staff
+// belong to no tenant: their roles/permissions live here, fully separated from
+// the tenant-scoped `roles`/`permissions` on CurrentUserContext.
+export type PlatformAccess = {
+  platUserId: string
+  roleCode: string
+  roleLabel: string
+  isOwner: boolean
+  permissions: Array<string>
+}
+
+// Active tenant-impersonation session for a platform user. When present, the
+// context carries synthesized tenant access to `tenantId` (audited, expiring).
+export type PlatformImpersonation = {
+  sessionId: string
+  tenantId: string
+  tenantName: string
+  expiresAt: string
+}
+
 export type CurrentUserContext = {
   authUserId: string
   profileId: string
@@ -62,6 +82,8 @@ export type CurrentUserContext = {
   onboardingCompleted: boolean
   tenantStatus: TenantUserStatusCode | null
   completionFlow: CompletionFlowContext | null
+  platform: PlatformAccess | null
+  impersonation: PlatformImpersonation | null
 }
 
 export type SessionBootstrapPayload = {

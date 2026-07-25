@@ -247,6 +247,7 @@ export type ProfileWhereInput = {
   auditLogs?: Prisma.AuditLogListRelationFilter
   preferenceProfile?: Prisma.XOR<Prisma.PreferenceProfileNullableScalarRelationFilter, Prisma.PreferenceProfileWhereInput> | null
   registrationRequests?: Prisma.TenantRegistrationRequestListRelationFilter
+  platUser?: Prisma.XOR<Prisma.PlatUserNullableScalarRelationFilter, Prisma.PlatUserWhereInput> | null
 }
 
 export type ProfileOrderByWithRelationInput = {
@@ -271,6 +272,7 @@ export type ProfileOrderByWithRelationInput = {
   auditLogs?: Prisma.AuditLogOrderByRelationAggregateInput
   preferenceProfile?: Prisma.PreferenceProfileOrderByWithRelationInput
   registrationRequests?: Prisma.TenantRegistrationRequestOrderByRelationAggregateInput
+  platUser?: Prisma.PlatUserOrderByWithRelationInput
 }
 
 export type ProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -298,6 +300,7 @@ export type ProfileWhereUniqueInput = Prisma.AtLeast<{
   auditLogs?: Prisma.AuditLogListRelationFilter
   preferenceProfile?: Prisma.XOR<Prisma.PreferenceProfileNullableScalarRelationFilter, Prisma.PreferenceProfileWhereInput> | null
   registrationRequests?: Prisma.TenantRegistrationRequestListRelationFilter
+  platUser?: Prisma.XOR<Prisma.PlatUserNullableScalarRelationFilter, Prisma.PlatUserWhereInput> | null
 }, "id" | "authUserId">
 
 export type ProfileOrderByWithAggregationInput = {
@@ -358,6 +361,7 @@ export type ProfileCreateInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateInput = {
@@ -382,6 +386,7 @@ export type ProfileUncheckedCreateInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUpdateInput = {
@@ -406,6 +411,7 @@ export type ProfileUpdateInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateInput = {
@@ -430,6 +436,7 @@ export type ProfileUncheckedUpdateInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateManyInput = {
@@ -690,6 +697,20 @@ export type ProfileUpdateOneWithoutRegistrationRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutRegistrationRequestsInput, Prisma.ProfileUpdateWithoutRegistrationRequestsInput>, Prisma.ProfileUncheckedUpdateWithoutRegistrationRequestsInput>
 }
 
+export type ProfileCreateNestedOneWithoutPlatUserInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutPlatUserInput, Prisma.ProfileUncheckedCreateWithoutPlatUserInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutPlatUserInput
+  connect?: Prisma.ProfileWhereUniqueInput
+}
+
+export type ProfileUpdateOneRequiredWithoutPlatUserNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfileCreateWithoutPlatUserInput, Prisma.ProfileUncheckedCreateWithoutPlatUserInput>
+  connectOrCreate?: Prisma.ProfileCreateOrConnectWithoutPlatUserInput
+  upsert?: Prisma.ProfileUpsertWithoutPlatUserInput
+  connect?: Prisma.ProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfileUpdateToOneWithWhereWithoutPlatUserInput, Prisma.ProfileUpdateWithoutPlatUserInput>, Prisma.ProfileUncheckedUpdateWithoutPlatUserInput>
+}
+
 export type ProfileCreateWithoutOwnedTenantsInput = {
   id?: string
   authUserId?: string
@@ -711,6 +732,7 @@ export type ProfileCreateWithoutOwnedTenantsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutOwnedTenantsInput = {
@@ -734,6 +756,7 @@ export type ProfileUncheckedCreateWithoutOwnedTenantsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutOwnedTenantsInput = {
@@ -773,6 +796,7 @@ export type ProfileUpdateWithoutOwnedTenantsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutOwnedTenantsInput = {
@@ -796,6 +820,7 @@ export type ProfileUncheckedUpdateWithoutOwnedTenantsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutTenantMembershipsInput = {
@@ -819,6 +844,7 @@ export type ProfileCreateWithoutTenantMembershipsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutTenantMembershipsInput = {
@@ -842,6 +868,7 @@ export type ProfileUncheckedCreateWithoutTenantMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutTenantMembershipsInput = {
@@ -870,6 +897,7 @@ export type ProfileCreateWithoutInvitedMembershipsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutInvitedMembershipsInput = {
@@ -893,6 +921,7 @@ export type ProfileUncheckedCreateWithoutInvitedMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutInvitedMembershipsInput = {
@@ -932,6 +961,7 @@ export type ProfileUpdateWithoutTenantMembershipsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutTenantMembershipsInput = {
@@ -955,6 +985,7 @@ export type ProfileUncheckedUpdateWithoutTenantMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUpsertWithoutInvitedMembershipsInput = {
@@ -989,6 +1020,7 @@ export type ProfileUpdateWithoutInvitedMembershipsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutInvitedMembershipsInput = {
@@ -1012,6 +1044,7 @@ export type ProfileUncheckedUpdateWithoutInvitedMembershipsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutAssignedRolesInput = {
@@ -1035,6 +1068,7 @@ export type ProfileCreateWithoutAssignedRolesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutAssignedRolesInput = {
@@ -1058,6 +1092,7 @@ export type ProfileUncheckedCreateWithoutAssignedRolesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutAssignedRolesInput = {
@@ -1097,6 +1132,7 @@ export type ProfileUpdateWithoutAssignedRolesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutAssignedRolesInput = {
@@ -1120,6 +1156,7 @@ export type ProfileUncheckedUpdateWithoutAssignedRolesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutAssignedPermissionsInput = {
@@ -1143,6 +1180,7 @@ export type ProfileCreateWithoutAssignedPermissionsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutAssignedPermissionsInput = {
@@ -1166,6 +1204,7 @@ export type ProfileUncheckedCreateWithoutAssignedPermissionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutAssignedPermissionsInput = {
@@ -1205,6 +1244,7 @@ export type ProfileUpdateWithoutAssignedPermissionsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutAssignedPermissionsInput = {
@@ -1228,6 +1268,7 @@ export type ProfileUncheckedUpdateWithoutAssignedPermissionsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutCreatedInvitationsInput = {
@@ -1251,6 +1292,7 @@ export type ProfileCreateWithoutCreatedInvitationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutCreatedInvitationsInput = {
@@ -1274,6 +1316,7 @@ export type ProfileUncheckedCreateWithoutCreatedInvitationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutCreatedInvitationsInput = {
@@ -1313,6 +1356,7 @@ export type ProfileUpdateWithoutCreatedInvitationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutCreatedInvitationsInput = {
@@ -1336,6 +1380,7 @@ export type ProfileUncheckedUpdateWithoutCreatedInvitationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutAuditLogsInput = {
@@ -1359,6 +1404,7 @@ export type ProfileCreateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.user_invitationsCreateNestedManyWithoutInvitedByProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutAuditLogsInput = {
@@ -1382,6 +1428,7 @@ export type ProfileUncheckedCreateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutInvitedByProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutAuditLogsInput = {
@@ -1421,6 +1468,7 @@ export type ProfileUpdateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.user_invitationsUpdateManyWithoutInvitedByProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutAuditLogsInput = {
@@ -1444,6 +1492,7 @@ export type ProfileUncheckedUpdateWithoutAuditLogsInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutInvitedByProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutPreferenceProfileInput = {
@@ -1467,6 +1516,7 @@ export type ProfileCreateWithoutPreferenceProfileInput = {
   createdInvitations?: Prisma.user_invitationsCreateNestedManyWithoutInvitedByProfileInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutPreferenceProfileInput = {
@@ -1490,6 +1540,7 @@ export type ProfileUncheckedCreateWithoutPreferenceProfileInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutInvitedByProfileInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutPreferenceProfileInput = {
@@ -1529,6 +1580,7 @@ export type ProfileUpdateWithoutPreferenceProfileInput = {
   createdInvitations?: Prisma.user_invitationsUpdateManyWithoutInvitedByProfileNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutPreferenceProfileInput = {
@@ -1552,6 +1604,7 @@ export type ProfileUncheckedUpdateWithoutPreferenceProfileInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutInvitedByProfileNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileCreateWithoutRegistrationRequestsInput = {
@@ -1575,6 +1628,7 @@ export type ProfileCreateWithoutRegistrationRequestsInput = {
   createdInvitations?: Prisma.user_invitationsCreateNestedManyWithoutInvitedByProfileInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
+  platUser?: Prisma.PlatUserCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileUncheckedCreateWithoutRegistrationRequestsInput = {
@@ -1598,6 +1652,7 @@ export type ProfileUncheckedCreateWithoutRegistrationRequestsInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutInvitedByProfileInput
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
+  platUser?: Prisma.PlatUserUncheckedCreateNestedOneWithoutProfileInput
 }
 
 export type ProfileCreateOrConnectWithoutRegistrationRequestsInput = {
@@ -1637,6 +1692,7 @@ export type ProfileUpdateWithoutRegistrationRequestsInput = {
   createdInvitations?: Prisma.user_invitationsUpdateManyWithoutInvitedByProfileNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
+  platUser?: Prisma.PlatUserUpdateOneWithoutProfileNestedInput
 }
 
 export type ProfileUncheckedUpdateWithoutRegistrationRequestsInput = {
@@ -1660,6 +1716,119 @@ export type ProfileUncheckedUpdateWithoutRegistrationRequestsInput = {
   createdInvitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutInvitedByProfileNestedInput
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
   preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
+  platUser?: Prisma.PlatUserUncheckedUpdateOneWithoutProfileNestedInput
+}
+
+export type ProfileCreateWithoutPlatUserInput = {
+  id?: string
+  authUserId?: string
+  email: string
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  profileCompleted?: boolean
+  onboardingCompleted?: boolean
+  globalStatus?: $Enums.ProfileGlobalStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantMemberships?: Prisma.TenantUserCreateNestedManyWithoutProfileInput
+  ownedTenants?: Prisma.TenantAccountCreateNestedManyWithoutOwnerProfileInput
+  invitedMemberships?: Prisma.TenantUserCreateNestedManyWithoutInvitedByProfileInput
+  assignedRoles?: Prisma.TenantUserRoleCreateNestedManyWithoutAssignedByProfileInput
+  assignedPermissions?: Prisma.TenantUserPermissionCreateNestedManyWithoutAssignedByProfileInput
+  createdInvitations?: Prisma.user_invitationsCreateNestedManyWithoutInvitedByProfileInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutActorProfileInput
+  preferenceProfile?: Prisma.PreferenceProfileCreateNestedOneWithoutProfileInput
+  registrationRequests?: Prisma.TenantRegistrationRequestCreateNestedManyWithoutLinkedProfileInput
+}
+
+export type ProfileUncheckedCreateWithoutPlatUserInput = {
+  id?: string
+  authUserId?: string
+  email: string
+  firstName?: string | null
+  lastName?: string | null
+  phone?: string | null
+  avatarUrl?: string | null
+  profileCompleted?: boolean
+  onboardingCompleted?: boolean
+  globalStatus?: $Enums.ProfileGlobalStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenantMemberships?: Prisma.TenantUserUncheckedCreateNestedManyWithoutProfileInput
+  ownedTenants?: Prisma.TenantAccountUncheckedCreateNestedManyWithoutOwnerProfileInput
+  invitedMemberships?: Prisma.TenantUserUncheckedCreateNestedManyWithoutInvitedByProfileInput
+  assignedRoles?: Prisma.TenantUserRoleUncheckedCreateNestedManyWithoutAssignedByProfileInput
+  assignedPermissions?: Prisma.TenantUserPermissionUncheckedCreateNestedManyWithoutAssignedByProfileInput
+  createdInvitations?: Prisma.user_invitationsUncheckedCreateNestedManyWithoutInvitedByProfileInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorProfileInput
+  preferenceProfile?: Prisma.PreferenceProfileUncheckedCreateNestedOneWithoutProfileInput
+  registrationRequests?: Prisma.TenantRegistrationRequestUncheckedCreateNestedManyWithoutLinkedProfileInput
+}
+
+export type ProfileCreateOrConnectWithoutPlatUserInput = {
+  where: Prisma.ProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutPlatUserInput, Prisma.ProfileUncheckedCreateWithoutPlatUserInput>
+}
+
+export type ProfileUpsertWithoutPlatUserInput = {
+  update: Prisma.XOR<Prisma.ProfileUpdateWithoutPlatUserInput, Prisma.ProfileUncheckedUpdateWithoutPlatUserInput>
+  create: Prisma.XOR<Prisma.ProfileCreateWithoutPlatUserInput, Prisma.ProfileUncheckedCreateWithoutPlatUserInput>
+  where?: Prisma.ProfileWhereInput
+}
+
+export type ProfileUpdateToOneWithWhereWithoutPlatUserInput = {
+  where?: Prisma.ProfileWhereInput
+  data: Prisma.XOR<Prisma.ProfileUpdateWithoutPlatUserInput, Prisma.ProfileUncheckedUpdateWithoutPlatUserInput>
+}
+
+export type ProfileUpdateWithoutPlatUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  globalStatus?: Prisma.EnumProfileGlobalStatusFieldUpdateOperationsInput | $Enums.ProfileGlobalStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantMemberships?: Prisma.TenantUserUpdateManyWithoutProfileNestedInput
+  ownedTenants?: Prisma.TenantAccountUpdateManyWithoutOwnerProfileNestedInput
+  invitedMemberships?: Prisma.TenantUserUpdateManyWithoutInvitedByProfileNestedInput
+  assignedRoles?: Prisma.TenantUserRoleUpdateManyWithoutAssignedByProfileNestedInput
+  assignedPermissions?: Prisma.TenantUserPermissionUpdateManyWithoutAssignedByProfileNestedInput
+  createdInvitations?: Prisma.user_invitationsUpdateManyWithoutInvitedByProfileNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutActorProfileNestedInput
+  preferenceProfile?: Prisma.PreferenceProfileUpdateOneWithoutProfileNestedInput
+  registrationRequests?: Prisma.TenantRegistrationRequestUpdateManyWithoutLinkedProfileNestedInput
+}
+
+export type ProfileUncheckedUpdateWithoutPlatUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  authUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  profileCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onboardingCompleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  globalStatus?: Prisma.EnumProfileGlobalStatusFieldUpdateOperationsInput | $Enums.ProfileGlobalStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenantMemberships?: Prisma.TenantUserUncheckedUpdateManyWithoutProfileNestedInput
+  ownedTenants?: Prisma.TenantAccountUncheckedUpdateManyWithoutOwnerProfileNestedInput
+  invitedMemberships?: Prisma.TenantUserUncheckedUpdateManyWithoutInvitedByProfileNestedInput
+  assignedRoles?: Prisma.TenantUserRoleUncheckedUpdateManyWithoutAssignedByProfileNestedInput
+  assignedPermissions?: Prisma.TenantUserPermissionUncheckedUpdateManyWithoutAssignedByProfileNestedInput
+  createdInvitations?: Prisma.user_invitationsUncheckedUpdateManyWithoutInvitedByProfileNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutActorProfileNestedInput
+  preferenceProfile?: Prisma.PreferenceProfileUncheckedUpdateOneWithoutProfileNestedInput
+  registrationRequests?: Prisma.TenantRegistrationRequestUncheckedUpdateManyWithoutLinkedProfileNestedInput
 }
 
 
@@ -1778,6 +1947,7 @@ export type ProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   auditLogs?: boolean | Prisma.Profile$auditLogsArgs<ExtArgs>
   preferenceProfile?: boolean | Prisma.Profile$preferenceProfileArgs<ExtArgs>
   registrationRequests?: boolean | Prisma.Profile$registrationRequestsArgs<ExtArgs>
+  platUser?: boolean | Prisma.Profile$platUserArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["profile"]>
 
@@ -1837,6 +2007,7 @@ export type ProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   auditLogs?: boolean | Prisma.Profile$auditLogsArgs<ExtArgs>
   preferenceProfile?: boolean | Prisma.Profile$preferenceProfileArgs<ExtArgs>
   registrationRequests?: boolean | Prisma.Profile$registrationRequestsArgs<ExtArgs>
+  platUser?: boolean | Prisma.Profile$platUserArgs<ExtArgs>
   _count?: boolean | Prisma.ProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1854,6 +2025,7 @@ export type $ProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
     preferenceProfile: Prisma.$PreferenceProfilePayload<ExtArgs> | null
     registrationRequests: Prisma.$TenantRegistrationRequestPayload<ExtArgs>[]
+    platUser: Prisma.$PlatUserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2271,6 +2443,7 @@ export interface Prisma__ProfileClient<T, Null = never, ExtArgs extends runtime.
   auditLogs<T extends Prisma.Profile$auditLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   preferenceProfile<T extends Prisma.Profile$preferenceProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$preferenceProfileArgs<ExtArgs>>): Prisma.Prisma__PreferenceProfileClient<runtime.Types.Result.GetResult<Prisma.$PreferenceProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   registrationRequests<T extends Prisma.Profile$registrationRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$registrationRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TenantRegistrationRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platUser<T extends Prisma.Profile$platUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Profile$platUserArgs<ExtArgs>>): Prisma.Prisma__PlatUserClient<runtime.Types.Result.GetResult<Prisma.$PlatUserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2913,6 +3086,25 @@ export type Profile$registrationRequestsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.TenantRegistrationRequestScalarFieldEnum | Prisma.TenantRegistrationRequestScalarFieldEnum[]
+}
+
+/**
+ * Profile.platUser
+ */
+export type Profile$platUserArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatUser
+   */
+  select?: Prisma.PlatUserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatUser
+   */
+  omit?: Prisma.PlatUserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatUserInclude<ExtArgs> | null
+  where?: Prisma.PlatUserWhereInput
 }
 
 /**
