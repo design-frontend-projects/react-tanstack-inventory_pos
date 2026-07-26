@@ -33,6 +33,14 @@ export type PosSaleAvgAggregateOutputType = {
   grandTotal: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   changeDue: runtime.Decimal | null
+  serviceChargeTotal: runtime.Decimal | null
+  deliveryFee: runtime.Decimal | null
+  tipTotal: runtime.Decimal | null
+  roundingTotal: runtime.Decimal | null
+  costTotal: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseGrandTotal: runtime.Decimal | null
+  printCount: number | null
 }
 
 export type PosSaleSumAggregateOutputType = {
@@ -42,6 +50,14 @@ export type PosSaleSumAggregateOutputType = {
   grandTotal: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   changeDue: runtime.Decimal | null
+  serviceChargeTotal: runtime.Decimal | null
+  deliveryFee: runtime.Decimal | null
+  tipTotal: runtime.Decimal | null
+  roundingTotal: runtime.Decimal | null
+  costTotal: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseGrandTotal: runtime.Decimal | null
+  printCount: number | null
 }
 
 export type PosSaleMinAggregateOutputType = {
@@ -63,6 +79,40 @@ export type PosSaleMinAggregateOutputType = {
   grandTotal: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   changeDue: runtime.Decimal | null
+  posRegisterId: string | null
+  idempotencyKey: string | null
+  saleKind: $Enums.PosSaleKind | null
+  originChannel: $Enums.PosSaleOrigin | null
+  deviceId: string | null
+  clientCreatedAt: Date | null
+  offlineCapturedAt: Date | null
+  syncedAt: Date | null
+  serviceChargeTotal: runtime.Decimal | null
+  deliveryFee: runtime.Decimal | null
+  tipTotal: runtime.Decimal | null
+  roundingTotal: runtime.Decimal | null
+  costTotal: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseCurrencyCode: string | null
+  baseGrandTotal: runtime.Decimal | null
+  priceListId: string | null
+  salesPersonProfileId: string | null
+  referenceSaleId: string | null
+  convertedToSaleId: string | null
+  quoteExpiresAt: Date | null
+  parkedName: string | null
+  parkedAt: Date | null
+  parkedByProfileId: string | null
+  holdExpiresAt: Date | null
+  customerNameSnapshot: string | null
+  customerPhoneSnapshot: string | null
+  receiptNumber: string | null
+  printCount: number | null
+  lastPrintedAt: Date | null
+  voidReasonCodeId: string | null
+  voidedByProfileId: string | null
+  voidedAt: Date | null
+  approvalRequestId: string | null
   notes: string | null
   completedAt: Date | null
   createdByProfileId: string | null
@@ -90,6 +140,40 @@ export type PosSaleMaxAggregateOutputType = {
   grandTotal: runtime.Decimal | null
   amountPaid: runtime.Decimal | null
   changeDue: runtime.Decimal | null
+  posRegisterId: string | null
+  idempotencyKey: string | null
+  saleKind: $Enums.PosSaleKind | null
+  originChannel: $Enums.PosSaleOrigin | null
+  deviceId: string | null
+  clientCreatedAt: Date | null
+  offlineCapturedAt: Date | null
+  syncedAt: Date | null
+  serviceChargeTotal: runtime.Decimal | null
+  deliveryFee: runtime.Decimal | null
+  tipTotal: runtime.Decimal | null
+  roundingTotal: runtime.Decimal | null
+  costTotal: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseCurrencyCode: string | null
+  baseGrandTotal: runtime.Decimal | null
+  priceListId: string | null
+  salesPersonProfileId: string | null
+  referenceSaleId: string | null
+  convertedToSaleId: string | null
+  quoteExpiresAt: Date | null
+  parkedName: string | null
+  parkedAt: Date | null
+  parkedByProfileId: string | null
+  holdExpiresAt: Date | null
+  customerNameSnapshot: string | null
+  customerPhoneSnapshot: string | null
+  receiptNumber: string | null
+  printCount: number | null
+  lastPrintedAt: Date | null
+  voidReasonCodeId: string | null
+  voidedByProfileId: string | null
+  voidedAt: Date | null
+  approvalRequestId: string | null
   notes: string | null
   completedAt: Date | null
   createdByProfileId: string | null
@@ -117,6 +201,40 @@ export type PosSaleCountAggregateOutputType = {
   grandTotal: number
   amountPaid: number
   changeDue: number
+  posRegisterId: number
+  idempotencyKey: number
+  saleKind: number
+  originChannel: number
+  deviceId: number
+  clientCreatedAt: number
+  offlineCapturedAt: number
+  syncedAt: number
+  serviceChargeTotal: number
+  deliveryFee: number
+  tipTotal: number
+  roundingTotal: number
+  costTotal: number
+  exchangeRate: number
+  baseCurrencyCode: number
+  baseGrandTotal: number
+  priceListId: number
+  salesPersonProfileId: number
+  referenceSaleId: number
+  convertedToSaleId: number
+  quoteExpiresAt: number
+  parkedName: number
+  parkedAt: number
+  parkedByProfileId: number
+  holdExpiresAt: number
+  customerNameSnapshot: number
+  customerPhoneSnapshot: number
+  receiptNumber: number
+  printCount: number
+  lastPrintedAt: number
+  voidReasonCodeId: number
+  voidedByProfileId: number
+  voidedAt: number
+  approvalRequestId: number
   notes: number
   completedAt: number
   createdByProfileId: number
@@ -134,6 +252,14 @@ export type PosSaleAvgAggregateInputType = {
   grandTotal?: true
   amountPaid?: true
   changeDue?: true
+  serviceChargeTotal?: true
+  deliveryFee?: true
+  tipTotal?: true
+  roundingTotal?: true
+  costTotal?: true
+  exchangeRate?: true
+  baseGrandTotal?: true
+  printCount?: true
 }
 
 export type PosSaleSumAggregateInputType = {
@@ -143,6 +269,14 @@ export type PosSaleSumAggregateInputType = {
   grandTotal?: true
   amountPaid?: true
   changeDue?: true
+  serviceChargeTotal?: true
+  deliveryFee?: true
+  tipTotal?: true
+  roundingTotal?: true
+  costTotal?: true
+  exchangeRate?: true
+  baseGrandTotal?: true
+  printCount?: true
 }
 
 export type PosSaleMinAggregateInputType = {
@@ -164,6 +298,40 @@ export type PosSaleMinAggregateInputType = {
   grandTotal?: true
   amountPaid?: true
   changeDue?: true
+  posRegisterId?: true
+  idempotencyKey?: true
+  saleKind?: true
+  originChannel?: true
+  deviceId?: true
+  clientCreatedAt?: true
+  offlineCapturedAt?: true
+  syncedAt?: true
+  serviceChargeTotal?: true
+  deliveryFee?: true
+  tipTotal?: true
+  roundingTotal?: true
+  costTotal?: true
+  exchangeRate?: true
+  baseCurrencyCode?: true
+  baseGrandTotal?: true
+  priceListId?: true
+  salesPersonProfileId?: true
+  referenceSaleId?: true
+  convertedToSaleId?: true
+  quoteExpiresAt?: true
+  parkedName?: true
+  parkedAt?: true
+  parkedByProfileId?: true
+  holdExpiresAt?: true
+  customerNameSnapshot?: true
+  customerPhoneSnapshot?: true
+  receiptNumber?: true
+  printCount?: true
+  lastPrintedAt?: true
+  voidReasonCodeId?: true
+  voidedByProfileId?: true
+  voidedAt?: true
+  approvalRequestId?: true
   notes?: true
   completedAt?: true
   createdByProfileId?: true
@@ -191,6 +359,40 @@ export type PosSaleMaxAggregateInputType = {
   grandTotal?: true
   amountPaid?: true
   changeDue?: true
+  posRegisterId?: true
+  idempotencyKey?: true
+  saleKind?: true
+  originChannel?: true
+  deviceId?: true
+  clientCreatedAt?: true
+  offlineCapturedAt?: true
+  syncedAt?: true
+  serviceChargeTotal?: true
+  deliveryFee?: true
+  tipTotal?: true
+  roundingTotal?: true
+  costTotal?: true
+  exchangeRate?: true
+  baseCurrencyCode?: true
+  baseGrandTotal?: true
+  priceListId?: true
+  salesPersonProfileId?: true
+  referenceSaleId?: true
+  convertedToSaleId?: true
+  quoteExpiresAt?: true
+  parkedName?: true
+  parkedAt?: true
+  parkedByProfileId?: true
+  holdExpiresAt?: true
+  customerNameSnapshot?: true
+  customerPhoneSnapshot?: true
+  receiptNumber?: true
+  printCount?: true
+  lastPrintedAt?: true
+  voidReasonCodeId?: true
+  voidedByProfileId?: true
+  voidedAt?: true
+  approvalRequestId?: true
   notes?: true
   completedAt?: true
   createdByProfileId?: true
@@ -218,6 +420,40 @@ export type PosSaleCountAggregateInputType = {
   grandTotal?: true
   amountPaid?: true
   changeDue?: true
+  posRegisterId?: true
+  idempotencyKey?: true
+  saleKind?: true
+  originChannel?: true
+  deviceId?: true
+  clientCreatedAt?: true
+  offlineCapturedAt?: true
+  syncedAt?: true
+  serviceChargeTotal?: true
+  deliveryFee?: true
+  tipTotal?: true
+  roundingTotal?: true
+  costTotal?: true
+  exchangeRate?: true
+  baseCurrencyCode?: true
+  baseGrandTotal?: true
+  priceListId?: true
+  salesPersonProfileId?: true
+  referenceSaleId?: true
+  convertedToSaleId?: true
+  quoteExpiresAt?: true
+  parkedName?: true
+  parkedAt?: true
+  parkedByProfileId?: true
+  holdExpiresAt?: true
+  customerNameSnapshot?: true
+  customerPhoneSnapshot?: true
+  receiptNumber?: true
+  printCount?: true
+  lastPrintedAt?: true
+  voidReasonCodeId?: true
+  voidedByProfileId?: true
+  voidedAt?: true
+  approvalRequestId?: true
   notes?: true
   completedAt?: true
   createdByProfileId?: true
@@ -332,6 +568,40 @@ export type PosSaleGroupByOutputType = {
   grandTotal: runtime.Decimal
   amountPaid: runtime.Decimal
   changeDue: runtime.Decimal
+  posRegisterId: string | null
+  idempotencyKey: string | null
+  saleKind: $Enums.PosSaleKind
+  originChannel: $Enums.PosSaleOrigin
+  deviceId: string | null
+  clientCreatedAt: Date | null
+  offlineCapturedAt: Date | null
+  syncedAt: Date | null
+  serviceChargeTotal: runtime.Decimal
+  deliveryFee: runtime.Decimal
+  tipTotal: runtime.Decimal
+  roundingTotal: runtime.Decimal
+  costTotal: runtime.Decimal
+  exchangeRate: runtime.Decimal
+  baseCurrencyCode: string | null
+  baseGrandTotal: runtime.Decimal | null
+  priceListId: string | null
+  salesPersonProfileId: string | null
+  referenceSaleId: string | null
+  convertedToSaleId: string | null
+  quoteExpiresAt: Date | null
+  parkedName: string | null
+  parkedAt: Date | null
+  parkedByProfileId: string | null
+  holdExpiresAt: Date | null
+  customerNameSnapshot: string | null
+  customerPhoneSnapshot: string | null
+  receiptNumber: string | null
+  printCount: number
+  lastPrintedAt: Date | null
+  voidReasonCodeId: string | null
+  voidedByProfileId: string | null
+  voidedAt: Date | null
+  approvalRequestId: string | null
   notes: string | null
   completedAt: Date | null
   createdByProfileId: string | null
@@ -382,6 +652,40 @@ export type PosSaleWhereInput = {
   grandTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  saleKind?: Prisma.EnumPosSaleKindFilter<"PosSale"> | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFilter<"PosSale"> | $Enums.PosSaleOrigin
+  deviceId?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  clientCreatedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  offlineCapturedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  syncedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  baseGrandTotal?: Prisma.DecimalNullableFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  salesPersonProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  referenceSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  convertedToSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  quoteExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedName?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  parkedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  holdExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  customerNameSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  customerPhoneSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  receiptNumber?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  printCount?: Prisma.IntFilter<"PosSale"> | number
+  lastPrintedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  voidReasonCodeId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  approvalRequestId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
   notes?: Prisma.StringNullableFilter<"PosSale"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
   createdByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
@@ -390,8 +694,13 @@ export type PosSaleWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PosSale"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   session?: Prisma.XOR<Prisma.PosSessionNullableScalarRelationFilter, Prisma.PosSessionWhereInput> | null
+  register?: Prisma.XOR<Prisma.PosRegisterNullableScalarRelationFilter, Prisma.PosRegisterWhereInput> | null
   lines?: Prisma.PosSaleLineListRelationFilter
   payments?: Prisma.PosPaymentListRelationFilter
+  saleDiscounts?: Prisma.PosSaleDiscountListRelationFilter
+  saleCharges?: Prisma.PosSaleChargeListRelationFilter
+  overrides?: Prisma.PosOverrideListRelationFilter
+  layawayPlan?: Prisma.XOR<Prisma.PosLayawayPlanNullableScalarRelationFilter, Prisma.PosLayawayPlanWhereInput> | null
 }
 
 export type PosSaleOrderByWithRelationInput = {
@@ -413,6 +722,40 @@ export type PosSaleOrderByWithRelationInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  saleKind?: Prisma.SortOrder
+  originChannel?: Prisma.SortOrder
+  deviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  offlineCapturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  syncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseCurrencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  salesPersonProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  referenceSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  convertedToSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  quoteExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  holdExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerPhoneSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  printCount?: Prisma.SortOrder
+  lastPrintedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -421,8 +764,13 @@ export type PosSaleOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
   session?: Prisma.PosSessionOrderByWithRelationInput
+  register?: Prisma.PosRegisterOrderByWithRelationInput
   lines?: Prisma.PosSaleLineOrderByRelationAggregateInput
   payments?: Prisma.PosPaymentOrderByRelationAggregateInput
+  saleDiscounts?: Prisma.PosSaleDiscountOrderByRelationAggregateInput
+  saleCharges?: Prisma.PosSaleChargeOrderByRelationAggregateInput
+  overrides?: Prisma.PosOverrideOrderByRelationAggregateInput
+  layawayPlan?: Prisma.PosLayawayPlanOrderByWithRelationInput
 }
 
 export type PosSaleWhereUniqueInput = Prisma.AtLeast<{
@@ -448,6 +796,40 @@ export type PosSaleWhereUniqueInput = Prisma.AtLeast<{
   grandTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  saleKind?: Prisma.EnumPosSaleKindFilter<"PosSale"> | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFilter<"PosSale"> | $Enums.PosSaleOrigin
+  deviceId?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  clientCreatedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  offlineCapturedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  syncedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  baseGrandTotal?: Prisma.DecimalNullableFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  salesPersonProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  referenceSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  convertedToSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  quoteExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedName?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  parkedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  holdExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  customerNameSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  customerPhoneSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  receiptNumber?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  printCount?: Prisma.IntFilter<"PosSale"> | number
+  lastPrintedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  voidReasonCodeId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  approvalRequestId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
   notes?: Prisma.StringNullableFilter<"PosSale"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
   createdByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
@@ -456,8 +838,13 @@ export type PosSaleWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"PosSale"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   session?: Prisma.XOR<Prisma.PosSessionNullableScalarRelationFilter, Prisma.PosSessionWhereInput> | null
+  register?: Prisma.XOR<Prisma.PosRegisterNullableScalarRelationFilter, Prisma.PosRegisterWhereInput> | null
   lines?: Prisma.PosSaleLineListRelationFilter
   payments?: Prisma.PosPaymentListRelationFilter
+  saleDiscounts?: Prisma.PosSaleDiscountListRelationFilter
+  saleCharges?: Prisma.PosSaleChargeListRelationFilter
+  overrides?: Prisma.PosOverrideListRelationFilter
+  layawayPlan?: Prisma.XOR<Prisma.PosLayawayPlanNullableScalarRelationFilter, Prisma.PosLayawayPlanWhereInput> | null
 }, "id" | "tenantId_documentNumber">
 
 export type PosSaleOrderByWithAggregationInput = {
@@ -479,6 +866,40 @@ export type PosSaleOrderByWithAggregationInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  saleKind?: Prisma.SortOrder
+  originChannel?: Prisma.SortOrder
+  deviceId?: Prisma.SortOrderInput | Prisma.SortOrder
+  clientCreatedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  offlineCapturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  syncedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseCurrencyCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  salesPersonProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  referenceSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  convertedToSaleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  quoteExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedName?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  parkedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  holdExpiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerPhoneSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  receiptNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  printCount?: Prisma.SortOrder
+  lastPrintedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   completedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -514,6 +935,40 @@ export type PosSaleScalarWhereWithAggregatesInput = {
   grandTotal?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  saleKind?: Prisma.EnumPosSaleKindWithAggregatesFilter<"PosSale"> | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginWithAggregatesFilter<"PosSale"> | $Enums.PosSaleOrigin
+  deviceId?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  clientCreatedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  offlineCapturedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  syncedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  baseGrandTotal?: Prisma.DecimalNullableWithAggregatesFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  salesPersonProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  referenceSaleId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  convertedToSaleId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  quoteExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  parkedName?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  parkedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  parkedByProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  holdExpiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  customerNameSnapshot?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  customerPhoneSnapshot?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  receiptNumber?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
+  printCount?: Prisma.IntWithAggregatesFilter<"PosSale"> | number
+  lastPrintedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  voidReasonCodeId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  voidedByProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
+  voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
+  approvalRequestId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"PosSale"> | string | null
   completedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSale"> | Date | string | null
   createdByProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSale"> | string | null
@@ -539,6 +994,39 @@ export type PosSaleCreateInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -547,8 +1035,13 @@ export type PosSaleCreateInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
   session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
   lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUncheckedCreateInput = {
@@ -570,6 +1063,40 @@ export type PosSaleUncheckedCreateInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -578,6 +1105,10 @@ export type PosSaleUncheckedCreateInput = {
   updatedAt?: Date | string
   lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUpdateInput = {
@@ -597,6 +1128,39 @@ export type PosSaleUpdateInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -605,8 +1169,13 @@ export type PosSaleUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
   session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
   lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateInput = {
@@ -628,6 +1197,40 @@ export type PosSaleUncheckedUpdateInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -636,6 +1239,10 @@ export type PosSaleUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleCreateManyInput = {
@@ -657,6 +1264,40 @@ export type PosSaleCreateManyInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -682,6 +1323,39 @@ export type PosSaleUpdateManyMutationInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -709,6 +1383,40 @@ export type PosSaleUncheckedUpdateManyInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -751,6 +1459,40 @@ export type PosSaleCountOrderByAggregateInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  saleKind?: Prisma.SortOrder
+  originChannel?: Prisma.SortOrder
+  deviceId?: Prisma.SortOrder
+  clientCreatedAt?: Prisma.SortOrder
+  offlineCapturedAt?: Prisma.SortOrder
+  syncedAt?: Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseCurrencyCode?: Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  salesPersonProfileId?: Prisma.SortOrder
+  referenceSaleId?: Prisma.SortOrder
+  convertedToSaleId?: Prisma.SortOrder
+  quoteExpiresAt?: Prisma.SortOrder
+  parkedName?: Prisma.SortOrder
+  parkedAt?: Prisma.SortOrder
+  parkedByProfileId?: Prisma.SortOrder
+  holdExpiresAt?: Prisma.SortOrder
+  customerNameSnapshot?: Prisma.SortOrder
+  customerPhoneSnapshot?: Prisma.SortOrder
+  receiptNumber?: Prisma.SortOrder
+  printCount?: Prisma.SortOrder
+  lastPrintedAt?: Prisma.SortOrder
+  voidReasonCodeId?: Prisma.SortOrder
+  voidedByProfileId?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdByProfileId?: Prisma.SortOrder
@@ -766,6 +1508,14 @@ export type PosSaleAvgOrderByAggregateInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrder
+  printCount?: Prisma.SortOrder
 }
 
 export type PosSaleMaxOrderByAggregateInput = {
@@ -787,6 +1537,40 @@ export type PosSaleMaxOrderByAggregateInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  saleKind?: Prisma.SortOrder
+  originChannel?: Prisma.SortOrder
+  deviceId?: Prisma.SortOrder
+  clientCreatedAt?: Prisma.SortOrder
+  offlineCapturedAt?: Prisma.SortOrder
+  syncedAt?: Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseCurrencyCode?: Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  salesPersonProfileId?: Prisma.SortOrder
+  referenceSaleId?: Prisma.SortOrder
+  convertedToSaleId?: Prisma.SortOrder
+  quoteExpiresAt?: Prisma.SortOrder
+  parkedName?: Prisma.SortOrder
+  parkedAt?: Prisma.SortOrder
+  parkedByProfileId?: Prisma.SortOrder
+  holdExpiresAt?: Prisma.SortOrder
+  customerNameSnapshot?: Prisma.SortOrder
+  customerPhoneSnapshot?: Prisma.SortOrder
+  receiptNumber?: Prisma.SortOrder
+  printCount?: Prisma.SortOrder
+  lastPrintedAt?: Prisma.SortOrder
+  voidReasonCodeId?: Prisma.SortOrder
+  voidedByProfileId?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdByProfileId?: Prisma.SortOrder
@@ -814,6 +1598,40 @@ export type PosSaleMinOrderByAggregateInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
+  idempotencyKey?: Prisma.SortOrder
+  saleKind?: Prisma.SortOrder
+  originChannel?: Prisma.SortOrder
+  deviceId?: Prisma.SortOrder
+  clientCreatedAt?: Prisma.SortOrder
+  offlineCapturedAt?: Prisma.SortOrder
+  syncedAt?: Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseCurrencyCode?: Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  salesPersonProfileId?: Prisma.SortOrder
+  referenceSaleId?: Prisma.SortOrder
+  convertedToSaleId?: Prisma.SortOrder
+  quoteExpiresAt?: Prisma.SortOrder
+  parkedName?: Prisma.SortOrder
+  parkedAt?: Prisma.SortOrder
+  parkedByProfileId?: Prisma.SortOrder
+  holdExpiresAt?: Prisma.SortOrder
+  customerNameSnapshot?: Prisma.SortOrder
+  customerPhoneSnapshot?: Prisma.SortOrder
+  receiptNumber?: Prisma.SortOrder
+  printCount?: Prisma.SortOrder
+  lastPrintedAt?: Prisma.SortOrder
+  voidReasonCodeId?: Prisma.SortOrder
+  voidedByProfileId?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
+  approvalRequestId?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   completedAt?: Prisma.SortOrder
   createdByProfileId?: Prisma.SortOrder
@@ -829,11 +1647,24 @@ export type PosSaleSumOrderByAggregateInput = {
   grandTotal?: Prisma.SortOrder
   amountPaid?: Prisma.SortOrder
   changeDue?: Prisma.SortOrder
+  serviceChargeTotal?: Prisma.SortOrder
+  deliveryFee?: Prisma.SortOrder
+  tipTotal?: Prisma.SortOrder
+  roundingTotal?: Prisma.SortOrder
+  costTotal?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseGrandTotal?: Prisma.SortOrder
+  printCount?: Prisma.SortOrder
 }
 
 export type PosSaleScalarRelationFilter = {
   is?: Prisma.PosSaleWhereInput
   isNot?: Prisma.PosSaleWhereInput
+}
+
+export type PosSaleNullableScalarRelationFilter = {
+  is?: Prisma.PosSaleWhereInput | null
+  isNot?: Prisma.PosSaleWhereInput | null
 }
 
 export type PosSaleCreateNestedManyWithoutTenantInput = {
@@ -928,6 +1759,14 @@ export type EnumPosSaleStatusFieldUpdateOperationsInput = {
   set?: $Enums.PosSaleStatus
 }
 
+export type EnumPosSaleKindFieldUpdateOperationsInput = {
+  set?: $Enums.PosSaleKind
+}
+
+export type EnumPosSaleOriginFieldUpdateOperationsInput = {
+  set?: $Enums.PosSaleOrigin
+}
+
 export type PosSaleCreateNestedOneWithoutLinesInput = {
   create?: Prisma.XOR<Prisma.PosSaleCreateWithoutLinesInput, Prisma.PosSaleUncheckedCreateWithoutLinesInput>
   connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutLinesInput
@@ -956,6 +1795,106 @@ export type PosSaleUpdateOneRequiredWithoutPaymentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleUpdateToOneWithWhereWithoutPaymentsInput, Prisma.PosSaleUpdateWithoutPaymentsInput>, Prisma.PosSaleUncheckedUpdateWithoutPaymentsInput>
 }
 
+export type PosSaleCreateNestedManyWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput> | Prisma.PosSaleCreateWithoutRegisterInput[] | Prisma.PosSaleUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutRegisterInput | Prisma.PosSaleCreateOrConnectWithoutRegisterInput[]
+  createMany?: Prisma.PosSaleCreateManyRegisterInputEnvelope
+  connect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+}
+
+export type PosSaleUncheckedCreateNestedManyWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput> | Prisma.PosSaleCreateWithoutRegisterInput[] | Prisma.PosSaleUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutRegisterInput | Prisma.PosSaleCreateOrConnectWithoutRegisterInput[]
+  createMany?: Prisma.PosSaleCreateManyRegisterInputEnvelope
+  connect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+}
+
+export type PosSaleUpdateManyWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput> | Prisma.PosSaleCreateWithoutRegisterInput[] | Prisma.PosSaleUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutRegisterInput | Prisma.PosSaleCreateOrConnectWithoutRegisterInput[]
+  upsert?: Prisma.PosSaleUpsertWithWhereUniqueWithoutRegisterInput | Prisma.PosSaleUpsertWithWhereUniqueWithoutRegisterInput[]
+  createMany?: Prisma.PosSaleCreateManyRegisterInputEnvelope
+  set?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  disconnect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  delete?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  connect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  update?: Prisma.PosSaleUpdateWithWhereUniqueWithoutRegisterInput | Prisma.PosSaleUpdateWithWhereUniqueWithoutRegisterInput[]
+  updateMany?: Prisma.PosSaleUpdateManyWithWhereWithoutRegisterInput | Prisma.PosSaleUpdateManyWithWhereWithoutRegisterInput[]
+  deleteMany?: Prisma.PosSaleScalarWhereInput | Prisma.PosSaleScalarWhereInput[]
+}
+
+export type PosSaleUncheckedUpdateManyWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput> | Prisma.PosSaleCreateWithoutRegisterInput[] | Prisma.PosSaleUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutRegisterInput | Prisma.PosSaleCreateOrConnectWithoutRegisterInput[]
+  upsert?: Prisma.PosSaleUpsertWithWhereUniqueWithoutRegisterInput | Prisma.PosSaleUpsertWithWhereUniqueWithoutRegisterInput[]
+  createMany?: Prisma.PosSaleCreateManyRegisterInputEnvelope
+  set?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  disconnect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  delete?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  connect?: Prisma.PosSaleWhereUniqueInput | Prisma.PosSaleWhereUniqueInput[]
+  update?: Prisma.PosSaleUpdateWithWhereUniqueWithoutRegisterInput | Prisma.PosSaleUpdateWithWhereUniqueWithoutRegisterInput[]
+  updateMany?: Prisma.PosSaleUpdateManyWithWhereWithoutRegisterInput | Prisma.PosSaleUpdateManyWithWhereWithoutRegisterInput[]
+  deleteMany?: Prisma.PosSaleScalarWhereInput | Prisma.PosSaleScalarWhereInput[]
+}
+
+export type PosSaleCreateNestedOneWithoutOverridesInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutOverridesInput, Prisma.PosSaleUncheckedCreateWithoutOverridesInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutOverridesInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+}
+
+export type PosSaleUpdateOneWithoutOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutOverridesInput, Prisma.PosSaleUncheckedCreateWithoutOverridesInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutOverridesInput
+  upsert?: Prisma.PosSaleUpsertWithoutOverridesInput
+  disconnect?: Prisma.PosSaleWhereInput | boolean
+  delete?: Prisma.PosSaleWhereInput | boolean
+  connect?: Prisma.PosSaleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleUpdateToOneWithWhereWithoutOverridesInput, Prisma.PosSaleUpdateWithoutOverridesInput>, Prisma.PosSaleUncheckedUpdateWithoutOverridesInput>
+}
+
+export type PosSaleCreateNestedOneWithoutSaleDiscountsInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedCreateWithoutSaleDiscountsInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutSaleDiscountsInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+}
+
+export type PosSaleUpdateOneRequiredWithoutSaleDiscountsNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedCreateWithoutSaleDiscountsInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutSaleDiscountsInput
+  upsert?: Prisma.PosSaleUpsertWithoutSaleDiscountsInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleUpdateToOneWithWhereWithoutSaleDiscountsInput, Prisma.PosSaleUpdateWithoutSaleDiscountsInput>, Prisma.PosSaleUncheckedUpdateWithoutSaleDiscountsInput>
+}
+
+export type PosSaleCreateNestedOneWithoutSaleChargesInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleChargesInput, Prisma.PosSaleUncheckedCreateWithoutSaleChargesInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutSaleChargesInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+}
+
+export type PosSaleUpdateOneRequiredWithoutSaleChargesNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleChargesInput, Prisma.PosSaleUncheckedCreateWithoutSaleChargesInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutSaleChargesInput
+  upsert?: Prisma.PosSaleUpsertWithoutSaleChargesInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleUpdateToOneWithWhereWithoutSaleChargesInput, Prisma.PosSaleUpdateWithoutSaleChargesInput>, Prisma.PosSaleUncheckedUpdateWithoutSaleChargesInput>
+}
+
+export type PosSaleCreateNestedOneWithoutLayawayPlanInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedCreateWithoutLayawayPlanInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutLayawayPlanInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+}
+
+export type PosSaleUpdateOneRequiredWithoutLayawayPlanNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleCreateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedCreateWithoutLayawayPlanInput>
+  connectOrCreate?: Prisma.PosSaleCreateOrConnectWithoutLayawayPlanInput
+  upsert?: Prisma.PosSaleUpsertWithoutLayawayPlanInput
+  connect?: Prisma.PosSaleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleUpdateToOneWithWhereWithoutLayawayPlanInput, Prisma.PosSaleUpdateWithoutLayawayPlanInput>, Prisma.PosSaleUncheckedUpdateWithoutLayawayPlanInput>
+}
+
 export type PosSaleCreateWithoutTenantInput = {
   id?: string
   documentNumber: string
@@ -973,6 +1912,39 @@ export type PosSaleCreateWithoutTenantInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -980,8 +1952,13 @@ export type PosSaleCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
   lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUncheckedCreateWithoutTenantInput = {
@@ -1002,6 +1979,40 @@ export type PosSaleUncheckedCreateWithoutTenantInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1010,6 +2021,10 @@ export type PosSaleUncheckedCreateWithoutTenantInput = {
   updatedAt?: Date | string
   lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleCreateOrConnectWithoutTenantInput = {
@@ -1060,6 +2075,40 @@ export type PosSaleScalarWhereInput = {
   grandTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  idempotencyKey?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  saleKind?: Prisma.EnumPosSaleKindFilter<"PosSale"> | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFilter<"PosSale"> | $Enums.PosSaleOrigin
+  deviceId?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  clientCreatedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  offlineCapturedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  syncedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  baseGrandTotal?: Prisma.DecimalNullableFilter<"PosSale"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  salesPersonProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  referenceSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  convertedToSaleId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  quoteExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedName?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  parkedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  parkedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  holdExpiresAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  customerNameSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  customerPhoneSnapshot?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  receiptNumber?: Prisma.StringNullableFilter<"PosSale"> | string | null
+  printCount?: Prisma.IntFilter<"PosSale"> | number
+  lastPrintedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  voidReasonCodeId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
+  approvalRequestId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
   notes?: Prisma.StringNullableFilter<"PosSale"> | string | null
   completedAt?: Prisma.DateTimeNullableFilter<"PosSale"> | Date | string | null
   createdByProfileId?: Prisma.UuidNullableFilter<"PosSale"> | string | null
@@ -1085,6 +2134,39 @@ export type PosSaleCreateWithoutSessionInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1092,8 +2174,13 @@ export type PosSaleCreateWithoutSessionInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
   lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUncheckedCreateWithoutSessionInput = {
@@ -1114,6 +2201,40 @@ export type PosSaleUncheckedCreateWithoutSessionInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1122,6 +2243,10 @@ export type PosSaleUncheckedCreateWithoutSessionInput = {
   updatedAt?: Date | string
   lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
   payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleCreateOrConnectWithoutSessionInput = {
@@ -1167,6 +2292,39 @@ export type PosSaleCreateWithoutLinesInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1175,7 +2333,12 @@ export type PosSaleCreateWithoutLinesInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
   session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
   payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUncheckedCreateWithoutLinesInput = {
@@ -1197,6 +2360,40 @@ export type PosSaleUncheckedCreateWithoutLinesInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1204,6 +2401,10 @@ export type PosSaleUncheckedCreateWithoutLinesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleCreateOrConnectWithoutLinesInput = {
@@ -1239,6 +2440,39 @@ export type PosSaleUpdateWithoutLinesInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1247,7 +2481,12 @@ export type PosSaleUpdateWithoutLinesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
   session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
   payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateWithoutLinesInput = {
@@ -1269,6 +2508,40 @@ export type PosSaleUncheckedUpdateWithoutLinesInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1276,6 +2549,10 @@ export type PosSaleUncheckedUpdateWithoutLinesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleCreateWithoutPaymentsInput = {
@@ -1295,6 +2572,39 @@ export type PosSaleCreateWithoutPaymentsInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1303,7 +2613,12 @@ export type PosSaleCreateWithoutPaymentsInput = {
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
   session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
   lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleUncheckedCreateWithoutPaymentsInput = {
@@ -1325,6 +2640,40 @@ export type PosSaleUncheckedCreateWithoutPaymentsInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1332,6 +2681,10 @@ export type PosSaleUncheckedCreateWithoutPaymentsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
 }
 
 export type PosSaleCreateOrConnectWithoutPaymentsInput = {
@@ -1367,6 +2720,39 @@ export type PosSaleUpdateWithoutPaymentsInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1375,7 +2761,12 @@ export type PosSaleUpdateWithoutPaymentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
   session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
   lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateWithoutPaymentsInput = {
@@ -1397,6 +2788,40 @@ export type PosSaleUncheckedUpdateWithoutPaymentsInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1404,6 +2829,1288 @@ export type PosSaleUncheckedUpdateWithoutPaymentsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleCreateWithoutRegisterInput = {
+  id?: string
+  documentNumber: string
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleUncheckedCreateWithoutRegisterInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleCreateOrConnectWithoutRegisterInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput>
+}
+
+export type PosSaleCreateManyRegisterInputEnvelope = {
+  data: Prisma.PosSaleCreateManyRegisterInput | Prisma.PosSaleCreateManyRegisterInput[]
+  skipDuplicates?: boolean
+}
+
+export type PosSaleUpsertWithWhereUniqueWithoutRegisterInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  update: Prisma.XOR<Prisma.PosSaleUpdateWithoutRegisterInput, Prisma.PosSaleUncheckedUpdateWithoutRegisterInput>
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutRegisterInput, Prisma.PosSaleUncheckedCreateWithoutRegisterInput>
+}
+
+export type PosSaleUpdateWithWhereUniqueWithoutRegisterInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateWithoutRegisterInput, Prisma.PosSaleUncheckedUpdateWithoutRegisterInput>
+}
+
+export type PosSaleUpdateManyWithWhereWithoutRegisterInput = {
+  where: Prisma.PosSaleScalarWhereInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateManyMutationInput, Prisma.PosSaleUncheckedUpdateManyWithoutRegisterInput>
+}
+
+export type PosSaleCreateWithoutOverridesInput = {
+  id?: string
+  documentNumber: string
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
+  lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleUncheckedCreateWithoutOverridesInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleCreateOrConnectWithoutOverridesInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutOverridesInput, Prisma.PosSaleUncheckedCreateWithoutOverridesInput>
+}
+
+export type PosSaleUpsertWithoutOverridesInput = {
+  update: Prisma.XOR<Prisma.PosSaleUpdateWithoutOverridesInput, Prisma.PosSaleUncheckedUpdateWithoutOverridesInput>
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutOverridesInput, Prisma.PosSaleUncheckedCreateWithoutOverridesInput>
+  where?: Prisma.PosSaleWhereInput
+}
+
+export type PosSaleUpdateToOneWithWhereWithoutOverridesInput = {
+  where?: Prisma.PosSaleWhereInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateWithoutOverridesInput, Prisma.PosSaleUncheckedUpdateWithoutOverridesInput>
+}
+
+export type PosSaleUpdateWithoutOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
+  lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateWithoutOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleCreateWithoutSaleDiscountsInput = {
+  id?: string
+  documentNumber: string
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
+  lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleUncheckedCreateWithoutSaleDiscountsInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleCreateOrConnectWithoutSaleDiscountsInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedCreateWithoutSaleDiscountsInput>
+}
+
+export type PosSaleUpsertWithoutSaleDiscountsInput = {
+  update: Prisma.XOR<Prisma.PosSaleUpdateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedUpdateWithoutSaleDiscountsInput>
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedCreateWithoutSaleDiscountsInput>
+  where?: Prisma.PosSaleWhereInput
+}
+
+export type PosSaleUpdateToOneWithWhereWithoutSaleDiscountsInput = {
+  where?: Prisma.PosSaleWhereInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateWithoutSaleDiscountsInput, Prisma.PosSaleUncheckedUpdateWithoutSaleDiscountsInput>
+}
+
+export type PosSaleUpdateWithoutSaleDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
+  lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateWithoutSaleDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleCreateWithoutSaleChargesInput = {
+  id?: string
+  documentNumber: string
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
+  lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleUncheckedCreateWithoutSaleChargesInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedCreateNestedOneWithoutPosSaleInput
+}
+
+export type PosSaleCreateOrConnectWithoutSaleChargesInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleChargesInput, Prisma.PosSaleUncheckedCreateWithoutSaleChargesInput>
+}
+
+export type PosSaleUpsertWithoutSaleChargesInput = {
+  update: Prisma.XOR<Prisma.PosSaleUpdateWithoutSaleChargesInput, Prisma.PosSaleUncheckedUpdateWithoutSaleChargesInput>
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutSaleChargesInput, Prisma.PosSaleUncheckedCreateWithoutSaleChargesInput>
+  where?: Prisma.PosSaleWhereInput
+}
+
+export type PosSaleUpdateToOneWithWhereWithoutSaleChargesInput = {
+  where?: Prisma.PosSaleWhereInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateWithoutSaleChargesInput, Prisma.PosSaleUncheckedUpdateWithoutSaleChargesInput>
+}
+
+export type PosSaleUpdateWithoutSaleChargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
+  lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateWithoutSaleChargesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleCreateWithoutLayawayPlanInput = {
+  id?: string
+  documentNumber: string
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSalesInput
+  session?: Prisma.PosSessionCreateNestedOneWithoutSalesInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSalesInput
+  lines?: Prisma.PosSaleLineCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleInput
+}
+
+export type PosSaleUncheckedCreateWithoutLayawayPlanInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  lines?: Prisma.PosSaleLineUncheckedCreateNestedManyWithoutPosSaleInput
+  payments?: Prisma.PosPaymentUncheckedCreateNestedManyWithoutPosSaleInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedCreateNestedManyWithoutPosSaleInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleInput
+}
+
+export type PosSaleCreateOrConnectWithoutLayawayPlanInput = {
+  where: Prisma.PosSaleWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedCreateWithoutLayawayPlanInput>
+}
+
+export type PosSaleUpsertWithoutLayawayPlanInput = {
+  update: Prisma.XOR<Prisma.PosSaleUpdateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedUpdateWithoutLayawayPlanInput>
+  create: Prisma.XOR<Prisma.PosSaleCreateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedCreateWithoutLayawayPlanInput>
+  where?: Prisma.PosSaleWhereInput
+}
+
+export type PosSaleUpdateToOneWithWhereWithoutLayawayPlanInput = {
+  where?: Prisma.PosSaleWhereInput
+  data: Prisma.XOR<Prisma.PosSaleUpdateWithoutLayawayPlanInput, Prisma.PosSaleUncheckedUpdateWithoutLayawayPlanInput>
+}
+
+export type PosSaleUpdateWithoutLayawayPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
+  lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateWithoutLayawayPlanInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
 }
 
 export type PosSaleCreateManyTenantInput = {
@@ -1424,6 +4131,40 @@ export type PosSaleCreateManyTenantInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1449,6 +4190,39 @@ export type PosSaleUpdateWithoutTenantInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1456,8 +4230,13 @@ export type PosSaleUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
   lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateWithoutTenantInput = {
@@ -1478,6 +4257,40 @@ export type PosSaleUncheckedUpdateWithoutTenantInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1486,6 +4299,10 @@ export type PosSaleUncheckedUpdateWithoutTenantInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateManyWithoutTenantInput = {
@@ -1506,6 +4323,40 @@ export type PosSaleUncheckedUpdateManyWithoutTenantInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1532,6 +4383,40 @@ export type PosSaleCreateManySessionInput = {
   grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: string | null
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
   notes?: string | null
   completedAt?: Date | string | null
   createdByProfileId?: string | null
@@ -1557,6 +4442,39 @@ export type PosSaleUpdateWithoutSessionInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1564,8 +4482,13 @@ export type PosSaleUpdateWithoutSessionInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSalesNestedInput
   lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateWithoutSessionInput = {
@@ -1586,6 +4509,40 @@ export type PosSaleUncheckedUpdateWithoutSessionInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1594,6 +4551,10 @@ export type PosSaleUncheckedUpdateWithoutSessionInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
   payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
 }
 
 export type PosSaleUncheckedUpdateManyWithoutSessionInput = {
@@ -1614,6 +4575,292 @@ export type PosSaleUncheckedUpdateManyWithoutSessionInput = {
   grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PosSaleCreateManyRegisterInput = {
+  id?: string
+  tenantId: string
+  documentNumber: string
+  posSessionId?: string | null
+  customerId?: string | null
+  warehouseId: string
+  locationId: string
+  cashierProfileId: string
+  orderType?: $Enums.PosOrderType
+  status?: $Enums.PosSaleStatus
+  saleDate?: Date | string
+  currencyCode?: string
+  subtotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: string | null
+  saleKind?: $Enums.PosSaleKind
+  originChannel?: $Enums.PosSaleOrigin
+  deviceId?: string | null
+  clientCreatedAt?: Date | string | null
+  offlineCapturedAt?: Date | string | null
+  syncedAt?: Date | string | null
+  serviceChargeTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: string | null
+  baseGrandTotal?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: string | null
+  salesPersonProfileId?: string | null
+  referenceSaleId?: string | null
+  convertedToSaleId?: string | null
+  quoteExpiresAt?: Date | string | null
+  parkedName?: string | null
+  parkedAt?: Date | string | null
+  parkedByProfileId?: string | null
+  holdExpiresAt?: Date | string | null
+  customerNameSnapshot?: string | null
+  customerPhoneSnapshot?: string | null
+  receiptNumber?: string | null
+  printCount?: number
+  lastPrintedAt?: Date | string | null
+  voidReasonCodeId?: string | null
+  voidedByProfileId?: string | null
+  voidedAt?: Date | string | null
+  approvalRequestId?: string | null
+  notes?: string | null
+  completedAt?: Date | string | null
+  createdByProfileId?: string | null
+  correlationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PosSaleUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSalesNestedInput
+  session?: Prisma.PosSessionUpdateOneWithoutSalesNestedInput
+  lines?: Prisma.PosSaleLineUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  correlationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lines?: Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput
+  payments?: Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleNestedInput
+  saleCharges?: Prisma.PosSaleChargeUncheckedUpdateManyWithoutPosSaleNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleNestedInput
+  layawayPlan?: Prisma.PosLayawayPlanUncheckedUpdateOneWithoutPosSaleNestedInput
+}
+
+export type PosSaleUncheckedUpdateManyWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  documentNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  posSessionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warehouseId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  orderType?: Prisma.EnumPosOrderTypeFieldUpdateOperationsInput | $Enums.PosOrderType
+  status?: Prisma.EnumPosSaleStatusFieldUpdateOperationsInput | $Enums.PosSaleStatus
+  saleDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  subtotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  grandTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  amountPaid?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  changeDue?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  saleKind?: Prisma.EnumPosSaleKindFieldUpdateOperationsInput | $Enums.PosSaleKind
+  originChannel?: Prisma.EnumPosSaleOriginFieldUpdateOperationsInput | $Enums.PosSaleOrigin
+  deviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  clientCreatedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  offlineCapturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  syncedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  serviceChargeTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  deliveryFee?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  tipTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  roundingTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseCurrencyCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  baseGrandTotal?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  salesPersonProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  referenceSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  convertedToSaleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  quoteExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parkedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  parkedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  holdExpiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  customerNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhoneSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  receiptNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  printCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastPrintedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  approvalRequestId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   completedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1630,11 +4877,17 @@ export type PosSaleUncheckedUpdateManyWithoutSessionInput = {
 export type PosSaleCountOutputType = {
   lines: number
   payments: number
+  saleDiscounts: number
+  saleCharges: number
+  overrides: number
 }
 
 export type PosSaleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   lines?: boolean | PosSaleCountOutputTypeCountLinesArgs
   payments?: boolean | PosSaleCountOutputTypeCountPaymentsArgs
+  saleDiscounts?: boolean | PosSaleCountOutputTypeCountSaleDiscountsArgs
+  saleCharges?: boolean | PosSaleCountOutputTypeCountSaleChargesArgs
+  overrides?: boolean | PosSaleCountOutputTypeCountOverridesArgs
 }
 
 /**
@@ -1661,6 +4914,27 @@ export type PosSaleCountOutputTypeCountPaymentsArgs<ExtArgs extends runtime.Type
   where?: Prisma.PosPaymentWhereInput
 }
 
+/**
+ * PosSaleCountOutputType without action
+ */
+export type PosSaleCountOutputTypeCountSaleDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosSaleDiscountWhereInput
+}
+
+/**
+ * PosSaleCountOutputType without action
+ */
+export type PosSaleCountOutputTypeCountSaleChargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosSaleChargeWhereInput
+}
+
+/**
+ * PosSaleCountOutputType without action
+ */
+export type PosSaleCountOutputTypeCountOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosOverrideWhereInput
+}
+
 
 export type PosSaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1681,6 +4955,40 @@ export type PosSaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   grandTotal?: boolean
   amountPaid?: boolean
   changeDue?: boolean
+  posRegisterId?: boolean
+  idempotencyKey?: boolean
+  saleKind?: boolean
+  originChannel?: boolean
+  deviceId?: boolean
+  clientCreatedAt?: boolean
+  offlineCapturedAt?: boolean
+  syncedAt?: boolean
+  serviceChargeTotal?: boolean
+  deliveryFee?: boolean
+  tipTotal?: boolean
+  roundingTotal?: boolean
+  costTotal?: boolean
+  exchangeRate?: boolean
+  baseCurrencyCode?: boolean
+  baseGrandTotal?: boolean
+  priceListId?: boolean
+  salesPersonProfileId?: boolean
+  referenceSaleId?: boolean
+  convertedToSaleId?: boolean
+  quoteExpiresAt?: boolean
+  parkedName?: boolean
+  parkedAt?: boolean
+  parkedByProfileId?: boolean
+  holdExpiresAt?: boolean
+  customerNameSnapshot?: boolean
+  customerPhoneSnapshot?: boolean
+  receiptNumber?: boolean
+  printCount?: boolean
+  lastPrintedAt?: boolean
+  voidReasonCodeId?: boolean
+  voidedByProfileId?: boolean
+  voidedAt?: boolean
+  approvalRequestId?: boolean
   notes?: boolean
   completedAt?: boolean
   createdByProfileId?: boolean
@@ -1689,8 +4997,13 @@ export type PosSaleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
   lines?: boolean | Prisma.PosSale$linesArgs<ExtArgs>
   payments?: boolean | Prisma.PosSale$paymentsArgs<ExtArgs>
+  saleDiscounts?: boolean | Prisma.PosSale$saleDiscountsArgs<ExtArgs>
+  saleCharges?: boolean | Prisma.PosSale$saleChargesArgs<ExtArgs>
+  overrides?: boolean | Prisma.PosSale$overridesArgs<ExtArgs>
+  layawayPlan?: boolean | Prisma.PosSale$layawayPlanArgs<ExtArgs>
   _count?: boolean | Prisma.PosSaleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["posSale"]>
 
@@ -1713,6 +5026,40 @@ export type PosSaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   grandTotal?: boolean
   amountPaid?: boolean
   changeDue?: boolean
+  posRegisterId?: boolean
+  idempotencyKey?: boolean
+  saleKind?: boolean
+  originChannel?: boolean
+  deviceId?: boolean
+  clientCreatedAt?: boolean
+  offlineCapturedAt?: boolean
+  syncedAt?: boolean
+  serviceChargeTotal?: boolean
+  deliveryFee?: boolean
+  tipTotal?: boolean
+  roundingTotal?: boolean
+  costTotal?: boolean
+  exchangeRate?: boolean
+  baseCurrencyCode?: boolean
+  baseGrandTotal?: boolean
+  priceListId?: boolean
+  salesPersonProfileId?: boolean
+  referenceSaleId?: boolean
+  convertedToSaleId?: boolean
+  quoteExpiresAt?: boolean
+  parkedName?: boolean
+  parkedAt?: boolean
+  parkedByProfileId?: boolean
+  holdExpiresAt?: boolean
+  customerNameSnapshot?: boolean
+  customerPhoneSnapshot?: boolean
+  receiptNumber?: boolean
+  printCount?: boolean
+  lastPrintedAt?: boolean
+  voidReasonCodeId?: boolean
+  voidedByProfileId?: boolean
+  voidedAt?: boolean
+  approvalRequestId?: boolean
   notes?: boolean
   completedAt?: boolean
   createdByProfileId?: boolean
@@ -1721,6 +5068,7 @@ export type PosSaleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
 }, ExtArgs["result"]["posSale"]>
 
 export type PosSaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1742,6 +5090,40 @@ export type PosSaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   grandTotal?: boolean
   amountPaid?: boolean
   changeDue?: boolean
+  posRegisterId?: boolean
+  idempotencyKey?: boolean
+  saleKind?: boolean
+  originChannel?: boolean
+  deviceId?: boolean
+  clientCreatedAt?: boolean
+  offlineCapturedAt?: boolean
+  syncedAt?: boolean
+  serviceChargeTotal?: boolean
+  deliveryFee?: boolean
+  tipTotal?: boolean
+  roundingTotal?: boolean
+  costTotal?: boolean
+  exchangeRate?: boolean
+  baseCurrencyCode?: boolean
+  baseGrandTotal?: boolean
+  priceListId?: boolean
+  salesPersonProfileId?: boolean
+  referenceSaleId?: boolean
+  convertedToSaleId?: boolean
+  quoteExpiresAt?: boolean
+  parkedName?: boolean
+  parkedAt?: boolean
+  parkedByProfileId?: boolean
+  holdExpiresAt?: boolean
+  customerNameSnapshot?: boolean
+  customerPhoneSnapshot?: boolean
+  receiptNumber?: boolean
+  printCount?: boolean
+  lastPrintedAt?: boolean
+  voidReasonCodeId?: boolean
+  voidedByProfileId?: boolean
+  voidedAt?: boolean
+  approvalRequestId?: boolean
   notes?: boolean
   completedAt?: boolean
   createdByProfileId?: boolean
@@ -1750,6 +5132,7 @@ export type PosSaleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
 }, ExtArgs["result"]["posSale"]>
 
 export type PosSaleSelectScalar = {
@@ -1771,6 +5154,40 @@ export type PosSaleSelectScalar = {
   grandTotal?: boolean
   amountPaid?: boolean
   changeDue?: boolean
+  posRegisterId?: boolean
+  idempotencyKey?: boolean
+  saleKind?: boolean
+  originChannel?: boolean
+  deviceId?: boolean
+  clientCreatedAt?: boolean
+  offlineCapturedAt?: boolean
+  syncedAt?: boolean
+  serviceChargeTotal?: boolean
+  deliveryFee?: boolean
+  tipTotal?: boolean
+  roundingTotal?: boolean
+  costTotal?: boolean
+  exchangeRate?: boolean
+  baseCurrencyCode?: boolean
+  baseGrandTotal?: boolean
+  priceListId?: boolean
+  salesPersonProfileId?: boolean
+  referenceSaleId?: boolean
+  convertedToSaleId?: boolean
+  quoteExpiresAt?: boolean
+  parkedName?: boolean
+  parkedAt?: boolean
+  parkedByProfileId?: boolean
+  holdExpiresAt?: boolean
+  customerNameSnapshot?: boolean
+  customerPhoneSnapshot?: boolean
+  receiptNumber?: boolean
+  printCount?: boolean
+  lastPrintedAt?: boolean
+  voidReasonCodeId?: boolean
+  voidedByProfileId?: boolean
+  voidedAt?: boolean
+  approvalRequestId?: boolean
   notes?: boolean
   completedAt?: boolean
   createdByProfileId?: boolean
@@ -1779,21 +5196,28 @@ export type PosSaleSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PosSaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "documentNumber" | "posSessionId" | "customerId" | "warehouseId" | "locationId" | "cashierProfileId" | "orderType" | "status" | "saleDate" | "currencyCode" | "subtotal" | "discountTotal" | "taxTotal" | "grandTotal" | "amountPaid" | "changeDue" | "notes" | "completedAt" | "createdByProfileId" | "correlationId" | "createdAt" | "updatedAt", ExtArgs["result"]["posSale"]>
+export type PosSaleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "documentNumber" | "posSessionId" | "customerId" | "warehouseId" | "locationId" | "cashierProfileId" | "orderType" | "status" | "saleDate" | "currencyCode" | "subtotal" | "discountTotal" | "taxTotal" | "grandTotal" | "amountPaid" | "changeDue" | "posRegisterId" | "idempotencyKey" | "saleKind" | "originChannel" | "deviceId" | "clientCreatedAt" | "offlineCapturedAt" | "syncedAt" | "serviceChargeTotal" | "deliveryFee" | "tipTotal" | "roundingTotal" | "costTotal" | "exchangeRate" | "baseCurrencyCode" | "baseGrandTotal" | "priceListId" | "salesPersonProfileId" | "referenceSaleId" | "convertedToSaleId" | "quoteExpiresAt" | "parkedName" | "parkedAt" | "parkedByProfileId" | "holdExpiresAt" | "customerNameSnapshot" | "customerPhoneSnapshot" | "receiptNumber" | "printCount" | "lastPrintedAt" | "voidReasonCodeId" | "voidedByProfileId" | "voidedAt" | "approvalRequestId" | "notes" | "completedAt" | "createdByProfileId" | "correlationId" | "createdAt" | "updatedAt", ExtArgs["result"]["posSale"]>
 export type PosSaleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
   lines?: boolean | Prisma.PosSale$linesArgs<ExtArgs>
   payments?: boolean | Prisma.PosSale$paymentsArgs<ExtArgs>
+  saleDiscounts?: boolean | Prisma.PosSale$saleDiscountsArgs<ExtArgs>
+  saleCharges?: boolean | Prisma.PosSale$saleChargesArgs<ExtArgs>
+  overrides?: boolean | Prisma.PosSale$overridesArgs<ExtArgs>
+  layawayPlan?: boolean | Prisma.PosSale$layawayPlanArgs<ExtArgs>
   _count?: boolean | Prisma.PosSaleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PosSaleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
 }
 export type PosSaleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   session?: boolean | Prisma.PosSale$sessionArgs<ExtArgs>
+  register?: boolean | Prisma.PosSale$registerArgs<ExtArgs>
 }
 
 export type $PosSalePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1801,8 +5225,13 @@ export type $PosSalePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     tenant: Prisma.$TenantAccountPayload<ExtArgs>
     session: Prisma.$PosSessionPayload<ExtArgs> | null
+    register: Prisma.$PosRegisterPayload<ExtArgs> | null
     lines: Prisma.$PosSaleLinePayload<ExtArgs>[]
     payments: Prisma.$PosPaymentPayload<ExtArgs>[]
+    saleDiscounts: Prisma.$PosSaleDiscountPayload<ExtArgs>[]
+    saleCharges: Prisma.$PosSaleChargePayload<ExtArgs>[]
+    overrides: Prisma.$PosOverridePayload<ExtArgs>[]
+    layawayPlan: Prisma.$PosLayawayPlanPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1823,6 +5252,40 @@ export type $PosSalePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     grandTotal: runtime.Decimal
     amountPaid: runtime.Decimal
     changeDue: runtime.Decimal
+    posRegisterId: string | null
+    idempotencyKey: string | null
+    saleKind: $Enums.PosSaleKind
+    originChannel: $Enums.PosSaleOrigin
+    deviceId: string | null
+    clientCreatedAt: Date | null
+    offlineCapturedAt: Date | null
+    syncedAt: Date | null
+    serviceChargeTotal: runtime.Decimal
+    deliveryFee: runtime.Decimal
+    tipTotal: runtime.Decimal
+    roundingTotal: runtime.Decimal
+    costTotal: runtime.Decimal
+    exchangeRate: runtime.Decimal
+    baseCurrencyCode: string | null
+    baseGrandTotal: runtime.Decimal | null
+    priceListId: string | null
+    salesPersonProfileId: string | null
+    referenceSaleId: string | null
+    convertedToSaleId: string | null
+    quoteExpiresAt: Date | null
+    parkedName: string | null
+    parkedAt: Date | null
+    parkedByProfileId: string | null
+    holdExpiresAt: Date | null
+    customerNameSnapshot: string | null
+    customerPhoneSnapshot: string | null
+    receiptNumber: string | null
+    printCount: number
+    lastPrintedAt: Date | null
+    voidReasonCodeId: string | null
+    voidedByProfileId: string | null
+    voidedAt: Date | null
+    approvalRequestId: string | null
     notes: string | null
     completedAt: Date | null
     createdByProfileId: string | null
@@ -2225,8 +5688,13 @@ export interface Prisma__PosSaleClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   session<T extends Prisma.PosSale$sessionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$sessionArgs<ExtArgs>>): Prisma.Prisma__PosSessionClient<runtime.Types.Result.GetResult<Prisma.$PosSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  register<T extends Prisma.PosSale$registerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$registerArgs<ExtArgs>>): Prisma.Prisma__PosRegisterClient<runtime.Types.Result.GetResult<Prisma.$PosRegisterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   lines<T extends Prisma.PosSale$linesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$linesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosSaleLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payments<T extends Prisma.PosSale$paymentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  saleDiscounts<T extends Prisma.PosSale$saleDiscountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$saleDiscountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosSaleDiscountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  saleCharges<T extends Prisma.PosSale$saleChargesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$saleChargesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosSaleChargePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overrides<T extends Prisma.PosSale$overridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$overridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  layawayPlan<T extends Prisma.PosSale$layawayPlanArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSale$layawayPlanArgs<ExtArgs>>): Prisma.Prisma__PosLayawayPlanClient<runtime.Types.Result.GetResult<Prisma.$PosLayawayPlanPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2274,6 +5742,40 @@ export interface PosSaleFieldRefs {
   readonly grandTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
   readonly amountPaid: Prisma.FieldRef<"PosSale", 'Decimal'>
   readonly changeDue: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly posRegisterId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly idempotencyKey: Prisma.FieldRef<"PosSale", 'String'>
+  readonly saleKind: Prisma.FieldRef<"PosSale", 'PosSaleKind'>
+  readonly originChannel: Prisma.FieldRef<"PosSale", 'PosSaleOrigin'>
+  readonly deviceId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly clientCreatedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly offlineCapturedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly syncedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly serviceChargeTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly deliveryFee: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly tipTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly roundingTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly costTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly exchangeRate: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly baseCurrencyCode: Prisma.FieldRef<"PosSale", 'String'>
+  readonly baseGrandTotal: Prisma.FieldRef<"PosSale", 'Decimal'>
+  readonly priceListId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly salesPersonProfileId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly referenceSaleId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly convertedToSaleId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly quoteExpiresAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly parkedName: Prisma.FieldRef<"PosSale", 'String'>
+  readonly parkedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly parkedByProfileId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly holdExpiresAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly customerNameSnapshot: Prisma.FieldRef<"PosSale", 'String'>
+  readonly customerPhoneSnapshot: Prisma.FieldRef<"PosSale", 'String'>
+  readonly receiptNumber: Prisma.FieldRef<"PosSale", 'String'>
+  readonly printCount: Prisma.FieldRef<"PosSale", 'Int'>
+  readonly lastPrintedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly voidReasonCodeId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly voidedByProfileId: Prisma.FieldRef<"PosSale", 'String'>
+  readonly voidedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
+  readonly approvalRequestId: Prisma.FieldRef<"PosSale", 'String'>
   readonly notes: Prisma.FieldRef<"PosSale", 'String'>
   readonly completedAt: Prisma.FieldRef<"PosSale", 'DateTime'>
   readonly createdByProfileId: Prisma.FieldRef<"PosSale", 'String'>
@@ -2700,6 +6202,25 @@ export type PosSale$sessionArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
+ * PosSale.register
+ */
+export type PosSale$registerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosRegister
+   */
+  select?: Prisma.PosRegisterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosRegister
+   */
+  omit?: Prisma.PosRegisterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosRegisterInclude<ExtArgs> | null
+  where?: Prisma.PosRegisterWhereInput
+}
+
+/**
  * PosSale.lines
  */
 export type PosSale$linesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2745,6 +6266,97 @@ export type PosSale$paymentsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.PosPaymentScalarFieldEnum | Prisma.PosPaymentScalarFieldEnum[]
+}
+
+/**
+ * PosSale.saleDiscounts
+ */
+export type PosSale$saleDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosSaleDiscount
+   */
+  select?: Prisma.PosSaleDiscountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosSaleDiscount
+   */
+  omit?: Prisma.PosSaleDiscountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosSaleDiscountInclude<ExtArgs> | null
+  where?: Prisma.PosSaleDiscountWhereInput
+  orderBy?: Prisma.PosSaleDiscountOrderByWithRelationInput | Prisma.PosSaleDiscountOrderByWithRelationInput[]
+  cursor?: Prisma.PosSaleDiscountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosSaleDiscountScalarFieldEnum | Prisma.PosSaleDiscountScalarFieldEnum[]
+}
+
+/**
+ * PosSale.saleCharges
+ */
+export type PosSale$saleChargesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosSaleCharge
+   */
+  select?: Prisma.PosSaleChargeSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosSaleCharge
+   */
+  omit?: Prisma.PosSaleChargeOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosSaleChargeInclude<ExtArgs> | null
+  where?: Prisma.PosSaleChargeWhereInput
+  orderBy?: Prisma.PosSaleChargeOrderByWithRelationInput | Prisma.PosSaleChargeOrderByWithRelationInput[]
+  cursor?: Prisma.PosSaleChargeWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosSaleChargeScalarFieldEnum | Prisma.PosSaleChargeScalarFieldEnum[]
+}
+
+/**
+ * PosSale.overrides
+ */
+export type PosSale$overridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosOverride
+   */
+  select?: Prisma.PosOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosOverride
+   */
+  omit?: Prisma.PosOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosOverrideInclude<ExtArgs> | null
+  where?: Prisma.PosOverrideWhereInput
+  orderBy?: Prisma.PosOverrideOrderByWithRelationInput | Prisma.PosOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.PosOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosOverrideScalarFieldEnum | Prisma.PosOverrideScalarFieldEnum[]
+}
+
+/**
+ * PosSale.layawayPlan
+ */
+export type PosSale$layawayPlanArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosLayawayPlan
+   */
+  select?: Prisma.PosLayawayPlanSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosLayawayPlan
+   */
+  omit?: Prisma.PosLayawayPlanOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosLayawayPlanInclude<ExtArgs> | null
+  where?: Prisma.PosLayawayPlanWhereInput
 }
 
 /**

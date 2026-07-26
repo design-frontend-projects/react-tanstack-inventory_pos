@@ -227,6 +227,25 @@ model TenantAccount {
   posSales                      PosSale[]
   posSaleLines                  PosSaleLine[]
   posPayments                   PosPayment[]
+  posRegisters                  PosRegister[]
+  posDevices                    PosDevice[]
+  posStoreProfiles              PosStoreProfile[]
+  posSettings                   PosSettings[]
+  posPaymentMethods             PosPaymentMethod[]
+  posReasonCodes                PosReasonCode[]
+  posReceiptTemplates           PosReceiptTemplate[]
+  posOperatorPins               PosOperatorPin[]
+  posOverrides                  PosOverride[]
+  posSaleDiscounts              PosSaleDiscount[]
+  posSaleCharges                PosSaleCharge[]
+  posCashMovements              PosCashMovement[]
+  posDrawerCounts               PosDrawerCount[]
+  posDrawerCountLines           PosDrawerCountLine[]
+  posShiftReports               PosShiftReport[]
+  posLayawayPlans               PosLayawayPlan[]
+  posExchanges                  PosExchange[]
+  posSyncLogs                   PosSyncLog[]
+  crmWalletTransactions         CrmWalletTransaction[]
   salesReturns                  SalesReturn[]
   salesReturnLines              SalesReturnLine[]
   financialNotes                FinancialNote[]
@@ -965,6 +984,10 @@ enum DocumentType {
   HR_PERFORMANCE_REVIEW @map("hr_performance_review")
   HR_TRAVEL_REQUEST    @map("hr_travel_request")
   HR_EXPENSE_CLAIM     @map("hr_expense_claim")
+  POS_SHIFT_REPORT     @map("pos_shift_report")
+  POS_QUOTE            @map("pos_quote")
+  POS_LAYAWAY          @map("pos_layaway")
+  POS_CASH_MOVEMENT    @map("pos_cash_movement")
 
   @@map("DocumentType")
 }
@@ -2633,23 +2656,40 @@ model SalesInvoiceLine {
 model PosSession {
   id               String           @id @default(uuid()) @db.Uuid
   tenantId         String           @map("tenant_id") @db.Uuid
+  // Legacy free-text register label, retained so pre-Spec-009 rows keep working.
+  // New sessions also carry `posRegisterId`; prefer that.
   registerId       String           @map("register_id")
+  posRegisterId    String?          @map("pos_register_id") @db.Uuid
   cashierProfileId String           @map("cashier_profile_id") @db.Uuid
   warehouseId      String?          @map("warehouse_id") @db.Uuid
   openingFloat     Decimal          @default(0) @map("opening_float") @db.Decimal(19, 4)
   closingCash      Decimal?         @map("closing_cash") @db.Decimal(19, 4)
   expectedCash     Decimal?         @map("expected_cash") @db.Decimal(19, 4)
   variance         Decimal?         @db.Decimal(19, 4)
+  // Expected cash broken down per tender code, for the Z report.
+  expectedByTenderJson Json?        @map("expected_by_tender_json")
   status           PosSessionStatus @default(OPEN)
+  // Set when an offline sale is ingested after the session was closed; the Z
+  // report is immutable so an amendment report is issued instead.
+  hasLateSales     Boolean          @default(false) @map("has_late_sales")
+  closedByProfileId     String?     @map("closed_by_profile_id") @db.Uuid
+  reconciledByProfileId String?     @map("reconciled_by_profile_id") @db.Uuid
+  reconciledAt          DateTime?   @map("reconciled_at")
+  notes            String?
   openedAt         DateTime         @default(now()) @map("opened_at")
   closedAt         DateTime?        @map("closed_at")
   createdAt        DateTime         @default(now()) @map("created_at")
   updatedAt        DateTime         @updatedAt @map("updated_at")
   tenant           TenantAccount    @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  register         PosRegister?     @relation(fields: [posRegisterId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   sales            PosSale[]
+  cashMovements    PosCashMovement[]
+  drawerCounts     PosDrawerCount[]
+  shiftReports     PosShiftReport[]
 
   @@index([tenantId, status], map: "pos_sessions_tenant_status_idx")
   @@index([tenantId, cashierProfileId], map: "pos_sessions_tenant_cashier_idx")
+  @@index([tenantId, posRegisterId, status], map: "pos_sessions_tenant_register_idx")
   @@map("pos_sessions")
 }
 
@@ -2672,6 +2712,44 @@ model PosSale {
   grandTotal         Decimal       @default(0) @map("grand_total") @db.Decimal(19, 4)
   amountPaid         Decimal       @default(0) @map("amount_paid") @db.Decimal(19, 4)
   changeDue          Decimal       @default(0) @map("change_due") @db.Decimal(19, 4)
+  // --- Spec 009 additions ---------------------------------------------------
+  posRegisterId      String?       @map("pos_register_id") @db.Uuid
+  // Client-generated at CART CREATION (not at submit) so a crash between "the
+  // customer paid" and "the request was sent" still dedupes on retry. Enforced
+  // by a PARTIAL unique index, so online sales may leave it null.
+  idempotencyKey     String?       @map("idempotency_key")
+  saleKind           PosSaleKind   @default(SALE) @map("sale_kind")
+  originChannel      PosSaleOrigin @default(ONLINE) @map("origin_channel")
+  deviceId           String?       @map("device_id")
+  clientCreatedAt    DateTime?     @map("client_created_at")
+  offlineCapturedAt  DateTime?     @map("offline_captured_at")
+  syncedAt           DateTime?     @map("synced_at")
+  serviceChargeTotal Decimal       @default(0) @map("service_charge_total") @db.Decimal(19, 4)
+  deliveryFee        Decimal       @default(0) @map("delivery_fee") @db.Decimal(19, 4)
+  tipTotal           Decimal       @default(0) @map("tip_total") @db.Decimal(19, 4)
+  roundingTotal      Decimal       @default(0) @map("rounding_total") @db.Decimal(19, 4)
+  costTotal          Decimal       @default(0) @map("cost_total") @db.Decimal(19, 6)
+  exchangeRate       Decimal       @default(1) @map("exchange_rate") @db.Decimal(18, 8)
+  baseCurrencyCode   String?       @map("base_currency_code")
+  baseGrandTotal     Decimal?      @map("base_grand_total") @db.Decimal(19, 4)
+  priceListId        String?       @map("price_list_id") @db.Uuid
+  salesPersonProfileId String?     @map("sales_person_profile_id") @db.Uuid
+  referenceSaleId    String?       @map("reference_sale_id") @db.Uuid
+  convertedToSaleId  String?       @map("converted_to_sale_id") @db.Uuid
+  quoteExpiresAt     DateTime?     @map("quote_expires_at")
+  parkedName         String?       @map("parked_name")
+  parkedAt           DateTime?     @map("parked_at")
+  parkedByProfileId  String?       @map("parked_by_profile_id") @db.Uuid
+  holdExpiresAt      DateTime?     @map("hold_expires_at")
+  customerNameSnapshot  String?    @map("customer_name_snapshot")
+  customerPhoneSnapshot String?    @map("customer_phone_snapshot")
+  receiptNumber      String?       @map("receipt_number")
+  printCount         Int           @default(0) @map("print_count")
+  lastPrintedAt      DateTime?     @map("last_printed_at")
+  voidReasonCodeId   String?       @map("void_reason_code_id") @db.Uuid
+  voidedByProfileId  String?       @map("voided_by_profile_id") @db.Uuid
+  voidedAt           DateTime?     @map("voided_at")
+  approvalRequestId  String?       @map("approval_request_id") @db.Uuid
   notes              String?
   completedAt        DateTime?     @map("completed_at")
   createdByProfileId String?       @map("created_by_profile_id") @db.Uuid
@@ -2680,12 +2758,20 @@ model PosSale {
   updatedAt          DateTime      @updatedAt @map("updated_at")
   tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   session            PosSession?   @relation(fields: [posSessionId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  register           PosRegister?  @relation(fields: [posRegisterId], references: [id], onDelete: SetNull, onUpdate: Cascade)
   lines              PosSaleLine[]
   payments           PosPayment[]
+  saleDiscounts      PosSaleDiscount[]
+  saleCharges        PosSaleCharge[]
+  overrides          PosOverride[]
+  layawayPlan        PosLayawayPlan?
 
   @@unique([tenantId, documentNumber], map: "pos_sales_tenant_number_unique")
   @@index([tenantId, status, saleDate], map: "pos_sales_tenant_status_idx")
   @@index([tenantId, posSessionId], map: "pos_sales_tenant_session_idx")
+  @@index([tenantId, posRegisterId, saleDate], map: "pos_sales_tenant_register_idx")
+  @@index([tenantId, customerId], map: "pos_sales_tenant_customer_idx")
+  @@index([tenantId, saleKind, status], map: "pos_sales_tenant_kind_idx")
   @@map("pos_sales")
 }
 
@@ -2706,12 +2792,44 @@ model PosSaleLine {
   refundedQty      Decimal       @default(0) @map("refunded_qty") @db.Decimal(18, 4)
   itemNameSnapshot String?       @map("item_name_snapshot")
   skuSnapshot      String?       @map("sku_snapshot")
+  // --- Spec 009 additions ---------------------------------------------------
+  lotId            String?       @map("lot_id") @db.Uuid
+  serialId         String?       @map("serial_id") @db.Uuid
+  taxRateId        String?       @map("tax_rate_id") @db.Uuid
+  taxCodeId        String?       @map("tax_code_id") @db.Uuid
+  taxRatePercent   Decimal?      @map("tax_rate_percent") @db.Decimal(9, 6)
+  taxIncluded      Boolean       @default(false) @map("tax_included")
+  // Per-component breakdown for multi/compound tax, mirroring the receipt.
+  taxComponentsJson Json?        @map("tax_components_json")
+  priceListId      String?       @map("price_list_id") @db.Uuid
+  originalUnitPrice Decimal?     @map("original_unit_price") @db.Decimal(19, 4)
+  promoDiscount    Decimal       @default(0) @map("promo_discount") @db.Decimal(19, 4)
+  manualDiscount   Decimal       @default(0) @map("manual_discount") @db.Decimal(19, 4)
+  lineDiscountPercent Decimal?   @map("line_discount_percent") @db.Decimal(9, 4)
+  promotionId      String?       @map("promotion_id") @db.Uuid
+  discountReasonCodeId String?   @map("discount_reason_code_id") @db.Uuid
+  priceOverrideReasonCodeId String? @map("price_override_reason_code_id") @db.Uuid
+  // Bundle explosion: components point at their parent line. A BUNDLE/KIT parent
+  // never issues stock — only its components do.
+  parentLineId     String?       @map("parent_line_id") @db.Uuid
+  isBundleComponent Boolean      @default(false) @map("is_bundle_component")
+  bundleProductId  String?       @map("bundle_product_id") @db.Uuid
+  issuesStock      Boolean       @default(true) @map("issues_stock")
+  returnedFromLineId String?     @map("returned_from_line_id") @db.Uuid
+  isWeighed        Boolean       @default(false) @map("is_weighed")
+  weight           Decimal?      @db.Decimal(18, 4)
+  packQty          Decimal?      @map("pack_qty") @db.Decimal(18, 4)
+  scannedBarcode   String?       @map("scanned_barcode")
+  notes            String?
   createdAt        DateTime      @default(now()) @map("created_at")
   tenant           TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   posSale          PosSale       @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  lineDiscounts    PosSaleDiscount[]
+  overrides        PosOverride[]
 
   @@index([tenantId, posSaleId], map: "pos_sale_lines_sale_idx")
   @@index([tenantId, productId], map: "pos_sale_lines_product_idx")
+  @@index([tenantId, parentLineId], map: "pos_sale_lines_parent_idx")
   @@map("pos_sale_lines")
 }
 
@@ -2719,15 +2837,43 @@ model PosPayment {
   id        String        @id @default(uuid()) @db.Uuid
   tenantId  String        @map("tenant_id") @db.Uuid
   posSaleId String        @map("pos_sale_id") @db.Uuid
+  // The coarse enum is retained (and backfilled from the tender's kind) so the
+  // existing service, validation schema and tests keep working. `posPaymentMethodId`
+  // is the tenant-defined tender and the one the GL maps on.
   method    PaymentMethod
+  posPaymentMethodId String? @map("pos_payment_method_id") @db.Uuid
   amount    Decimal       @db.Decimal(19, 4)
   reference String?
   cardLast4 String?       @map("card_last4")
+  // --- Spec 009 additions ---------------------------------------------------
+  currencyCode     String   @default("EGP") @map("currency_code")
+  exchangeRate     Decimal  @default(1) @map("exchange_rate") @db.Decimal(18, 8)
+  baseAmount       Decimal? @map("base_amount") @db.Decimal(19, 4)
+  tenderedAmount   Decimal? @map("tendered_amount") @db.Decimal(19, 4)
+  changeAmount     Decimal  @default(0) @map("change_amount") @db.Decimal(19, 4)
+  surchargeAmount  Decimal  @default(0) @map("surcharge_amount") @db.Decimal(19, 4)
+  status           PosPaymentStatus @default(CAPTURED)
+  authCode         String?  @map("auth_code")
+  terminalId       String?  @map("terminal_id")
+  cardBrand        String?  @map("card_brand")
+  // Stored-value settlement linkage, so a refund knows what to put back.
+  giftCardId              String? @map("gift_card_id") @db.Uuid
+  crmWalletTransactionId  String? @map("crm_wallet_transaction_id") @db.Uuid
+  loyaltyLedgerEntryId    String? @map("loyalty_ledger_entry_id") @db.Uuid
+  loyaltyPoints           Int?    @map("loyalty_points")
+  // Split-bill grouping label; splits need no separate table because
+  // pos_payments is already 1:N on the sale.
+  splitLabel       String?  @map("split_label")
+  refundedAmount   Decimal  @default(0) @map("refunded_amount") @db.Decimal(19, 4)
+  capturedAt       DateTime? @map("captured_at")
+  voidedAt         DateTime? @map("voided_at")
   createdAt DateTime      @default(now()) @map("created_at")
   tenant    TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   posSale   PosSale       @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  paymentMethod PosPaymentMethod? @relation(fields: [posPaymentMethodId], references: [id], onDelete: SetNull, onUpdate: Cascade)
 
   @@index([tenantId, posSaleId], map: "pos_payments_sale_idx")
+  @@index([tenantId, posPaymentMethodId], map: "pos_payments_method_idx")
   @@map("pos_payments")
 }
 
@@ -3401,6 +3547,10 @@ model CrmCustomerGroup {
   code        String
   name        String
   description String?
+  // Spec 009: group pricing. Ranks between the customer's own list and the
+  // register's in `price-resolver.ts`.
+  priceListId String?                  @map("price_list_id") @db.Uuid
+  discountPercent Decimal?             @map("discount_percent") @db.Decimal(9, 4)
   createdAt   DateTime                 @default(now()) @map("created_at")
   updatedAt   DateTime                 @updatedAt @map("updated_at")
   deletedAt   DateTime?                @map("deleted_at")
@@ -5339,6 +5489,14 @@ model ResPromotion {
   endsAt     DateTime?            @map("ends_at")
   usageLimit Int?                 @map("usage_limit")
   usedCount  Int                  @default(0) @map("used_count")
+  // Spec 009: the promotion engine is now shared with retail POS. Existing rows
+  // backfill to RESTAURANT so current behaviour is byte-identical; retail
+  // promotions are created as RETAIL or ALL. Table names deliberately keep the
+  // `res_` prefix — renaming would churn every repo, relation and test for zero
+  // functional gain.
+  appliesTo  PromoScope           @default(RESTAURANT) @map("applies_to")
+  warehouseIds String[]           @default([]) @map("warehouse_ids") @db.Uuid
+  channelScope String[]           @default([]) @map("channel_scope")
   createdAt  DateTime             @default(now()) @map("created_at")
   updatedAt  DateTime             @updatedAt @map("updated_at")
   deletedAt  DateTime?            @map("deleted_at")
@@ -5346,6 +5504,7 @@ model ResPromotion {
   coupons    ResCoupon[]
 
   @@index([tenantId, status], map: "res_promotions_tenant_status_idx")
+  @@index([tenantId, appliesTo, status], map: "res_promotions_tenant_scope_idx")
   @@map("res_promotions")
 }
 
@@ -5371,7 +5530,10 @@ model ResPromotionApplication {
   id          String        @id @default(uuid()) @db.Uuid
   tenantId    String        @map("tenant_id") @db.Uuid
   promotionId String        @map("promotion_id") @db.Uuid
-  orderId     String        @map("order_id") @db.Uuid
+  // Exactly one of orderId / posSaleId is set — enforced by a CHECK constraint
+  // in the migration, since the same promotion catalog now serves both.
+  orderId     String?       @map("order_id") @db.Uuid
+  posSaleId   String?       @map("pos_sale_id") @db.Uuid
   couponId    String?       @map("coupon_id") @db.Uuid
   amount      Decimal       @db.Decimal(19, 4)
   appliedAt   DateTime      @default(now()) @map("applied_at")
@@ -5379,6 +5541,7 @@ model ResPromotionApplication {
 
   @@index([tenantId, promotionId], map: "res_promotion_applications_tenant_promo_idx")
   @@index([tenantId, orderId], map: "res_promotion_applications_tenant_order_idx")
+  @@index([tenantId, posSaleId], map: "res_promotion_applications_tenant_sale_idx")
   @@map("res_promotion_applications")
 }
 
@@ -5390,6 +5553,8 @@ model ResGiftCard {
   status       ResGiftCardStatus        @default(ACTIVE)
   balance      Decimal                  @default(0) @db.Decimal(19, 4)
   issuedAmount Decimal                  @default(0) @map("issued_amount") @db.Decimal(19, 4)
+  // Gift cards were already business-line agnostic, so they default to ALL.
+  scope        PromoScope               @default(ALL)
   expiresAt    DateTime?                @map("expires_at")
   createdAt    DateTime                 @default(now()) @map("created_at")
   updatedAt    DateTime                 @updatedAt @map("updated_at")
@@ -5409,6 +5574,7 @@ model ResGiftCardTransaction {
   amount       Decimal            @db.Decimal(19, 4)
   balanceAfter Decimal            @map("balance_after") @db.Decimal(19, 4)
   orderId      String?            @map("order_id") @db.Uuid
+  posSaleId    String?            @map("pos_sale_id") @db.Uuid
   reference    String?
   createdAt    DateTime           @default(now()) @map("created_at")
   tenant       TenantAccount      @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
@@ -8422,6 +8588,10 @@ model FinEventCursor {
   tenantId     String        @map("tenant_id") @db.Uuid
   consumerName String        @map("consumer_name")
   lastEventId  String?       @map("last_event_id") @db.Uuid
+  // `domain_events` orders by its BigInt `id`; a UUID cursor cannot be
+  // range-scanned, which made the posting consumer unimplementable as the table
+  // originally stood. `lastEventId` is retained for reference only.
+  lastSequence BigInt        @default(0) @map("last_sequence")
   createdAt    DateTime      @default(now()) @map("created_at")
   updatedAt    DateTime      @updatedAt @map("updated_at")
   tenant       TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
@@ -11489,3 +11659,814 @@ model PlatSecurityEvent {
   @@map("plat_security_events")
 }
 
+
+// ============================================================================
+// ENTERPRISE POS — Spec 009 (pos_)
+//
+// Builds the register/drawer/config/offline tier on top of the existing
+// PosSession / PosSale / PosSaleLine / PosPayment documents (Spec 002 Phase 6),
+// which are extended in place rather than replaced.
+//
+// Deliberate non-models, documented so the omission reads as a decision:
+//   * No `pos_outlets` — a store IS a Warehouse with warehouseType STORE|OUTLET
+//     plus a `pos_store_profiles` row. Stock must live in a warehouse anyway, so
+//     a second store entity only creates a permanent mapping problem.
+//   * No cash-drawer entity — one drawer per register is the real-world case;
+//     PosSession already carries the float/close/variance columns and
+//     pos_cash_movements + pos_drawer_counts hang off it.
+//   * No `pos_held_orders` / `pos_quotes` — PosSaleStatus.PARKED and
+//     PosSaleKind.QUOTE cover these; a separate table would duplicate every line.
+//   * No rendered `pos_receipts` — receipts are derived; only receiptNumber /
+//     printCount / lastPrintedAt are stored on pos_sales.
+//   * No `pos_catalog_versions` — the offline catalog version is computed as
+//     max(updated_at) across the source tables, so it maintains itself.
+// ============================================================================
+
+enum PosTenderKind {
+  CASH          @map("cash")
+  CARD          @map("card")
+  BANK_TRANSFER @map("bank_transfer")
+  WALLET        @map("wallet")
+  CREDIT        @map("credit")
+  CHEQUE        @map("cheque")
+  GIFT_CARD     @map("gift_card")
+  STORE_CREDIT  @map("store_credit")
+  LOYALTY_POINTS @map("loyalty_points")
+  VOUCHER       @map("voucher")
+  EXTERNAL      @map("external")
+
+  @@map("PosTenderKind")
+}
+
+enum PosPaymentStatus {
+  PENDING   @map("pending")
+  CAPTURED  @map("captured")
+  VOIDED    @map("voided")
+  REFUNDED  @map("refunded")
+  FAILED    @map("failed")
+
+  @@map("PosPaymentStatus")
+}
+
+enum PosSaleKind {
+  SALE     @map("sale")
+  RETURN   @map("return")
+  EXCHANGE @map("exchange")
+  LAYAWAY  @map("layaway")
+  QUOTE    @map("quote")
+
+  @@map("PosSaleKind")
+}
+
+enum PosSaleOrigin {
+  ONLINE         @map("online")
+  OFFLINE_REPLAY @map("offline_replay")
+  API            @map("api")
+  IMPORT         @map("import")
+
+  @@map("PosSaleOrigin")
+}
+
+enum PosRegisterStatus {
+  ACTIVE    @map("active")
+  SUSPENDED @map("suspended")
+  RETIRED   @map("retired")
+
+  @@map("PosRegisterStatus")
+}
+
+enum PosCashMovementKind {
+  OPENING_FLOAT @map("opening_float")
+  CASH_IN       @map("cash_in")
+  CASH_OUT      @map("cash_out")
+  SAFE_DROP     @map("safe_drop")
+  PICKUP        @map("pickup")
+  PAID_OUT      @map("paid_out")
+  PETTY_CASH    @map("petty_cash")
+  BANK_DEPOSIT  @map("bank_deposit")
+  CLOSING_COUNT @map("closing_count")
+
+  @@map("PosCashMovementKind")
+}
+
+enum PosDrawerCountType {
+  OPENING    @map("opening")
+  MID_SHIFT  @map("mid_shift")
+  CLOSING    @map("closing")
+  BLIND      @map("blind")
+
+  @@map("PosDrawerCountType")
+}
+
+enum PosReasonScope {
+  DISCOUNT        @map("discount")
+  PRICE_OVERRIDE  @map("price_override")
+  VOID_LINE       @map("void_line")
+  VOID_SALE       @map("void_sale")
+  REFUND          @map("refund")
+  EXCHANGE        @map("exchange")
+  CASH_IN         @map("cash_in")
+  CASH_OUT        @map("cash_out")
+  NO_SALE         @map("no_sale")
+  TAX_EXEMPT      @map("tax_exempt")
+  WASTE           @map("waste")
+
+  @@map("PosReasonScope")
+}
+
+enum PosOverrideKind {
+  PRICE             @map("price")
+  DISCOUNT          @map("discount")
+  VOID_LINE         @map("void_line")
+  VOID_SALE         @map("void_sale")
+  REFUND_NO_RECEIPT @map("refund_no_receipt")
+  NEGATIVE_STOCK    @map("negative_stock")
+  TAX_EXEMPT        @map("tax_exempt")
+  NO_SALE           @map("no_sale")
+  MANUAL_ITEM       @map("manual_item")
+  OFFLINE_VARIANCE  @map("offline_variance")
+
+  @@map("PosOverrideKind")
+}
+
+enum PosOverrideMethod {
+  PIN               @map("pin")
+  SUPERVISOR_LOGIN  @map("supervisor_login")
+  WORKFLOW          @map("workflow")
+  SYSTEM            @map("system")
+
+  @@map("PosOverrideMethod")
+}
+
+enum PosChargeKind {
+  SERVICE_CHARGE @map("service_charge")
+  DELIVERY_FEE   @map("delivery_fee")
+  PACKAGING      @map("packaging")
+  TIP            @map("tip")
+  ROUNDING       @map("rounding")
+  OTHER          @map("other")
+
+  @@map("PosChargeKind")
+}
+
+enum PosDiscountKind {
+  PERCENT   @map("percent")
+  AMOUNT    @map("amount")
+  PROMOTION @map("promotion")
+  COUPON    @map("coupon")
+  LOYALTY   @map("loyalty")
+  EMPLOYEE  @map("employee")
+  MANAGER   @map("manager")
+
+  @@map("PosDiscountKind")
+}
+
+enum PosShiftReportKind {
+  X_REPORT  @map("x_report")
+  Z_REPORT  @map("z_report")
+  AMENDMENT @map("amendment")
+
+  @@map("PosShiftReportKind")
+}
+
+enum PosLayawayStatus {
+  ACTIVE     @map("active")
+  COMPLETED  @map("completed")
+  CANCELLED  @map("cancelled")
+  DEFAULTED  @map("defaulted")
+  EXPIRED    @map("expired")
+
+  @@map("PosLayawayStatus")
+}
+
+enum PosReceiptKind {
+  SALE          @map("sale")
+  REFUND        @map("refund")
+  QUOTE         @map("quote")
+  LAYAWAY       @map("layaway")
+  SHIFT_REPORT  @map("shift_report")
+  GIFT_RECEIPT  @map("gift_receipt")
+
+  @@map("PosReceiptKind")
+}
+
+enum PosPaperWidth {
+  MM58 @map("58mm")
+  MM80 @map("80mm")
+  A4   @map("a4")
+
+  @@map("PosPaperWidth")
+}
+
+enum PosRoundingMode {
+  HALF_UP   @map("half_up")
+  HALF_EVEN @map("half_even")
+  UP        @map("up")
+  DOWN      @map("down")
+  NONE      @map("none")
+
+  @@map("PosRoundingMode")
+}
+
+enum PosTaxRoundingLevel {
+  LINE     @map("line")
+  DOCUMENT @map("document")
+
+  @@map("PosTaxRoundingLevel")
+}
+
+enum PosSyncKind {
+  SALE          @map("sale")
+  CASH_MOVEMENT @map("cash_movement")
+  SESSION_CLOSE @map("session_close")
+
+  @@map("PosSyncKind")
+}
+
+enum PosSyncStatus {
+  RECEIVED  @map("received")
+  APPLIED   @map("applied")
+  DUPLICATE @map("duplicate")
+  VARIANCE  @map("variance")
+  REJECTED  @map("rejected")
+
+  @@map("PosSyncStatus")
+}
+
+// Scopes a promotion / gift card to a business line. Existing restaurant rows
+// backfill to RESTAURANT so current behaviour is byte-identical.
+enum PromoScope {
+  RESTAURANT @map("restaurant")
+  RETAIL     @map("retail")
+  ALL        @map("all")
+
+  @@map("PromoScope")
+}
+
+enum CrmWalletTxnKind {
+  CREDIT     @map("credit")
+  DEBIT      @map("debit")
+  REFUND     @map("refund")
+  ADJUSTMENT @map("adjustment")
+  EXPIRY     @map("expiry")
+
+  @@map("CrmWalletTxnKind")
+}
+
+// --- Configuration & master data --------------------------------------------
+
+model PosRegister {
+  id                   String            @id @default(uuid()) @db.Uuid
+  tenantId             String            @map("tenant_id") @db.Uuid
+  code                 String
+  name                 String
+  warehouseId          String            @map("warehouse_id") @db.Uuid
+  locationId           String?           @map("location_id") @db.Uuid
+  defaultPriceListId   String?           @map("default_price_list_id") @db.Uuid
+  receiptTemplateId    String?           @map("receipt_template_id") @db.Uuid
+  // Sparse per-register overrides of pos_settings. A JSON column rather than a
+  // nullable-everything mirror table: overrides are never queried by column, and
+  // only a whitelist is honoured (see settings-resolution.ts) so a register can
+  // never grant itself rights the tenant withheld.
+  settingsOverridesJson Json?            @map("settings_overrides_json")
+  status               PosRegisterStatus @default(ACTIVE)
+  isActive             Boolean           @default(true) @map("is_active")
+  createdAt            DateTime          @default(now()) @map("created_at")
+  updatedAt            DateTime          @updatedAt @map("updated_at")
+  deletedAt            DateTime?         @map("deleted_at")
+  tenant               TenantAccount     @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  devices              PosDevice[]
+  sessions             PosSession[]
+  sales                PosSale[]
+  cashMovements        PosCashMovement[]
+  shiftReports         PosShiftReport[]
+  syncLogs             PosSyncLog[]
+
+  @@unique([tenantId, code], map: "pos_registers_tenant_code_unique")
+  @@index([tenantId, warehouseId], map: "pos_registers_tenant_warehouse_idx")
+  @@map("pos_registers")
+}
+
+model PosDevice {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  posRegisterId     String        @map("pos_register_id") @db.Uuid
+  // Client-generated, persisted in the browser. Lets a lost tablet be revoked
+  // without disturbing the register it was paired to.
+  deviceId          String        @map("device_id")
+  label             String?
+  userAgent         String?       @map("user_agent")
+  appVersion        String?       @map("app_version")
+  catalogVersion    String?       @map("catalog_version")
+  lastSeenAt        DateTime?     @map("last_seen_at")
+  isBlocked         Boolean       @default(false) @map("is_blocked")
+  pairedByProfileId String?       @map("paired_by_profile_id") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  register          PosRegister   @relation(fields: [posRegisterId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, deviceId], map: "pos_devices_tenant_device_unique")
+  @@index([tenantId, posRegisterId], map: "pos_devices_tenant_register_idx")
+  @@map("pos_devices")
+}
+
+model PosStoreProfile {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  // One profile per selling warehouse — this is what makes a Warehouse a "store"
+  // for receipt/legal purposes without a second store entity.
+  warehouseId        String        @map("warehouse_id") @db.Uuid
+  legalName          String        @map("legal_name")
+  taxRegistrationNo  String?       @map("tax_registration_no")
+  commercialRegNo    String?       @map("commercial_reg_no")
+  addressJson        Json?         @map("address_json")
+  phone              String?
+  email              String?
+  timezone           String        @default("UTC")
+  currencyCode       String        @default("EGP") @map("currency_code")
+  defaultCustomerId  String?       @map("default_customer_id") @db.Uuid
+  receiptHeader      String?       @map("receipt_header")
+  receiptFooter      String?       @map("receipt_footer")
+  logoUrl            String?       @map("logo_url")
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, warehouseId], map: "pos_store_profiles_tenant_warehouse_unique")
+  @@map("pos_store_profiles")
+}
+
+// One row per tenant, mirroring fin_settings. Never hardcode a business rule in
+// code that belongs here.
+model PosSettings {
+  id                        String              @id @default(uuid()) @db.Uuid
+  tenantId                  String              @map("tenant_id") @db.Uuid
+  defaultPriceListId        String?             @map("default_price_list_id") @db.Uuid
+  defaultCustomerId         String?             @map("default_customer_id") @db.Uuid
+  defaultWarehouseId        String?             @map("default_warehouse_id") @db.Uuid
+  defaultLocationId         String?             @map("default_location_id") @db.Uuid
+  defaultOrderType          PosOrderType        @default(COUNTER) @map("default_order_type")
+  currencyCode              String              @default("EGP") @map("currency_code")
+
+  pricesIncludeTax          Boolean             @default(false) @map("prices_include_tax")
+  taxRoundingLevel          PosTaxRoundingLevel @default(LINE) @map("tax_rounding_level")
+  roundingMode              PosRoundingMode     @default(HALF_UP) @map("rounding_mode")
+  roundingPrecision         Int                 @default(2) @map("rounding_precision")
+  cashRoundingIncrement     Decimal             @default(0) @map("cash_rounding_increment") @db.Decimal(19, 4)
+
+  allowNegativeSale         Boolean             @default(false) @map("allow_negative_sale")
+  maxLineDiscountPercent    Decimal             @default(100) @map("max_line_discount_percent") @db.Decimal(9, 4)
+  maxSaleDiscountPercent    Decimal             @default(100) @map("max_sale_discount_percent") @db.Decimal(9, 4)
+  discountApprovalAbovePercent Decimal          @default(20) @map("discount_approval_above_percent") @db.Decimal(9, 4)
+  discountApprovalAboveAmount  Decimal          @default(0) @map("discount_approval_above_amount") @db.Decimal(19, 4)
+  allowDiscountBelowCost    Boolean             @default(false) @map("allow_discount_below_cost")
+  discountReasonRequired    Boolean             @default(true) @map("discount_reason_required")
+  allowPriceOverride        Boolean             @default(false) @map("allow_price_override")
+  priceOverrideRequiresApproval Boolean         @default(true) @map("price_override_requires_approval")
+
+  requireCustomerForCredit  Boolean             @default(true) @map("require_customer_for_credit")
+  enforceCreditLimit        Boolean             @default(true) @map("enforce_credit_limit")
+
+  reserveOnPark             Boolean             @default(false) @map("reserve_on_park")
+  parkedOrderTtlMinutes     Int                 @default(720) @map("parked_order_ttl_minutes")
+  quoteValidityDays         Int                 @default(30) @map("quote_validity_days")
+  refundWindowDays          Int                 @default(30) @map("refund_window_days")
+  allowRefundWithoutReceipt Boolean             @default(false) @map("allow_refund_without_receipt")
+
+  loyaltyEnabled            Boolean             @default(true) @map("loyalty_enabled")
+  giftCardEnabled           Boolean             @default(true) @map("gift_card_enabled")
+  storeCreditEnabled        Boolean             @default(true) @map("store_credit_enabled")
+  tipEnabled                Boolean             @default(false) @map("tip_enabled")
+
+  offlineEnabled            Boolean             @default(true) @map("offline_enabled")
+  // Offline gift-card/loyalty redemption cannot be validated against a balance,
+  // so the default restricts offline tendering to cash. Widening it is an
+  // explicit acceptance of fraud risk.
+  offlineTenderCodes        String[]            @default(["CASH"]) @map("offline_tender_codes")
+  offlineMaxQueueHours      Int                 @default(24) @map("offline_max_queue_hours")
+  offlinePriceToleranceAmount Decimal           @default(1) @map("offline_price_tolerance_amount") @db.Decimal(19, 4)
+  // Caching supervisor PIN hashes on the device makes offline overrides possible
+  // and makes a stolen tablet more valuable. Off by default, by design.
+  offlinePinCacheEnabled    Boolean             @default(false) @map("offline_pin_cache_enabled")
+
+  denominationsJson         Json?               @map("denominations_json")
+  printerConfigJson         Json?               @map("printer_config_json")
+  customerDisplayJson       Json?               @map("customer_display_json")
+  sessionTimeoutMinutes     Int                 @default(15) @map("session_timeout_minutes")
+  autoLockSeconds           Int                 @default(0) @map("auto_lock_seconds")
+
+  versionNumber             Int                 @default(1) @map("version_number")
+  updatedByProfileId        String?             @map("updated_by_profile_id") @db.Uuid
+  createdAt                 DateTime            @default(now()) @map("created_at")
+  updatedAt                 DateTime            @updatedAt @map("updated_at")
+  tenant                    TenantAccount       @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId], map: "pos_settings_tenant_unique")
+  @@map("pos_settings")
+}
+
+model PosPaymentMethod {
+  id               String        @id @default(uuid()) @db.Uuid
+  tenantId         String        @map("tenant_id") @db.Uuid
+  // `code` is the fin_account_mappings.entity_code the GL settlement line maps on.
+  code             String
+  name             String
+  nameAr           String?       @map("name_ar")
+  kind             PosTenderKind
+  opensDrawer      Boolean       @default(false) @map("opens_drawer")
+  requiresReference Boolean      @default(false) @map("requires_reference")
+  requiresApproval Boolean       @default(false) @map("requires_approval")
+  allowChange      Boolean       @default(false) @map("allow_change")
+  allowOverTender  Boolean       @default(false) @map("allow_over_tender")
+  allowRefund      Boolean       @default(true) @map("allow_refund")
+  allowOffline     Boolean       @default(false) @map("allow_offline")
+  surchargePercent Decimal?      @map("surcharge_percent") @db.Decimal(9, 4)
+  minAmount        Decimal?      @map("min_amount") @db.Decimal(19, 4)
+  maxAmount        Decimal?      @map("max_amount") @db.Decimal(19, 4)
+  currencyCode     String?       @map("currency_code")
+  icon             String?
+  displayOrder     Int           @default(0) @map("display_order")
+  isActive         Boolean       @default(true) @map("is_active")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  deletedAt        DateTime?     @map("deleted_at")
+  tenant           TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  payments         PosPayment[]
+
+  @@unique([tenantId, code], map: "pos_payment_methods_tenant_code_unique")
+  @@index([tenantId, isActive, displayOrder], map: "pos_payment_methods_tenant_active_idx")
+  @@map("pos_payment_methods")
+}
+
+// One table with a scope enum rather than one table per reason type — the shape
+// is identical and the UI filters by scope.
+model PosReasonCode {
+  id               String         @id @default(uuid()) @db.Uuid
+  tenantId         String         @map("tenant_id") @db.Uuid
+  code             String
+  name             String
+  nameAr           String?        @map("name_ar")
+  scope            PosReasonScope
+  requiresNote     Boolean        @default(false) @map("requires_note")
+  requiresApproval Boolean        @default(false) @map("requires_approval")
+  displayOrder     Int            @default(0) @map("display_order")
+  isActive         Boolean        @default(true) @map("is_active")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+  deletedAt        DateTime?      @map("deleted_at")
+  tenant           TenantAccount  @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  overrides        PosOverride[]
+  cashMovements    PosCashMovement[]
+  saleDiscounts    PosSaleDiscount[]
+
+  @@unique([tenantId, scope, code], map: "pos_reason_codes_tenant_scope_code_unique")
+  @@index([tenantId, scope, isActive], map: "pos_reason_codes_tenant_scope_idx")
+  @@map("pos_reason_codes")
+}
+
+model PosReceiptTemplate {
+  id                String         @id @default(uuid()) @db.Uuid
+  tenantId          String         @map("tenant_id") @db.Uuid
+  code              String
+  name              String
+  kind              PosReceiptKind @default(SALE)
+  paperWidth        PosPaperWidth  @default(MM80) @map("paper_width")
+  headerText        String?        @map("header_text")
+  footerText        String?        @map("footer_text")
+  logoUrl           String?        @map("logo_url")
+  showLogo          Boolean        @default(true) @map("show_logo")
+  showTaxBreakdown  Boolean        @default(true) @map("show_tax_breakdown")
+  showCashier       Boolean        @default(true) @map("show_cashier")
+  showCustomer      Boolean        @default(true) @map("show_customer")
+  showBarcode       Boolean        @default(true) @map("show_barcode")
+  showQr            Boolean        @default(false) @map("show_qr")
+  showLoyalty       Boolean        @default(true) @map("show_loyalty")
+  qrPayloadTemplate String?        @map("qr_payload_template")
+  // Extra block list appended by the tenant (promos, policy text, socials).
+  sectionsJson      Json?          @map("sections_json")
+  isDefault         Boolean        @default(false) @map("is_default")
+  isActive          Boolean        @default(true) @map("is_active")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+  deletedAt         DateTime?      @map("deleted_at")
+  tenant            TenantAccount  @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "pos_receipt_templates_tenant_code_unique")
+  @@index([tenantId, kind, isActive], map: "pos_receipt_templates_tenant_kind_idx")
+  @@map("pos_receipt_templates")
+}
+
+// Supervisor PIN for in-flight overrides. The purchasing approval engine is
+// asynchronous by design and is the wrong shape for a cashier holding a queue —
+// see pos_overrides for the audit trail this produces.
+model PosOperatorPin {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  profileId      String        @map("profile_id") @db.Uuid
+  // scrypt(pin, salt) — never the PIN itself.
+  pinHash        String        @map("pin_hash")
+  failedAttempts Int           @default(0) @map("failed_attempts")
+  lockedUntil    DateTime?     @map("locked_until")
+  rotatedAt      DateTime?     @map("rotated_at")
+  isActive       Boolean       @default(true) @map("is_active")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, profileId], map: "pos_operator_pins_tenant_profile_unique")
+  @@map("pos_operator_pins")
+}
+
+// --- Transactional -----------------------------------------------------------
+
+// Every exception to the normal price/discount/stock rules, with who approved it
+// and how. This is the audit-critical table: if a number on a receipt differs
+// from what the catalog says, there is a row here explaining it.
+model PosOverride {
+  id                  String            @id @default(uuid()) @db.Uuid
+  tenantId            String            @map("tenant_id") @db.Uuid
+  posSaleId           String?           @map("pos_sale_id") @db.Uuid
+  posSaleLineId       String?           @map("pos_sale_line_id") @db.Uuid
+  posSessionId        String?           @map("pos_session_id") @db.Uuid
+  kind                PosOverrideKind
+  method              PosOverrideMethod @default(PIN)
+  requestedByProfileId String           @map("requested_by_profile_id") @db.Uuid
+  approvedByProfileId String?           @map("approved_by_profile_id") @db.Uuid
+  reasonCodeId        String?           @map("reason_code_id") @db.Uuid
+  oldValue            String?           @map("old_value")
+  newValue            String?           @map("new_value")
+  note                String?
+  approvalRequestId   String?           @map("approval_request_id") @db.Uuid
+  occurredAt          DateTime          @default(now()) @map("occurred_at")
+  createdAt           DateTime          @default(now()) @map("created_at")
+  tenant              TenantAccount     @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSale             PosSale?          @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSaleLine         PosSaleLine?      @relation(fields: [posSaleLineId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  reasonCode          PosReasonCode?    @relation(fields: [reasonCodeId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([tenantId, kind, occurredAt], map: "pos_overrides_tenant_kind_idx")
+  @@index([tenantId, posSaleId], map: "pos_overrides_tenant_sale_idx")
+  @@index([tenantId, approvedByProfileId], map: "pos_overrides_tenant_approver_idx")
+  @@map("pos_overrides")
+}
+
+model PosSaleDiscount {
+  id             String          @id @default(uuid()) @db.Uuid
+  tenantId       String          @map("tenant_id") @db.Uuid
+  posSaleId      String          @map("pos_sale_id") @db.Uuid
+  // Null = a header (whole-sale) discount; set = a line discount.
+  posSaleLineId  String?         @map("pos_sale_line_id") @db.Uuid
+  label          String
+  kind           PosDiscountKind @default(AMOUNT)
+  amount         Decimal         @db.Decimal(19, 4)
+  percent        Decimal?        @db.Decimal(9, 4)
+  promotionId    String?         @map("promotion_id") @db.Uuid
+  couponId       String?         @map("coupon_id") @db.Uuid
+  reasonCodeId   String?         @map("reason_code_id") @db.Uuid
+  approvedByProfileId String?    @map("approved_by_profile_id") @db.Uuid
+  createdAt      DateTime        @default(now()) @map("created_at")
+  tenant         TenantAccount   @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSale        PosSale         @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSaleLine    PosSaleLine?    @relation(fields: [posSaleLineId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  reasonCode     PosReasonCode?  @relation(fields: [reasonCodeId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([tenantId, posSaleId], map: "pos_sale_discounts_sale_idx")
+  @@index([tenantId, promotionId], map: "pos_sale_discounts_promotion_idx")
+  @@map("pos_sale_discounts")
+}
+
+model PosSaleCharge {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  posSaleId     String        @map("pos_sale_id") @db.Uuid
+  kind          PosChargeKind
+  label         String
+  amount        Decimal       @db.Decimal(19, 4)
+  isTaxable     Boolean       @default(false) @map("is_taxable")
+  taxAmount     Decimal       @default(0) @map("tax_amount") @db.Decimal(19, 4)
+  taxCodeId     String?       @map("tax_code_id") @db.Uuid
+  // fin_account_mappings entity_code for the GL revenue/liability line.
+  glMappingCode String?       @map("gl_mapping_code")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSale       PosSale       @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, posSaleId], map: "pos_sale_charges_sale_idx")
+  @@map("pos_sale_charges")
+}
+
+// --- Cash management ---------------------------------------------------------
+
+// The non-sale cash ledger. expectedCash = openingFloat + cash sales + SUM(this).
+model PosCashMovement {
+  id                 String              @id @default(uuid()) @db.Uuid
+  tenantId           String              @map("tenant_id") @db.Uuid
+  posSessionId       String              @map("pos_session_id") @db.Uuid
+  posRegisterId      String?             @map("pos_register_id") @db.Uuid
+  documentNumber     String?             @map("document_number")
+  kind               PosCashMovementKind
+  // Signed: CASH_IN positive, CASH_OUT / SAFE_DROP / PAID_OUT negative.
+  amount             Decimal             @db.Decimal(19, 4)
+  currencyCode       String              @default("EGP") @map("currency_code")
+  reasonCodeId       String?             @map("reason_code_id") @db.Uuid
+  reference          String?
+  notes              String?
+  performedByProfileId String            @map("performed_by_profile_id") @db.Uuid
+  approvedByProfileId  String?           @map("approved_by_profile_id") @db.Uuid
+  idempotencyKey     String?             @map("idempotency_key")
+  occurredAt         DateTime            @default(now()) @map("occurred_at")
+  createdAt          DateTime            @default(now()) @map("created_at")
+  tenant             TenantAccount       @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  session            PosSession          @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  register           PosRegister?        @relation(fields: [posRegisterId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  reasonCode         PosReasonCode?      @relation(fields: [reasonCodeId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@index([tenantId, posSessionId], map: "pos_cash_movements_session_idx")
+  @@index([tenantId, kind, occurredAt], map: "pos_cash_movements_tenant_kind_idx")
+  @@map("pos_cash_movements")
+}
+
+model PosDrawerCount {
+  id               String               @id @default(uuid()) @db.Uuid
+  tenantId         String               @map("tenant_id") @db.Uuid
+  posSessionId     String               @map("pos_session_id") @db.Uuid
+  countType        PosDrawerCountType
+  countedByProfileId String             @map("counted_by_profile_id") @db.Uuid
+  totalCounted     Decimal              @default(0) @map("total_counted") @db.Decimal(19, 4)
+  // Null on a blind count until it is reconciled — that is the point of blind.
+  expectedAmount   Decimal?             @map("expected_amount") @db.Decimal(19, 4)
+  variance         Decimal?             @db.Decimal(19, 4)
+  isBlind          Boolean              @default(false) @map("is_blind")
+  notes            String?
+  countedAt        DateTime             @default(now()) @map("counted_at")
+  createdAt        DateTime             @default(now()) @map("created_at")
+  tenant           TenantAccount        @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  session          PosSession           @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  lines            PosDrawerCountLine[]
+
+  @@index([tenantId, posSessionId], map: "pos_drawer_counts_session_idx")
+  @@map("pos_drawer_counts")
+}
+
+model PosDrawerCountLine {
+  id           String         @id @default(uuid()) @db.Uuid
+  tenantId     String         @map("tenant_id") @db.Uuid
+  countId      String         @map("count_id") @db.Uuid
+  denomination Decimal        @db.Decimal(19, 4)
+  // NOTE vs COIN, purely for grouping on the count sheet.
+  denominationKind String     @default("NOTE") @map("denomination_kind")
+  quantity     Int            @default(0)
+  subtotal     Decimal        @default(0) @db.Decimal(19, 4)
+  tenant       TenantAccount  @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  count        PosDrawerCount @relation(fields: [countId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, countId], map: "pos_drawer_count_lines_count_idx")
+  @@map("pos_drawer_count_lines")
+}
+
+// A Z report is a legally immutable snapshot of a shift, so it is persisted
+// rather than recomputed. Late offline sales produce an AMENDMENT row; the
+// original Z is never mutated.
+model PosShiftReport {
+  id             String             @id @default(uuid()) @db.Uuid
+  tenantId       String             @map("tenant_id") @db.Uuid
+  posSessionId   String             @map("pos_session_id") @db.Uuid
+  posRegisterId  String?            @map("pos_register_id") @db.Uuid
+  kind           PosShiftReportKind
+  reportNumber   String             @map("report_number")
+  periodStart    DateTime           @map("period_start")
+  periodEnd      DateTime           @map("period_end")
+  grossSales     Decimal            @default(0) @map("gross_sales") @db.Decimal(19, 4)
+  netSales       Decimal            @default(0) @map("net_sales") @db.Decimal(19, 4)
+  discountTotal  Decimal            @default(0) @map("discount_total") @db.Decimal(19, 4)
+  taxTotal       Decimal            @default(0) @map("tax_total") @db.Decimal(19, 4)
+  refundTotal    Decimal            @default(0) @map("refund_total") @db.Decimal(19, 4)
+  voidTotal      Decimal            @default(0) @map("void_total") @db.Decimal(19, 4)
+  costTotal      Decimal            @default(0) @map("cost_total") @db.Decimal(19, 6)
+  cashExpected   Decimal            @default(0) @map("cash_expected") @db.Decimal(19, 4)
+  cashCounted    Decimal            @default(0) @map("cash_counted") @db.Decimal(19, 4)
+  variance       Decimal            @default(0) @db.Decimal(19, 4)
+  txnCount       Int                @default(0) @map("txn_count")
+  // Per-tender / per-cashier / per-category breakdown. Aggregate columns above
+  // cover the queryable figures; the source rows remain queryable too, so child
+  // breakdown tables would be pure duplication.
+  snapshotJson   Json?              @map("snapshot_json")
+  generatedByProfileId String       @map("generated_by_profile_id") @db.Uuid
+  generatedAt    DateTime           @default(now()) @map("generated_at")
+  createdAt      DateTime           @default(now()) @map("created_at")
+  tenant         TenantAccount      @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  session        PosSession         @relation(fields: [posSessionId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  register       PosRegister?       @relation(fields: [posRegisterId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@unique([tenantId, reportNumber], map: "pos_shift_reports_tenant_number_unique")
+  @@index([tenantId, posSessionId, kind], map: "pos_shift_reports_session_idx")
+  @@map("pos_shift_reports")
+}
+
+// --- Layaway & exchange ------------------------------------------------------
+
+model PosLayawayPlan {
+  id               String           @id @default(uuid()) @db.Uuid
+  tenantId         String           @map("tenant_id") @db.Uuid
+  posSaleId        String           @unique(map: "pos_layaway_plans_sale_unique") @map("pos_sale_id") @db.Uuid
+  documentNumber   String?          @map("document_number")
+  totalAmount      Decimal          @map("total_amount") @db.Decimal(19, 4)
+  depositAmount    Decimal          @default(0) @map("deposit_amount") @db.Decimal(19, 4)
+  paidAmount       Decimal          @default(0) @map("paid_amount") @db.Decimal(19, 4)
+  balanceDue       Decimal          @default(0) @map("balance_due") @db.Decimal(19, 4)
+  installmentCount Int              @default(1) @map("installment_count")
+  nextDueDate      DateTime?        @map("next_due_date")
+  expiresAt        DateTime?        @map("expires_at")
+  status           PosLayawayStatus @default(ACTIVE)
+  cancellationFee  Decimal          @default(0) @map("cancellation_fee") @db.Decimal(19, 4)
+  // Layaway holds stock without issuing it; the reservation is released on
+  // completion (then issued) or on cancellation.
+  reservationId    String?          @map("reservation_id") @db.Uuid
+  notes            String?
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+  tenant           TenantAccount    @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  posSale          PosSale          @relation(fields: [posSaleId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, status, nextDueDate], map: "pos_layaway_plans_tenant_status_idx")
+  @@map("pos_layaway_plans")
+}
+
+// Thin join making the three-document exchange link queryable in one hop:
+// original sale → sales return → replacement sale.
+model PosExchange {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  originalSaleId     String        @map("original_sale_id") @db.Uuid
+  salesReturnId      String?       @map("sales_return_id") @db.Uuid
+  replacementSaleId  String?       @map("replacement_sale_id") @db.Uuid
+  // Positive = customer pays more; negative = refund owed.
+  netDifference      Decimal       @default(0) @map("net_difference") @db.Decimal(19, 4)
+  settlementMethodId String?       @map("settlement_method_id") @db.Uuid
+  processedByProfileId String      @map("processed_by_profile_id") @db.Uuid
+  reasonCodeId       String?       @map("reason_code_id") @db.Uuid
+  notes              String?
+  createdAt          DateTime      @default(now()) @map("created_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, originalSaleId], map: "pos_exchanges_tenant_original_idx")
+  @@map("pos_exchanges")
+}
+
+// --- Offline sync ------------------------------------------------------------
+
+// Server-side record of what a device tried to send AND why it failed —
+// including idempotency keys that never produced a sale, which pos_sales alone
+// could never show.
+model PosSyncLog {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  posRegisterId   String?       @map("pos_register_id") @db.Uuid
+  deviceId        String?       @map("device_id")
+  idempotencyKey  String        @map("idempotency_key")
+  kind            PosSyncKind
+  payloadHash     String?       @map("payload_hash")
+  status          PosSyncStatus @default(RECEIVED)
+  resultSaleId    String?       @map("result_sale_id") @db.Uuid
+  errorCode       String?       @map("error_code")
+  errorMessage    String?       @map("error_message")
+  varianceJson    Json?         @map("variance_json")
+  attemptCount    Int           @default(1) @map("attempt_count")
+  clientCreatedAt DateTime?     @map("client_created_at")
+  receivedAt      DateTime      @default(now()) @map("received_at")
+  appliedAt       DateTime?     @map("applied_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  register        PosRegister?  @relation(fields: [posRegisterId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+
+  @@unique([tenantId, idempotencyKey], map: "pos_sync_log_tenant_key_unique")
+  @@index([tenantId, status, receivedAt], map: "pos_sync_log_tenant_status_idx")
+  @@map("pos_sync_log")
+}
+
+// --- Store credit ------------------------------------------------------------
+
+// crm_loyalty_accounts.wallet_balance existed with NO ledger behind it. A balance
+// without a ledger is unauditable, and refund-to-store-credit is a core POS flow,
+// so this is the missing journal. Lives with CRM because the balance does.
+model CrmWalletTransaction {
+  id            String           @id @default(uuid()) @db.Uuid
+  tenantId      String           @map("tenant_id") @db.Uuid
+  customerId    String           @map("customer_id") @db.Uuid
+  kind          CrmWalletTxnKind
+  // Signed: CREDIT/REFUND positive, DEBIT/EXPIRY negative.
+  amount        Decimal          @db.Decimal(19, 4)
+  balanceAfter  Decimal          @map("balance_after") @db.Decimal(19, 4)
+  sourceDocType String?          @map("source_doc_type")
+  sourceDocId   String?          @map("source_doc_id") @db.Uuid
+  reference     String?
+  note          String?
+  expiresAt     DateTime?        @map("expires_at")
+  actorProfileId String?         @map("actor_profile_id") @db.Uuid
+  createdAt     DateTime         @default(now()) @map("created_at")
+  tenant        TenantAccount    @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, customerId, createdAt], map: "crm_wallet_transactions_customer_idx")
+  @@index([tenantId, sourceDocType, sourceDocId], map: "crm_wallet_transactions_source_idx")
+  @@map("crm_wallet_transactions")
+}

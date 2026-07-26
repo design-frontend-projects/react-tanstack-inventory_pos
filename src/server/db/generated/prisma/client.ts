@@ -2101,3 +2101,98 @@ export type PlatLoginEvent = Prisma.PlatLoginEventModel
  * 
  */
 export type PlatSecurityEvent = Prisma.PlatSecurityEventModel
+/**
+ * Model PosRegister
+ * 
+ */
+export type PosRegister = Prisma.PosRegisterModel
+/**
+ * Model PosDevice
+ * 
+ */
+export type PosDevice = Prisma.PosDeviceModel
+/**
+ * Model PosStoreProfile
+ * 
+ */
+export type PosStoreProfile = Prisma.PosStoreProfileModel
+/**
+ * Model PosSettings
+ * 
+ */
+export type PosSettings = Prisma.PosSettingsModel
+/**
+ * Model PosPaymentMethod
+ * 
+ */
+export type PosPaymentMethod = Prisma.PosPaymentMethodModel
+/**
+ * Model PosReasonCode
+ * 
+ */
+export type PosReasonCode = Prisma.PosReasonCodeModel
+/**
+ * Model PosReceiptTemplate
+ * 
+ */
+export type PosReceiptTemplate = Prisma.PosReceiptTemplateModel
+/**
+ * Model PosOperatorPin
+ * 
+ */
+export type PosOperatorPin = Prisma.PosOperatorPinModel
+/**
+ * Model PosOverride
+ * 
+ */
+export type PosOverride = Prisma.PosOverrideModel
+/**
+ * Model PosSaleDiscount
+ * 
+ */
+export type PosSaleDiscount = Prisma.PosSaleDiscountModel
+/**
+ * Model PosSaleCharge
+ * 
+ */
+export type PosSaleCharge = Prisma.PosSaleChargeModel
+/**
+ * Model PosCashMovement
+ * 
+ */
+export type PosCashMovement = Prisma.PosCashMovementModel
+/**
+ * Model PosDrawerCount
+ * 
+ */
+export type PosDrawerCount = Prisma.PosDrawerCountModel
+/**
+ * Model PosDrawerCountLine
+ * 
+ */
+export type PosDrawerCountLine = Prisma.PosDrawerCountLineModel
+/**
+ * Model PosShiftReport
+ * 
+ */
+export type PosShiftReport = Prisma.PosShiftReportModel
+/**
+ * Model PosLayawayPlan
+ * 
+ */
+export type PosLayawayPlan = Prisma.PosLayawayPlanModel
+/**
+ * Model PosExchange
+ * 
+ */
+export type PosExchange = Prisma.PosExchangeModel
+/**
+ * Model PosSyncLog
+ * 
+ */
+export type PosSyncLog = Prisma.PosSyncLogModel
+/**
+ * Model CrmWalletTransaction
+ * 
+ */
+export type CrmWalletTransaction = Prisma.CrmWalletTransactionModel

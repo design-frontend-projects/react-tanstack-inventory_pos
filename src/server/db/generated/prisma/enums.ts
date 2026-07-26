@@ -165,7 +165,11 @@ export const DocumentType = {
   HR_SALARY_ADVANCE: 'HR_SALARY_ADVANCE',
   HR_PERFORMANCE_REVIEW: 'HR_PERFORMANCE_REVIEW',
   HR_TRAVEL_REQUEST: 'HR_TRAVEL_REQUEST',
-  HR_EXPENSE_CLAIM: 'HR_EXPENSE_CLAIM'
+  HR_EXPENSE_CLAIM: 'HR_EXPENSE_CLAIM',
+  POS_SHIFT_REPORT: 'POS_SHIFT_REPORT',
+  POS_QUOTE: 'POS_QUOTE',
+  POS_LAYAWAY: 'POS_LAYAWAY',
+  POS_CASH_MOVEMENT: 'POS_CASH_MOVEMENT'
 } as const
 
 export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType]
@@ -1485,3 +1489,254 @@ export const PlatSecurityCategory = {
 } as const
 
 export type PlatSecurityCategory = (typeof PlatSecurityCategory)[keyof typeof PlatSecurityCategory]
+
+
+export const PosTenderKind = {
+  CASH: 'CASH',
+  CARD: 'CARD',
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  WALLET: 'WALLET',
+  CREDIT: 'CREDIT',
+  CHEQUE: 'CHEQUE',
+  GIFT_CARD: 'GIFT_CARD',
+  STORE_CREDIT: 'STORE_CREDIT',
+  LOYALTY_POINTS: 'LOYALTY_POINTS',
+  VOUCHER: 'VOUCHER',
+  EXTERNAL: 'EXTERNAL'
+} as const
+
+export type PosTenderKind = (typeof PosTenderKind)[keyof typeof PosTenderKind]
+
+
+export const PosPaymentStatus = {
+  PENDING: 'PENDING',
+  CAPTURED: 'CAPTURED',
+  VOIDED: 'VOIDED',
+  REFUNDED: 'REFUNDED',
+  FAILED: 'FAILED'
+} as const
+
+export type PosPaymentStatus = (typeof PosPaymentStatus)[keyof typeof PosPaymentStatus]
+
+
+export const PosSaleKind = {
+  SALE: 'SALE',
+  RETURN: 'RETURN',
+  EXCHANGE: 'EXCHANGE',
+  LAYAWAY: 'LAYAWAY',
+  QUOTE: 'QUOTE'
+} as const
+
+export type PosSaleKind = (typeof PosSaleKind)[keyof typeof PosSaleKind]
+
+
+export const PosSaleOrigin = {
+  ONLINE: 'ONLINE',
+  OFFLINE_REPLAY: 'OFFLINE_REPLAY',
+  API: 'API',
+  IMPORT: 'IMPORT'
+} as const
+
+export type PosSaleOrigin = (typeof PosSaleOrigin)[keyof typeof PosSaleOrigin]
+
+
+export const PosRegisterStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED',
+  RETIRED: 'RETIRED'
+} as const
+
+export type PosRegisterStatus = (typeof PosRegisterStatus)[keyof typeof PosRegisterStatus]
+
+
+export const PosCashMovementKind = {
+  OPENING_FLOAT: 'OPENING_FLOAT',
+  CASH_IN: 'CASH_IN',
+  CASH_OUT: 'CASH_OUT',
+  SAFE_DROP: 'SAFE_DROP',
+  PICKUP: 'PICKUP',
+  PAID_OUT: 'PAID_OUT',
+  PETTY_CASH: 'PETTY_CASH',
+  BANK_DEPOSIT: 'BANK_DEPOSIT',
+  CLOSING_COUNT: 'CLOSING_COUNT'
+} as const
+
+export type PosCashMovementKind = (typeof PosCashMovementKind)[keyof typeof PosCashMovementKind]
+
+
+export const PosDrawerCountType = {
+  OPENING: 'OPENING',
+  MID_SHIFT: 'MID_SHIFT',
+  CLOSING: 'CLOSING',
+  BLIND: 'BLIND'
+} as const
+
+export type PosDrawerCountType = (typeof PosDrawerCountType)[keyof typeof PosDrawerCountType]
+
+
+export const PosReasonScope = {
+  DISCOUNT: 'DISCOUNT',
+  PRICE_OVERRIDE: 'PRICE_OVERRIDE',
+  VOID_LINE: 'VOID_LINE',
+  VOID_SALE: 'VOID_SALE',
+  REFUND: 'REFUND',
+  EXCHANGE: 'EXCHANGE',
+  CASH_IN: 'CASH_IN',
+  CASH_OUT: 'CASH_OUT',
+  NO_SALE: 'NO_SALE',
+  TAX_EXEMPT: 'TAX_EXEMPT',
+  WASTE: 'WASTE'
+} as const
+
+export type PosReasonScope = (typeof PosReasonScope)[keyof typeof PosReasonScope]
+
+
+export const PosOverrideKind = {
+  PRICE: 'PRICE',
+  DISCOUNT: 'DISCOUNT',
+  VOID_LINE: 'VOID_LINE',
+  VOID_SALE: 'VOID_SALE',
+  REFUND_NO_RECEIPT: 'REFUND_NO_RECEIPT',
+  NEGATIVE_STOCK: 'NEGATIVE_STOCK',
+  TAX_EXEMPT: 'TAX_EXEMPT',
+  NO_SALE: 'NO_SALE',
+  MANUAL_ITEM: 'MANUAL_ITEM',
+  OFFLINE_VARIANCE: 'OFFLINE_VARIANCE'
+} as const
+
+export type PosOverrideKind = (typeof PosOverrideKind)[keyof typeof PosOverrideKind]
+
+
+export const PosOverrideMethod = {
+  PIN: 'PIN',
+  SUPERVISOR_LOGIN: 'SUPERVISOR_LOGIN',
+  WORKFLOW: 'WORKFLOW',
+  SYSTEM: 'SYSTEM'
+} as const
+
+export type PosOverrideMethod = (typeof PosOverrideMethod)[keyof typeof PosOverrideMethod]
+
+
+export const PosChargeKind = {
+  SERVICE_CHARGE: 'SERVICE_CHARGE',
+  DELIVERY_FEE: 'DELIVERY_FEE',
+  PACKAGING: 'PACKAGING',
+  TIP: 'TIP',
+  ROUNDING: 'ROUNDING',
+  OTHER: 'OTHER'
+} as const
+
+export type PosChargeKind = (typeof PosChargeKind)[keyof typeof PosChargeKind]
+
+
+export const PosDiscountKind = {
+  PERCENT: 'PERCENT',
+  AMOUNT: 'AMOUNT',
+  PROMOTION: 'PROMOTION',
+  COUPON: 'COUPON',
+  LOYALTY: 'LOYALTY',
+  EMPLOYEE: 'EMPLOYEE',
+  MANAGER: 'MANAGER'
+} as const
+
+export type PosDiscountKind = (typeof PosDiscountKind)[keyof typeof PosDiscountKind]
+
+
+export const PosShiftReportKind = {
+  X_REPORT: 'X_REPORT',
+  Z_REPORT: 'Z_REPORT',
+  AMENDMENT: 'AMENDMENT'
+} as const
+
+export type PosShiftReportKind = (typeof PosShiftReportKind)[keyof typeof PosShiftReportKind]
+
+
+export const PosLayawayStatus = {
+  ACTIVE: 'ACTIVE',
+  COMPLETED: 'COMPLETED',
+  CANCELLED: 'CANCELLED',
+  DEFAULTED: 'DEFAULTED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type PosLayawayStatus = (typeof PosLayawayStatus)[keyof typeof PosLayawayStatus]
+
+
+export const PosReceiptKind = {
+  SALE: 'SALE',
+  REFUND: 'REFUND',
+  QUOTE: 'QUOTE',
+  LAYAWAY: 'LAYAWAY',
+  SHIFT_REPORT: 'SHIFT_REPORT',
+  GIFT_RECEIPT: 'GIFT_RECEIPT'
+} as const
+
+export type PosReceiptKind = (typeof PosReceiptKind)[keyof typeof PosReceiptKind]
+
+
+export const PosPaperWidth = {
+  MM58: 'MM58',
+  MM80: 'MM80',
+  A4: 'A4'
+} as const
+
+export type PosPaperWidth = (typeof PosPaperWidth)[keyof typeof PosPaperWidth]
+
+
+export const PosRoundingMode = {
+  HALF_UP: 'HALF_UP',
+  HALF_EVEN: 'HALF_EVEN',
+  UP: 'UP',
+  DOWN: 'DOWN',
+  NONE: 'NONE'
+} as const
+
+export type PosRoundingMode = (typeof PosRoundingMode)[keyof typeof PosRoundingMode]
+
+
+export const PosTaxRoundingLevel = {
+  LINE: 'LINE',
+  DOCUMENT: 'DOCUMENT'
+} as const
+
+export type PosTaxRoundingLevel = (typeof PosTaxRoundingLevel)[keyof typeof PosTaxRoundingLevel]
+
+
+export const PosSyncKind = {
+  SALE: 'SALE',
+  CASH_MOVEMENT: 'CASH_MOVEMENT',
+  SESSION_CLOSE: 'SESSION_CLOSE'
+} as const
+
+export type PosSyncKind = (typeof PosSyncKind)[keyof typeof PosSyncKind]
+
+
+export const PosSyncStatus = {
+  RECEIVED: 'RECEIVED',
+  APPLIED: 'APPLIED',
+  DUPLICATE: 'DUPLICATE',
+  VARIANCE: 'VARIANCE',
+  REJECTED: 'REJECTED'
+} as const
+
+export type PosSyncStatus = (typeof PosSyncStatus)[keyof typeof PosSyncStatus]
+
+
+export const PromoScope = {
+  RESTAURANT: 'RESTAURANT',
+  RETAIL: 'RETAIL',
+  ALL: 'ALL'
+} as const
+
+export type PromoScope = (typeof PromoScope)[keyof typeof PromoScope]
+
+
+export const CrmWalletTxnKind = {
+  CREDIT: 'CREDIT',
+  DEBIT: 'DEBIT',
+  REFUND: 'REFUND',
+  ADJUSTMENT: 'ADJUSTMENT',
+  EXPIRY: 'EXPIRY'
+} as const
+
+export type CrmWalletTxnKind = (typeof CrmWalletTxnKind)[keyof typeof CrmWalletTxnKind]

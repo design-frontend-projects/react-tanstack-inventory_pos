@@ -4,6 +4,10 @@ import {
   Award,
   BadgePercent,
   Banknote,
+  Clock,
+  Monitor,
+  ChartBar,
+  Settings,
   PartyPopper,
   UtensilsCrossed,
   BellRing,
@@ -106,6 +110,14 @@ export type AppNavRouteTo =
   | '/restaurant/events'
   | '/restaurant/catering'
   | '/pos'
+  | '/sell'
+  | '/pos/sessions'
+  | '/pos/registers'
+  | '/pos/shift-reports'
+  | '/pos/reports'
+  | '/pos/promotions'
+  | '/pos/gift-cards'
+  | '/pos/settings'
   | '/pos/orders'
   | '/pos/returns'
   | '/crm/dashboard'
@@ -729,18 +741,30 @@ export const appNavSections: AppNavSection[] = [
     titleKey: 'nav.pos',
     fallbackTitle: 'POS',
     rootTo: '/pos',
-    keywords: ['checkout', 'pos', 'orders', 'returns', 'cashier'],
-    permissions: ['dashboard.view', 'res.dashboard.view'],
+    keywords: ['checkout', 'pos', 'orders', 'returns', 'cashier', 'till', 'register'],
+    // Spec 009: was ['dashboard.view', 'res.dashboard.view'], which meant a
+    // pos_cashier could not see their own module.
+    permissions: ['pos.access', 'pos.dashboard_view'],
     items: [
+      {
+        id: 'pos-dashboard',
+        sectionId: 'pos',
+        to: '/pos',
+        icon: LayoutDashboard,
+        titleKey: 'nav.posDashboard',
+        fallbackTitle: 'Dashboard',
+        keywords: ['pos', 'dashboard', 'shift', 'today', 'drawer'],
+        permissions: ['pos.dashboard_view'],
+      },
       {
         id: 'pos-checkout',
         sectionId: 'pos',
-        to: '/pos',
+        to: '/sell',
         icon: ShoppingBasket,
         titleKey: 'nav.posCheckout',
-        fallbackTitle: 'Checkout',
-        keywords: ['checkout', 'basket', 'draft', 'scan'],
-        permissions: ['dashboard.view', 'res.dashboard.view'],
+        fallbackTitle: 'Sell',
+        keywords: ['checkout', 'sell', 'basket', 'register', 'scan', 'till'],
+        permissions: ['pos.access'],
       },
       {
         id: 'pos-orders',
@@ -749,8 +773,8 @@ export const appNavSections: AppNavSection[] = [
         icon: ClipboardList,
         titleKey: 'nav.posOrders',
         fallbackTitle: 'Orders',
-        keywords: ['orders', 'queue', 'tickets', 'history'],
-        permissions: ['dashboard.view', 'res.orders.view'],
+        keywords: ['orders', 'queue', 'tickets', 'history', 'receipts'],
+        permissions: ['pos.orders_view'],
       },
       {
         id: 'pos-returns',
@@ -759,8 +783,78 @@ export const appNavSections: AppNavSection[] = [
         icon: RotateCcw,
         titleKey: 'nav.posReturns',
         fallbackTitle: 'Returns',
-        keywords: ['returns', 'refunds', 'voids', 'exceptions'],
-        permissions: ['dashboard.view', 'res.orders.cancel'],
+        keywords: ['returns', 'refunds', 'voids', 'exchanges', 'exceptions'],
+        permissions: ['pos.returns_view'],
+      },
+      {
+        id: 'pos-sessions',
+        sectionId: 'pos',
+        to: '/pos/sessions',
+        icon: Clock,
+        titleKey: 'nav.posSessions',
+        fallbackTitle: 'Sessions',
+        keywords: ['sessions', 'shift', 'drawer', 'cash', 'variance'],
+        permissions: ['pos.sessions_view'],
+      },
+      {
+        id: 'pos-registers',
+        sectionId: 'pos',
+        to: '/pos/registers',
+        icon: Monitor,
+        titleKey: 'nav.posRegisters',
+        fallbackTitle: 'Registers',
+        keywords: ['registers', 'terminals', 'devices', 'pairing'],
+        permissions: ['pos.registers_view'],
+      },
+      {
+        id: 'pos-shift-reports',
+        sectionId: 'pos',
+        to: '/pos/shift-reports',
+        icon: FileText,
+        titleKey: 'nav.posShiftReports',
+        fallbackTitle: 'Shift Reports',
+        keywords: ['x report', 'z report', 'shift', 'close', 'reconcile'],
+        permissions: ['pos.shift_reports_view'],
+      },
+      {
+        id: 'pos-reports',
+        sectionId: 'pos',
+        to: '/pos/reports',
+        icon: ChartBar,
+        titleKey: 'nav.posReports',
+        fallbackTitle: 'Reports',
+        keywords: ['reports', 'analytics', 'tender', 'cashier', 'hourly', 'margin'],
+        permissions: ['pos.reports_view'],
+      },
+      {
+        id: 'pos-promotions',
+        sectionId: 'pos',
+        to: '/pos/promotions',
+        icon: Percent,
+        titleKey: 'nav.posPromotions',
+        fallbackTitle: 'Promotions',
+        keywords: ['promotions', 'offers', 'coupons', 'bogo', 'happy hour'],
+        permissions: ['pos.promotions_view'],
+      },
+      {
+        id: 'pos-gift-cards',
+        sectionId: 'pos',
+        to: '/pos/gift-cards',
+        icon: Gift,
+        titleKey: 'nav.posGiftCards',
+        fallbackTitle: 'Gift Cards',
+        keywords: ['gift cards', 'vouchers', 'store credit', 'balance'],
+        permissions: ['pos.gift_cards_view'],
+      },
+      {
+        id: 'pos-settings',
+        sectionId: 'pos',
+        to: '/pos/settings',
+        icon: Settings,
+        titleKey: 'nav.posSettings',
+        fallbackTitle: 'POS Settings',
+        keywords: ['settings', 'configuration', 'tenders', 'reasons', 'receipts'],
+        permissions: ['pos.settings_view'],
       },
     ],
   },

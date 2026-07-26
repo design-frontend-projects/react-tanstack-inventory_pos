@@ -28,10 +28,24 @@ export type AggregatePosPayment = {
 
 export type PosPaymentAvgAggregateOutputType = {
   amount: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseAmount: runtime.Decimal | null
+  tenderedAmount: runtime.Decimal | null
+  changeAmount: runtime.Decimal | null
+  surchargeAmount: runtime.Decimal | null
+  loyaltyPoints: number | null
+  refundedAmount: runtime.Decimal | null
 }
 
 export type PosPaymentSumAggregateOutputType = {
   amount: runtime.Decimal | null
+  exchangeRate: runtime.Decimal | null
+  baseAmount: runtime.Decimal | null
+  tenderedAmount: runtime.Decimal | null
+  changeAmount: runtime.Decimal | null
+  surchargeAmount: runtime.Decimal | null
+  loyaltyPoints: number | null
+  refundedAmount: runtime.Decimal | null
 }
 
 export type PosPaymentMinAggregateOutputType = {
@@ -39,9 +53,28 @@ export type PosPaymentMinAggregateOutputType = {
   tenantId: string | null
   posSaleId: string | null
   method: $Enums.PaymentMethod | null
+  posPaymentMethodId: string | null
   amount: runtime.Decimal | null
   reference: string | null
   cardLast4: string | null
+  currencyCode: string | null
+  exchangeRate: runtime.Decimal | null
+  baseAmount: runtime.Decimal | null
+  tenderedAmount: runtime.Decimal | null
+  changeAmount: runtime.Decimal | null
+  surchargeAmount: runtime.Decimal | null
+  status: $Enums.PosPaymentStatus | null
+  authCode: string | null
+  terminalId: string | null
+  cardBrand: string | null
+  giftCardId: string | null
+  crmWalletTransactionId: string | null
+  loyaltyLedgerEntryId: string | null
+  loyaltyPoints: number | null
+  splitLabel: string | null
+  refundedAmount: runtime.Decimal | null
+  capturedAt: Date | null
+  voidedAt: Date | null
   createdAt: Date | null
 }
 
@@ -50,9 +83,28 @@ export type PosPaymentMaxAggregateOutputType = {
   tenantId: string | null
   posSaleId: string | null
   method: $Enums.PaymentMethod | null
+  posPaymentMethodId: string | null
   amount: runtime.Decimal | null
   reference: string | null
   cardLast4: string | null
+  currencyCode: string | null
+  exchangeRate: runtime.Decimal | null
+  baseAmount: runtime.Decimal | null
+  tenderedAmount: runtime.Decimal | null
+  changeAmount: runtime.Decimal | null
+  surchargeAmount: runtime.Decimal | null
+  status: $Enums.PosPaymentStatus | null
+  authCode: string | null
+  terminalId: string | null
+  cardBrand: string | null
+  giftCardId: string | null
+  crmWalletTransactionId: string | null
+  loyaltyLedgerEntryId: string | null
+  loyaltyPoints: number | null
+  splitLabel: string | null
+  refundedAmount: runtime.Decimal | null
+  capturedAt: Date | null
+  voidedAt: Date | null
   createdAt: Date | null
 }
 
@@ -61,9 +113,28 @@ export type PosPaymentCountAggregateOutputType = {
   tenantId: number
   posSaleId: number
   method: number
+  posPaymentMethodId: number
   amount: number
   reference: number
   cardLast4: number
+  currencyCode: number
+  exchangeRate: number
+  baseAmount: number
+  tenderedAmount: number
+  changeAmount: number
+  surchargeAmount: number
+  status: number
+  authCode: number
+  terminalId: number
+  cardBrand: number
+  giftCardId: number
+  crmWalletTransactionId: number
+  loyaltyLedgerEntryId: number
+  loyaltyPoints: number
+  splitLabel: number
+  refundedAmount: number
+  capturedAt: number
+  voidedAt: number
   createdAt: number
   _all: number
 }
@@ -71,10 +142,24 @@ export type PosPaymentCountAggregateOutputType = {
 
 export type PosPaymentAvgAggregateInputType = {
   amount?: true
+  exchangeRate?: true
+  baseAmount?: true
+  tenderedAmount?: true
+  changeAmount?: true
+  surchargeAmount?: true
+  loyaltyPoints?: true
+  refundedAmount?: true
 }
 
 export type PosPaymentSumAggregateInputType = {
   amount?: true
+  exchangeRate?: true
+  baseAmount?: true
+  tenderedAmount?: true
+  changeAmount?: true
+  surchargeAmount?: true
+  loyaltyPoints?: true
+  refundedAmount?: true
 }
 
 export type PosPaymentMinAggregateInputType = {
@@ -82,9 +167,28 @@ export type PosPaymentMinAggregateInputType = {
   tenantId?: true
   posSaleId?: true
   method?: true
+  posPaymentMethodId?: true
   amount?: true
   reference?: true
   cardLast4?: true
+  currencyCode?: true
+  exchangeRate?: true
+  baseAmount?: true
+  tenderedAmount?: true
+  changeAmount?: true
+  surchargeAmount?: true
+  status?: true
+  authCode?: true
+  terminalId?: true
+  cardBrand?: true
+  giftCardId?: true
+  crmWalletTransactionId?: true
+  loyaltyLedgerEntryId?: true
+  loyaltyPoints?: true
+  splitLabel?: true
+  refundedAmount?: true
+  capturedAt?: true
+  voidedAt?: true
   createdAt?: true
 }
 
@@ -93,9 +197,28 @@ export type PosPaymentMaxAggregateInputType = {
   tenantId?: true
   posSaleId?: true
   method?: true
+  posPaymentMethodId?: true
   amount?: true
   reference?: true
   cardLast4?: true
+  currencyCode?: true
+  exchangeRate?: true
+  baseAmount?: true
+  tenderedAmount?: true
+  changeAmount?: true
+  surchargeAmount?: true
+  status?: true
+  authCode?: true
+  terminalId?: true
+  cardBrand?: true
+  giftCardId?: true
+  crmWalletTransactionId?: true
+  loyaltyLedgerEntryId?: true
+  loyaltyPoints?: true
+  splitLabel?: true
+  refundedAmount?: true
+  capturedAt?: true
+  voidedAt?: true
   createdAt?: true
 }
 
@@ -104,9 +227,28 @@ export type PosPaymentCountAggregateInputType = {
   tenantId?: true
   posSaleId?: true
   method?: true
+  posPaymentMethodId?: true
   amount?: true
   reference?: true
   cardLast4?: true
+  currencyCode?: true
+  exchangeRate?: true
+  baseAmount?: true
+  tenderedAmount?: true
+  changeAmount?: true
+  surchargeAmount?: true
+  status?: true
+  authCode?: true
+  terminalId?: true
+  cardBrand?: true
+  giftCardId?: true
+  crmWalletTransactionId?: true
+  loyaltyLedgerEntryId?: true
+  loyaltyPoints?: true
+  splitLabel?: true
+  refundedAmount?: true
+  capturedAt?: true
+  voidedAt?: true
   createdAt?: true
   _all?: true
 }
@@ -202,9 +344,28 @@ export type PosPaymentGroupByOutputType = {
   tenantId: string
   posSaleId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId: string | null
   amount: runtime.Decimal
   reference: string | null
   cardLast4: string | null
+  currencyCode: string
+  exchangeRate: runtime.Decimal
+  baseAmount: runtime.Decimal | null
+  tenderedAmount: runtime.Decimal | null
+  changeAmount: runtime.Decimal
+  surchargeAmount: runtime.Decimal
+  status: $Enums.PosPaymentStatus
+  authCode: string | null
+  terminalId: string | null
+  cardBrand: string | null
+  giftCardId: string | null
+  crmWalletTransactionId: string | null
+  loyaltyLedgerEntryId: string | null
+  loyaltyPoints: number | null
+  splitLabel: string | null
+  refundedAmount: runtime.Decimal
+  capturedAt: Date | null
+  voidedAt: Date | null
   createdAt: Date
   _count: PosPaymentCountAggregateOutputType | null
   _avg: PosPaymentAvgAggregateOutputType | null
@@ -236,12 +397,32 @@ export type PosPaymentWhereInput = {
   tenantId?: Prisma.UuidFilter<"PosPayment"> | string
   posSaleId?: Prisma.UuidFilter<"PosPayment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"PosPayment"> | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
   amount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.StringNullableFilter<"PosPayment"> | string | null
   cardLast4?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  currencyCode?: Prisma.StringFilter<"PosPayment"> | string
+  exchangeRate?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFilter<"PosPayment"> | $Enums.PosPaymentStatus
+  authCode?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  terminalId?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  cardBrand?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  giftCardId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  crmWalletTransactionId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyLedgerEntryId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyPoints?: Prisma.IntNullableFilter<"PosPayment"> | number | null
+  splitLabel?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosPayment"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   posSale?: Prisma.XOR<Prisma.PosSaleScalarRelationFilter, Prisma.PosSaleWhereInput>
+  paymentMethod?: Prisma.XOR<Prisma.PosPaymentMethodNullableScalarRelationFilter, Prisma.PosPaymentMethodWhereInput> | null
 }
 
 export type PosPaymentOrderByWithRelationInput = {
@@ -249,12 +430,32 @@ export type PosPaymentOrderByWithRelationInput = {
   tenantId?: Prisma.SortOrder
   posSaleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  posPaymentMethodId?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   cardLast4?: Prisma.SortOrderInput | Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  authCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  terminalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cardBrand?: Prisma.SortOrderInput | Prisma.SortOrder
+  giftCardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  crmWalletTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyLedgerEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrderInput | Prisma.SortOrder
+  splitLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  capturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
   posSale?: Prisma.PosSaleOrderByWithRelationInput
+  paymentMethod?: Prisma.PosPaymentMethodOrderByWithRelationInput
 }
 
 export type PosPaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -265,12 +466,32 @@ export type PosPaymentWhereUniqueInput = Prisma.AtLeast<{
   tenantId?: Prisma.UuidFilter<"PosPayment"> | string
   posSaleId?: Prisma.UuidFilter<"PosPayment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"PosPayment"> | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
   amount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.StringNullableFilter<"PosPayment"> | string | null
   cardLast4?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  currencyCode?: Prisma.StringFilter<"PosPayment"> | string
+  exchangeRate?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFilter<"PosPayment"> | $Enums.PosPaymentStatus
+  authCode?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  terminalId?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  cardBrand?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  giftCardId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  crmWalletTransactionId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyLedgerEntryId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyPoints?: Prisma.IntNullableFilter<"PosPayment"> | number | null
+  splitLabel?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosPayment"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   posSale?: Prisma.XOR<Prisma.PosSaleScalarRelationFilter, Prisma.PosSaleWhereInput>
+  paymentMethod?: Prisma.XOR<Prisma.PosPaymentMethodNullableScalarRelationFilter, Prisma.PosPaymentMethodWhereInput> | null
 }, "id">
 
 export type PosPaymentOrderByWithAggregationInput = {
@@ -278,9 +499,28 @@ export type PosPaymentOrderByWithAggregationInput = {
   tenantId?: Prisma.SortOrder
   posSaleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  posPaymentMethodId?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   reference?: Prisma.SortOrderInput | Prisma.SortOrder
   cardLast4?: Prisma.SortOrderInput | Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  authCode?: Prisma.SortOrderInput | Prisma.SortOrder
+  terminalId?: Prisma.SortOrderInput | Prisma.SortOrder
+  cardBrand?: Prisma.SortOrderInput | Prisma.SortOrder
+  giftCardId?: Prisma.SortOrderInput | Prisma.SortOrder
+  crmWalletTransactionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyLedgerEntryId?: Prisma.SortOrderInput | Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrderInput | Prisma.SortOrder
+  splitLabel?: Prisma.SortOrderInput | Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  capturedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  voidedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PosPaymentCountOrderByAggregateInput
   _avg?: Prisma.PosPaymentAvgOrderByAggregateInput
@@ -297,9 +537,28 @@ export type PosPaymentScalarWhereWithAggregatesInput = {
   tenantId?: Prisma.UuidWithAggregatesFilter<"PosPayment"> | string
   posSaleId?: Prisma.UuidWithAggregatesFilter<"PosPayment"> | string
   method?: Prisma.EnumPaymentMethodWithAggregatesFilter<"PosPayment"> | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.UuidNullableWithAggregatesFilter<"PosPayment"> | string | null
   amount?: Prisma.DecimalWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
   cardLast4?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
+  currencyCode?: Prisma.StringWithAggregatesFilter<"PosPayment"> | string
+  exchangeRate?: Prisma.DecimalWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.DecimalNullableWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.DecimalNullableWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusWithAggregatesFilter<"PosPayment"> | $Enums.PosPaymentStatus
+  authCode?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
+  terminalId?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
+  cardBrand?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
+  giftCardId?: Prisma.UuidNullableWithAggregatesFilter<"PosPayment"> | string | null
+  crmWalletTransactionId?: Prisma.UuidNullableWithAggregatesFilter<"PosPayment"> | string | null
+  loyaltyLedgerEntryId?: Prisma.UuidNullableWithAggregatesFilter<"PosPayment"> | string | null
+  loyaltyPoints?: Prisma.IntNullableWithAggregatesFilter<"PosPayment"> | number | null
+  splitLabel?: Prisma.StringNullableWithAggregatesFilter<"PosPayment"> | string | null
+  refundedAmount?: Prisma.DecimalWithAggregatesFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosPayment"> | Date | string | null
+  voidedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PosPayment"> | Date | string
 }
 
@@ -309,9 +568,28 @@ export type PosPaymentCreateInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosPaymentsInput
   posSale: Prisma.PosSaleCreateNestedOneWithoutPaymentsInput
+  paymentMethod?: Prisma.PosPaymentMethodCreateNestedOneWithoutPaymentsInput
 }
 
 export type PosPaymentUncheckedCreateInput = {
@@ -319,9 +597,28 @@ export type PosPaymentUncheckedCreateInput = {
   tenantId: string
   posSaleId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -331,9 +628,28 @@ export type PosPaymentUpdateInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosPaymentsNestedInput
   posSale?: Prisma.PosSaleUpdateOneRequiredWithoutPaymentsNestedInput
+  paymentMethod?: Prisma.PosPaymentMethodUpdateOneWithoutPaymentsNestedInput
 }
 
 export type PosPaymentUncheckedUpdateInput = {
@@ -341,9 +657,28 @@ export type PosPaymentUncheckedUpdateInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -352,9 +687,28 @@ export type PosPaymentCreateManyInput = {
   tenantId: string
   posSaleId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -364,6 +718,24 @@ export type PosPaymentUpdateManyMutationInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -372,9 +744,28 @@ export type PosPaymentUncheckedUpdateManyInput = {
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -393,14 +784,40 @@ export type PosPaymentCountOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   posSaleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  posPaymentMethodId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   cardLast4?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  authCode?: Prisma.SortOrder
+  terminalId?: Prisma.SortOrder
+  cardBrand?: Prisma.SortOrder
+  giftCardId?: Prisma.SortOrder
+  crmWalletTransactionId?: Prisma.SortOrder
+  loyaltyLedgerEntryId?: Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrder
+  splitLabel?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  capturedAt?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type PosPaymentAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
 }
 
 export type PosPaymentMaxOrderByAggregateInput = {
@@ -408,9 +825,28 @@ export type PosPaymentMaxOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   posSaleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  posPaymentMethodId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   cardLast4?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  authCode?: Prisma.SortOrder
+  terminalId?: Prisma.SortOrder
+  cardBrand?: Prisma.SortOrder
+  giftCardId?: Prisma.SortOrder
+  crmWalletTransactionId?: Prisma.SortOrder
+  loyaltyLedgerEntryId?: Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrder
+  splitLabel?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  capturedAt?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -419,14 +855,40 @@ export type PosPaymentMinOrderByAggregateInput = {
   tenantId?: Prisma.SortOrder
   posSaleId?: Prisma.SortOrder
   method?: Prisma.SortOrder
+  posPaymentMethodId?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   reference?: Prisma.SortOrder
   cardLast4?: Prisma.SortOrder
+  currencyCode?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  authCode?: Prisma.SortOrder
+  terminalId?: Prisma.SortOrder
+  cardBrand?: Prisma.SortOrder
+  giftCardId?: Prisma.SortOrder
+  crmWalletTransactionId?: Prisma.SortOrder
+  loyaltyLedgerEntryId?: Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrder
+  splitLabel?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
+  capturedAt?: Prisma.SortOrder
+  voidedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type PosPaymentSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  exchangeRate?: Prisma.SortOrder
+  baseAmount?: Prisma.SortOrder
+  tenderedAmount?: Prisma.SortOrder
+  changeAmount?: Prisma.SortOrder
+  surchargeAmount?: Prisma.SortOrder
+  loyaltyPoints?: Prisma.SortOrder
+  refundedAmount?: Prisma.SortOrder
 }
 
 export type PosPaymentCreateNestedManyWithoutTenantInput = {
@@ -517,23 +979,107 @@ export type EnumPaymentMethodFieldUpdateOperationsInput = {
   set?: $Enums.PaymentMethod
 }
 
+export type EnumPosPaymentStatusFieldUpdateOperationsInput = {
+  set?: $Enums.PosPaymentStatus
+}
+
+export type PosPaymentCreateNestedManyWithoutPaymentMethodInput = {
+  create?: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput> | Prisma.PosPaymentCreateWithoutPaymentMethodInput[] | Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput[]
+  connectOrCreate?: Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput | Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput[]
+  createMany?: Prisma.PosPaymentCreateManyPaymentMethodInputEnvelope
+  connect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+}
+
+export type PosPaymentUncheckedCreateNestedManyWithoutPaymentMethodInput = {
+  create?: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput> | Prisma.PosPaymentCreateWithoutPaymentMethodInput[] | Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput[]
+  connectOrCreate?: Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput | Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput[]
+  createMany?: Prisma.PosPaymentCreateManyPaymentMethodInputEnvelope
+  connect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+}
+
+export type PosPaymentUpdateManyWithoutPaymentMethodNestedInput = {
+  create?: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput> | Prisma.PosPaymentCreateWithoutPaymentMethodInput[] | Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput[]
+  connectOrCreate?: Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput | Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput[]
+  upsert?: Prisma.PosPaymentUpsertWithWhereUniqueWithoutPaymentMethodInput | Prisma.PosPaymentUpsertWithWhereUniqueWithoutPaymentMethodInput[]
+  createMany?: Prisma.PosPaymentCreateManyPaymentMethodInputEnvelope
+  set?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  disconnect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  delete?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  connect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  update?: Prisma.PosPaymentUpdateWithWhereUniqueWithoutPaymentMethodInput | Prisma.PosPaymentUpdateWithWhereUniqueWithoutPaymentMethodInput[]
+  updateMany?: Prisma.PosPaymentUpdateManyWithWhereWithoutPaymentMethodInput | Prisma.PosPaymentUpdateManyWithWhereWithoutPaymentMethodInput[]
+  deleteMany?: Prisma.PosPaymentScalarWhereInput | Prisma.PosPaymentScalarWhereInput[]
+}
+
+export type PosPaymentUncheckedUpdateManyWithoutPaymentMethodNestedInput = {
+  create?: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput> | Prisma.PosPaymentCreateWithoutPaymentMethodInput[] | Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput[]
+  connectOrCreate?: Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput | Prisma.PosPaymentCreateOrConnectWithoutPaymentMethodInput[]
+  upsert?: Prisma.PosPaymentUpsertWithWhereUniqueWithoutPaymentMethodInput | Prisma.PosPaymentUpsertWithWhereUniqueWithoutPaymentMethodInput[]
+  createMany?: Prisma.PosPaymentCreateManyPaymentMethodInputEnvelope
+  set?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  disconnect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  delete?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  connect?: Prisma.PosPaymentWhereUniqueInput | Prisma.PosPaymentWhereUniqueInput[]
+  update?: Prisma.PosPaymentUpdateWithWhereUniqueWithoutPaymentMethodInput | Prisma.PosPaymentUpdateWithWhereUniqueWithoutPaymentMethodInput[]
+  updateMany?: Prisma.PosPaymentUpdateManyWithWhereWithoutPaymentMethodInput | Prisma.PosPaymentUpdateManyWithWhereWithoutPaymentMethodInput[]
+  deleteMany?: Prisma.PosPaymentScalarWhereInput | Prisma.PosPaymentScalarWhereInput[]
+}
+
 export type PosPaymentCreateWithoutTenantInput = {
   id?: string
   method: $Enums.PaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
   posSale: Prisma.PosSaleCreateNestedOneWithoutPaymentsInput
+  paymentMethod?: Prisma.PosPaymentMethodCreateNestedOneWithoutPaymentsInput
 }
 
 export type PosPaymentUncheckedCreateWithoutTenantInput = {
   id?: string
   posSaleId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -571,9 +1117,28 @@ export type PosPaymentScalarWhereInput = {
   tenantId?: Prisma.UuidFilter<"PosPayment"> | string
   posSaleId?: Prisma.UuidFilter<"PosPayment"> | string
   method?: Prisma.EnumPaymentMethodFilter<"PosPayment"> | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
   amount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.StringNullableFilter<"PosPayment"> | string | null
   cardLast4?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  currencyCode?: Prisma.StringFilter<"PosPayment"> | string
+  exchangeRate?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.DecimalNullableFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFilter<"PosPayment"> | $Enums.PosPaymentStatus
+  authCode?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  terminalId?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  cardBrand?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  giftCardId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  crmWalletTransactionId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyLedgerEntryId?: Prisma.UuidNullableFilter<"PosPayment"> | string | null
+  loyaltyPoints?: Prisma.IntNullableFilter<"PosPayment"> | number | null
+  splitLabel?: Prisma.StringNullableFilter<"PosPayment"> | string | null
+  refundedAmount?: Prisma.DecimalFilter<"PosPayment"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
+  voidedAt?: Prisma.DateTimeNullableFilter<"PosPayment"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosPayment"> | Date | string
 }
 
@@ -583,17 +1148,55 @@ export type PosPaymentCreateWithoutPosSaleInput = {
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosPaymentsInput
+  paymentMethod?: Prisma.PosPaymentMethodCreateNestedOneWithoutPaymentsInput
 }
 
 export type PosPaymentUncheckedCreateWithoutPosSaleInput = {
   id?: string
   tenantId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -623,13 +1226,116 @@ export type PosPaymentUpdateManyWithWhereWithoutPosSaleInput = {
   data: Prisma.XOR<Prisma.PosPaymentUpdateManyMutationInput, Prisma.PosPaymentUncheckedUpdateManyWithoutPosSaleInput>
 }
 
-export type PosPaymentCreateManyTenantInput = {
+export type PosPaymentCreateWithoutPaymentMethodInput = {
   id?: string
+  method: $Enums.PaymentMethod
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: string | null
+  cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
+  createdAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosPaymentsInput
+  posSale: Prisma.PosSaleCreateNestedOneWithoutPaymentsInput
+}
+
+export type PosPaymentUncheckedCreateWithoutPaymentMethodInput = {
+  id?: string
+  tenantId: string
   posSaleId: string
   method: $Enums.PaymentMethod
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type PosPaymentCreateOrConnectWithoutPaymentMethodInput = {
+  where: Prisma.PosPaymentWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput>
+}
+
+export type PosPaymentCreateManyPaymentMethodInputEnvelope = {
+  data: Prisma.PosPaymentCreateManyPaymentMethodInput | Prisma.PosPaymentCreateManyPaymentMethodInput[]
+  skipDuplicates?: boolean
+}
+
+export type PosPaymentUpsertWithWhereUniqueWithoutPaymentMethodInput = {
+  where: Prisma.PosPaymentWhereUniqueInput
+  update: Prisma.XOR<Prisma.PosPaymentUpdateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedUpdateWithoutPaymentMethodInput>
+  create: Prisma.XOR<Prisma.PosPaymentCreateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedCreateWithoutPaymentMethodInput>
+}
+
+export type PosPaymentUpdateWithWhereUniqueWithoutPaymentMethodInput = {
+  where: Prisma.PosPaymentWhereUniqueInput
+  data: Prisma.XOR<Prisma.PosPaymentUpdateWithoutPaymentMethodInput, Prisma.PosPaymentUncheckedUpdateWithoutPaymentMethodInput>
+}
+
+export type PosPaymentUpdateManyWithWhereWithoutPaymentMethodInput = {
+  where: Prisma.PosPaymentScalarWhereInput
+  data: Prisma.XOR<Prisma.PosPaymentUpdateManyMutationInput, Prisma.PosPaymentUncheckedUpdateManyWithoutPaymentMethodInput>
+}
+
+export type PosPaymentCreateManyTenantInput = {
+  id?: string
+  posSaleId: string
+  method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: string | null
+  cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -639,17 +1345,55 @@ export type PosPaymentUpdateWithoutTenantInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   posSale?: Prisma.PosSaleUpdateOneRequiredWithoutPaymentsNestedInput
+  paymentMethod?: Prisma.PosPaymentMethodUpdateOneWithoutPaymentsNestedInput
 }
 
 export type PosPaymentUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -657,9 +1401,28 @@ export type PosPaymentUncheckedUpdateManyWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -667,9 +1430,28 @@ export type PosPaymentCreateManyPosSaleInput = {
   id?: string
   tenantId: string
   method: $Enums.PaymentMethod
+  posPaymentMethodId?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: string | null
   cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
   createdAt?: Date | string
 }
 
@@ -679,17 +1461,55 @@ export type PosPaymentUpdateWithoutPosSaleInput = {
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosPaymentsNestedInput
+  paymentMethod?: Prisma.PosPaymentMethodUpdateOneWithoutPaymentsNestedInput
 }
 
 export type PosPaymentUncheckedUpdateWithoutPosSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -697,9 +1517,144 @@ export type PosPaymentUncheckedUpdateManyWithoutPosSaleInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  posPaymentMethodId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PosPaymentCreateManyPaymentMethodInput = {
+  id?: string
+  tenantId: string
+  posSaleId: string
+  method: $Enums.PaymentMethod
+  amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: string | null
+  cardLast4?: string | null
+  currencyCode?: string
+  exchangeRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: $Enums.PosPaymentStatus
+  authCode?: string | null
+  terminalId?: string | null
+  cardBrand?: string | null
+  giftCardId?: string | null
+  crmWalletTransactionId?: string | null
+  loyaltyLedgerEntryId?: string | null
+  loyaltyPoints?: number | null
+  splitLabel?: string | null
+  refundedAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Date | string | null
+  voidedAt?: Date | string | null
+  createdAt?: Date | string
+}
+
+export type PosPaymentUpdateWithoutPaymentMethodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosPaymentsNestedInput
+  posSale?: Prisma.PosSaleUpdateOneRequiredWithoutPaymentsNestedInput
+}
+
+export type PosPaymentUncheckedUpdateWithoutPaymentMethodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PosPaymentUncheckedUpdateManyWithoutPaymentMethodInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
+  method?: Prisma.EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+  amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  reference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardLast4?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  currencyCode?: Prisma.StringFieldUpdateOperationsInput | string
+  exchangeRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  baseAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  tenderedAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  changeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  surchargeAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  status?: Prisma.EnumPosPaymentStatusFieldUpdateOperationsInput | $Enums.PosPaymentStatus
+  authCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  terminalId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cardBrand?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  giftCardId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  crmWalletTransactionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyLedgerEntryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  loyaltyPoints?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  splitLabel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  refundedAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  capturedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  voidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -710,12 +1665,32 @@ export type PosPaymentSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   tenantId?: boolean
   posSaleId?: boolean
   method?: boolean
+  posPaymentMethodId?: boolean
   amount?: boolean
   reference?: boolean
   cardLast4?: boolean
+  currencyCode?: boolean
+  exchangeRate?: boolean
+  baseAmount?: boolean
+  tenderedAmount?: boolean
+  changeAmount?: boolean
+  surchargeAmount?: boolean
+  status?: boolean
+  authCode?: boolean
+  terminalId?: boolean
+  cardBrand?: boolean
+  giftCardId?: boolean
+  crmWalletTransactionId?: boolean
+  loyaltyLedgerEntryId?: boolean
+  loyaltyPoints?: boolean
+  splitLabel?: boolean
+  refundedAmount?: boolean
+  capturedAt?: boolean
+  voidedAt?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }, ExtArgs["result"]["posPayment"]>
 
 export type PosPaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -723,12 +1698,32 @@ export type PosPaymentSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenantId?: boolean
   posSaleId?: boolean
   method?: boolean
+  posPaymentMethodId?: boolean
   amount?: boolean
   reference?: boolean
   cardLast4?: boolean
+  currencyCode?: boolean
+  exchangeRate?: boolean
+  baseAmount?: boolean
+  tenderedAmount?: boolean
+  changeAmount?: boolean
+  surchargeAmount?: boolean
+  status?: boolean
+  authCode?: boolean
+  terminalId?: boolean
+  cardBrand?: boolean
+  giftCardId?: boolean
+  crmWalletTransactionId?: boolean
+  loyaltyLedgerEntryId?: boolean
+  loyaltyPoints?: boolean
+  splitLabel?: boolean
+  refundedAmount?: boolean
+  capturedAt?: boolean
+  voidedAt?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }, ExtArgs["result"]["posPayment"]>
 
 export type PosPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -736,12 +1731,32 @@ export type PosPaymentSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   tenantId?: boolean
   posSaleId?: boolean
   method?: boolean
+  posPaymentMethodId?: boolean
   amount?: boolean
   reference?: boolean
   cardLast4?: boolean
+  currencyCode?: boolean
+  exchangeRate?: boolean
+  baseAmount?: boolean
+  tenderedAmount?: boolean
+  changeAmount?: boolean
+  surchargeAmount?: boolean
+  status?: boolean
+  authCode?: boolean
+  terminalId?: boolean
+  cardBrand?: boolean
+  giftCardId?: boolean
+  crmWalletTransactionId?: boolean
+  loyaltyLedgerEntryId?: boolean
+  loyaltyPoints?: boolean
+  splitLabel?: boolean
+  refundedAmount?: boolean
+  capturedAt?: boolean
+  voidedAt?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }, ExtArgs["result"]["posPayment"]>
 
 export type PosPaymentSelectScalar = {
@@ -749,24 +1764,46 @@ export type PosPaymentSelectScalar = {
   tenantId?: boolean
   posSaleId?: boolean
   method?: boolean
+  posPaymentMethodId?: boolean
   amount?: boolean
   reference?: boolean
   cardLast4?: boolean
+  currencyCode?: boolean
+  exchangeRate?: boolean
+  baseAmount?: boolean
+  tenderedAmount?: boolean
+  changeAmount?: boolean
+  surchargeAmount?: boolean
+  status?: boolean
+  authCode?: boolean
+  terminalId?: boolean
+  cardBrand?: boolean
+  giftCardId?: boolean
+  crmWalletTransactionId?: boolean
+  loyaltyLedgerEntryId?: boolean
+  loyaltyPoints?: boolean
+  splitLabel?: boolean
+  refundedAmount?: boolean
+  capturedAt?: boolean
+  voidedAt?: boolean
   createdAt?: boolean
 }
 
-export type PosPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "posSaleId" | "method" | "amount" | "reference" | "cardLast4" | "createdAt", ExtArgs["result"]["posPayment"]>
+export type PosPaymentOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "posSaleId" | "method" | "posPaymentMethodId" | "amount" | "reference" | "cardLast4" | "currencyCode" | "exchangeRate" | "baseAmount" | "tenderedAmount" | "changeAmount" | "surchargeAmount" | "status" | "authCode" | "terminalId" | "cardBrand" | "giftCardId" | "crmWalletTransactionId" | "loyaltyLedgerEntryId" | "loyaltyPoints" | "splitLabel" | "refundedAmount" | "capturedAt" | "voidedAt" | "createdAt", ExtArgs["result"]["posPayment"]>
 export type PosPaymentInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }
 export type PosPaymentIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }
 export type PosPaymentIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  paymentMethod?: boolean | Prisma.PosPayment$paymentMethodArgs<ExtArgs>
 }
 
 export type $PosPaymentPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -774,15 +1811,35 @@ export type $PosPaymentPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     tenant: Prisma.$TenantAccountPayload<ExtArgs>
     posSale: Prisma.$PosSalePayload<ExtArgs>
+    paymentMethod: Prisma.$PosPaymentMethodPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
     posSaleId: string
     method: $Enums.PaymentMethod
+    posPaymentMethodId: string | null
     amount: runtime.Decimal
     reference: string | null
     cardLast4: string | null
+    currencyCode: string
+    exchangeRate: runtime.Decimal
+    baseAmount: runtime.Decimal | null
+    tenderedAmount: runtime.Decimal | null
+    changeAmount: runtime.Decimal
+    surchargeAmount: runtime.Decimal
+    status: $Enums.PosPaymentStatus
+    authCode: string | null
+    terminalId: string | null
+    cardBrand: string | null
+    giftCardId: string | null
+    crmWalletTransactionId: string | null
+    loyaltyLedgerEntryId: string | null
+    loyaltyPoints: number | null
+    splitLabel: string | null
+    refundedAmount: runtime.Decimal
+    capturedAt: Date | null
+    voidedAt: Date | null
     createdAt: Date
   }, ExtArgs["result"]["posPayment"]>
   composites: {}
@@ -1180,6 +2237,7 @@ export interface Prisma__PosPaymentClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   posSale<T extends Prisma.PosSaleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSaleDefaultArgs<ExtArgs>>): Prisma.Prisma__PosSaleClient<runtime.Types.Result.GetResult<Prisma.$PosSalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  paymentMethod<T extends Prisma.PosPayment$paymentMethodArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosPayment$paymentMethodArgs<ExtArgs>>): Prisma.Prisma__PosPaymentMethodClient<runtime.Types.Result.GetResult<Prisma.$PosPaymentMethodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1213,9 +2271,28 @@ export interface PosPaymentFieldRefs {
   readonly tenantId: Prisma.FieldRef<"PosPayment", 'String'>
   readonly posSaleId: Prisma.FieldRef<"PosPayment", 'String'>
   readonly method: Prisma.FieldRef<"PosPayment", 'PaymentMethod'>
+  readonly posPaymentMethodId: Prisma.FieldRef<"PosPayment", 'String'>
   readonly amount: Prisma.FieldRef<"PosPayment", 'Decimal'>
   readonly reference: Prisma.FieldRef<"PosPayment", 'String'>
   readonly cardLast4: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly currencyCode: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly exchangeRate: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly baseAmount: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly tenderedAmount: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly changeAmount: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly surchargeAmount: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly status: Prisma.FieldRef<"PosPayment", 'PosPaymentStatus'>
+  readonly authCode: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly terminalId: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly cardBrand: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly giftCardId: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly crmWalletTransactionId: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly loyaltyLedgerEntryId: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly loyaltyPoints: Prisma.FieldRef<"PosPayment", 'Int'>
+  readonly splitLabel: Prisma.FieldRef<"PosPayment", 'String'>
+  readonly refundedAmount: Prisma.FieldRef<"PosPayment", 'Decimal'>
+  readonly capturedAt: Prisma.FieldRef<"PosPayment", 'DateTime'>
+  readonly voidedAt: Prisma.FieldRef<"PosPayment", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PosPayment", 'DateTime'>
 }
     
@@ -1615,6 +2692,25 @@ export type PosPaymentDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many PosPayments to delete.
    */
   limit?: number
+}
+
+/**
+ * PosPayment.paymentMethod
+ */
+export type PosPayment$paymentMethodArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosPaymentMethod
+   */
+  select?: Prisma.PosPaymentMethodSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosPaymentMethod
+   */
+  omit?: Prisma.PosPaymentMethodOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosPaymentMethodInclude<ExtArgs> | null
+  where?: Prisma.PosPaymentMethodWhereInput
 }
 
 /**

@@ -44,6 +44,7 @@ export type PosSessionMinAggregateOutputType = {
   id: string | null
   tenantId: string | null
   registerId: string | null
+  posRegisterId: string | null
   cashierProfileId: string | null
   warehouseId: string | null
   openingFloat: runtime.Decimal | null
@@ -51,6 +52,11 @@ export type PosSessionMinAggregateOutputType = {
   expectedCash: runtime.Decimal | null
   variance: runtime.Decimal | null
   status: $Enums.PosSessionStatus | null
+  hasLateSales: boolean | null
+  closedByProfileId: string | null
+  reconciledByProfileId: string | null
+  reconciledAt: Date | null
+  notes: string | null
   openedAt: Date | null
   closedAt: Date | null
   createdAt: Date | null
@@ -61,6 +67,7 @@ export type PosSessionMaxAggregateOutputType = {
   id: string | null
   tenantId: string | null
   registerId: string | null
+  posRegisterId: string | null
   cashierProfileId: string | null
   warehouseId: string | null
   openingFloat: runtime.Decimal | null
@@ -68,6 +75,11 @@ export type PosSessionMaxAggregateOutputType = {
   expectedCash: runtime.Decimal | null
   variance: runtime.Decimal | null
   status: $Enums.PosSessionStatus | null
+  hasLateSales: boolean | null
+  closedByProfileId: string | null
+  reconciledByProfileId: string | null
+  reconciledAt: Date | null
+  notes: string | null
   openedAt: Date | null
   closedAt: Date | null
   createdAt: Date | null
@@ -78,13 +90,20 @@ export type PosSessionCountAggregateOutputType = {
   id: number
   tenantId: number
   registerId: number
+  posRegisterId: number
   cashierProfileId: number
   warehouseId: number
   openingFloat: number
   closingCash: number
   expectedCash: number
   variance: number
+  expectedByTenderJson: number
   status: number
+  hasLateSales: number
+  closedByProfileId: number
+  reconciledByProfileId: number
+  reconciledAt: number
+  notes: number
   openedAt: number
   closedAt: number
   createdAt: number
@@ -111,6 +130,7 @@ export type PosSessionMinAggregateInputType = {
   id?: true
   tenantId?: true
   registerId?: true
+  posRegisterId?: true
   cashierProfileId?: true
   warehouseId?: true
   openingFloat?: true
@@ -118,6 +138,11 @@ export type PosSessionMinAggregateInputType = {
   expectedCash?: true
   variance?: true
   status?: true
+  hasLateSales?: true
+  closedByProfileId?: true
+  reconciledByProfileId?: true
+  reconciledAt?: true
+  notes?: true
   openedAt?: true
   closedAt?: true
   createdAt?: true
@@ -128,6 +153,7 @@ export type PosSessionMaxAggregateInputType = {
   id?: true
   tenantId?: true
   registerId?: true
+  posRegisterId?: true
   cashierProfileId?: true
   warehouseId?: true
   openingFloat?: true
@@ -135,6 +161,11 @@ export type PosSessionMaxAggregateInputType = {
   expectedCash?: true
   variance?: true
   status?: true
+  hasLateSales?: true
+  closedByProfileId?: true
+  reconciledByProfileId?: true
+  reconciledAt?: true
+  notes?: true
   openedAt?: true
   closedAt?: true
   createdAt?: true
@@ -145,13 +176,20 @@ export type PosSessionCountAggregateInputType = {
   id?: true
   tenantId?: true
   registerId?: true
+  posRegisterId?: true
   cashierProfileId?: true
   warehouseId?: true
   openingFloat?: true
   closingCash?: true
   expectedCash?: true
   variance?: true
+  expectedByTenderJson?: true
   status?: true
+  hasLateSales?: true
+  closedByProfileId?: true
+  reconciledByProfileId?: true
+  reconciledAt?: true
+  notes?: true
   openedAt?: true
   closedAt?: true
   createdAt?: true
@@ -249,13 +287,20 @@ export type PosSessionGroupByOutputType = {
   id: string
   tenantId: string
   registerId: string
+  posRegisterId: string | null
   cashierProfileId: string
   warehouseId: string | null
   openingFloat: runtime.Decimal
   closingCash: runtime.Decimal | null
   expectedCash: runtime.Decimal | null
   variance: runtime.Decimal | null
+  expectedByTenderJson: runtime.JsonValue | null
   status: $Enums.PosSessionStatus
+  hasLateSales: boolean
+  closedByProfileId: string | null
+  reconciledByProfileId: string | null
+  reconciledAt: Date | null
+  notes: string | null
   openedAt: Date
   closedAt: Date | null
   createdAt: Date
@@ -289,38 +334,60 @@ export type PosSessionWhereInput = {
   id?: Prisma.UuidFilter<"PosSession"> | string
   tenantId?: Prisma.UuidFilter<"PosSession"> | string
   registerId?: Prisma.StringFilter<"PosSession"> | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   cashierProfileId?: Prisma.UuidFilter<"PosSession"> | string
   warehouseId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   openingFloat?: Prisma.DecimalFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.JsonNullableFilter<"PosSession">
   status?: Prisma.EnumPosSessionStatusFilter<"PosSession"> | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFilter<"PosSession"> | boolean
+  closedByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"PosSession"> | string | null
   openedAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   closedAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
+  register?: Prisma.XOR<Prisma.PosRegisterNullableScalarRelationFilter, Prisma.PosRegisterWhereInput> | null
   sales?: Prisma.PosSaleListRelationFilter
+  cashMovements?: Prisma.PosCashMovementListRelationFilter
+  drawerCounts?: Prisma.PosDrawerCountListRelationFilter
+  shiftReports?: Prisma.PosShiftReportListRelationFilter
 }
 
 export type PosSessionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   registerId?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrderInput | Prisma.SortOrder
   cashierProfileId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrderInput | Prisma.SortOrder
   openingFloat?: Prisma.SortOrder
   closingCash?: Prisma.SortOrderInput | Prisma.SortOrder
   expectedCash?: Prisma.SortOrderInput | Prisma.SortOrder
   variance?: Prisma.SortOrderInput | Prisma.SortOrder
+  expectedByTenderJson?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  hasLateSales?: Prisma.SortOrder
+  closedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciledByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   openedAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
+  register?: Prisma.PosRegisterOrderByWithRelationInput
   sales?: Prisma.PosSaleOrderByRelationAggregateInput
+  cashMovements?: Prisma.PosCashMovementOrderByRelationAggregateInput
+  drawerCounts?: Prisma.PosDrawerCountOrderByRelationAggregateInput
+  shiftReports?: Prisma.PosShiftReportOrderByRelationAggregateInput
 }
 
 export type PosSessionWhereUniqueInput = Prisma.AtLeast<{
@@ -330,32 +397,50 @@ export type PosSessionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PosSessionWhereInput | Prisma.PosSessionWhereInput[]
   tenantId?: Prisma.UuidFilter<"PosSession"> | string
   registerId?: Prisma.StringFilter<"PosSession"> | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   cashierProfileId?: Prisma.UuidFilter<"PosSession"> | string
   warehouseId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   openingFloat?: Prisma.DecimalFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.JsonNullableFilter<"PosSession">
   status?: Prisma.EnumPosSessionStatusFilter<"PosSession"> | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFilter<"PosSession"> | boolean
+  closedByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"PosSession"> | string | null
   openedAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   closedAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
+  register?: Prisma.XOR<Prisma.PosRegisterNullableScalarRelationFilter, Prisma.PosRegisterWhereInput> | null
   sales?: Prisma.PosSaleListRelationFilter
+  cashMovements?: Prisma.PosCashMovementListRelationFilter
+  drawerCounts?: Prisma.PosDrawerCountListRelationFilter
+  shiftReports?: Prisma.PosShiftReportListRelationFilter
 }, "id">
 
 export type PosSessionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   registerId?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrderInput | Prisma.SortOrder
   cashierProfileId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrderInput | Prisma.SortOrder
   openingFloat?: Prisma.SortOrder
   closingCash?: Prisma.SortOrderInput | Prisma.SortOrder
   expectedCash?: Prisma.SortOrderInput | Prisma.SortOrder
   variance?: Prisma.SortOrderInput | Prisma.SortOrder
+  expectedByTenderJson?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  hasLateSales?: Prisma.SortOrder
+  closedByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciledByProfileId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reconciledAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   openedAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -374,13 +459,20 @@ export type PosSessionScalarWhereWithAggregatesInput = {
   id?: Prisma.UuidWithAggregatesFilter<"PosSession"> | string
   tenantId?: Prisma.UuidWithAggregatesFilter<"PosSession"> | string
   registerId?: Prisma.StringWithAggregatesFilter<"PosSession"> | string
+  posRegisterId?: Prisma.UuidNullableWithAggregatesFilter<"PosSession"> | string | null
   cashierProfileId?: Prisma.UuidWithAggregatesFilter<"PosSession"> | string
   warehouseId?: Prisma.UuidNullableWithAggregatesFilter<"PosSession"> | string | null
   openingFloat?: Prisma.DecimalWithAggregatesFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.DecimalNullableWithAggregatesFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.DecimalNullableWithAggregatesFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.DecimalNullableWithAggregatesFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.JsonNullableWithAggregatesFilter<"PosSession">
   status?: Prisma.EnumPosSessionStatusWithAggregatesFilter<"PosSession"> | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolWithAggregatesFilter<"PosSession"> | boolean
+  closedByProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSession"> | string | null
+  reconciledByProfileId?: Prisma.UuidNullableWithAggregatesFilter<"PosSession"> | string | null
+  reconciledAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSession"> | Date | string | null
+  notes?: Prisma.StringNullableWithAggregatesFilter<"PosSession"> | string | null
   openedAt?: Prisma.DateTimeWithAggregatesFilter<"PosSession"> | Date | string
   closedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"PosSession"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PosSession"> | Date | string
@@ -396,31 +488,51 @@ export type PosSessionCreateInput = {
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
   sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionUncheckedCreateInput = {
   id?: string
   tenantId: string
   registerId: string
+  posRegisterId?: string | null
   cashierProfileId: string
   warehouseId?: string | null
   openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionUpdateInput = {
@@ -432,44 +544,71 @@ export type PosSessionUpdateInput = {
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
   sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
 }
 
 export type PosSessionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type PosSessionCreateManyInput = {
   id?: string
   tenantId: string
   registerId: string
+  posRegisterId?: string | null
   cashierProfileId: string
   warehouseId?: string | null
   openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -485,7 +624,13 @@ export type PosSessionUpdateManyMutationInput = {
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -496,13 +641,20 @@ export type PosSessionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -523,13 +675,20 @@ export type PosSessionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   registerId?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
   cashierProfileId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
   openingFloat?: Prisma.SortOrder
   closingCash?: Prisma.SortOrder
   expectedCash?: Prisma.SortOrder
   variance?: Prisma.SortOrder
+  expectedByTenderJson?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  hasLateSales?: Prisma.SortOrder
+  closedByProfileId?: Prisma.SortOrder
+  reconciledByProfileId?: Prisma.SortOrder
+  reconciledAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -547,6 +706,7 @@ export type PosSessionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   registerId?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
   cashierProfileId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
   openingFloat?: Prisma.SortOrder
@@ -554,6 +714,11 @@ export type PosSessionMaxOrderByAggregateInput = {
   expectedCash?: Prisma.SortOrder
   variance?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  hasLateSales?: Prisma.SortOrder
+  closedByProfileId?: Prisma.SortOrder
+  reconciledByProfileId?: Prisma.SortOrder
+  reconciledAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -564,6 +729,7 @@ export type PosSessionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   registerId?: Prisma.SortOrder
+  posRegisterId?: Prisma.SortOrder
   cashierProfileId?: Prisma.SortOrder
   warehouseId?: Prisma.SortOrder
   openingFloat?: Prisma.SortOrder
@@ -571,6 +737,11 @@ export type PosSessionMinOrderByAggregateInput = {
   expectedCash?: Prisma.SortOrder
   variance?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  hasLateSales?: Prisma.SortOrder
+  closedByProfileId?: Prisma.SortOrder
+  reconciledByProfileId?: Prisma.SortOrder
+  reconciledAt?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   openedAt?: Prisma.SortOrder
   closedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -587,6 +758,11 @@ export type PosSessionSumOrderByAggregateInput = {
 export type PosSessionNullableScalarRelationFilter = {
   is?: Prisma.PosSessionWhereInput | null
   isNot?: Prisma.PosSessionWhereInput | null
+}
+
+export type PosSessionScalarRelationFilter = {
+  is?: Prisma.PosSessionWhereInput
+  isNot?: Prisma.PosSessionWhereInput
 }
 
 export type PosSessionCreateNestedManyWithoutTenantInput = {
@@ -651,6 +827,90 @@ export type PosSessionUpdateOneWithoutSalesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PosSessionUpdateToOneWithWhereWithoutSalesInput, Prisma.PosSessionUpdateWithoutSalesInput>, Prisma.PosSessionUncheckedUpdateWithoutSalesInput>
 }
 
+export type PosSessionCreateNestedManyWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput> | Prisma.PosSessionCreateWithoutRegisterInput[] | Prisma.PosSessionUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutRegisterInput | Prisma.PosSessionCreateOrConnectWithoutRegisterInput[]
+  createMany?: Prisma.PosSessionCreateManyRegisterInputEnvelope
+  connect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+}
+
+export type PosSessionUncheckedCreateNestedManyWithoutRegisterInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput> | Prisma.PosSessionCreateWithoutRegisterInput[] | Prisma.PosSessionUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutRegisterInput | Prisma.PosSessionCreateOrConnectWithoutRegisterInput[]
+  createMany?: Prisma.PosSessionCreateManyRegisterInputEnvelope
+  connect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+}
+
+export type PosSessionUpdateManyWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput> | Prisma.PosSessionCreateWithoutRegisterInput[] | Prisma.PosSessionUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutRegisterInput | Prisma.PosSessionCreateOrConnectWithoutRegisterInput[]
+  upsert?: Prisma.PosSessionUpsertWithWhereUniqueWithoutRegisterInput | Prisma.PosSessionUpsertWithWhereUniqueWithoutRegisterInput[]
+  createMany?: Prisma.PosSessionCreateManyRegisterInputEnvelope
+  set?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  disconnect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  delete?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  connect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  update?: Prisma.PosSessionUpdateWithWhereUniqueWithoutRegisterInput | Prisma.PosSessionUpdateWithWhereUniqueWithoutRegisterInput[]
+  updateMany?: Prisma.PosSessionUpdateManyWithWhereWithoutRegisterInput | Prisma.PosSessionUpdateManyWithWhereWithoutRegisterInput[]
+  deleteMany?: Prisma.PosSessionScalarWhereInput | Prisma.PosSessionScalarWhereInput[]
+}
+
+export type PosSessionUncheckedUpdateManyWithoutRegisterNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput> | Prisma.PosSessionCreateWithoutRegisterInput[] | Prisma.PosSessionUncheckedCreateWithoutRegisterInput[]
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutRegisterInput | Prisma.PosSessionCreateOrConnectWithoutRegisterInput[]
+  upsert?: Prisma.PosSessionUpsertWithWhereUniqueWithoutRegisterInput | Prisma.PosSessionUpsertWithWhereUniqueWithoutRegisterInput[]
+  createMany?: Prisma.PosSessionCreateManyRegisterInputEnvelope
+  set?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  disconnect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  delete?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  connect?: Prisma.PosSessionWhereUniqueInput | Prisma.PosSessionWhereUniqueInput[]
+  update?: Prisma.PosSessionUpdateWithWhereUniqueWithoutRegisterInput | Prisma.PosSessionUpdateWithWhereUniqueWithoutRegisterInput[]
+  updateMany?: Prisma.PosSessionUpdateManyWithWhereWithoutRegisterInput | Prisma.PosSessionUpdateManyWithWhereWithoutRegisterInput[]
+  deleteMany?: Prisma.PosSessionScalarWhereInput | Prisma.PosSessionScalarWhereInput[]
+}
+
+export type PosSessionCreateNestedOneWithoutCashMovementsInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutCashMovementsInput, Prisma.PosSessionUncheckedCreateWithoutCashMovementsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutCashMovementsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+}
+
+export type PosSessionUpdateOneRequiredWithoutCashMovementsNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutCashMovementsInput, Prisma.PosSessionUncheckedCreateWithoutCashMovementsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutCashMovementsInput
+  upsert?: Prisma.PosSessionUpsertWithoutCashMovementsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSessionUpdateToOneWithWhereWithoutCashMovementsInput, Prisma.PosSessionUpdateWithoutCashMovementsInput>, Prisma.PosSessionUncheckedUpdateWithoutCashMovementsInput>
+}
+
+export type PosSessionCreateNestedOneWithoutDrawerCountsInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedCreateWithoutDrawerCountsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutDrawerCountsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+}
+
+export type PosSessionUpdateOneRequiredWithoutDrawerCountsNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedCreateWithoutDrawerCountsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutDrawerCountsInput
+  upsert?: Prisma.PosSessionUpsertWithoutDrawerCountsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSessionUpdateToOneWithWhereWithoutDrawerCountsInput, Prisma.PosSessionUpdateWithoutDrawerCountsInput>, Prisma.PosSessionUncheckedUpdateWithoutDrawerCountsInput>
+}
+
+export type PosSessionCreateNestedOneWithoutShiftReportsInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutShiftReportsInput, Prisma.PosSessionUncheckedCreateWithoutShiftReportsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutShiftReportsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+}
+
+export type PosSessionUpdateOneRequiredWithoutShiftReportsNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSessionCreateWithoutShiftReportsInput, Prisma.PosSessionUncheckedCreateWithoutShiftReportsInput>
+  connectOrCreate?: Prisma.PosSessionCreateOrConnectWithoutShiftReportsInput
+  upsert?: Prisma.PosSessionUpsertWithoutShiftReportsInput
+  connect?: Prisma.PosSessionWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSessionUpdateToOneWithWhereWithoutShiftReportsInput, Prisma.PosSessionUpdateWithoutShiftReportsInput>, Prisma.PosSessionUncheckedUpdateWithoutShiftReportsInput>
+}
+
 export type PosSessionCreateWithoutTenantInput = {
   id?: string
   registerId: string
@@ -660,29 +920,49 @@ export type PosSessionCreateWithoutTenantInput = {
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
   sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionUncheckedCreateWithoutTenantInput = {
   id?: string
   registerId: string
+  posRegisterId?: string | null
   cashierProfileId: string
   warehouseId?: string | null
   openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionCreateOrConnectWithoutTenantInput = {
@@ -718,13 +998,20 @@ export type PosSessionScalarWhereInput = {
   id?: Prisma.UuidFilter<"PosSession"> | string
   tenantId?: Prisma.UuidFilter<"PosSession"> | string
   registerId?: Prisma.StringFilter<"PosSession"> | string
+  posRegisterId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   cashierProfileId?: Prisma.UuidFilter<"PosSession"> | string
   warehouseId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
   openingFloat?: Prisma.DecimalFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.DecimalNullableFilter<"PosSession"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.JsonNullableFilter<"PosSession">
   status?: Prisma.EnumPosSessionStatusFilter<"PosSession"> | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFilter<"PosSession"> | boolean
+  closedByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledByProfileId?: Prisma.UuidNullableFilter<"PosSession"> | string | null
+  reconciledAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
+  notes?: Prisma.StringNullableFilter<"PosSession"> | string | null
   openedAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
   closedAt?: Prisma.DateTimeNullableFilter<"PosSession"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSession"> | Date | string
@@ -740,29 +1027,49 @@ export type PosSessionCreateWithoutSalesInput = {
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionUncheckedCreateWithoutSalesInput = {
   id?: string
   tenantId: string
   registerId: string
+  posRegisterId?: string | null
   cashierProfileId: string
   warehouseId?: string | null
   openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
 }
 
 export type PosSessionCreateOrConnectWithoutSalesInput = {
@@ -790,32 +1097,52 @@ export type PosSessionUpdateWithoutSalesInput = {
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
 }
 
 export type PosSessionUncheckedUpdateWithoutSalesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
 }
 
-export type PosSessionCreateManyTenantInput = {
+export type PosSessionCreateWithoutRegisterInput = {
   id?: string
   registerId: string
   cashierProfileId: string
@@ -824,7 +1151,466 @@ export type PosSessionCreateManyTenantInput = {
   closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionUncheckedCreateWithoutRegisterInput = {
+  id?: string
+  tenantId: string
+  registerId: string
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionCreateOrConnectWithoutRegisterInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput>
+}
+
+export type PosSessionCreateManyRegisterInputEnvelope = {
+  data: Prisma.PosSessionCreateManyRegisterInput | Prisma.PosSessionCreateManyRegisterInput[]
+  skipDuplicates?: boolean
+}
+
+export type PosSessionUpsertWithWhereUniqueWithoutRegisterInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  update: Prisma.XOR<Prisma.PosSessionUpdateWithoutRegisterInput, Prisma.PosSessionUncheckedUpdateWithoutRegisterInput>
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutRegisterInput, Prisma.PosSessionUncheckedCreateWithoutRegisterInput>
+}
+
+export type PosSessionUpdateWithWhereUniqueWithoutRegisterInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  data: Prisma.XOR<Prisma.PosSessionUpdateWithoutRegisterInput, Prisma.PosSessionUncheckedUpdateWithoutRegisterInput>
+}
+
+export type PosSessionUpdateManyWithWhereWithoutRegisterInput = {
+  where: Prisma.PosSessionScalarWhereInput
+  data: Prisma.XOR<Prisma.PosSessionUpdateManyMutationInput, Prisma.PosSessionUncheckedUpdateManyWithoutRegisterInput>
+}
+
+export type PosSessionCreateWithoutCashMovementsInput = {
+  id?: string
+  registerId: string
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
+  sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionUncheckedCreateWithoutCashMovementsInput = {
+  id?: string
+  tenantId: string
+  registerId: string
+  posRegisterId?: string | null
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionCreateOrConnectWithoutCashMovementsInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutCashMovementsInput, Prisma.PosSessionUncheckedCreateWithoutCashMovementsInput>
+}
+
+export type PosSessionUpsertWithoutCashMovementsInput = {
+  update: Prisma.XOR<Prisma.PosSessionUpdateWithoutCashMovementsInput, Prisma.PosSessionUncheckedUpdateWithoutCashMovementsInput>
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutCashMovementsInput, Prisma.PosSessionUncheckedCreateWithoutCashMovementsInput>
+  where?: Prisma.PosSessionWhereInput
+}
+
+export type PosSessionUpdateToOneWithWhereWithoutCashMovementsInput = {
+  where?: Prisma.PosSessionWhereInput
+  data: Prisma.XOR<Prisma.PosSessionUpdateWithoutCashMovementsInput, Prisma.PosSessionUncheckedUpdateWithoutCashMovementsInput>
+}
+
+export type PosSessionUpdateWithoutCashMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
+  sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionUncheckedUpdateWithoutCashMovementsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionCreateWithoutDrawerCountsInput = {
+  id?: string
+  registerId: string
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
+  sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionUncheckedCreateWithoutDrawerCountsInput = {
+  id?: string
+  tenantId: string
+  registerId: string
+  posRegisterId?: string | null
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  shiftReports?: Prisma.PosShiftReportUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionCreateOrConnectWithoutDrawerCountsInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedCreateWithoutDrawerCountsInput>
+}
+
+export type PosSessionUpsertWithoutDrawerCountsInput = {
+  update: Prisma.XOR<Prisma.PosSessionUpdateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedUpdateWithoutDrawerCountsInput>
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedCreateWithoutDrawerCountsInput>
+  where?: Prisma.PosSessionWhereInput
+}
+
+export type PosSessionUpdateToOneWithWhereWithoutDrawerCountsInput = {
+  where?: Prisma.PosSessionWhereInput
+  data: Prisma.XOR<Prisma.PosSessionUpdateWithoutDrawerCountsInput, Prisma.PosSessionUncheckedUpdateWithoutDrawerCountsInput>
+}
+
+export type PosSessionUpdateWithoutDrawerCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
+  sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionUncheckedUpdateWithoutDrawerCountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionCreateWithoutShiftReportsInput = {
+  id?: string
+  registerId: string
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSessionsInput
+  register?: Prisma.PosRegisterCreateNestedOneWithoutSessionsInput
+  sales?: Prisma.PosSaleCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionUncheckedCreateWithoutShiftReportsInput = {
+  id?: string
+  tenantId: string
+  registerId: string
+  posRegisterId?: string | null
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sales?: Prisma.PosSaleUncheckedCreateNestedManyWithoutSessionInput
+  cashMovements?: Prisma.PosCashMovementUncheckedCreateNestedManyWithoutSessionInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedCreateNestedManyWithoutSessionInput
+}
+
+export type PosSessionCreateOrConnectWithoutShiftReportsInput = {
+  where: Prisma.PosSessionWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutShiftReportsInput, Prisma.PosSessionUncheckedCreateWithoutShiftReportsInput>
+}
+
+export type PosSessionUpsertWithoutShiftReportsInput = {
+  update: Prisma.XOR<Prisma.PosSessionUpdateWithoutShiftReportsInput, Prisma.PosSessionUncheckedUpdateWithoutShiftReportsInput>
+  create: Prisma.XOR<Prisma.PosSessionCreateWithoutShiftReportsInput, Prisma.PosSessionUncheckedCreateWithoutShiftReportsInput>
+  where?: Prisma.PosSessionWhereInput
+}
+
+export type PosSessionUpdateToOneWithWhereWithoutShiftReportsInput = {
+  where?: Prisma.PosSessionWhereInput
+  data: Prisma.XOR<Prisma.PosSessionUpdateWithoutShiftReportsInput, Prisma.PosSessionUncheckedUpdateWithoutShiftReportsInput>
+}
+
+export type PosSessionUpdateWithoutShiftReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
+  sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionUncheckedUpdateWithoutShiftReportsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionCreateManyTenantInput = {
+  id?: string
+  registerId: string
+  posRegisterId?: string | null
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
   openedAt?: Date | string
   closedAt?: Date | string | null
   createdAt?: Date | string
@@ -840,32 +1626,98 @@ export type PosSessionUpdateWithoutTenantInput = {
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  register?: Prisma.PosRegisterUpdateOneWithoutSessionsNestedInput
   sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
 }
 
 export type PosSessionUncheckedUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
   warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
 }
 
 export type PosSessionUncheckedUpdateManyWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  posRegisterId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PosSessionCreateManyRegisterInput = {
+  id?: string
+  tenantId: string
+  registerId: string
+  cashierProfileId: string
+  warehouseId?: string | null
+  openingFloat?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: $Enums.PosSessionStatus
+  hasLateSales?: boolean
+  closedByProfileId?: string | null
+  reconciledByProfileId?: string | null
+  reconciledAt?: Date | string | null
+  notes?: string | null
+  openedAt?: Date | string
+  closedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PosSessionUpdateWithoutRegisterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   registerId?: Prisma.StringFieldUpdateOperationsInput | string
   cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -874,7 +1726,68 @@ export type PosSessionUncheckedUpdateManyWithoutTenantInput = {
   closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSessionsNestedInput
+  sales?: Prisma.PosSaleUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionUncheckedUpdateWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sales?: Prisma.PosSaleUncheckedUpdateManyWithoutSessionNestedInput
+  cashMovements?: Prisma.PosCashMovementUncheckedUpdateManyWithoutSessionNestedInput
+  drawerCounts?: Prisma.PosDrawerCountUncheckedUpdateManyWithoutSessionNestedInput
+  shiftReports?: Prisma.PosShiftReportUncheckedUpdateManyWithoutSessionNestedInput
+}
+
+export type PosSessionUncheckedUpdateManyWithoutRegisterInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  registerId?: Prisma.StringFieldUpdateOperationsInput | string
+  cashierProfileId?: Prisma.StringFieldUpdateOperationsInput | string
+  warehouseId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  openingFloat?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  closingCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedCash?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  variance?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  expectedByTenderJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  status?: Prisma.EnumPosSessionStatusFieldUpdateOperationsInput | $Enums.PosSessionStatus
+  hasLateSales?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  closedByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledByProfileId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reconciledAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   openedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   closedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -888,10 +1801,16 @@ export type PosSessionUncheckedUpdateManyWithoutTenantInput = {
 
 export type PosSessionCountOutputType = {
   sales: number
+  cashMovements: number
+  drawerCounts: number
+  shiftReports: number
 }
 
 export type PosSessionCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sales?: boolean | PosSessionCountOutputTypeCountSalesArgs
+  cashMovements?: boolean | PosSessionCountOutputTypeCountCashMovementsArgs
+  drawerCounts?: boolean | PosSessionCountOutputTypeCountDrawerCountsArgs
+  shiftReports?: boolean | PosSessionCountOutputTypeCountShiftReportsArgs
 }
 
 /**
@@ -911,24 +1830,56 @@ export type PosSessionCountOutputTypeCountSalesArgs<ExtArgs extends runtime.Type
   where?: Prisma.PosSaleWhereInput
 }
 
+/**
+ * PosSessionCountOutputType without action
+ */
+export type PosSessionCountOutputTypeCountCashMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosCashMovementWhereInput
+}
+
+/**
+ * PosSessionCountOutputType without action
+ */
+export type PosSessionCountOutputTypeCountDrawerCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosDrawerCountWhereInput
+}
+
+/**
+ * PosSessionCountOutputType without action
+ */
+export type PosSessionCountOutputTypeCountShiftReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosShiftReportWhereInput
+}
+
 
 export type PosSessionSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
   registerId?: boolean
+  posRegisterId?: boolean
   cashierProfileId?: boolean
   warehouseId?: boolean
   openingFloat?: boolean
   closingCash?: boolean
   expectedCash?: boolean
   variance?: boolean
+  expectedByTenderJson?: boolean
   status?: boolean
+  hasLateSales?: boolean
+  closedByProfileId?: boolean
+  reconciledByProfileId?: boolean
+  reconciledAt?: boolean
+  notes?: boolean
   openedAt?: boolean
   closedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
   sales?: boolean | Prisma.PosSession$salesArgs<ExtArgs>
+  cashMovements?: boolean | Prisma.PosSession$cashMovementsArgs<ExtArgs>
+  drawerCounts?: boolean | Prisma.PosSession$drawerCountsArgs<ExtArgs>
+  shiftReports?: boolean | Prisma.PosSession$shiftReportsArgs<ExtArgs>
   _count?: boolean | Prisma.PosSessionCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["posSession"]>
 
@@ -936,85 +1887,125 @@ export type PosSessionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   id?: boolean
   tenantId?: boolean
   registerId?: boolean
+  posRegisterId?: boolean
   cashierProfileId?: boolean
   warehouseId?: boolean
   openingFloat?: boolean
   closingCash?: boolean
   expectedCash?: boolean
   variance?: boolean
+  expectedByTenderJson?: boolean
   status?: boolean
+  hasLateSales?: boolean
+  closedByProfileId?: boolean
+  reconciledByProfileId?: boolean
+  reconciledAt?: boolean
+  notes?: boolean
   openedAt?: boolean
   closedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
 }, ExtArgs["result"]["posSession"]>
 
 export type PosSessionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   tenantId?: boolean
   registerId?: boolean
+  posRegisterId?: boolean
   cashierProfileId?: boolean
   warehouseId?: boolean
   openingFloat?: boolean
   closingCash?: boolean
   expectedCash?: boolean
   variance?: boolean
+  expectedByTenderJson?: boolean
   status?: boolean
+  hasLateSales?: boolean
+  closedByProfileId?: boolean
+  reconciledByProfileId?: boolean
+  reconciledAt?: boolean
+  notes?: boolean
   openedAt?: boolean
   closedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
 }, ExtArgs["result"]["posSession"]>
 
 export type PosSessionSelectScalar = {
   id?: boolean
   tenantId?: boolean
   registerId?: boolean
+  posRegisterId?: boolean
   cashierProfileId?: boolean
   warehouseId?: boolean
   openingFloat?: boolean
   closingCash?: boolean
   expectedCash?: boolean
   variance?: boolean
+  expectedByTenderJson?: boolean
   status?: boolean
+  hasLateSales?: boolean
+  closedByProfileId?: boolean
+  reconciledByProfileId?: boolean
+  reconciledAt?: boolean
+  notes?: boolean
   openedAt?: boolean
   closedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type PosSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "registerId" | "cashierProfileId" | "warehouseId" | "openingFloat" | "closingCash" | "expectedCash" | "variance" | "status" | "openedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["posSession"]>
+export type PosSessionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "registerId" | "posRegisterId" | "cashierProfileId" | "warehouseId" | "openingFloat" | "closingCash" | "expectedCash" | "variance" | "expectedByTenderJson" | "status" | "hasLateSales" | "closedByProfileId" | "reconciledByProfileId" | "reconciledAt" | "notes" | "openedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["posSession"]>
 export type PosSessionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
   sales?: boolean | Prisma.PosSession$salesArgs<ExtArgs>
+  cashMovements?: boolean | Prisma.PosSession$cashMovementsArgs<ExtArgs>
+  drawerCounts?: boolean | Prisma.PosSession$drawerCountsArgs<ExtArgs>
+  shiftReports?: boolean | Prisma.PosSession$shiftReportsArgs<ExtArgs>
   _count?: boolean | Prisma.PosSessionCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PosSessionIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
 }
 export type PosSessionIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
+  register?: boolean | Prisma.PosSession$registerArgs<ExtArgs>
 }
 
 export type $PosSessionPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PosSession"
   objects: {
     tenant: Prisma.$TenantAccountPayload<ExtArgs>
+    register: Prisma.$PosRegisterPayload<ExtArgs> | null
     sales: Prisma.$PosSalePayload<ExtArgs>[]
+    cashMovements: Prisma.$PosCashMovementPayload<ExtArgs>[]
+    drawerCounts: Prisma.$PosDrawerCountPayload<ExtArgs>[]
+    shiftReports: Prisma.$PosShiftReportPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     tenantId: string
     registerId: string
+    posRegisterId: string | null
     cashierProfileId: string
     warehouseId: string | null
     openingFloat: runtime.Decimal
     closingCash: runtime.Decimal | null
     expectedCash: runtime.Decimal | null
     variance: runtime.Decimal | null
+    expectedByTenderJson: runtime.JsonValue | null
     status: $Enums.PosSessionStatus
+    hasLateSales: boolean
+    closedByProfileId: string | null
+    reconciledByProfileId: string | null
+    reconciledAt: Date | null
+    notes: string | null
     openedAt: Date
     closedAt: Date | null
     createdAt: Date
@@ -1414,7 +2405,11 @@ readonly fields: PosSessionFieldRefs;
 export interface Prisma__PosSessionClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  register<T extends Prisma.PosSession$registerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSession$registerArgs<ExtArgs>>): Prisma.Prisma__PosRegisterClient<runtime.Types.Result.GetResult<Prisma.$PosRegisterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sales<T extends Prisma.PosSession$salesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSession$salesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosSalePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  cashMovements<T extends Prisma.PosSession$cashMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSession$cashMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosCashMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  drawerCounts<T extends Prisma.PosSession$drawerCountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSession$drawerCountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosDrawerCountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  shiftReports<T extends Prisma.PosSession$shiftReportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSession$shiftReportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosShiftReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1447,13 +2442,20 @@ export interface PosSessionFieldRefs {
   readonly id: Prisma.FieldRef<"PosSession", 'String'>
   readonly tenantId: Prisma.FieldRef<"PosSession", 'String'>
   readonly registerId: Prisma.FieldRef<"PosSession", 'String'>
+  readonly posRegisterId: Prisma.FieldRef<"PosSession", 'String'>
   readonly cashierProfileId: Prisma.FieldRef<"PosSession", 'String'>
   readonly warehouseId: Prisma.FieldRef<"PosSession", 'String'>
   readonly openingFloat: Prisma.FieldRef<"PosSession", 'Decimal'>
   readonly closingCash: Prisma.FieldRef<"PosSession", 'Decimal'>
   readonly expectedCash: Prisma.FieldRef<"PosSession", 'Decimal'>
   readonly variance: Prisma.FieldRef<"PosSession", 'Decimal'>
+  readonly expectedByTenderJson: Prisma.FieldRef<"PosSession", 'Json'>
   readonly status: Prisma.FieldRef<"PosSession", 'PosSessionStatus'>
+  readonly hasLateSales: Prisma.FieldRef<"PosSession", 'Boolean'>
+  readonly closedByProfileId: Prisma.FieldRef<"PosSession", 'String'>
+  readonly reconciledByProfileId: Prisma.FieldRef<"PosSession", 'String'>
+  readonly reconciledAt: Prisma.FieldRef<"PosSession", 'DateTime'>
+  readonly notes: Prisma.FieldRef<"PosSession", 'String'>
   readonly openedAt: Prisma.FieldRef<"PosSession", 'DateTime'>
   readonly closedAt: Prisma.FieldRef<"PosSession", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"PosSession", 'DateTime'>
@@ -1859,6 +2861,25 @@ export type PosSessionDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * PosSession.register
+ */
+export type PosSession$registerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosRegister
+   */
+  select?: Prisma.PosRegisterSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosRegister
+   */
+  omit?: Prisma.PosRegisterOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosRegisterInclude<ExtArgs> | null
+  where?: Prisma.PosRegisterWhereInput
+}
+
+/**
  * PosSession.sales
  */
 export type PosSession$salesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1880,6 +2901,78 @@ export type PosSession$salesArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.PosSaleScalarFieldEnum | Prisma.PosSaleScalarFieldEnum[]
+}
+
+/**
+ * PosSession.cashMovements
+ */
+export type PosSession$cashMovementsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosCashMovement
+   */
+  select?: Prisma.PosCashMovementSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosCashMovement
+   */
+  omit?: Prisma.PosCashMovementOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosCashMovementInclude<ExtArgs> | null
+  where?: Prisma.PosCashMovementWhereInput
+  orderBy?: Prisma.PosCashMovementOrderByWithRelationInput | Prisma.PosCashMovementOrderByWithRelationInput[]
+  cursor?: Prisma.PosCashMovementWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosCashMovementScalarFieldEnum | Prisma.PosCashMovementScalarFieldEnum[]
+}
+
+/**
+ * PosSession.drawerCounts
+ */
+export type PosSession$drawerCountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosDrawerCount
+   */
+  select?: Prisma.PosDrawerCountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosDrawerCount
+   */
+  omit?: Prisma.PosDrawerCountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosDrawerCountInclude<ExtArgs> | null
+  where?: Prisma.PosDrawerCountWhereInput
+  orderBy?: Prisma.PosDrawerCountOrderByWithRelationInput | Prisma.PosDrawerCountOrderByWithRelationInput[]
+  cursor?: Prisma.PosDrawerCountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosDrawerCountScalarFieldEnum | Prisma.PosDrawerCountScalarFieldEnum[]
+}
+
+/**
+ * PosSession.shiftReports
+ */
+export type PosSession$shiftReportsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosShiftReport
+   */
+  select?: Prisma.PosShiftReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosShiftReport
+   */
+  omit?: Prisma.PosShiftReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosShiftReportInclude<ExtArgs> | null
+  where?: Prisma.PosShiftReportWhereInput
+  orderBy?: Prisma.PosShiftReportOrderByWithRelationInput | Prisma.PosShiftReportOrderByWithRelationInput[]
+  cursor?: Prisma.PosShiftReportWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosShiftReportScalarFieldEnum | Prisma.PosShiftReportScalarFieldEnum[]
 }
 
 /**

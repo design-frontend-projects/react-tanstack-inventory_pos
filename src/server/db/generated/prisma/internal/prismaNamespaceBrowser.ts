@@ -462,7 +462,26 @@ export const ModelName = {
   PlatApiKey: 'PlatApiKey',
   PlatIpRule: 'PlatIpRule',
   PlatLoginEvent: 'PlatLoginEvent',
-  PlatSecurityEvent: 'PlatSecurityEvent'
+  PlatSecurityEvent: 'PlatSecurityEvent',
+  PosRegister: 'PosRegister',
+  PosDevice: 'PosDevice',
+  PosStoreProfile: 'PosStoreProfile',
+  PosSettings: 'PosSettings',
+  PosPaymentMethod: 'PosPaymentMethod',
+  PosReasonCode: 'PosReasonCode',
+  PosReceiptTemplate: 'PosReceiptTemplate',
+  PosOperatorPin: 'PosOperatorPin',
+  PosOverride: 'PosOverride',
+  PosSaleDiscount: 'PosSaleDiscount',
+  PosSaleCharge: 'PosSaleCharge',
+  PosCashMovement: 'PosCashMovement',
+  PosDrawerCount: 'PosDrawerCount',
+  PosDrawerCountLine: 'PosDrawerCountLine',
+  PosShiftReport: 'PosShiftReport',
+  PosLayawayPlan: 'PosLayawayPlan',
+  PosExchange: 'PosExchange',
+  PosSyncLog: 'PosSyncLog',
+  CrmWalletTransaction: 'CrmWalletTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1817,13 +1836,20 @@ export const PosSessionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   registerId: 'registerId',
+  posRegisterId: 'posRegisterId',
   cashierProfileId: 'cashierProfileId',
   warehouseId: 'warehouseId',
   openingFloat: 'openingFloat',
   closingCash: 'closingCash',
   expectedCash: 'expectedCash',
   variance: 'variance',
+  expectedByTenderJson: 'expectedByTenderJson',
   status: 'status',
+  hasLateSales: 'hasLateSales',
+  closedByProfileId: 'closedByProfileId',
+  reconciledByProfileId: 'reconciledByProfileId',
+  reconciledAt: 'reconciledAt',
+  notes: 'notes',
   openedAt: 'openedAt',
   closedAt: 'closedAt',
   createdAt: 'createdAt',
@@ -1852,6 +1878,40 @@ export const PosSaleScalarFieldEnum = {
   grandTotal: 'grandTotal',
   amountPaid: 'amountPaid',
   changeDue: 'changeDue',
+  posRegisterId: 'posRegisterId',
+  idempotencyKey: 'idempotencyKey',
+  saleKind: 'saleKind',
+  originChannel: 'originChannel',
+  deviceId: 'deviceId',
+  clientCreatedAt: 'clientCreatedAt',
+  offlineCapturedAt: 'offlineCapturedAt',
+  syncedAt: 'syncedAt',
+  serviceChargeTotal: 'serviceChargeTotal',
+  deliveryFee: 'deliveryFee',
+  tipTotal: 'tipTotal',
+  roundingTotal: 'roundingTotal',
+  costTotal: 'costTotal',
+  exchangeRate: 'exchangeRate',
+  baseCurrencyCode: 'baseCurrencyCode',
+  baseGrandTotal: 'baseGrandTotal',
+  priceListId: 'priceListId',
+  salesPersonProfileId: 'salesPersonProfileId',
+  referenceSaleId: 'referenceSaleId',
+  convertedToSaleId: 'convertedToSaleId',
+  quoteExpiresAt: 'quoteExpiresAt',
+  parkedName: 'parkedName',
+  parkedAt: 'parkedAt',
+  parkedByProfileId: 'parkedByProfileId',
+  holdExpiresAt: 'holdExpiresAt',
+  customerNameSnapshot: 'customerNameSnapshot',
+  customerPhoneSnapshot: 'customerPhoneSnapshot',
+  receiptNumber: 'receiptNumber',
+  printCount: 'printCount',
+  lastPrintedAt: 'lastPrintedAt',
+  voidReasonCodeId: 'voidReasonCodeId',
+  voidedByProfileId: 'voidedByProfileId',
+  voidedAt: 'voidedAt',
+  approvalRequestId: 'approvalRequestId',
   notes: 'notes',
   completedAt: 'completedAt',
   createdByProfileId: 'createdByProfileId',
@@ -1880,6 +1940,31 @@ export const PosSaleLineScalarFieldEnum = {
   refundedQty: 'refundedQty',
   itemNameSnapshot: 'itemNameSnapshot',
   skuSnapshot: 'skuSnapshot',
+  lotId: 'lotId',
+  serialId: 'serialId',
+  taxRateId: 'taxRateId',
+  taxCodeId: 'taxCodeId',
+  taxRatePercent: 'taxRatePercent',
+  taxIncluded: 'taxIncluded',
+  taxComponentsJson: 'taxComponentsJson',
+  priceListId: 'priceListId',
+  originalUnitPrice: 'originalUnitPrice',
+  promoDiscount: 'promoDiscount',
+  manualDiscount: 'manualDiscount',
+  lineDiscountPercent: 'lineDiscountPercent',
+  promotionId: 'promotionId',
+  discountReasonCodeId: 'discountReasonCodeId',
+  priceOverrideReasonCodeId: 'priceOverrideReasonCodeId',
+  parentLineId: 'parentLineId',
+  isBundleComponent: 'isBundleComponent',
+  bundleProductId: 'bundleProductId',
+  issuesStock: 'issuesStock',
+  returnedFromLineId: 'returnedFromLineId',
+  isWeighed: 'isWeighed',
+  weight: 'weight',
+  packQty: 'packQty',
+  scannedBarcode: 'scannedBarcode',
+  notes: 'notes',
   createdAt: 'createdAt'
 } as const
 
@@ -1891,9 +1976,28 @@ export const PosPaymentScalarFieldEnum = {
   tenantId: 'tenantId',
   posSaleId: 'posSaleId',
   method: 'method',
+  posPaymentMethodId: 'posPaymentMethodId',
   amount: 'amount',
   reference: 'reference',
   cardLast4: 'cardLast4',
+  currencyCode: 'currencyCode',
+  exchangeRate: 'exchangeRate',
+  baseAmount: 'baseAmount',
+  tenderedAmount: 'tenderedAmount',
+  changeAmount: 'changeAmount',
+  surchargeAmount: 'surchargeAmount',
+  status: 'status',
+  authCode: 'authCode',
+  terminalId: 'terminalId',
+  cardBrand: 'cardBrand',
+  giftCardId: 'giftCardId',
+  crmWalletTransactionId: 'crmWalletTransactionId',
+  loyaltyLedgerEntryId: 'loyaltyLedgerEntryId',
+  loyaltyPoints: 'loyaltyPoints',
+  splitLabel: 'splitLabel',
+  refundedAmount: 'refundedAmount',
+  capturedAt: 'capturedAt',
+  voidedAt: 'voidedAt',
   createdAt: 'createdAt'
 } as const
 
@@ -2366,6 +2470,8 @@ export const CrmCustomerGroupScalarFieldEnum = {
   code: 'code',
   name: 'name',
   description: 'description',
+  priceListId: 'priceListId',
+  discountPercent: 'discountPercent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3720,6 +3826,9 @@ export const ResPromotionScalarFieldEnum = {
   endsAt: 'endsAt',
   usageLimit: 'usageLimit',
   usedCount: 'usedCount',
+  appliesTo: 'appliesTo',
+  warehouseIds: 'warehouseIds',
+  channelScope: 'channelScope',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3749,6 +3858,7 @@ export const ResPromotionApplicationScalarFieldEnum = {
   tenantId: 'tenantId',
   promotionId: 'promotionId',
   orderId: 'orderId',
+  posSaleId: 'posSaleId',
   couponId: 'couponId',
   amount: 'amount',
   appliedAt: 'appliedAt'
@@ -3765,6 +3875,7 @@ export const ResGiftCardScalarFieldEnum = {
   status: 'status',
   balance: 'balance',
   issuedAmount: 'issuedAmount',
+  scope: 'scope',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -3781,6 +3892,7 @@ export const ResGiftCardTransactionScalarFieldEnum = {
   amount: 'amount',
   balanceAfter: 'balanceAfter',
   orderId: 'orderId',
+  posSaleId: 'posSaleId',
   reference: 'reference',
   createdAt: 'createdAt'
 } as const
@@ -6326,6 +6438,7 @@ export const FinEventCursorScalarFieldEnum = {
   tenantId: 'tenantId',
   consumerName: 'consumerName',
   lastEventId: 'lastEventId',
+  lastSequence: 'lastSequence',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -8880,6 +8993,435 @@ export const PlatSecurityEventScalarFieldEnum = {
 } as const
 
 export type PlatSecurityEventScalarFieldEnum = (typeof PlatSecurityEventScalarFieldEnum)[keyof typeof PlatSecurityEventScalarFieldEnum]
+
+
+export const PosRegisterScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  defaultPriceListId: 'defaultPriceListId',
+  receiptTemplateId: 'receiptTemplateId',
+  settingsOverridesJson: 'settingsOverridesJson',
+  status: 'status',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosRegisterScalarFieldEnum = (typeof PosRegisterScalarFieldEnum)[keyof typeof PosRegisterScalarFieldEnum]
+
+
+export const PosDeviceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posRegisterId: 'posRegisterId',
+  deviceId: 'deviceId',
+  label: 'label',
+  userAgent: 'userAgent',
+  appVersion: 'appVersion',
+  catalogVersion: 'catalogVersion',
+  lastSeenAt: 'lastSeenAt',
+  isBlocked: 'isBlocked',
+  pairedByProfileId: 'pairedByProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosDeviceScalarFieldEnum = (typeof PosDeviceScalarFieldEnum)[keyof typeof PosDeviceScalarFieldEnum]
+
+
+export const PosStoreProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  warehouseId: 'warehouseId',
+  legalName: 'legalName',
+  taxRegistrationNo: 'taxRegistrationNo',
+  commercialRegNo: 'commercialRegNo',
+  addressJson: 'addressJson',
+  phone: 'phone',
+  email: 'email',
+  timezone: 'timezone',
+  currencyCode: 'currencyCode',
+  defaultCustomerId: 'defaultCustomerId',
+  receiptHeader: 'receiptHeader',
+  receiptFooter: 'receiptFooter',
+  logoUrl: 'logoUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosStoreProfileScalarFieldEnum = (typeof PosStoreProfileScalarFieldEnum)[keyof typeof PosStoreProfileScalarFieldEnum]
+
+
+export const PosSettingsScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  defaultPriceListId: 'defaultPriceListId',
+  defaultCustomerId: 'defaultCustomerId',
+  defaultWarehouseId: 'defaultWarehouseId',
+  defaultLocationId: 'defaultLocationId',
+  defaultOrderType: 'defaultOrderType',
+  currencyCode: 'currencyCode',
+  pricesIncludeTax: 'pricesIncludeTax',
+  taxRoundingLevel: 'taxRoundingLevel',
+  roundingMode: 'roundingMode',
+  roundingPrecision: 'roundingPrecision',
+  cashRoundingIncrement: 'cashRoundingIncrement',
+  allowNegativeSale: 'allowNegativeSale',
+  maxLineDiscountPercent: 'maxLineDiscountPercent',
+  maxSaleDiscountPercent: 'maxSaleDiscountPercent',
+  discountApprovalAbovePercent: 'discountApprovalAbovePercent',
+  discountApprovalAboveAmount: 'discountApprovalAboveAmount',
+  allowDiscountBelowCost: 'allowDiscountBelowCost',
+  discountReasonRequired: 'discountReasonRequired',
+  allowPriceOverride: 'allowPriceOverride',
+  priceOverrideRequiresApproval: 'priceOverrideRequiresApproval',
+  requireCustomerForCredit: 'requireCustomerForCredit',
+  enforceCreditLimit: 'enforceCreditLimit',
+  reserveOnPark: 'reserveOnPark',
+  parkedOrderTtlMinutes: 'parkedOrderTtlMinutes',
+  quoteValidityDays: 'quoteValidityDays',
+  refundWindowDays: 'refundWindowDays',
+  allowRefundWithoutReceipt: 'allowRefundWithoutReceipt',
+  loyaltyEnabled: 'loyaltyEnabled',
+  giftCardEnabled: 'giftCardEnabled',
+  storeCreditEnabled: 'storeCreditEnabled',
+  tipEnabled: 'tipEnabled',
+  offlineEnabled: 'offlineEnabled',
+  offlineTenderCodes: 'offlineTenderCodes',
+  offlineMaxQueueHours: 'offlineMaxQueueHours',
+  offlinePriceToleranceAmount: 'offlinePriceToleranceAmount',
+  offlinePinCacheEnabled: 'offlinePinCacheEnabled',
+  denominationsJson: 'denominationsJson',
+  printerConfigJson: 'printerConfigJson',
+  customerDisplayJson: 'customerDisplayJson',
+  sessionTimeoutMinutes: 'sessionTimeoutMinutes',
+  autoLockSeconds: 'autoLockSeconds',
+  versionNumber: 'versionNumber',
+  updatedByProfileId: 'updatedByProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosSettingsScalarFieldEnum = (typeof PosSettingsScalarFieldEnum)[keyof typeof PosSettingsScalarFieldEnum]
+
+
+export const PosPaymentMethodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  kind: 'kind',
+  opensDrawer: 'opensDrawer',
+  requiresReference: 'requiresReference',
+  requiresApproval: 'requiresApproval',
+  allowChange: 'allowChange',
+  allowOverTender: 'allowOverTender',
+  allowRefund: 'allowRefund',
+  allowOffline: 'allowOffline',
+  surchargePercent: 'surchargePercent',
+  minAmount: 'minAmount',
+  maxAmount: 'maxAmount',
+  currencyCode: 'currencyCode',
+  icon: 'icon',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosPaymentMethodScalarFieldEnum = (typeof PosPaymentMethodScalarFieldEnum)[keyof typeof PosPaymentMethodScalarFieldEnum]
+
+
+export const PosReasonCodeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  scope: 'scope',
+  requiresNote: 'requiresNote',
+  requiresApproval: 'requiresApproval',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosReasonCodeScalarFieldEnum = (typeof PosReasonCodeScalarFieldEnum)[keyof typeof PosReasonCodeScalarFieldEnum]
+
+
+export const PosReceiptTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  kind: 'kind',
+  paperWidth: 'paperWidth',
+  headerText: 'headerText',
+  footerText: 'footerText',
+  logoUrl: 'logoUrl',
+  showLogo: 'showLogo',
+  showTaxBreakdown: 'showTaxBreakdown',
+  showCashier: 'showCashier',
+  showCustomer: 'showCustomer',
+  showBarcode: 'showBarcode',
+  showQr: 'showQr',
+  showLoyalty: 'showLoyalty',
+  qrPayloadTemplate: 'qrPayloadTemplate',
+  sectionsJson: 'sectionsJson',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosReceiptTemplateScalarFieldEnum = (typeof PosReceiptTemplateScalarFieldEnum)[keyof typeof PosReceiptTemplateScalarFieldEnum]
+
+
+export const PosOperatorPinScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  pinHash: 'pinHash',
+  failedAttempts: 'failedAttempts',
+  lockedUntil: 'lockedUntil',
+  rotatedAt: 'rotatedAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosOperatorPinScalarFieldEnum = (typeof PosOperatorPinScalarFieldEnum)[keyof typeof PosOperatorPinScalarFieldEnum]
+
+
+export const PosOverrideScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  posSaleLineId: 'posSaleLineId',
+  posSessionId: 'posSessionId',
+  kind: 'kind',
+  method: 'method',
+  requestedByProfileId: 'requestedByProfileId',
+  approvedByProfileId: 'approvedByProfileId',
+  reasonCodeId: 'reasonCodeId',
+  oldValue: 'oldValue',
+  newValue: 'newValue',
+  note: 'note',
+  approvalRequestId: 'approvalRequestId',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosOverrideScalarFieldEnum = (typeof PosOverrideScalarFieldEnum)[keyof typeof PosOverrideScalarFieldEnum]
+
+
+export const PosSaleDiscountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  posSaleLineId: 'posSaleLineId',
+  label: 'label',
+  kind: 'kind',
+  amount: 'amount',
+  percent: 'percent',
+  promotionId: 'promotionId',
+  couponId: 'couponId',
+  reasonCodeId: 'reasonCodeId',
+  approvedByProfileId: 'approvedByProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type PosSaleDiscountScalarFieldEnum = (typeof PosSaleDiscountScalarFieldEnum)[keyof typeof PosSaleDiscountScalarFieldEnum]
+
+
+export const PosSaleChargeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  kind: 'kind',
+  label: 'label',
+  amount: 'amount',
+  isTaxable: 'isTaxable',
+  taxAmount: 'taxAmount',
+  taxCodeId: 'taxCodeId',
+  glMappingCode: 'glMappingCode',
+  createdAt: 'createdAt'
+} as const
+
+export type PosSaleChargeScalarFieldEnum = (typeof PosSaleChargeScalarFieldEnum)[keyof typeof PosSaleChargeScalarFieldEnum]
+
+
+export const PosCashMovementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  posRegisterId: 'posRegisterId',
+  documentNumber: 'documentNumber',
+  kind: 'kind',
+  amount: 'amount',
+  currencyCode: 'currencyCode',
+  reasonCodeId: 'reasonCodeId',
+  reference: 'reference',
+  notes: 'notes',
+  performedByProfileId: 'performedByProfileId',
+  approvedByProfileId: 'approvedByProfileId',
+  idempotencyKey: 'idempotencyKey',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosCashMovementScalarFieldEnum = (typeof PosCashMovementScalarFieldEnum)[keyof typeof PosCashMovementScalarFieldEnum]
+
+
+export const PosDrawerCountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  countType: 'countType',
+  countedByProfileId: 'countedByProfileId',
+  totalCounted: 'totalCounted',
+  expectedAmount: 'expectedAmount',
+  variance: 'variance',
+  isBlind: 'isBlind',
+  notes: 'notes',
+  countedAt: 'countedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosDrawerCountScalarFieldEnum = (typeof PosDrawerCountScalarFieldEnum)[keyof typeof PosDrawerCountScalarFieldEnum]
+
+
+export const PosDrawerCountLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countId: 'countId',
+  denomination: 'denomination',
+  denominationKind: 'denominationKind',
+  quantity: 'quantity',
+  subtotal: 'subtotal'
+} as const
+
+export type PosDrawerCountLineScalarFieldEnum = (typeof PosDrawerCountLineScalarFieldEnum)[keyof typeof PosDrawerCountLineScalarFieldEnum]
+
+
+export const PosShiftReportScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  posRegisterId: 'posRegisterId',
+  kind: 'kind',
+  reportNumber: 'reportNumber',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  grossSales: 'grossSales',
+  netSales: 'netSales',
+  discountTotal: 'discountTotal',
+  taxTotal: 'taxTotal',
+  refundTotal: 'refundTotal',
+  voidTotal: 'voidTotal',
+  costTotal: 'costTotal',
+  cashExpected: 'cashExpected',
+  cashCounted: 'cashCounted',
+  variance: 'variance',
+  txnCount: 'txnCount',
+  snapshotJson: 'snapshotJson',
+  generatedByProfileId: 'generatedByProfileId',
+  generatedAt: 'generatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosShiftReportScalarFieldEnum = (typeof PosShiftReportScalarFieldEnum)[keyof typeof PosShiftReportScalarFieldEnum]
+
+
+export const PosLayawayPlanScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  documentNumber: 'documentNumber',
+  totalAmount: 'totalAmount',
+  depositAmount: 'depositAmount',
+  paidAmount: 'paidAmount',
+  balanceDue: 'balanceDue',
+  installmentCount: 'installmentCount',
+  nextDueDate: 'nextDueDate',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  cancellationFee: 'cancellationFee',
+  reservationId: 'reservationId',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosLayawayPlanScalarFieldEnum = (typeof PosLayawayPlanScalarFieldEnum)[keyof typeof PosLayawayPlanScalarFieldEnum]
+
+
+export const PosExchangeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  originalSaleId: 'originalSaleId',
+  salesReturnId: 'salesReturnId',
+  replacementSaleId: 'replacementSaleId',
+  netDifference: 'netDifference',
+  settlementMethodId: 'settlementMethodId',
+  processedByProfileId: 'processedByProfileId',
+  reasonCodeId: 'reasonCodeId',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type PosExchangeScalarFieldEnum = (typeof PosExchangeScalarFieldEnum)[keyof typeof PosExchangeScalarFieldEnum]
+
+
+export const PosSyncLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posRegisterId: 'posRegisterId',
+  deviceId: 'deviceId',
+  idempotencyKey: 'idempotencyKey',
+  kind: 'kind',
+  payloadHash: 'payloadHash',
+  status: 'status',
+  resultSaleId: 'resultSaleId',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  varianceJson: 'varianceJson',
+  attemptCount: 'attemptCount',
+  clientCreatedAt: 'clientCreatedAt',
+  receivedAt: 'receivedAt',
+  appliedAt: 'appliedAt'
+} as const
+
+export type PosSyncLogScalarFieldEnum = (typeof PosSyncLogScalarFieldEnum)[keyof typeof PosSyncLogScalarFieldEnum]
+
+
+export const CrmWalletTransactionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  kind: 'kind',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  sourceDocType: 'sourceDocType',
+  sourceDocId: 'sourceDocId',
+  reference: 'reference',
+  note: 'note',
+  expiresAt: 'expiresAt',
+  actorProfileId: 'actorProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type CrmWalletTransactionScalarFieldEnum = (typeof CrmWalletTransactionScalarFieldEnum)[keyof typeof CrmWalletTransactionScalarFieldEnum]
 
 
 export const SortOrder = {

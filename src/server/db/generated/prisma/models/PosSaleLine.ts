@@ -35,6 +35,13 @@ export type PosSaleLineAvgAggregateOutputType = {
   lineTotal: runtime.Decimal | null
   costAtSale: runtime.Decimal | null
   refundedQty: runtime.Decimal | null
+  taxRatePercent: runtime.Decimal | null
+  originalUnitPrice: runtime.Decimal | null
+  promoDiscount: runtime.Decimal | null
+  manualDiscount: runtime.Decimal | null
+  lineDiscountPercent: runtime.Decimal | null
+  weight: runtime.Decimal | null
+  packQty: runtime.Decimal | null
 }
 
 export type PosSaleLineSumAggregateOutputType = {
@@ -46,6 +53,13 @@ export type PosSaleLineSumAggregateOutputType = {
   lineTotal: runtime.Decimal | null
   costAtSale: runtime.Decimal | null
   refundedQty: runtime.Decimal | null
+  taxRatePercent: runtime.Decimal | null
+  originalUnitPrice: runtime.Decimal | null
+  promoDiscount: runtime.Decimal | null
+  manualDiscount: runtime.Decimal | null
+  lineDiscountPercent: runtime.Decimal | null
+  weight: runtime.Decimal | null
+  packQty: runtime.Decimal | null
 }
 
 export type PosSaleLineMinAggregateOutputType = {
@@ -65,6 +79,30 @@ export type PosSaleLineMinAggregateOutputType = {
   refundedQty: runtime.Decimal | null
   itemNameSnapshot: string | null
   skuSnapshot: string | null
+  lotId: string | null
+  serialId: string | null
+  taxRateId: string | null
+  taxCodeId: string | null
+  taxRatePercent: runtime.Decimal | null
+  taxIncluded: boolean | null
+  priceListId: string | null
+  originalUnitPrice: runtime.Decimal | null
+  promoDiscount: runtime.Decimal | null
+  manualDiscount: runtime.Decimal | null
+  lineDiscountPercent: runtime.Decimal | null
+  promotionId: string | null
+  discountReasonCodeId: string | null
+  priceOverrideReasonCodeId: string | null
+  parentLineId: string | null
+  isBundleComponent: boolean | null
+  bundleProductId: string | null
+  issuesStock: boolean | null
+  returnedFromLineId: string | null
+  isWeighed: boolean | null
+  weight: runtime.Decimal | null
+  packQty: runtime.Decimal | null
+  scannedBarcode: string | null
+  notes: string | null
   createdAt: Date | null
 }
 
@@ -85,6 +123,30 @@ export type PosSaleLineMaxAggregateOutputType = {
   refundedQty: runtime.Decimal | null
   itemNameSnapshot: string | null
   skuSnapshot: string | null
+  lotId: string | null
+  serialId: string | null
+  taxRateId: string | null
+  taxCodeId: string | null
+  taxRatePercent: runtime.Decimal | null
+  taxIncluded: boolean | null
+  priceListId: string | null
+  originalUnitPrice: runtime.Decimal | null
+  promoDiscount: runtime.Decimal | null
+  manualDiscount: runtime.Decimal | null
+  lineDiscountPercent: runtime.Decimal | null
+  promotionId: string | null
+  discountReasonCodeId: string | null
+  priceOverrideReasonCodeId: string | null
+  parentLineId: string | null
+  isBundleComponent: boolean | null
+  bundleProductId: string | null
+  issuesStock: boolean | null
+  returnedFromLineId: string | null
+  isWeighed: boolean | null
+  weight: runtime.Decimal | null
+  packQty: runtime.Decimal | null
+  scannedBarcode: string | null
+  notes: string | null
   createdAt: Date | null
 }
 
@@ -105,6 +167,31 @@ export type PosSaleLineCountAggregateOutputType = {
   refundedQty: number
   itemNameSnapshot: number
   skuSnapshot: number
+  lotId: number
+  serialId: number
+  taxRateId: number
+  taxCodeId: number
+  taxRatePercent: number
+  taxIncluded: number
+  taxComponentsJson: number
+  priceListId: number
+  originalUnitPrice: number
+  promoDiscount: number
+  manualDiscount: number
+  lineDiscountPercent: number
+  promotionId: number
+  discountReasonCodeId: number
+  priceOverrideReasonCodeId: number
+  parentLineId: number
+  isBundleComponent: number
+  bundleProductId: number
+  issuesStock: number
+  returnedFromLineId: number
+  isWeighed: number
+  weight: number
+  packQty: number
+  scannedBarcode: number
+  notes: number
   createdAt: number
   _all: number
 }
@@ -119,6 +206,13 @@ export type PosSaleLineAvgAggregateInputType = {
   lineTotal?: true
   costAtSale?: true
   refundedQty?: true
+  taxRatePercent?: true
+  originalUnitPrice?: true
+  promoDiscount?: true
+  manualDiscount?: true
+  lineDiscountPercent?: true
+  weight?: true
+  packQty?: true
 }
 
 export type PosSaleLineSumAggregateInputType = {
@@ -130,6 +224,13 @@ export type PosSaleLineSumAggregateInputType = {
   lineTotal?: true
   costAtSale?: true
   refundedQty?: true
+  taxRatePercent?: true
+  originalUnitPrice?: true
+  promoDiscount?: true
+  manualDiscount?: true
+  lineDiscountPercent?: true
+  weight?: true
+  packQty?: true
 }
 
 export type PosSaleLineMinAggregateInputType = {
@@ -149,6 +250,30 @@ export type PosSaleLineMinAggregateInputType = {
   refundedQty?: true
   itemNameSnapshot?: true
   skuSnapshot?: true
+  lotId?: true
+  serialId?: true
+  taxRateId?: true
+  taxCodeId?: true
+  taxRatePercent?: true
+  taxIncluded?: true
+  priceListId?: true
+  originalUnitPrice?: true
+  promoDiscount?: true
+  manualDiscount?: true
+  lineDiscountPercent?: true
+  promotionId?: true
+  discountReasonCodeId?: true
+  priceOverrideReasonCodeId?: true
+  parentLineId?: true
+  isBundleComponent?: true
+  bundleProductId?: true
+  issuesStock?: true
+  returnedFromLineId?: true
+  isWeighed?: true
+  weight?: true
+  packQty?: true
+  scannedBarcode?: true
+  notes?: true
   createdAt?: true
 }
 
@@ -169,6 +294,30 @@ export type PosSaleLineMaxAggregateInputType = {
   refundedQty?: true
   itemNameSnapshot?: true
   skuSnapshot?: true
+  lotId?: true
+  serialId?: true
+  taxRateId?: true
+  taxCodeId?: true
+  taxRatePercent?: true
+  taxIncluded?: true
+  priceListId?: true
+  originalUnitPrice?: true
+  promoDiscount?: true
+  manualDiscount?: true
+  lineDiscountPercent?: true
+  promotionId?: true
+  discountReasonCodeId?: true
+  priceOverrideReasonCodeId?: true
+  parentLineId?: true
+  isBundleComponent?: true
+  bundleProductId?: true
+  issuesStock?: true
+  returnedFromLineId?: true
+  isWeighed?: true
+  weight?: true
+  packQty?: true
+  scannedBarcode?: true
+  notes?: true
   createdAt?: true
 }
 
@@ -189,6 +338,31 @@ export type PosSaleLineCountAggregateInputType = {
   refundedQty?: true
   itemNameSnapshot?: true
   skuSnapshot?: true
+  lotId?: true
+  serialId?: true
+  taxRateId?: true
+  taxCodeId?: true
+  taxRatePercent?: true
+  taxIncluded?: true
+  taxComponentsJson?: true
+  priceListId?: true
+  originalUnitPrice?: true
+  promoDiscount?: true
+  manualDiscount?: true
+  lineDiscountPercent?: true
+  promotionId?: true
+  discountReasonCodeId?: true
+  priceOverrideReasonCodeId?: true
+  parentLineId?: true
+  isBundleComponent?: true
+  bundleProductId?: true
+  issuesStock?: true
+  returnedFromLineId?: true
+  isWeighed?: true
+  weight?: true
+  packQty?: true
+  scannedBarcode?: true
+  notes?: true
   createdAt?: true
   _all?: true
 }
@@ -296,6 +470,31 @@ export type PosSaleLineGroupByOutputType = {
   refundedQty: runtime.Decimal
   itemNameSnapshot: string | null
   skuSnapshot: string | null
+  lotId: string | null
+  serialId: string | null
+  taxRateId: string | null
+  taxCodeId: string | null
+  taxRatePercent: runtime.Decimal | null
+  taxIncluded: boolean
+  taxComponentsJson: runtime.JsonValue | null
+  priceListId: string | null
+  originalUnitPrice: runtime.Decimal | null
+  promoDiscount: runtime.Decimal
+  manualDiscount: runtime.Decimal
+  lineDiscountPercent: runtime.Decimal | null
+  promotionId: string | null
+  discountReasonCodeId: string | null
+  priceOverrideReasonCodeId: string | null
+  parentLineId: string | null
+  isBundleComponent: boolean
+  bundleProductId: string | null
+  issuesStock: boolean
+  returnedFromLineId: string | null
+  isWeighed: boolean
+  weight: runtime.Decimal | null
+  packQty: runtime.Decimal | null
+  scannedBarcode: string | null
+  notes: string | null
   createdAt: Date
   _count: PosSaleLineCountAggregateOutputType | null
   _avg: PosSaleLineAvgAggregateOutputType | null
@@ -339,9 +538,36 @@ export type PosSaleLineWhereInput = {
   refundedQty?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   skuSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  lotId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  serialId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRateId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRatePercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  taxComponentsJson?: Prisma.JsonNullableFilter<"PosSaleLine">
+  priceListId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  originalUnitPrice?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  discountReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  priceOverrideReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  parentLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isBundleComponent?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  bundleProductId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  issuesStock?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  returnedFromLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isWeighed?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  weight?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  notes?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSaleLine"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   posSale?: Prisma.XOR<Prisma.PosSaleScalarRelationFilter, Prisma.PosSaleWhereInput>
+  lineDiscounts?: Prisma.PosSaleDiscountListRelationFilter
+  overrides?: Prisma.PosOverrideListRelationFilter
 }
 
 export type PosSaleLineOrderByWithRelationInput = {
@@ -361,9 +587,36 @@ export type PosSaleLineOrderByWithRelationInput = {
   refundedQty?: Prisma.SortOrder
   itemNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   skuSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  lotId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serialId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxRateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxIncluded?: Prisma.SortOrder
+  taxComponentsJson?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceOverrideReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isBundleComponent?: Prisma.SortOrder
+  bundleProductId?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuesStock?: Prisma.SortOrder
+  returnedFromLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isWeighed?: Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
+  packQty?: Prisma.SortOrderInput | Prisma.SortOrder
+  scannedBarcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   tenant?: Prisma.TenantAccountOrderByWithRelationInput
   posSale?: Prisma.PosSaleOrderByWithRelationInput
+  lineDiscounts?: Prisma.PosSaleDiscountOrderByRelationAggregateInput
+  overrides?: Prisma.PosOverrideOrderByRelationAggregateInput
 }
 
 export type PosSaleLineWhereUniqueInput = Prisma.AtLeast<{
@@ -386,9 +639,36 @@ export type PosSaleLineWhereUniqueInput = Prisma.AtLeast<{
   refundedQty?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   skuSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  lotId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  serialId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRateId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRatePercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  taxComponentsJson?: Prisma.JsonNullableFilter<"PosSaleLine">
+  priceListId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  originalUnitPrice?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  discountReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  priceOverrideReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  parentLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isBundleComponent?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  bundleProductId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  issuesStock?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  returnedFromLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isWeighed?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  weight?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  notes?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSaleLine"> | Date | string
   tenant?: Prisma.XOR<Prisma.TenantAccountScalarRelationFilter, Prisma.TenantAccountWhereInput>
   posSale?: Prisma.XOR<Prisma.PosSaleScalarRelationFilter, Prisma.PosSaleWhereInput>
+  lineDiscounts?: Prisma.PosSaleDiscountListRelationFilter
+  overrides?: Prisma.PosOverrideListRelationFilter
 }, "id">
 
 export type PosSaleLineOrderByWithAggregationInput = {
@@ -408,6 +688,31 @@ export type PosSaleLineOrderByWithAggregationInput = {
   refundedQty?: Prisma.SortOrder
   itemNameSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
   skuSnapshot?: Prisma.SortOrderInput | Prisma.SortOrder
+  lotId?: Prisma.SortOrderInput | Prisma.SortOrder
+  serialId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxRateId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  taxIncluded?: Prisma.SortOrder
+  taxComponentsJson?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrderInput | Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrderInput | Prisma.SortOrder
+  promotionId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceOverrideReasonCodeId?: Prisma.SortOrderInput | Prisma.SortOrder
+  parentLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isBundleComponent?: Prisma.SortOrder
+  bundleProductId?: Prisma.SortOrderInput | Prisma.SortOrder
+  issuesStock?: Prisma.SortOrder
+  returnedFromLineId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isWeighed?: Prisma.SortOrder
+  weight?: Prisma.SortOrderInput | Prisma.SortOrder
+  packQty?: Prisma.SortOrderInput | Prisma.SortOrder
+  scannedBarcode?: Prisma.SortOrderInput | Prisma.SortOrder
+  notes?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.PosSaleLineCountOrderByAggregateInput
   _avg?: Prisma.PosSaleLineAvgOrderByAggregateInput
@@ -436,6 +741,31 @@ export type PosSaleLineScalarWhereWithAggregatesInput = {
   refundedQty?: Prisma.DecimalWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.StringNullableWithAggregatesFilter<"PosSaleLine"> | string | null
   skuSnapshot?: Prisma.StringNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  lotId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  serialId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  taxRateId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  taxCodeId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  taxRatePercent?: Prisma.DecimalNullableWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolWithAggregatesFilter<"PosSaleLine"> | boolean
+  taxComponentsJson?: Prisma.JsonNullableWithAggregatesFilter<"PosSaleLine">
+  priceListId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  originalUnitPrice?: Prisma.DecimalNullableWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.DecimalNullableWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  discountReasonCodeId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  priceOverrideReasonCodeId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  parentLineId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  isBundleComponent?: Prisma.BoolWithAggregatesFilter<"PosSaleLine"> | boolean
+  bundleProductId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  issuesStock?: Prisma.BoolWithAggregatesFilter<"PosSaleLine"> | boolean
+  returnedFromLineId?: Prisma.UuidNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  isWeighed?: Prisma.BoolWithAggregatesFilter<"PosSaleLine"> | boolean
+  weight?: Prisma.DecimalNullableWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.DecimalNullableWithAggregatesFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.StringNullableWithAggregatesFilter<"PosSaleLine"> | string | null
+  notes?: Prisma.StringNullableWithAggregatesFilter<"PosSaleLine"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PosSaleLine"> | Date | string
 }
 
@@ -454,9 +784,36 @@ export type PosSaleLineCreateInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSaleLinesInput
   posSale: Prisma.PosSaleCreateNestedOneWithoutLinesInput
+  lineDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineUncheckedCreateInput = {
@@ -476,7 +833,34 @@ export type PosSaleLineUncheckedCreateInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineUpdateInput = {
@@ -494,9 +878,36 @@ export type PosSaleLineUpdateInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSaleLinesNestedInput
   posSale?: Prisma.PosSaleUpdateOneRequiredWithoutLinesNestedInput
+  lineDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineUncheckedUpdateInput = {
@@ -516,7 +927,34 @@ export type PosSaleLineUncheckedUpdateInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineCreateManyInput = {
@@ -536,6 +974,31 @@ export type PosSaleLineCreateManyInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
 }
 
@@ -554,6 +1017,31 @@ export type PosSaleLineUpdateManyMutationInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -574,6 +1062,31 @@ export type PosSaleLineUncheckedUpdateManyInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -604,6 +1117,31 @@ export type PosSaleLineCountOrderByAggregateInput = {
   refundedQty?: Prisma.SortOrder
   itemNameSnapshot?: Prisma.SortOrder
   skuSnapshot?: Prisma.SortOrder
+  lotId?: Prisma.SortOrder
+  serialId?: Prisma.SortOrder
+  taxRateId?: Prisma.SortOrder
+  taxCodeId?: Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrder
+  taxIncluded?: Prisma.SortOrder
+  taxComponentsJson?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrder
+  promotionId?: Prisma.SortOrder
+  discountReasonCodeId?: Prisma.SortOrder
+  priceOverrideReasonCodeId?: Prisma.SortOrder
+  parentLineId?: Prisma.SortOrder
+  isBundleComponent?: Prisma.SortOrder
+  bundleProductId?: Prisma.SortOrder
+  issuesStock?: Prisma.SortOrder
+  returnedFromLineId?: Prisma.SortOrder
+  isWeighed?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  packQty?: Prisma.SortOrder
+  scannedBarcode?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -616,6 +1154,13 @@ export type PosSaleLineAvgOrderByAggregateInput = {
   lineTotal?: Prisma.SortOrder
   costAtSale?: Prisma.SortOrder
   refundedQty?: Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  packQty?: Prisma.SortOrder
 }
 
 export type PosSaleLineMaxOrderByAggregateInput = {
@@ -635,6 +1180,30 @@ export type PosSaleLineMaxOrderByAggregateInput = {
   refundedQty?: Prisma.SortOrder
   itemNameSnapshot?: Prisma.SortOrder
   skuSnapshot?: Prisma.SortOrder
+  lotId?: Prisma.SortOrder
+  serialId?: Prisma.SortOrder
+  taxRateId?: Prisma.SortOrder
+  taxCodeId?: Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrder
+  taxIncluded?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrder
+  promotionId?: Prisma.SortOrder
+  discountReasonCodeId?: Prisma.SortOrder
+  priceOverrideReasonCodeId?: Prisma.SortOrder
+  parentLineId?: Prisma.SortOrder
+  isBundleComponent?: Prisma.SortOrder
+  bundleProductId?: Prisma.SortOrder
+  issuesStock?: Prisma.SortOrder
+  returnedFromLineId?: Prisma.SortOrder
+  isWeighed?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  packQty?: Prisma.SortOrder
+  scannedBarcode?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -655,6 +1224,30 @@ export type PosSaleLineMinOrderByAggregateInput = {
   refundedQty?: Prisma.SortOrder
   itemNameSnapshot?: Prisma.SortOrder
   skuSnapshot?: Prisma.SortOrder
+  lotId?: Prisma.SortOrder
+  serialId?: Prisma.SortOrder
+  taxRateId?: Prisma.SortOrder
+  taxCodeId?: Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrder
+  taxIncluded?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrder
+  promotionId?: Prisma.SortOrder
+  discountReasonCodeId?: Prisma.SortOrder
+  priceOverrideReasonCodeId?: Prisma.SortOrder
+  parentLineId?: Prisma.SortOrder
+  isBundleComponent?: Prisma.SortOrder
+  bundleProductId?: Prisma.SortOrder
+  issuesStock?: Prisma.SortOrder
+  returnedFromLineId?: Prisma.SortOrder
+  isWeighed?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  packQty?: Prisma.SortOrder
+  scannedBarcode?: Prisma.SortOrder
+  notes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -667,6 +1260,18 @@ export type PosSaleLineSumOrderByAggregateInput = {
   lineTotal?: Prisma.SortOrder
   costAtSale?: Prisma.SortOrder
   refundedQty?: Prisma.SortOrder
+  taxRatePercent?: Prisma.SortOrder
+  originalUnitPrice?: Prisma.SortOrder
+  promoDiscount?: Prisma.SortOrder
+  manualDiscount?: Prisma.SortOrder
+  lineDiscountPercent?: Prisma.SortOrder
+  weight?: Prisma.SortOrder
+  packQty?: Prisma.SortOrder
+}
+
+export type PosSaleLineNullableScalarRelationFilter = {
+  is?: Prisma.PosSaleLineWhereInput | null
+  isNot?: Prisma.PosSaleLineWhereInput | null
 }
 
 export type PosSaleLineCreateNestedManyWithoutTenantInput = {
@@ -753,6 +1358,38 @@ export type PosSaleLineUncheckedUpdateManyWithoutPosSaleNestedInput = {
   deleteMany?: Prisma.PosSaleLineScalarWhereInput | Prisma.PosSaleLineScalarWhereInput[]
 }
 
+export type PosSaleLineCreateNestedOneWithoutOverridesInput = {
+  create?: Prisma.XOR<Prisma.PosSaleLineCreateWithoutOverridesInput, Prisma.PosSaleLineUncheckedCreateWithoutOverridesInput>
+  connectOrCreate?: Prisma.PosSaleLineCreateOrConnectWithoutOverridesInput
+  connect?: Prisma.PosSaleLineWhereUniqueInput
+}
+
+export type PosSaleLineUpdateOneWithoutOverridesNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleLineCreateWithoutOverridesInput, Prisma.PosSaleLineUncheckedCreateWithoutOverridesInput>
+  connectOrCreate?: Prisma.PosSaleLineCreateOrConnectWithoutOverridesInput
+  upsert?: Prisma.PosSaleLineUpsertWithoutOverridesInput
+  disconnect?: Prisma.PosSaleLineWhereInput | boolean
+  delete?: Prisma.PosSaleLineWhereInput | boolean
+  connect?: Prisma.PosSaleLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleLineUpdateToOneWithWhereWithoutOverridesInput, Prisma.PosSaleLineUpdateWithoutOverridesInput>, Prisma.PosSaleLineUncheckedUpdateWithoutOverridesInput>
+}
+
+export type PosSaleLineCreateNestedOneWithoutLineDiscountsInput = {
+  create?: Prisma.XOR<Prisma.PosSaleLineCreateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedCreateWithoutLineDiscountsInput>
+  connectOrCreate?: Prisma.PosSaleLineCreateOrConnectWithoutLineDiscountsInput
+  connect?: Prisma.PosSaleLineWhereUniqueInput
+}
+
+export type PosSaleLineUpdateOneWithoutLineDiscountsNestedInput = {
+  create?: Prisma.XOR<Prisma.PosSaleLineCreateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedCreateWithoutLineDiscountsInput>
+  connectOrCreate?: Prisma.PosSaleLineCreateOrConnectWithoutLineDiscountsInput
+  upsert?: Prisma.PosSaleLineUpsertWithoutLineDiscountsInput
+  disconnect?: Prisma.PosSaleLineWhereInput | boolean
+  delete?: Prisma.PosSaleLineWhereInput | boolean
+  connect?: Prisma.PosSaleLineWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.PosSaleLineUpdateToOneWithWhereWithoutLineDiscountsInput, Prisma.PosSaleLineUpdateWithoutLineDiscountsInput>, Prisma.PosSaleLineUncheckedUpdateWithoutLineDiscountsInput>
+}
+
 export type PosSaleLineCreateWithoutTenantInput = {
   id?: string
   lineNo: number
@@ -768,8 +1405,35 @@ export type PosSaleLineCreateWithoutTenantInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
   posSale: Prisma.PosSaleCreateNestedOneWithoutLinesInput
+  lineDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineUncheckedCreateWithoutTenantInput = {
@@ -788,7 +1452,34 @@ export type PosSaleLineUncheckedCreateWithoutTenantInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineCreateOrConnectWithoutTenantInput = {
@@ -837,6 +1528,31 @@ export type PosSaleLineScalarWhereInput = {
   refundedQty?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   skuSnapshot?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  lotId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  serialId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRateId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  taxRatePercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  taxComponentsJson?: Prisma.JsonNullableFilter<"PosSaleLine">
+  priceListId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  originalUnitPrice?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  discountReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  priceOverrideReasonCodeId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  parentLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isBundleComponent?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  bundleProductId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  issuesStock?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  returnedFromLineId?: Prisma.UuidNullableFilter<"PosSaleLine"> | string | null
+  isWeighed?: Prisma.BoolFilter<"PosSaleLine"> | boolean
+  weight?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.DecimalNullableFilter<"PosSaleLine"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
+  notes?: Prisma.StringNullableFilter<"PosSaleLine"> | string | null
   createdAt?: Prisma.DateTimeFilter<"PosSaleLine"> | Date | string
 }
 
@@ -855,8 +1571,35 @@ export type PosSaleLineCreateWithoutPosSaleInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
   tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSaleLinesInput
+  lineDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineUncheckedCreateWithoutPosSaleInput = {
@@ -875,7 +1618,34 @@ export type PosSaleLineUncheckedCreateWithoutPosSaleInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleLineInput
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleLineInput
 }
 
 export type PosSaleLineCreateOrConnectWithoutPosSaleInput = {
@@ -904,6 +1674,406 @@ export type PosSaleLineUpdateManyWithWhereWithoutPosSaleInput = {
   data: Prisma.XOR<Prisma.PosSaleLineUpdateManyMutationInput, Prisma.PosSaleLineUncheckedUpdateManyWithoutPosSaleInput>
 }
 
+export type PosSaleLineCreateWithoutOverridesInput = {
+  id?: string
+  lineNo: number
+  productId: string
+  variantId?: string | null
+  uomId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: string | null
+  skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSaleLinesInput
+  posSale: Prisma.PosSaleCreateNestedOneWithoutLinesInput
+  lineDiscounts?: Prisma.PosSaleDiscountCreateNestedManyWithoutPosSaleLineInput
+}
+
+export type PosSaleLineUncheckedCreateWithoutOverridesInput = {
+  id?: string
+  tenantId: string
+  posSaleId: string
+  lineNo: number
+  productId: string
+  variantId?: string | null
+  uomId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: string | null
+  skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedCreateNestedManyWithoutPosSaleLineInput
+}
+
+export type PosSaleLineCreateOrConnectWithoutOverridesInput = {
+  where: Prisma.PosSaleLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleLineCreateWithoutOverridesInput, Prisma.PosSaleLineUncheckedCreateWithoutOverridesInput>
+}
+
+export type PosSaleLineUpsertWithoutOverridesInput = {
+  update: Prisma.XOR<Prisma.PosSaleLineUpdateWithoutOverridesInput, Prisma.PosSaleLineUncheckedUpdateWithoutOverridesInput>
+  create: Prisma.XOR<Prisma.PosSaleLineCreateWithoutOverridesInput, Prisma.PosSaleLineUncheckedCreateWithoutOverridesInput>
+  where?: Prisma.PosSaleLineWhereInput
+}
+
+export type PosSaleLineUpdateToOneWithWhereWithoutOverridesInput = {
+  where?: Prisma.PosSaleLineWhereInput
+  data: Prisma.XOR<Prisma.PosSaleLineUpdateWithoutOverridesInput, Prisma.PosSaleLineUncheckedUpdateWithoutOverridesInput>
+}
+
+export type PosSaleLineUpdateWithoutOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uomId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSaleLinesNestedInput
+  posSale?: Prisma.PosSaleUpdateOneRequiredWithoutLinesNestedInput
+  lineDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleLineNestedInput
+}
+
+export type PosSaleLineUncheckedUpdateWithoutOverridesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uomId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleLineNestedInput
+}
+
+export type PosSaleLineCreateWithoutLineDiscountsInput = {
+  id?: string
+  lineNo: number
+  productId: string
+  variantId?: string | null
+  uomId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: string | null
+  skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  tenant: Prisma.TenantAccountCreateNestedOneWithoutPosSaleLinesInput
+  posSale: Prisma.PosSaleCreateNestedOneWithoutLinesInput
+  overrides?: Prisma.PosOverrideCreateNestedManyWithoutPosSaleLineInput
+}
+
+export type PosSaleLineUncheckedCreateWithoutLineDiscountsInput = {
+  id?: string
+  tenantId: string
+  posSaleId: string
+  lineNo: number
+  productId: string
+  variantId?: string | null
+  uomId: string
+  quantity: runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal: runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: string | null
+  skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
+  createdAt?: Date | string
+  overrides?: Prisma.PosOverrideUncheckedCreateNestedManyWithoutPosSaleLineInput
+}
+
+export type PosSaleLineCreateOrConnectWithoutLineDiscountsInput = {
+  where: Prisma.PosSaleLineWhereUniqueInput
+  create: Prisma.XOR<Prisma.PosSaleLineCreateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedCreateWithoutLineDiscountsInput>
+}
+
+export type PosSaleLineUpsertWithoutLineDiscountsInput = {
+  update: Prisma.XOR<Prisma.PosSaleLineUpdateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedUpdateWithoutLineDiscountsInput>
+  create: Prisma.XOR<Prisma.PosSaleLineCreateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedCreateWithoutLineDiscountsInput>
+  where?: Prisma.PosSaleLineWhereInput
+}
+
+export type PosSaleLineUpdateToOneWithWhereWithoutLineDiscountsInput = {
+  where?: Prisma.PosSaleLineWhereInput
+  data: Prisma.XOR<Prisma.PosSaleLineUpdateWithoutLineDiscountsInput, Prisma.PosSaleLineUncheckedUpdateWithoutLineDiscountsInput>
+}
+
+export type PosSaleLineUpdateWithoutLineDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uomId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSaleLinesNestedInput
+  posSale?: Prisma.PosSaleUpdateOneRequiredWithoutLinesNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleLineNestedInput
+}
+
+export type PosSaleLineUncheckedUpdateWithoutLineDiscountsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  posSaleId?: Prisma.StringFieldUpdateOperationsInput | string
+  lineNo?: Prisma.IntFieldUpdateOperationsInput | number
+  productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uomId?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  unitPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineTotal?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  costAtSale?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleLineNestedInput
+}
+
 export type PosSaleLineCreateManyTenantInput = {
   id?: string
   posSaleId: string
@@ -920,6 +2090,31 @@ export type PosSaleLineCreateManyTenantInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
 }
 
@@ -938,8 +2133,35 @@ export type PosSaleLineUpdateWithoutTenantInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   posSale?: Prisma.PosSaleUpdateOneRequiredWithoutLinesNestedInput
+  lineDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineUncheckedUpdateWithoutTenantInput = {
@@ -958,7 +2180,34 @@ export type PosSaleLineUncheckedUpdateWithoutTenantInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineUncheckedUpdateManyWithoutTenantInput = {
@@ -977,6 +2226,31 @@ export type PosSaleLineUncheckedUpdateManyWithoutTenantInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -996,6 +2270,31 @@ export type PosSaleLineCreateManyPosSaleInput = {
   refundedQty?: runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: string | null
   skuSnapshot?: string | null
+  lotId?: string | null
+  serialId?: string | null
+  taxRateId?: string | null
+  taxCodeId?: string | null
+  taxRatePercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: string | null
+  originalUnitPrice?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: string | null
+  discountReasonCodeId?: string | null
+  priceOverrideReasonCodeId?: string | null
+  parentLineId?: string | null
+  isBundleComponent?: boolean
+  bundleProductId?: string | null
+  issuesStock?: boolean
+  returnedFromLineId?: string | null
+  isWeighed?: boolean
+  weight?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: string | null
+  notes?: string | null
   createdAt?: Date | string
 }
 
@@ -1014,8 +2313,35 @@ export type PosSaleLineUpdateWithoutPosSaleInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantAccountUpdateOneRequiredWithoutPosSaleLinesNestedInput
+  lineDiscounts?: Prisma.PosSaleDiscountUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineUncheckedUpdateWithoutPosSaleInput = {
@@ -1034,7 +2360,34 @@ export type PosSaleLineUncheckedUpdateWithoutPosSaleInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lineDiscounts?: Prisma.PosSaleDiscountUncheckedUpdateManyWithoutPosSaleLineNestedInput
+  overrides?: Prisma.PosOverrideUncheckedUpdateManyWithoutPosSaleLineNestedInput
 }
 
 export type PosSaleLineUncheckedUpdateManyWithoutPosSaleInput = {
@@ -1053,9 +2406,72 @@ export type PosSaleLineUncheckedUpdateManyWithoutPosSaleInput = {
   refundedQty?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   itemNameSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   skuSnapshot?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lotId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  serialId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  taxRatePercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  taxIncluded?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  taxComponentsJson?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  originalUnitPrice?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promoDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  manualDiscount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  lineDiscountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  promotionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceOverrideReasonCodeId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  parentLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isBundleComponent?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  bundleProductId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  issuesStock?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  returnedFromLineId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isWeighed?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  weight?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  packQty?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  scannedBarcode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type PosSaleLineCountOutputType
+ */
+
+export type PosSaleLineCountOutputType = {
+  lineDiscounts: number
+  overrides: number
+}
+
+export type PosSaleLineCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  lineDiscounts?: boolean | PosSaleLineCountOutputTypeCountLineDiscountsArgs
+  overrides?: boolean | PosSaleLineCountOutputTypeCountOverridesArgs
+}
+
+/**
+ * PosSaleLineCountOutputType without action
+ */
+export type PosSaleLineCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosSaleLineCountOutputType
+   */
+  select?: Prisma.PosSaleLineCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * PosSaleLineCountOutputType without action
+ */
+export type PosSaleLineCountOutputTypeCountLineDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosSaleDiscountWhereInput
+}
+
+/**
+ * PosSaleLineCountOutputType without action
+ */
+export type PosSaleLineCountOutputTypeCountOverridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PosOverrideWhereInput
+}
 
 
 export type PosSaleLineSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1075,9 +2491,37 @@ export type PosSaleLineSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   refundedQty?: boolean
   itemNameSnapshot?: boolean
   skuSnapshot?: boolean
+  lotId?: boolean
+  serialId?: boolean
+  taxRateId?: boolean
+  taxCodeId?: boolean
+  taxRatePercent?: boolean
+  taxIncluded?: boolean
+  taxComponentsJson?: boolean
+  priceListId?: boolean
+  originalUnitPrice?: boolean
+  promoDiscount?: boolean
+  manualDiscount?: boolean
+  lineDiscountPercent?: boolean
+  promotionId?: boolean
+  discountReasonCodeId?: boolean
+  priceOverrideReasonCodeId?: boolean
+  parentLineId?: boolean
+  isBundleComponent?: boolean
+  bundleProductId?: boolean
+  issuesStock?: boolean
+  returnedFromLineId?: boolean
+  isWeighed?: boolean
+  weight?: boolean
+  packQty?: boolean
+  scannedBarcode?: boolean
+  notes?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  lineDiscounts?: boolean | Prisma.PosSaleLine$lineDiscountsArgs<ExtArgs>
+  overrides?: boolean | Prisma.PosSaleLine$overridesArgs<ExtArgs>
+  _count?: boolean | Prisma.PosSaleLineCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["posSaleLine"]>
 
 export type PosSaleLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1097,6 +2541,31 @@ export type PosSaleLineSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   refundedQty?: boolean
   itemNameSnapshot?: boolean
   skuSnapshot?: boolean
+  lotId?: boolean
+  serialId?: boolean
+  taxRateId?: boolean
+  taxCodeId?: boolean
+  taxRatePercent?: boolean
+  taxIncluded?: boolean
+  taxComponentsJson?: boolean
+  priceListId?: boolean
+  originalUnitPrice?: boolean
+  promoDiscount?: boolean
+  manualDiscount?: boolean
+  lineDiscountPercent?: boolean
+  promotionId?: boolean
+  discountReasonCodeId?: boolean
+  priceOverrideReasonCodeId?: boolean
+  parentLineId?: boolean
+  isBundleComponent?: boolean
+  bundleProductId?: boolean
+  issuesStock?: boolean
+  returnedFromLineId?: boolean
+  isWeighed?: boolean
+  weight?: boolean
+  packQty?: boolean
+  scannedBarcode?: boolean
+  notes?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
@@ -1119,6 +2588,31 @@ export type PosSaleLineSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   refundedQty?: boolean
   itemNameSnapshot?: boolean
   skuSnapshot?: boolean
+  lotId?: boolean
+  serialId?: boolean
+  taxRateId?: boolean
+  taxCodeId?: boolean
+  taxRatePercent?: boolean
+  taxIncluded?: boolean
+  taxComponentsJson?: boolean
+  priceListId?: boolean
+  originalUnitPrice?: boolean
+  promoDiscount?: boolean
+  manualDiscount?: boolean
+  lineDiscountPercent?: boolean
+  promotionId?: boolean
+  discountReasonCodeId?: boolean
+  priceOverrideReasonCodeId?: boolean
+  parentLineId?: boolean
+  isBundleComponent?: boolean
+  bundleProductId?: boolean
+  issuesStock?: boolean
+  returnedFromLineId?: boolean
+  isWeighed?: boolean
+  weight?: boolean
+  packQty?: boolean
+  scannedBarcode?: boolean
+  notes?: boolean
   createdAt?: boolean
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
@@ -1141,13 +2635,41 @@ export type PosSaleLineSelectScalar = {
   refundedQty?: boolean
   itemNameSnapshot?: boolean
   skuSnapshot?: boolean
+  lotId?: boolean
+  serialId?: boolean
+  taxRateId?: boolean
+  taxCodeId?: boolean
+  taxRatePercent?: boolean
+  taxIncluded?: boolean
+  taxComponentsJson?: boolean
+  priceListId?: boolean
+  originalUnitPrice?: boolean
+  promoDiscount?: boolean
+  manualDiscount?: boolean
+  lineDiscountPercent?: boolean
+  promotionId?: boolean
+  discountReasonCodeId?: boolean
+  priceOverrideReasonCodeId?: boolean
+  parentLineId?: boolean
+  isBundleComponent?: boolean
+  bundleProductId?: boolean
+  issuesStock?: boolean
+  returnedFromLineId?: boolean
+  isWeighed?: boolean
+  weight?: boolean
+  packQty?: boolean
+  scannedBarcode?: boolean
+  notes?: boolean
   createdAt?: boolean
 }
 
-export type PosSaleLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "posSaleId" | "lineNo" | "productId" | "variantId" | "uomId" | "quantity" | "unitPrice" | "discount" | "taxAmount" | "lineTotal" | "costAtSale" | "refundedQty" | "itemNameSnapshot" | "skuSnapshot" | "createdAt", ExtArgs["result"]["posSaleLine"]>
+export type PosSaleLineOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "posSaleId" | "lineNo" | "productId" | "variantId" | "uomId" | "quantity" | "unitPrice" | "discount" | "taxAmount" | "lineTotal" | "costAtSale" | "refundedQty" | "itemNameSnapshot" | "skuSnapshot" | "lotId" | "serialId" | "taxRateId" | "taxCodeId" | "taxRatePercent" | "taxIncluded" | "taxComponentsJson" | "priceListId" | "originalUnitPrice" | "promoDiscount" | "manualDiscount" | "lineDiscountPercent" | "promotionId" | "discountReasonCodeId" | "priceOverrideReasonCodeId" | "parentLineId" | "isBundleComponent" | "bundleProductId" | "issuesStock" | "returnedFromLineId" | "isWeighed" | "weight" | "packQty" | "scannedBarcode" | "notes" | "createdAt", ExtArgs["result"]["posSaleLine"]>
 export type PosSaleLineInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   posSale?: boolean | Prisma.PosSaleDefaultArgs<ExtArgs>
+  lineDiscounts?: boolean | Prisma.PosSaleLine$lineDiscountsArgs<ExtArgs>
+  overrides?: boolean | Prisma.PosSaleLine$overridesArgs<ExtArgs>
+  _count?: boolean | Prisma.PosSaleLineCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type PosSaleLineIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
@@ -1163,6 +2685,8 @@ export type $PosSaleLinePayload<ExtArgs extends runtime.Types.Extensions.Interna
   objects: {
     tenant: Prisma.$TenantAccountPayload<ExtArgs>
     posSale: Prisma.$PosSalePayload<ExtArgs>
+    lineDiscounts: Prisma.$PosSaleDiscountPayload<ExtArgs>[]
+    overrides: Prisma.$PosOverridePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1181,6 +2705,31 @@ export type $PosSaleLinePayload<ExtArgs extends runtime.Types.Extensions.Interna
     refundedQty: runtime.Decimal
     itemNameSnapshot: string | null
     skuSnapshot: string | null
+    lotId: string | null
+    serialId: string | null
+    taxRateId: string | null
+    taxCodeId: string | null
+    taxRatePercent: runtime.Decimal | null
+    taxIncluded: boolean
+    taxComponentsJson: runtime.JsonValue | null
+    priceListId: string | null
+    originalUnitPrice: runtime.Decimal | null
+    promoDiscount: runtime.Decimal
+    manualDiscount: runtime.Decimal
+    lineDiscountPercent: runtime.Decimal | null
+    promotionId: string | null
+    discountReasonCodeId: string | null
+    priceOverrideReasonCodeId: string | null
+    parentLineId: string | null
+    isBundleComponent: boolean
+    bundleProductId: string | null
+    issuesStock: boolean
+    returnedFromLineId: string | null
+    isWeighed: boolean
+    weight: runtime.Decimal | null
+    packQty: runtime.Decimal | null
+    scannedBarcode: string | null
+    notes: string | null
     createdAt: Date
   }, ExtArgs["result"]["posSaleLine"]>
   composites: {}
@@ -1578,6 +3127,8 @@ export interface Prisma__PosSaleLineClient<T, Null = never, ExtArgs extends runt
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tenant<T extends Prisma.TenantAccountDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TenantAccountDefaultArgs<ExtArgs>>): Prisma.Prisma__TenantAccountClient<runtime.Types.Result.GetResult<Prisma.$TenantAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   posSale<T extends Prisma.PosSaleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSaleDefaultArgs<ExtArgs>>): Prisma.Prisma__PosSaleClient<runtime.Types.Result.GetResult<Prisma.$PosSalePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  lineDiscounts<T extends Prisma.PosSaleLine$lineDiscountsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSaleLine$lineDiscountsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosSaleDiscountPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  overrides<T extends Prisma.PosSaleLine$overridesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PosSaleLine$overridesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PosOverridePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1623,6 +3174,31 @@ export interface PosSaleLineFieldRefs {
   readonly refundedQty: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
   readonly itemNameSnapshot: Prisma.FieldRef<"PosSaleLine", 'String'>
   readonly skuSnapshot: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly lotId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly serialId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly taxRateId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly taxCodeId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly taxRatePercent: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly taxIncluded: Prisma.FieldRef<"PosSaleLine", 'Boolean'>
+  readonly taxComponentsJson: Prisma.FieldRef<"PosSaleLine", 'Json'>
+  readonly priceListId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly originalUnitPrice: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly promoDiscount: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly manualDiscount: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly lineDiscountPercent: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly promotionId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly discountReasonCodeId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly priceOverrideReasonCodeId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly parentLineId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly isBundleComponent: Prisma.FieldRef<"PosSaleLine", 'Boolean'>
+  readonly bundleProductId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly issuesStock: Prisma.FieldRef<"PosSaleLine", 'Boolean'>
+  readonly returnedFromLineId: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly isWeighed: Prisma.FieldRef<"PosSaleLine", 'Boolean'>
+  readonly weight: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly packQty: Prisma.FieldRef<"PosSaleLine", 'Decimal'>
+  readonly scannedBarcode: Prisma.FieldRef<"PosSaleLine", 'String'>
+  readonly notes: Prisma.FieldRef<"PosSaleLine", 'String'>
   readonly createdAt: Prisma.FieldRef<"PosSaleLine", 'DateTime'>
 }
     
@@ -2022,6 +3598,54 @@ export type PosSaleLineDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many PosSaleLines to delete.
    */
   limit?: number
+}
+
+/**
+ * PosSaleLine.lineDiscounts
+ */
+export type PosSaleLine$lineDiscountsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosSaleDiscount
+   */
+  select?: Prisma.PosSaleDiscountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosSaleDiscount
+   */
+  omit?: Prisma.PosSaleDiscountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosSaleDiscountInclude<ExtArgs> | null
+  where?: Prisma.PosSaleDiscountWhereInput
+  orderBy?: Prisma.PosSaleDiscountOrderByWithRelationInput | Prisma.PosSaleDiscountOrderByWithRelationInput[]
+  cursor?: Prisma.PosSaleDiscountWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosSaleDiscountScalarFieldEnum | Prisma.PosSaleDiscountScalarFieldEnum[]
+}
+
+/**
+ * PosSaleLine.overrides
+ */
+export type PosSaleLine$overridesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PosOverride
+   */
+  select?: Prisma.PosOverrideSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PosOverride
+   */
+  omit?: Prisma.PosOverrideOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PosOverrideInclude<ExtArgs> | null
+  where?: Prisma.PosOverrideWhereInput
+  orderBy?: Prisma.PosOverrideOrderByWithRelationInput | Prisma.PosOverrideOrderByWithRelationInput[]
+  cursor?: Prisma.PosOverrideWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PosOverrideScalarFieldEnum | Prisma.PosOverrideScalarFieldEnum[]
 }
 
 /**

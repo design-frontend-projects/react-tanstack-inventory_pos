@@ -795,7 +795,26 @@ export const ModelName = {
   PlatApiKey: 'PlatApiKey',
   PlatIpRule: 'PlatIpRule',
   PlatLoginEvent: 'PlatLoginEvent',
-  PlatSecurityEvent: 'PlatSecurityEvent'
+  PlatSecurityEvent: 'PlatSecurityEvent',
+  PosRegister: 'PosRegister',
+  PosDevice: 'PosDevice',
+  PosStoreProfile: 'PosStoreProfile',
+  PosSettings: 'PosSettings',
+  PosPaymentMethod: 'PosPaymentMethod',
+  PosReasonCode: 'PosReasonCode',
+  PosReceiptTemplate: 'PosReceiptTemplate',
+  PosOperatorPin: 'PosOperatorPin',
+  PosOverride: 'PosOverride',
+  PosSaleDiscount: 'PosSaleDiscount',
+  PosSaleCharge: 'PosSaleCharge',
+  PosCashMovement: 'PosCashMovement',
+  PosDrawerCount: 'PosDrawerCount',
+  PosDrawerCountLine: 'PosDrawerCountLine',
+  PosShiftReport: 'PosShiftReport',
+  PosLayawayPlan: 'PosLayawayPlan',
+  PosExchange: 'PosExchange',
+  PosSyncLog: 'PosSyncLog',
+  CrmWalletTransaction: 'CrmWalletTransaction'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -811,7 +830,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent"
+    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -31303,6 +31322,1412 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    PosRegister: {
+      payload: Prisma.$PosRegisterPayload<ExtArgs>
+      fields: Prisma.PosRegisterFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosRegisterFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosRegisterFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        findFirst: {
+          args: Prisma.PosRegisterFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosRegisterFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        findMany: {
+          args: Prisma.PosRegisterFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>[]
+        }
+        create: {
+          args: Prisma.PosRegisterCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        createMany: {
+          args: Prisma.PosRegisterCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosRegisterCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>[]
+        }
+        delete: {
+          args: Prisma.PosRegisterDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        update: {
+          args: Prisma.PosRegisterUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosRegisterDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosRegisterUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosRegisterUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosRegisterUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosRegisterPayload>
+        }
+        aggregate: {
+          args: Prisma.PosRegisterAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosRegister>
+        }
+        groupBy: {
+          args: Prisma.PosRegisterGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosRegisterGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosRegisterCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosRegisterCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosDevice: {
+      payload: Prisma.$PosDevicePayload<ExtArgs>
+      fields: Prisma.PosDeviceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosDeviceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosDeviceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        findFirst: {
+          args: Prisma.PosDeviceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosDeviceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        findMany: {
+          args: Prisma.PosDeviceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>[]
+        }
+        create: {
+          args: Prisma.PosDeviceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        createMany: {
+          args: Prisma.PosDeviceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosDeviceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>[]
+        }
+        delete: {
+          args: Prisma.PosDeviceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        update: {
+          args: Prisma.PosDeviceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosDeviceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosDeviceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosDeviceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosDeviceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDevicePayload>
+        }
+        aggregate: {
+          args: Prisma.PosDeviceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosDevice>
+        }
+        groupBy: {
+          args: Prisma.PosDeviceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDeviceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosDeviceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDeviceCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosStoreProfile: {
+      payload: Prisma.$PosStoreProfilePayload<ExtArgs>
+      fields: Prisma.PosStoreProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosStoreProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosStoreProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.PosStoreProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosStoreProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        findMany: {
+          args: Prisma.PosStoreProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>[]
+        }
+        create: {
+          args: Prisma.PosStoreProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        createMany: {
+          args: Prisma.PosStoreProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosStoreProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.PosStoreProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        update: {
+          args: Prisma.PosStoreProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosStoreProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosStoreProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosStoreProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosStoreProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosStoreProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.PosStoreProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosStoreProfile>
+        }
+        groupBy: {
+          args: Prisma.PosStoreProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosStoreProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosStoreProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosStoreProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosSettings: {
+      payload: Prisma.$PosSettingsPayload<ExtArgs>
+      fields: Prisma.PosSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.PosSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.PosSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.PosSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.PosSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.PosSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        update: {
+          args: Prisma.PosSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.PosSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosSettings>
+        }
+        groupBy: {
+          args: Prisma.PosSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosPaymentMethod: {
+      payload: Prisma.$PosPaymentMethodPayload<ExtArgs>
+      fields: Prisma.PosPaymentMethodFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosPaymentMethodFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosPaymentMethodFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        findFirst: {
+          args: Prisma.PosPaymentMethodFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosPaymentMethodFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        findMany: {
+          args: Prisma.PosPaymentMethodFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>[]
+        }
+        create: {
+          args: Prisma.PosPaymentMethodCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        createMany: {
+          args: Prisma.PosPaymentMethodCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosPaymentMethodCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>[]
+        }
+        delete: {
+          args: Prisma.PosPaymentMethodDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        update: {
+          args: Prisma.PosPaymentMethodUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosPaymentMethodDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosPaymentMethodUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosPaymentMethodUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosPaymentMethodUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosPaymentMethodPayload>
+        }
+        aggregate: {
+          args: Prisma.PosPaymentMethodAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosPaymentMethod>
+        }
+        groupBy: {
+          args: Prisma.PosPaymentMethodGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosPaymentMethodGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosPaymentMethodCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosPaymentMethodCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosReasonCode: {
+      payload: Prisma.$PosReasonCodePayload<ExtArgs>
+      fields: Prisma.PosReasonCodeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosReasonCodeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosReasonCodeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        findFirst: {
+          args: Prisma.PosReasonCodeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosReasonCodeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        findMany: {
+          args: Prisma.PosReasonCodeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>[]
+        }
+        create: {
+          args: Prisma.PosReasonCodeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        createMany: {
+          args: Prisma.PosReasonCodeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosReasonCodeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>[]
+        }
+        delete: {
+          args: Prisma.PosReasonCodeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        update: {
+          args: Prisma.PosReasonCodeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosReasonCodeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosReasonCodeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosReasonCodeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosReasonCodeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReasonCodePayload>
+        }
+        aggregate: {
+          args: Prisma.PosReasonCodeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosReasonCode>
+        }
+        groupBy: {
+          args: Prisma.PosReasonCodeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosReasonCodeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosReasonCodeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosReasonCodeCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosReceiptTemplate: {
+      payload: Prisma.$PosReceiptTemplatePayload<ExtArgs>
+      fields: Prisma.PosReceiptTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosReceiptTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosReceiptTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.PosReceiptTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosReceiptTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.PosReceiptTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.PosReceiptTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.PosReceiptTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosReceiptTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.PosReceiptTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        update: {
+          args: Prisma.PosReceiptTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosReceiptTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosReceiptTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosReceiptTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosReceiptTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosReceiptTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.PosReceiptTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosReceiptTemplate>
+        }
+        groupBy: {
+          args: Prisma.PosReceiptTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosReceiptTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosReceiptTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosReceiptTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosOperatorPin: {
+      payload: Prisma.$PosOperatorPinPayload<ExtArgs>
+      fields: Prisma.PosOperatorPinFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosOperatorPinFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosOperatorPinFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        findFirst: {
+          args: Prisma.PosOperatorPinFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosOperatorPinFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        findMany: {
+          args: Prisma.PosOperatorPinFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>[]
+        }
+        create: {
+          args: Prisma.PosOperatorPinCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        createMany: {
+          args: Prisma.PosOperatorPinCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosOperatorPinCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>[]
+        }
+        delete: {
+          args: Prisma.PosOperatorPinDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        update: {
+          args: Prisma.PosOperatorPinUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosOperatorPinDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosOperatorPinUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosOperatorPinUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosOperatorPinUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOperatorPinPayload>
+        }
+        aggregate: {
+          args: Prisma.PosOperatorPinAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosOperatorPin>
+        }
+        groupBy: {
+          args: Prisma.PosOperatorPinGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosOperatorPinGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosOperatorPinCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosOperatorPinCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosOverride: {
+      payload: Prisma.$PosOverridePayload<ExtArgs>
+      fields: Prisma.PosOverrideFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosOverrideFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosOverrideFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        findFirst: {
+          args: Prisma.PosOverrideFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosOverrideFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        findMany: {
+          args: Prisma.PosOverrideFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>[]
+        }
+        create: {
+          args: Prisma.PosOverrideCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        createMany: {
+          args: Prisma.PosOverrideCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosOverrideCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>[]
+        }
+        delete: {
+          args: Prisma.PosOverrideDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        update: {
+          args: Prisma.PosOverrideUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosOverrideDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosOverrideUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosOverrideUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosOverrideUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosOverridePayload>
+        }
+        aggregate: {
+          args: Prisma.PosOverrideAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosOverride>
+        }
+        groupBy: {
+          args: Prisma.PosOverrideGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosOverrideGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosOverrideCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosOverrideCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosSaleDiscount: {
+      payload: Prisma.$PosSaleDiscountPayload<ExtArgs>
+      fields: Prisma.PosSaleDiscountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosSaleDiscountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosSaleDiscountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        findFirst: {
+          args: Prisma.PosSaleDiscountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosSaleDiscountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        findMany: {
+          args: Prisma.PosSaleDiscountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>[]
+        }
+        create: {
+          args: Prisma.PosSaleDiscountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        createMany: {
+          args: Prisma.PosSaleDiscountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosSaleDiscountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>[]
+        }
+        delete: {
+          args: Prisma.PosSaleDiscountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        update: {
+          args: Prisma.PosSaleDiscountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosSaleDiscountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosSaleDiscountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosSaleDiscountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosSaleDiscountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleDiscountPayload>
+        }
+        aggregate: {
+          args: Prisma.PosSaleDiscountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosSaleDiscount>
+        }
+        groupBy: {
+          args: Prisma.PosSaleDiscountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSaleDiscountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosSaleDiscountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSaleDiscountCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosSaleCharge: {
+      payload: Prisma.$PosSaleChargePayload<ExtArgs>
+      fields: Prisma.PosSaleChargeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosSaleChargeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosSaleChargeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        findFirst: {
+          args: Prisma.PosSaleChargeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosSaleChargeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        findMany: {
+          args: Prisma.PosSaleChargeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>[]
+        }
+        create: {
+          args: Prisma.PosSaleChargeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        createMany: {
+          args: Prisma.PosSaleChargeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosSaleChargeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>[]
+        }
+        delete: {
+          args: Prisma.PosSaleChargeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        update: {
+          args: Prisma.PosSaleChargeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosSaleChargeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosSaleChargeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosSaleChargeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosSaleChargeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSaleChargePayload>
+        }
+        aggregate: {
+          args: Prisma.PosSaleChargeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosSaleCharge>
+        }
+        groupBy: {
+          args: Prisma.PosSaleChargeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSaleChargeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosSaleChargeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSaleChargeCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosCashMovement: {
+      payload: Prisma.$PosCashMovementPayload<ExtArgs>
+      fields: Prisma.PosCashMovementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosCashMovementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosCashMovementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        findFirst: {
+          args: Prisma.PosCashMovementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosCashMovementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        findMany: {
+          args: Prisma.PosCashMovementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>[]
+        }
+        create: {
+          args: Prisma.PosCashMovementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        createMany: {
+          args: Prisma.PosCashMovementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosCashMovementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>[]
+        }
+        delete: {
+          args: Prisma.PosCashMovementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        update: {
+          args: Prisma.PosCashMovementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosCashMovementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosCashMovementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosCashMovementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosCashMovementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosCashMovementPayload>
+        }
+        aggregate: {
+          args: Prisma.PosCashMovementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosCashMovement>
+        }
+        groupBy: {
+          args: Prisma.PosCashMovementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosCashMovementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosCashMovementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosCashMovementCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosDrawerCount: {
+      payload: Prisma.$PosDrawerCountPayload<ExtArgs>
+      fields: Prisma.PosDrawerCountFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosDrawerCountFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosDrawerCountFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        findFirst: {
+          args: Prisma.PosDrawerCountFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosDrawerCountFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        findMany: {
+          args: Prisma.PosDrawerCountFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>[]
+        }
+        create: {
+          args: Prisma.PosDrawerCountCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        createMany: {
+          args: Prisma.PosDrawerCountCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosDrawerCountCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>[]
+        }
+        delete: {
+          args: Prisma.PosDrawerCountDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        update: {
+          args: Prisma.PosDrawerCountUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosDrawerCountDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosDrawerCountUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosDrawerCountUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosDrawerCountUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountPayload>
+        }
+        aggregate: {
+          args: Prisma.PosDrawerCountAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosDrawerCount>
+        }
+        groupBy: {
+          args: Prisma.PosDrawerCountGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDrawerCountGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosDrawerCountCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDrawerCountCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosDrawerCountLine: {
+      payload: Prisma.$PosDrawerCountLinePayload<ExtArgs>
+      fields: Prisma.PosDrawerCountLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosDrawerCountLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosDrawerCountLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        findFirst: {
+          args: Prisma.PosDrawerCountLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosDrawerCountLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        findMany: {
+          args: Prisma.PosDrawerCountLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>[]
+        }
+        create: {
+          args: Prisma.PosDrawerCountLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        createMany: {
+          args: Prisma.PosDrawerCountLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosDrawerCountLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>[]
+        }
+        delete: {
+          args: Prisma.PosDrawerCountLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        update: {
+          args: Prisma.PosDrawerCountLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosDrawerCountLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosDrawerCountLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosDrawerCountLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosDrawerCountLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosDrawerCountLinePayload>
+        }
+        aggregate: {
+          args: Prisma.PosDrawerCountLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosDrawerCountLine>
+        }
+        groupBy: {
+          args: Prisma.PosDrawerCountLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDrawerCountLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosDrawerCountLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosDrawerCountLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosShiftReport: {
+      payload: Prisma.$PosShiftReportPayload<ExtArgs>
+      fields: Prisma.PosShiftReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosShiftReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosShiftReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        findFirst: {
+          args: Prisma.PosShiftReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosShiftReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        findMany: {
+          args: Prisma.PosShiftReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>[]
+        }
+        create: {
+          args: Prisma.PosShiftReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        createMany: {
+          args: Prisma.PosShiftReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosShiftReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>[]
+        }
+        delete: {
+          args: Prisma.PosShiftReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        update: {
+          args: Prisma.PosShiftReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosShiftReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosShiftReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosShiftReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosShiftReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosShiftReportPayload>
+        }
+        aggregate: {
+          args: Prisma.PosShiftReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosShiftReport>
+        }
+        groupBy: {
+          args: Prisma.PosShiftReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosShiftReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosShiftReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosShiftReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosLayawayPlan: {
+      payload: Prisma.$PosLayawayPlanPayload<ExtArgs>
+      fields: Prisma.PosLayawayPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosLayawayPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosLayawayPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.PosLayawayPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosLayawayPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        findMany: {
+          args: Prisma.PosLayawayPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>[]
+        }
+        create: {
+          args: Prisma.PosLayawayPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        createMany: {
+          args: Prisma.PosLayawayPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosLayawayPlanCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>[]
+        }
+        delete: {
+          args: Prisma.PosLayawayPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        update: {
+          args: Prisma.PosLayawayPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosLayawayPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosLayawayPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosLayawayPlanUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosLayawayPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosLayawayPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.PosLayawayPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosLayawayPlan>
+        }
+        groupBy: {
+          args: Prisma.PosLayawayPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosLayawayPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosLayawayPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosLayawayPlanCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosExchange: {
+      payload: Prisma.$PosExchangePayload<ExtArgs>
+      fields: Prisma.PosExchangeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosExchangeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosExchangeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        findFirst: {
+          args: Prisma.PosExchangeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosExchangeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        findMany: {
+          args: Prisma.PosExchangeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>[]
+        }
+        create: {
+          args: Prisma.PosExchangeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        createMany: {
+          args: Prisma.PosExchangeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosExchangeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>[]
+        }
+        delete: {
+          args: Prisma.PosExchangeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        update: {
+          args: Prisma.PosExchangeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        deleteMany: {
+          args: Prisma.PosExchangeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosExchangeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosExchangeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>[]
+        }
+        upsert: {
+          args: Prisma.PosExchangeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosExchangePayload>
+        }
+        aggregate: {
+          args: Prisma.PosExchangeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosExchange>
+        }
+        groupBy: {
+          args: Prisma.PosExchangeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosExchangeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosExchangeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosExchangeCountAggregateOutputType> | number
+        }
+      }
+    }
+    PosSyncLog: {
+      payload: Prisma.$PosSyncLogPayload<ExtArgs>
+      fields: Prisma.PosSyncLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PosSyncLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PosSyncLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        findFirst: {
+          args: Prisma.PosSyncLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PosSyncLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        findMany: {
+          args: Prisma.PosSyncLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>[]
+        }
+        create: {
+          args: Prisma.PosSyncLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        createMany: {
+          args: Prisma.PosSyncLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PosSyncLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>[]
+        }
+        delete: {
+          args: Prisma.PosSyncLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        update: {
+          args: Prisma.PosSyncLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.PosSyncLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PosSyncLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PosSyncLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.PosSyncLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PosSyncLogPayload>
+        }
+        aggregate: {
+          args: Prisma.PosSyncLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePosSyncLog>
+        }
+        groupBy: {
+          args: Prisma.PosSyncLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSyncLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PosSyncLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PosSyncLogCountAggregateOutputType> | number
+        }
+      }
+    }
+    CrmWalletTransaction: {
+      payload: Prisma.$CrmWalletTransactionPayload<ExtArgs>
+      fields: Prisma.CrmWalletTransactionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CrmWalletTransactionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CrmWalletTransactionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        findFirst: {
+          args: Prisma.CrmWalletTransactionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CrmWalletTransactionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        findMany: {
+          args: Prisma.CrmWalletTransactionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>[]
+        }
+        create: {
+          args: Prisma.CrmWalletTransactionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        createMany: {
+          args: Prisma.CrmWalletTransactionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CrmWalletTransactionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>[]
+        }
+        delete: {
+          args: Prisma.CrmWalletTransactionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        update: {
+          args: Prisma.CrmWalletTransactionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CrmWalletTransactionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CrmWalletTransactionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CrmWalletTransactionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CrmWalletTransactionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CrmWalletTransactionPayload>
+        }
+        aggregate: {
+          args: Prisma.CrmWalletTransactionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCrmWalletTransaction>
+        }
+        groupBy: {
+          args: Prisma.CrmWalletTransactionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CrmWalletTransactionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CrmWalletTransactionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CrmWalletTransactionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -32678,13 +34103,20 @@ export const PosSessionScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   registerId: 'registerId',
+  posRegisterId: 'posRegisterId',
   cashierProfileId: 'cashierProfileId',
   warehouseId: 'warehouseId',
   openingFloat: 'openingFloat',
   closingCash: 'closingCash',
   expectedCash: 'expectedCash',
   variance: 'variance',
+  expectedByTenderJson: 'expectedByTenderJson',
   status: 'status',
+  hasLateSales: 'hasLateSales',
+  closedByProfileId: 'closedByProfileId',
+  reconciledByProfileId: 'reconciledByProfileId',
+  reconciledAt: 'reconciledAt',
+  notes: 'notes',
   openedAt: 'openedAt',
   closedAt: 'closedAt',
   createdAt: 'createdAt',
@@ -32713,6 +34145,40 @@ export const PosSaleScalarFieldEnum = {
   grandTotal: 'grandTotal',
   amountPaid: 'amountPaid',
   changeDue: 'changeDue',
+  posRegisterId: 'posRegisterId',
+  idempotencyKey: 'idempotencyKey',
+  saleKind: 'saleKind',
+  originChannel: 'originChannel',
+  deviceId: 'deviceId',
+  clientCreatedAt: 'clientCreatedAt',
+  offlineCapturedAt: 'offlineCapturedAt',
+  syncedAt: 'syncedAt',
+  serviceChargeTotal: 'serviceChargeTotal',
+  deliveryFee: 'deliveryFee',
+  tipTotal: 'tipTotal',
+  roundingTotal: 'roundingTotal',
+  costTotal: 'costTotal',
+  exchangeRate: 'exchangeRate',
+  baseCurrencyCode: 'baseCurrencyCode',
+  baseGrandTotal: 'baseGrandTotal',
+  priceListId: 'priceListId',
+  salesPersonProfileId: 'salesPersonProfileId',
+  referenceSaleId: 'referenceSaleId',
+  convertedToSaleId: 'convertedToSaleId',
+  quoteExpiresAt: 'quoteExpiresAt',
+  parkedName: 'parkedName',
+  parkedAt: 'parkedAt',
+  parkedByProfileId: 'parkedByProfileId',
+  holdExpiresAt: 'holdExpiresAt',
+  customerNameSnapshot: 'customerNameSnapshot',
+  customerPhoneSnapshot: 'customerPhoneSnapshot',
+  receiptNumber: 'receiptNumber',
+  printCount: 'printCount',
+  lastPrintedAt: 'lastPrintedAt',
+  voidReasonCodeId: 'voidReasonCodeId',
+  voidedByProfileId: 'voidedByProfileId',
+  voidedAt: 'voidedAt',
+  approvalRequestId: 'approvalRequestId',
   notes: 'notes',
   completedAt: 'completedAt',
   createdByProfileId: 'createdByProfileId',
@@ -32741,6 +34207,31 @@ export const PosSaleLineScalarFieldEnum = {
   refundedQty: 'refundedQty',
   itemNameSnapshot: 'itemNameSnapshot',
   skuSnapshot: 'skuSnapshot',
+  lotId: 'lotId',
+  serialId: 'serialId',
+  taxRateId: 'taxRateId',
+  taxCodeId: 'taxCodeId',
+  taxRatePercent: 'taxRatePercent',
+  taxIncluded: 'taxIncluded',
+  taxComponentsJson: 'taxComponentsJson',
+  priceListId: 'priceListId',
+  originalUnitPrice: 'originalUnitPrice',
+  promoDiscount: 'promoDiscount',
+  manualDiscount: 'manualDiscount',
+  lineDiscountPercent: 'lineDiscountPercent',
+  promotionId: 'promotionId',
+  discountReasonCodeId: 'discountReasonCodeId',
+  priceOverrideReasonCodeId: 'priceOverrideReasonCodeId',
+  parentLineId: 'parentLineId',
+  isBundleComponent: 'isBundleComponent',
+  bundleProductId: 'bundleProductId',
+  issuesStock: 'issuesStock',
+  returnedFromLineId: 'returnedFromLineId',
+  isWeighed: 'isWeighed',
+  weight: 'weight',
+  packQty: 'packQty',
+  scannedBarcode: 'scannedBarcode',
+  notes: 'notes',
   createdAt: 'createdAt'
 } as const
 
@@ -32752,9 +34243,28 @@ export const PosPaymentScalarFieldEnum = {
   tenantId: 'tenantId',
   posSaleId: 'posSaleId',
   method: 'method',
+  posPaymentMethodId: 'posPaymentMethodId',
   amount: 'amount',
   reference: 'reference',
   cardLast4: 'cardLast4',
+  currencyCode: 'currencyCode',
+  exchangeRate: 'exchangeRate',
+  baseAmount: 'baseAmount',
+  tenderedAmount: 'tenderedAmount',
+  changeAmount: 'changeAmount',
+  surchargeAmount: 'surchargeAmount',
+  status: 'status',
+  authCode: 'authCode',
+  terminalId: 'terminalId',
+  cardBrand: 'cardBrand',
+  giftCardId: 'giftCardId',
+  crmWalletTransactionId: 'crmWalletTransactionId',
+  loyaltyLedgerEntryId: 'loyaltyLedgerEntryId',
+  loyaltyPoints: 'loyaltyPoints',
+  splitLabel: 'splitLabel',
+  refundedAmount: 'refundedAmount',
+  capturedAt: 'capturedAt',
+  voidedAt: 'voidedAt',
   createdAt: 'createdAt'
 } as const
 
@@ -33227,6 +34737,8 @@ export const CrmCustomerGroupScalarFieldEnum = {
   code: 'code',
   name: 'name',
   description: 'description',
+  priceListId: 'priceListId',
+  discountPercent: 'discountPercent',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -34581,6 +36093,9 @@ export const ResPromotionScalarFieldEnum = {
   endsAt: 'endsAt',
   usageLimit: 'usageLimit',
   usedCount: 'usedCount',
+  appliesTo: 'appliesTo',
+  warehouseIds: 'warehouseIds',
+  channelScope: 'channelScope',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -34610,6 +36125,7 @@ export const ResPromotionApplicationScalarFieldEnum = {
   tenantId: 'tenantId',
   promotionId: 'promotionId',
   orderId: 'orderId',
+  posSaleId: 'posSaleId',
   couponId: 'couponId',
   amount: 'amount',
   appliedAt: 'appliedAt'
@@ -34626,6 +36142,7 @@ export const ResGiftCardScalarFieldEnum = {
   status: 'status',
   balance: 'balance',
   issuedAmount: 'issuedAmount',
+  scope: 'scope',
   expiresAt: 'expiresAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -34642,6 +36159,7 @@ export const ResGiftCardTransactionScalarFieldEnum = {
   amount: 'amount',
   balanceAfter: 'balanceAfter',
   orderId: 'orderId',
+  posSaleId: 'posSaleId',
   reference: 'reference',
   createdAt: 'createdAt'
 } as const
@@ -37187,6 +38705,7 @@ export const FinEventCursorScalarFieldEnum = {
   tenantId: 'tenantId',
   consumerName: 'consumerName',
   lastEventId: 'lastEventId',
+  lastSequence: 'lastSequence',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -39743,6 +41262,435 @@ export const PlatSecurityEventScalarFieldEnum = {
 export type PlatSecurityEventScalarFieldEnum = (typeof PlatSecurityEventScalarFieldEnum)[keyof typeof PlatSecurityEventScalarFieldEnum]
 
 
+export const PosRegisterScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  defaultPriceListId: 'defaultPriceListId',
+  receiptTemplateId: 'receiptTemplateId',
+  settingsOverridesJson: 'settingsOverridesJson',
+  status: 'status',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosRegisterScalarFieldEnum = (typeof PosRegisterScalarFieldEnum)[keyof typeof PosRegisterScalarFieldEnum]
+
+
+export const PosDeviceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posRegisterId: 'posRegisterId',
+  deviceId: 'deviceId',
+  label: 'label',
+  userAgent: 'userAgent',
+  appVersion: 'appVersion',
+  catalogVersion: 'catalogVersion',
+  lastSeenAt: 'lastSeenAt',
+  isBlocked: 'isBlocked',
+  pairedByProfileId: 'pairedByProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosDeviceScalarFieldEnum = (typeof PosDeviceScalarFieldEnum)[keyof typeof PosDeviceScalarFieldEnum]
+
+
+export const PosStoreProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  warehouseId: 'warehouseId',
+  legalName: 'legalName',
+  taxRegistrationNo: 'taxRegistrationNo',
+  commercialRegNo: 'commercialRegNo',
+  addressJson: 'addressJson',
+  phone: 'phone',
+  email: 'email',
+  timezone: 'timezone',
+  currencyCode: 'currencyCode',
+  defaultCustomerId: 'defaultCustomerId',
+  receiptHeader: 'receiptHeader',
+  receiptFooter: 'receiptFooter',
+  logoUrl: 'logoUrl',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosStoreProfileScalarFieldEnum = (typeof PosStoreProfileScalarFieldEnum)[keyof typeof PosStoreProfileScalarFieldEnum]
+
+
+export const PosSettingsScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  defaultPriceListId: 'defaultPriceListId',
+  defaultCustomerId: 'defaultCustomerId',
+  defaultWarehouseId: 'defaultWarehouseId',
+  defaultLocationId: 'defaultLocationId',
+  defaultOrderType: 'defaultOrderType',
+  currencyCode: 'currencyCode',
+  pricesIncludeTax: 'pricesIncludeTax',
+  taxRoundingLevel: 'taxRoundingLevel',
+  roundingMode: 'roundingMode',
+  roundingPrecision: 'roundingPrecision',
+  cashRoundingIncrement: 'cashRoundingIncrement',
+  allowNegativeSale: 'allowNegativeSale',
+  maxLineDiscountPercent: 'maxLineDiscountPercent',
+  maxSaleDiscountPercent: 'maxSaleDiscountPercent',
+  discountApprovalAbovePercent: 'discountApprovalAbovePercent',
+  discountApprovalAboveAmount: 'discountApprovalAboveAmount',
+  allowDiscountBelowCost: 'allowDiscountBelowCost',
+  discountReasonRequired: 'discountReasonRequired',
+  allowPriceOverride: 'allowPriceOverride',
+  priceOverrideRequiresApproval: 'priceOverrideRequiresApproval',
+  requireCustomerForCredit: 'requireCustomerForCredit',
+  enforceCreditLimit: 'enforceCreditLimit',
+  reserveOnPark: 'reserveOnPark',
+  parkedOrderTtlMinutes: 'parkedOrderTtlMinutes',
+  quoteValidityDays: 'quoteValidityDays',
+  refundWindowDays: 'refundWindowDays',
+  allowRefundWithoutReceipt: 'allowRefundWithoutReceipt',
+  loyaltyEnabled: 'loyaltyEnabled',
+  giftCardEnabled: 'giftCardEnabled',
+  storeCreditEnabled: 'storeCreditEnabled',
+  tipEnabled: 'tipEnabled',
+  offlineEnabled: 'offlineEnabled',
+  offlineTenderCodes: 'offlineTenderCodes',
+  offlineMaxQueueHours: 'offlineMaxQueueHours',
+  offlinePriceToleranceAmount: 'offlinePriceToleranceAmount',
+  offlinePinCacheEnabled: 'offlinePinCacheEnabled',
+  denominationsJson: 'denominationsJson',
+  printerConfigJson: 'printerConfigJson',
+  customerDisplayJson: 'customerDisplayJson',
+  sessionTimeoutMinutes: 'sessionTimeoutMinutes',
+  autoLockSeconds: 'autoLockSeconds',
+  versionNumber: 'versionNumber',
+  updatedByProfileId: 'updatedByProfileId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosSettingsScalarFieldEnum = (typeof PosSettingsScalarFieldEnum)[keyof typeof PosSettingsScalarFieldEnum]
+
+
+export const PosPaymentMethodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  kind: 'kind',
+  opensDrawer: 'opensDrawer',
+  requiresReference: 'requiresReference',
+  requiresApproval: 'requiresApproval',
+  allowChange: 'allowChange',
+  allowOverTender: 'allowOverTender',
+  allowRefund: 'allowRefund',
+  allowOffline: 'allowOffline',
+  surchargePercent: 'surchargePercent',
+  minAmount: 'minAmount',
+  maxAmount: 'maxAmount',
+  currencyCode: 'currencyCode',
+  icon: 'icon',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosPaymentMethodScalarFieldEnum = (typeof PosPaymentMethodScalarFieldEnum)[keyof typeof PosPaymentMethodScalarFieldEnum]
+
+
+export const PosReasonCodeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  scope: 'scope',
+  requiresNote: 'requiresNote',
+  requiresApproval: 'requiresApproval',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosReasonCodeScalarFieldEnum = (typeof PosReasonCodeScalarFieldEnum)[keyof typeof PosReasonCodeScalarFieldEnum]
+
+
+export const PosReceiptTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  kind: 'kind',
+  paperWidth: 'paperWidth',
+  headerText: 'headerText',
+  footerText: 'footerText',
+  logoUrl: 'logoUrl',
+  showLogo: 'showLogo',
+  showTaxBreakdown: 'showTaxBreakdown',
+  showCashier: 'showCashier',
+  showCustomer: 'showCustomer',
+  showBarcode: 'showBarcode',
+  showQr: 'showQr',
+  showLoyalty: 'showLoyalty',
+  qrPayloadTemplate: 'qrPayloadTemplate',
+  sectionsJson: 'sectionsJson',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type PosReceiptTemplateScalarFieldEnum = (typeof PosReceiptTemplateScalarFieldEnum)[keyof typeof PosReceiptTemplateScalarFieldEnum]
+
+
+export const PosOperatorPinScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  profileId: 'profileId',
+  pinHash: 'pinHash',
+  failedAttempts: 'failedAttempts',
+  lockedUntil: 'lockedUntil',
+  rotatedAt: 'rotatedAt',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosOperatorPinScalarFieldEnum = (typeof PosOperatorPinScalarFieldEnum)[keyof typeof PosOperatorPinScalarFieldEnum]
+
+
+export const PosOverrideScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  posSaleLineId: 'posSaleLineId',
+  posSessionId: 'posSessionId',
+  kind: 'kind',
+  method: 'method',
+  requestedByProfileId: 'requestedByProfileId',
+  approvedByProfileId: 'approvedByProfileId',
+  reasonCodeId: 'reasonCodeId',
+  oldValue: 'oldValue',
+  newValue: 'newValue',
+  note: 'note',
+  approvalRequestId: 'approvalRequestId',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosOverrideScalarFieldEnum = (typeof PosOverrideScalarFieldEnum)[keyof typeof PosOverrideScalarFieldEnum]
+
+
+export const PosSaleDiscountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  posSaleLineId: 'posSaleLineId',
+  label: 'label',
+  kind: 'kind',
+  amount: 'amount',
+  percent: 'percent',
+  promotionId: 'promotionId',
+  couponId: 'couponId',
+  reasonCodeId: 'reasonCodeId',
+  approvedByProfileId: 'approvedByProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type PosSaleDiscountScalarFieldEnum = (typeof PosSaleDiscountScalarFieldEnum)[keyof typeof PosSaleDiscountScalarFieldEnum]
+
+
+export const PosSaleChargeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  kind: 'kind',
+  label: 'label',
+  amount: 'amount',
+  isTaxable: 'isTaxable',
+  taxAmount: 'taxAmount',
+  taxCodeId: 'taxCodeId',
+  glMappingCode: 'glMappingCode',
+  createdAt: 'createdAt'
+} as const
+
+export type PosSaleChargeScalarFieldEnum = (typeof PosSaleChargeScalarFieldEnum)[keyof typeof PosSaleChargeScalarFieldEnum]
+
+
+export const PosCashMovementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  posRegisterId: 'posRegisterId',
+  documentNumber: 'documentNumber',
+  kind: 'kind',
+  amount: 'amount',
+  currencyCode: 'currencyCode',
+  reasonCodeId: 'reasonCodeId',
+  reference: 'reference',
+  notes: 'notes',
+  performedByProfileId: 'performedByProfileId',
+  approvedByProfileId: 'approvedByProfileId',
+  idempotencyKey: 'idempotencyKey',
+  occurredAt: 'occurredAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosCashMovementScalarFieldEnum = (typeof PosCashMovementScalarFieldEnum)[keyof typeof PosCashMovementScalarFieldEnum]
+
+
+export const PosDrawerCountScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  countType: 'countType',
+  countedByProfileId: 'countedByProfileId',
+  totalCounted: 'totalCounted',
+  expectedAmount: 'expectedAmount',
+  variance: 'variance',
+  isBlind: 'isBlind',
+  notes: 'notes',
+  countedAt: 'countedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosDrawerCountScalarFieldEnum = (typeof PosDrawerCountScalarFieldEnum)[keyof typeof PosDrawerCountScalarFieldEnum]
+
+
+export const PosDrawerCountLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countId: 'countId',
+  denomination: 'denomination',
+  denominationKind: 'denominationKind',
+  quantity: 'quantity',
+  subtotal: 'subtotal'
+} as const
+
+export type PosDrawerCountLineScalarFieldEnum = (typeof PosDrawerCountLineScalarFieldEnum)[keyof typeof PosDrawerCountLineScalarFieldEnum]
+
+
+export const PosShiftReportScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSessionId: 'posSessionId',
+  posRegisterId: 'posRegisterId',
+  kind: 'kind',
+  reportNumber: 'reportNumber',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  grossSales: 'grossSales',
+  netSales: 'netSales',
+  discountTotal: 'discountTotal',
+  taxTotal: 'taxTotal',
+  refundTotal: 'refundTotal',
+  voidTotal: 'voidTotal',
+  costTotal: 'costTotal',
+  cashExpected: 'cashExpected',
+  cashCounted: 'cashCounted',
+  variance: 'variance',
+  txnCount: 'txnCount',
+  snapshotJson: 'snapshotJson',
+  generatedByProfileId: 'generatedByProfileId',
+  generatedAt: 'generatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PosShiftReportScalarFieldEnum = (typeof PosShiftReportScalarFieldEnum)[keyof typeof PosShiftReportScalarFieldEnum]
+
+
+export const PosLayawayPlanScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posSaleId: 'posSaleId',
+  documentNumber: 'documentNumber',
+  totalAmount: 'totalAmount',
+  depositAmount: 'depositAmount',
+  paidAmount: 'paidAmount',
+  balanceDue: 'balanceDue',
+  installmentCount: 'installmentCount',
+  nextDueDate: 'nextDueDate',
+  expiresAt: 'expiresAt',
+  status: 'status',
+  cancellationFee: 'cancellationFee',
+  reservationId: 'reservationId',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PosLayawayPlanScalarFieldEnum = (typeof PosLayawayPlanScalarFieldEnum)[keyof typeof PosLayawayPlanScalarFieldEnum]
+
+
+export const PosExchangeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  originalSaleId: 'originalSaleId',
+  salesReturnId: 'salesReturnId',
+  replacementSaleId: 'replacementSaleId',
+  netDifference: 'netDifference',
+  settlementMethodId: 'settlementMethodId',
+  processedByProfileId: 'processedByProfileId',
+  reasonCodeId: 'reasonCodeId',
+  notes: 'notes',
+  createdAt: 'createdAt'
+} as const
+
+export type PosExchangeScalarFieldEnum = (typeof PosExchangeScalarFieldEnum)[keyof typeof PosExchangeScalarFieldEnum]
+
+
+export const PosSyncLogScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  posRegisterId: 'posRegisterId',
+  deviceId: 'deviceId',
+  idempotencyKey: 'idempotencyKey',
+  kind: 'kind',
+  payloadHash: 'payloadHash',
+  status: 'status',
+  resultSaleId: 'resultSaleId',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage',
+  varianceJson: 'varianceJson',
+  attemptCount: 'attemptCount',
+  clientCreatedAt: 'clientCreatedAt',
+  receivedAt: 'receivedAt',
+  appliedAt: 'appliedAt'
+} as const
+
+export type PosSyncLogScalarFieldEnum = (typeof PosSyncLogScalarFieldEnum)[keyof typeof PosSyncLogScalarFieldEnum]
+
+
+export const CrmWalletTransactionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  customerId: 'customerId',
+  kind: 'kind',
+  amount: 'amount',
+  balanceAfter: 'balanceAfter',
+  sourceDocType: 'sourceDocType',
+  sourceDocId: 'sourceDocId',
+  reference: 'reference',
+  note: 'note',
+  expiresAt: 'expiresAt',
+  actorProfileId: 'actorProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type CrmWalletTransactionScalarFieldEnum = (typeof CrmWalletTransactionScalarFieldEnum)[keyof typeof CrmWalletTransactionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -40435,6 +42383,34 @@ export type ListEnumPosSaleStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'PosSaleKind'
+ */
+export type EnumPosSaleKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSaleKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSaleKind[]'
+ */
+export type ListEnumPosSaleKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSaleKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSaleOrigin'
+ */
+export type EnumPosSaleOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSaleOrigin'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSaleOrigin[]'
+ */
+export type ListEnumPosSaleOriginFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSaleOrigin[]'>
+    
+
+
+/**
  * Reference to a field of type 'PaymentMethod'
  */
 export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
@@ -40445,6 +42421,20 @@ export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'PaymentMethod[]'
  */
 export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosPaymentStatus'
+ */
+export type EnumPosPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosPaymentStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PosPaymentStatus[]'
+ */
+export type ListEnumPosPaymentStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosPaymentStatus[]'>
     
 
 
@@ -41233,6 +43223,20 @@ export type ListEnumResPromotionStackingFieldRefInput<$PrismaModel> = FieldRefIn
 
 
 /**
+ * Reference to a field of type 'PromoScope'
+ */
+export type EnumPromoScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PromoScope'>
+    
+
+
+/**
+ * Reference to a field of type 'PromoScope[]'
+ */
+export type ListEnumPromoScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PromoScope[]'>
+    
+
+
+/**
  * Reference to a field of type 'ResGiftCardStatus'
  */
 export type EnumResGiftCardStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ResGiftCardStatus'>
@@ -41719,6 +43723,258 @@ export type EnumPlatSecurityCategoryFieldRefInput<$PrismaModel> = FieldRefInputT
  * Reference to a field of type 'PlatSecurityCategory[]'
  */
 export type ListEnumPlatSecurityCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PlatSecurityCategory[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosRegisterStatus'
+ */
+export type EnumPosRegisterStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosRegisterStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PosRegisterStatus[]'
+ */
+export type ListEnumPosRegisterStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosRegisterStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosTaxRoundingLevel'
+ */
+export type EnumPosTaxRoundingLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosTaxRoundingLevel'>
+    
+
+
+/**
+ * Reference to a field of type 'PosTaxRoundingLevel[]'
+ */
+export type ListEnumPosTaxRoundingLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosTaxRoundingLevel[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosRoundingMode'
+ */
+export type EnumPosRoundingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosRoundingMode'>
+    
+
+
+/**
+ * Reference to a field of type 'PosRoundingMode[]'
+ */
+export type ListEnumPosRoundingModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosRoundingMode[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosTenderKind'
+ */
+export type EnumPosTenderKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosTenderKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosTenderKind[]'
+ */
+export type ListEnumPosTenderKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosTenderKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosReasonScope'
+ */
+export type EnumPosReasonScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosReasonScope'>
+    
+
+
+/**
+ * Reference to a field of type 'PosReasonScope[]'
+ */
+export type ListEnumPosReasonScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosReasonScope[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosReceiptKind'
+ */
+export type EnumPosReceiptKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosReceiptKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosReceiptKind[]'
+ */
+export type ListEnumPosReceiptKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosReceiptKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosPaperWidth'
+ */
+export type EnumPosPaperWidthFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosPaperWidth'>
+    
+
+
+/**
+ * Reference to a field of type 'PosPaperWidth[]'
+ */
+export type ListEnumPosPaperWidthFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosPaperWidth[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosOverrideKind'
+ */
+export type EnumPosOverrideKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosOverrideKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosOverrideKind[]'
+ */
+export type ListEnumPosOverrideKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosOverrideKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosOverrideMethod'
+ */
+export type EnumPosOverrideMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosOverrideMethod'>
+    
+
+
+/**
+ * Reference to a field of type 'PosOverrideMethod[]'
+ */
+export type ListEnumPosOverrideMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosOverrideMethod[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosDiscountKind'
+ */
+export type EnumPosDiscountKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosDiscountKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosDiscountKind[]'
+ */
+export type ListEnumPosDiscountKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosDiscountKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosChargeKind'
+ */
+export type EnumPosChargeKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosChargeKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosChargeKind[]'
+ */
+export type ListEnumPosChargeKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosChargeKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosCashMovementKind'
+ */
+export type EnumPosCashMovementKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosCashMovementKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosCashMovementKind[]'
+ */
+export type ListEnumPosCashMovementKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosCashMovementKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosDrawerCountType'
+ */
+export type EnumPosDrawerCountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosDrawerCountType'>
+    
+
+
+/**
+ * Reference to a field of type 'PosDrawerCountType[]'
+ */
+export type ListEnumPosDrawerCountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosDrawerCountType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosShiftReportKind'
+ */
+export type EnumPosShiftReportKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosShiftReportKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosShiftReportKind[]'
+ */
+export type ListEnumPosShiftReportKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosShiftReportKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosLayawayStatus'
+ */
+export type EnumPosLayawayStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosLayawayStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PosLayawayStatus[]'
+ */
+export type ListEnumPosLayawayStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosLayawayStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSyncKind'
+ */
+export type EnumPosSyncKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSyncKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSyncKind[]'
+ */
+export type ListEnumPosSyncKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSyncKind[]'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSyncStatus'
+ */
+export type EnumPosSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSyncStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PosSyncStatus[]'
+ */
+export type ListEnumPosSyncStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PosSyncStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'CrmWalletTxnKind'
+ */
+export type EnumCrmWalletTxnKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CrmWalletTxnKind'>
+    
+
+
+/**
+ * Reference to a field of type 'CrmWalletTxnKind[]'
+ */
+export type ListEnumCrmWalletTxnKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CrmWalletTxnKind[]'>
     
 
 
@@ -42242,6 +44498,25 @@ export type GlobalOmitConfig = {
   platIpRule?: Prisma.PlatIpRuleOmit
   platLoginEvent?: Prisma.PlatLoginEventOmit
   platSecurityEvent?: Prisma.PlatSecurityEventOmit
+  posRegister?: Prisma.PosRegisterOmit
+  posDevice?: Prisma.PosDeviceOmit
+  posStoreProfile?: Prisma.PosStoreProfileOmit
+  posSettings?: Prisma.PosSettingsOmit
+  posPaymentMethod?: Prisma.PosPaymentMethodOmit
+  posReasonCode?: Prisma.PosReasonCodeOmit
+  posReceiptTemplate?: Prisma.PosReceiptTemplateOmit
+  posOperatorPin?: Prisma.PosOperatorPinOmit
+  posOverride?: Prisma.PosOverrideOmit
+  posSaleDiscount?: Prisma.PosSaleDiscountOmit
+  posSaleCharge?: Prisma.PosSaleChargeOmit
+  posCashMovement?: Prisma.PosCashMovementOmit
+  posDrawerCount?: Prisma.PosDrawerCountOmit
+  posDrawerCountLine?: Prisma.PosDrawerCountLineOmit
+  posShiftReport?: Prisma.PosShiftReportOmit
+  posLayawayPlan?: Prisma.PosLayawayPlanOmit
+  posExchange?: Prisma.PosExchangeOmit
+  posSyncLog?: Prisma.PosSyncLogOmit
+  crmWalletTransaction?: Prisma.CrmWalletTransactionOmit
 }
 
 /* Types for Logging */

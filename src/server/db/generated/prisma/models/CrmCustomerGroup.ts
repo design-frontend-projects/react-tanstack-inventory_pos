@@ -20,8 +20,18 @@ export type CrmCustomerGroupModel = runtime.Types.Result.DefaultSelection<Prisma
 
 export type AggregateCrmCustomerGroup = {
   _count: CrmCustomerGroupCountAggregateOutputType | null
+  _avg: CrmCustomerGroupAvgAggregateOutputType | null
+  _sum: CrmCustomerGroupSumAggregateOutputType | null
   _min: CrmCustomerGroupMinAggregateOutputType | null
   _max: CrmCustomerGroupMaxAggregateOutputType | null
+}
+
+export type CrmCustomerGroupAvgAggregateOutputType = {
+  discountPercent: runtime.Decimal | null
+}
+
+export type CrmCustomerGroupSumAggregateOutputType = {
+  discountPercent: runtime.Decimal | null
 }
 
 export type CrmCustomerGroupMinAggregateOutputType = {
@@ -30,6 +40,8 @@ export type CrmCustomerGroupMinAggregateOutputType = {
   code: string | null
   name: string | null
   description: string | null
+  priceListId: string | null
+  discountPercent: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -41,6 +53,8 @@ export type CrmCustomerGroupMaxAggregateOutputType = {
   code: string | null
   name: string | null
   description: string | null
+  priceListId: string | null
+  discountPercent: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
   deletedAt: Date | null
@@ -52,6 +66,8 @@ export type CrmCustomerGroupCountAggregateOutputType = {
   code: number
   name: number
   description: number
+  priceListId: number
+  discountPercent: number
   createdAt: number
   updatedAt: number
   deletedAt: number
@@ -59,12 +75,22 @@ export type CrmCustomerGroupCountAggregateOutputType = {
 }
 
 
+export type CrmCustomerGroupAvgAggregateInputType = {
+  discountPercent?: true
+}
+
+export type CrmCustomerGroupSumAggregateInputType = {
+  discountPercent?: true
+}
+
 export type CrmCustomerGroupMinAggregateInputType = {
   id?: true
   tenantId?: true
   code?: true
   name?: true
   description?: true
+  priceListId?: true
+  discountPercent?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -76,6 +102,8 @@ export type CrmCustomerGroupMaxAggregateInputType = {
   code?: true
   name?: true
   description?: true
+  priceListId?: true
+  discountPercent?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -87,6 +115,8 @@ export type CrmCustomerGroupCountAggregateInputType = {
   code?: true
   name?: true
   description?: true
+  priceListId?: true
+  discountPercent?: true
   createdAt?: true
   updatedAt?: true
   deletedAt?: true
@@ -131,6 +161,18 @@ export type CrmCustomerGroupAggregateArgs<ExtArgs extends runtime.Types.Extensio
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: CrmCustomerGroupAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CrmCustomerGroupSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: CrmCustomerGroupMinAggregateInputType
@@ -161,6 +203,8 @@ export type CrmCustomerGroupGroupByArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   _count?: CrmCustomerGroupCountAggregateInputType | true
+  _avg?: CrmCustomerGroupAvgAggregateInputType
+  _sum?: CrmCustomerGroupSumAggregateInputType
   _min?: CrmCustomerGroupMinAggregateInputType
   _max?: CrmCustomerGroupMaxAggregateInputType
 }
@@ -171,10 +215,14 @@ export type CrmCustomerGroupGroupByOutputType = {
   code: string
   name: string
   description: string | null
+  priceListId: string | null
+  discountPercent: runtime.Decimal | null
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null
   _count: CrmCustomerGroupCountAggregateOutputType | null
+  _avg: CrmCustomerGroupAvgAggregateOutputType | null
+  _sum: CrmCustomerGroupSumAggregateOutputType | null
   _min: CrmCustomerGroupMinAggregateOutputType | null
   _max: CrmCustomerGroupMaxAggregateOutputType | null
 }
@@ -203,6 +251,8 @@ export type CrmCustomerGroupWhereInput = {
   code?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   name?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   description?: Prisma.StringNullableFilter<"CrmCustomerGroup"> | string | null
+  priceListId?: Prisma.UuidNullableFilter<"CrmCustomerGroup"> | string | null
+  discountPercent?: Prisma.DecimalNullableFilter<"CrmCustomerGroup"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"CrmCustomerGroup"> | Date | string | null
@@ -216,6 +266,8 @@ export type CrmCustomerGroupOrderByWithRelationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -233,6 +285,8 @@ export type CrmCustomerGroupWhereUniqueInput = Prisma.AtLeast<{
   code?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   name?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   description?: Prisma.StringNullableFilter<"CrmCustomerGroup"> | string | null
+  priceListId?: Prisma.UuidNullableFilter<"CrmCustomerGroup"> | string | null
+  discountPercent?: Prisma.DecimalNullableFilter<"CrmCustomerGroup"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"CrmCustomerGroup"> | Date | string | null
@@ -246,12 +300,16 @@ export type CrmCustomerGroupOrderByWithAggregationInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
+  priceListId?: Prisma.SortOrderInput | Prisma.SortOrder
+  discountPercent?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CrmCustomerGroupCountOrderByAggregateInput
+  _avg?: Prisma.CrmCustomerGroupAvgOrderByAggregateInput
   _max?: Prisma.CrmCustomerGroupMaxOrderByAggregateInput
   _min?: Prisma.CrmCustomerGroupMinOrderByAggregateInput
+  _sum?: Prisma.CrmCustomerGroupSumOrderByAggregateInput
 }
 
 export type CrmCustomerGroupScalarWhereWithAggregatesInput = {
@@ -263,6 +321,8 @@ export type CrmCustomerGroupScalarWhereWithAggregatesInput = {
   code?: Prisma.StringWithAggregatesFilter<"CrmCustomerGroup"> | string
   name?: Prisma.StringWithAggregatesFilter<"CrmCustomerGroup"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"CrmCustomerGroup"> | string | null
+  priceListId?: Prisma.UuidNullableWithAggregatesFilter<"CrmCustomerGroup"> | string | null
+  discountPercent?: Prisma.DecimalNullableWithAggregatesFilter<"CrmCustomerGroup"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CrmCustomerGroup"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CrmCustomerGroup"> | Date | string
   deletedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"CrmCustomerGroup"> | Date | string | null
@@ -273,6 +333,8 @@ export type CrmCustomerGroupCreateInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -286,6 +348,8 @@ export type CrmCustomerGroupUncheckedCreateInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -297,6 +361,8 @@ export type CrmCustomerGroupUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -310,6 +376,8 @@ export type CrmCustomerGroupUncheckedUpdateInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -322,6 +390,8 @@ export type CrmCustomerGroupCreateManyInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -332,6 +402,8 @@ export type CrmCustomerGroupUpdateManyMutationInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -343,6 +415,8 @@ export type CrmCustomerGroupUncheckedUpdateManyInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -369,9 +443,15 @@ export type CrmCustomerGroupCountOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  discountPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type CrmCustomerGroupAvgOrderByAggregateInput = {
+  discountPercent?: Prisma.SortOrder
 }
 
 export type CrmCustomerGroupMaxOrderByAggregateInput = {
@@ -380,6 +460,8 @@ export type CrmCustomerGroupMaxOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  discountPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
@@ -391,9 +473,15 @@ export type CrmCustomerGroupMinOrderByAggregateInput = {
   code?: Prisma.SortOrder
   name?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  priceListId?: Prisma.SortOrder
+  discountPercent?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   deletedAt?: Prisma.SortOrder
+}
+
+export type CrmCustomerGroupSumOrderByAggregateInput = {
+  discountPercent?: Prisma.SortOrder
 }
 
 export type CrmCustomerGroupScalarRelationFilter = {
@@ -462,6 +550,8 @@ export type CrmCustomerGroupCreateWithoutTenantInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -473,6 +563,8 @@ export type CrmCustomerGroupUncheckedCreateWithoutTenantInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -514,6 +606,8 @@ export type CrmCustomerGroupScalarWhereInput = {
   code?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   name?: Prisma.StringFilter<"CrmCustomerGroup"> | string
   description?: Prisma.StringNullableFilter<"CrmCustomerGroup"> | string | null
+  priceListId?: Prisma.UuidNullableFilter<"CrmCustomerGroup"> | string | null
+  discountPercent?: Prisma.DecimalNullableFilter<"CrmCustomerGroup"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CrmCustomerGroup"> | Date | string
   deletedAt?: Prisma.DateTimeNullableFilter<"CrmCustomerGroup"> | Date | string | null
@@ -524,6 +618,8 @@ export type CrmCustomerGroupCreateWithoutMembersInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -536,6 +632,8 @@ export type CrmCustomerGroupUncheckedCreateWithoutMembersInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -562,6 +660,8 @@ export type CrmCustomerGroupUpdateWithoutMembersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -574,6 +674,8 @@ export type CrmCustomerGroupUncheckedUpdateWithoutMembersInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -584,6 +686,8 @@ export type CrmCustomerGroupCreateManyTenantInput = {
   code: string
   name: string
   description?: string | null
+  priceListId?: string | null
+  discountPercent?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   deletedAt?: Date | string | null
@@ -594,6 +698,8 @@ export type CrmCustomerGroupUpdateWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -605,6 +711,8 @@ export type CrmCustomerGroupUncheckedUpdateWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -616,6 +724,8 @@ export type CrmCustomerGroupUncheckedUpdateManyWithoutTenantInput = {
   code?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  priceListId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  discountPercent?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   deletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -658,6 +768,8 @@ export type CrmCustomerGroupSelect<ExtArgs extends runtime.Types.Extensions.Inte
   code?: boolean
   name?: boolean
   description?: boolean
+  priceListId?: boolean
+  discountPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -672,6 +784,8 @@ export type CrmCustomerGroupSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   code?: boolean
   name?: boolean
   description?: boolean
+  priceListId?: boolean
+  discountPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -684,6 +798,8 @@ export type CrmCustomerGroupSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   code?: boolean
   name?: boolean
   description?: boolean
+  priceListId?: boolean
+  discountPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
@@ -696,12 +812,14 @@ export type CrmCustomerGroupSelectScalar = {
   code?: boolean
   name?: boolean
   description?: boolean
+  priceListId?: boolean
+  discountPercent?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   deletedAt?: boolean
 }
 
-export type CrmCustomerGroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "code" | "name" | "description" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["crmCustomerGroup"]>
+export type CrmCustomerGroupOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tenantId" | "code" | "name" | "description" | "priceListId" | "discountPercent" | "createdAt" | "updatedAt" | "deletedAt", ExtArgs["result"]["crmCustomerGroup"]>
 export type CrmCustomerGroupInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tenant?: boolean | Prisma.TenantAccountDefaultArgs<ExtArgs>
   members?: boolean | Prisma.CrmCustomerGroup$membersArgs<ExtArgs>
@@ -726,6 +844,8 @@ export type $CrmCustomerGroupPayload<ExtArgs extends runtime.Types.Extensions.In
     code: string
     name: string
     description: string | null
+    priceListId: string | null
+    discountPercent: runtime.Decimal | null
     createdAt: Date
     updatedAt: Date
     deletedAt: Date | null
@@ -1159,6 +1279,8 @@ export interface CrmCustomerGroupFieldRefs {
   readonly code: Prisma.FieldRef<"CrmCustomerGroup", 'String'>
   readonly name: Prisma.FieldRef<"CrmCustomerGroup", 'String'>
   readonly description: Prisma.FieldRef<"CrmCustomerGroup", 'String'>
+  readonly priceListId: Prisma.FieldRef<"CrmCustomerGroup", 'String'>
+  readonly discountPercent: Prisma.FieldRef<"CrmCustomerGroup", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"CrmCustomerGroup", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CrmCustomerGroup", 'DateTime'>
   readonly deletedAt: Prisma.FieldRef<"CrmCustomerGroup", 'DateTime'>
