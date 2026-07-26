@@ -57,6 +57,16 @@ export const ACTIVITY_OPTION_DEFINITIONS: ReadonlyArray<ActivityOptionDefinition
     description: 'Combined restaurant and retail operations.',
     displayOrder: 3,
   },
+  {
+    // Selecting this activity provisions the School module's academic structure
+    // during owner onboarding (see server/school/provisioning-service.ts).
+    code: 'school',
+    name: 'School / Education',
+    nameAr: 'مدرسة / تعليم',
+    description:
+      'Schools and academies: admissions, students, timetable, exams, and fees.',
+    displayOrder: 4,
+  },
 ]
 
 export const SUBSCRIPTION_PLAN_DEFINITIONS: ReadonlyArray<SubscriptionPlanDefinition> = [

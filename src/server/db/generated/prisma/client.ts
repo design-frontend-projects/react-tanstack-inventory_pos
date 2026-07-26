@@ -2196,3 +2196,383 @@ export type PosSyncLog = Prisma.PosSyncLogModel
  * 
  */
 export type CrmWalletTransaction = Prisma.CrmWalletTransactionModel
+/**
+ * Model SchoolTenantProfile
+ * 
+ */
+export type SchoolTenantProfile = Prisma.SchoolTenantProfileModel
+/**
+ * Model SchoolCampus
+ * 
+ */
+export type SchoolCampus = Prisma.SchoolCampusModel
+/**
+ * Model SchoolAcademicYear
+ * 
+ */
+export type SchoolAcademicYear = Prisma.SchoolAcademicYearModel
+/**
+ * Model SchoolTerm
+ * 
+ */
+export type SchoolTerm = Prisma.SchoolTermModel
+/**
+ * Model SchoolGradeLevel
+ * 
+ */
+export type SchoolGradeLevel = Prisma.SchoolGradeLevelModel
+/**
+ * Model SchoolClass
+ * 
+ */
+export type SchoolClass = Prisma.SchoolClassModel
+/**
+ * Model SchoolSection
+ * 
+ */
+export type SchoolSection = Prisma.SchoolSectionModel
+/**
+ * Model SchoolSubject
+ * 
+ */
+export type SchoolSubject = Prisma.SchoolSubjectModel
+/**
+ * Model SchoolRoom
+ * 
+ */
+export type SchoolRoom = Prisma.SchoolRoomModel
+/**
+ * Model SchoolBellPeriod
+ * 
+ */
+export type SchoolBellPeriod = Prisma.SchoolBellPeriodModel
+/**
+ * Model SchoolCalendarEvent
+ * 
+ */
+export type SchoolCalendarEvent = Prisma.SchoolCalendarEventModel
+/**
+ * Model SchoolGradingScale
+ * 
+ */
+export type SchoolGradingScale = Prisma.SchoolGradingScaleModel
+/**
+ * Model SchoolGradingBand
+ * 
+ */
+export type SchoolGradingBand = Prisma.SchoolGradingBandModel
+/**
+ * Model SchoolPromotionRule
+ * 
+ */
+export type SchoolPromotionRule = Prisma.SchoolPromotionRuleModel
+/**
+ * Model SchoolInquirySource
+ * 
+ */
+export type SchoolInquirySource = Prisma.SchoolInquirySourceModel
+/**
+ * Model SchoolInquiry
+ * 
+ */
+export type SchoolInquiry = Prisma.SchoolInquiryModel
+/**
+ * Model SchoolApplication
+ * 
+ */
+export type SchoolApplication = Prisma.SchoolApplicationModel
+/**
+ * Model SchoolApplicationDocument
+ * 
+ */
+export type SchoolApplicationDocument = Prisma.SchoolApplicationDocumentModel
+/**
+ * Model SchoolInterview
+ * 
+ */
+export type SchoolInterview = Prisma.SchoolInterviewModel
+/**
+ * Model SchoolTest
+ * 
+ */
+export type SchoolTest = Prisma.SchoolTestModel
+/**
+ * Model SchoolEnrollment
+ * 
+ */
+export type SchoolEnrollment = Prisma.SchoolEnrollmentModel
+/**
+ * Model SchoolApplicationStatusHistory
+ * 
+ */
+export type SchoolApplicationStatusHistory = Prisma.SchoolApplicationStatusHistoryModel
+/**
+ * Model SchoolStudent
+ * 
+ */
+export type SchoolStudent = Prisma.SchoolStudentModel
+/**
+ * Model SchoolGuardian
+ * 
+ */
+export type SchoolGuardian = Prisma.SchoolGuardianModel
+/**
+ * Model SchoolStudentGuardian
+ * 
+ */
+export type SchoolStudentGuardian = Prisma.SchoolStudentGuardianModel
+/**
+ * Model SchoolStudentDocument
+ * 
+ */
+export type SchoolStudentDocument = Prisma.SchoolStudentDocumentModel
+/**
+ * Model SchoolStudentHealthProfile
+ * 
+ */
+export type SchoolStudentHealthProfile = Prisma.SchoolStudentHealthProfileModel
+/**
+ * Model SchoolStudentTransfer
+ * 
+ */
+export type SchoolStudentTransfer = Prisma.SchoolStudentTransferModel
+/**
+ * Model SchoolStudentStatusHistory
+ * 
+ */
+export type SchoolStudentStatusHistory = Prisma.SchoolStudentStatusHistoryModel
+/**
+ * Model SchoolAttendanceSession
+ * 
+ */
+export type SchoolAttendanceSession = Prisma.SchoolAttendanceSessionModel
+/**
+ * Model SchoolStudentAttendance
+ * 
+ */
+export type SchoolStudentAttendance = Prisma.SchoolStudentAttendanceModel
+/**
+ * Model SchoolStaffAttendance
+ * 
+ */
+export type SchoolStaffAttendance = Prisma.SchoolStaffAttendanceModel
+/**
+ * Model SchoolAttendanceException
+ * 
+ */
+export type SchoolAttendanceException = Prisma.SchoolAttendanceExceptionModel
+/**
+ * Model SchoolTimetable
+ * 
+ */
+export type SchoolTimetable = Prisma.SchoolTimetableModel
+/**
+ * Model SchoolTimetableSubstitution
+ * 
+ */
+export type SchoolTimetableSubstitution = Prisma.SchoolTimetableSubstitutionModel
+/**
+ * Model SchoolExam
+ * 
+ */
+export type SchoolExam = Prisma.SchoolExamModel
+/**
+ * Model SchoolExamSubject
+ * 
+ */
+export type SchoolExamSubject = Prisma.SchoolExamSubjectModel
+/**
+ * Model SchoolAssessment
+ * 
+ */
+export type SchoolAssessment = Prisma.SchoolAssessmentModel
+/**
+ * Model SchoolGradeEntry
+ * 
+ */
+export type SchoolGradeEntry = Prisma.SchoolGradeEntryModel
+/**
+ * Model SchoolReportCard
+ * 
+ */
+export type SchoolReportCard = Prisma.SchoolReportCardModel
+/**
+ * Model SchoolReportCardLine
+ * 
+ */
+export type SchoolReportCardLine = Prisma.SchoolReportCardLineModel
+/**
+ * Model SchoolPromotionResult
+ * 
+ */
+export type SchoolPromotionResult = Prisma.SchoolPromotionResultModel
+/**
+ * Model SchoolFeeCategory
+ * 
+ */
+export type SchoolFeeCategory = Prisma.SchoolFeeCategoryModel
+/**
+ * Model SchoolFeeStructure
+ * 
+ */
+export type SchoolFeeStructure = Prisma.SchoolFeeStructureModel
+/**
+ * Model SchoolFeeStructureLine
+ * 
+ */
+export type SchoolFeeStructureLine = Prisma.SchoolFeeStructureLineModel
+/**
+ * Model SchoolStudentInvoice
+ * 
+ */
+export type SchoolStudentInvoice = Prisma.SchoolStudentInvoiceModel
+/**
+ * Model SchoolStudentInvoiceItem
+ * 
+ */
+export type SchoolStudentInvoiceItem = Prisma.SchoolStudentInvoiceItemModel
+/**
+ * Model SchoolFeeInstallment
+ * 
+ */
+export type SchoolFeeInstallment = Prisma.SchoolFeeInstallmentModel
+/**
+ * Model SchoolStudentPayment
+ * 
+ */
+export type SchoolStudentPayment = Prisma.SchoolStudentPaymentModel
+/**
+ * Model SchoolScholarship
+ * 
+ */
+export type SchoolScholarship = Prisma.SchoolScholarshipModel
+/**
+ * Model SchoolDiscountRule
+ * 
+ */
+export type SchoolDiscountRule = Prisma.SchoolDiscountRuleModel
+/**
+ * Model SchoolFeePenaltyRule
+ * 
+ */
+export type SchoolFeePenaltyRule = Prisma.SchoolFeePenaltyRuleModel
+/**
+ * Model SchoolFeeRefund
+ * 
+ */
+export type SchoolFeeRefund = Prisma.SchoolFeeRefundModel
+/**
+ * Model SchoolStaffProfile
+ * 
+ */
+export type SchoolStaffProfile = Prisma.SchoolStaffProfileModel
+/**
+ * Model SchoolTeacherAssignment
+ * 
+ */
+export type SchoolTeacherAssignment = Prisma.SchoolTeacherAssignmentModel
+/**
+ * Model SchoolStaffContract
+ * 
+ */
+export type SchoolStaffContract = Prisma.SchoolStaffContractModel
+/**
+ * Model SchoolLeaveRequest
+ * 
+ */
+export type SchoolLeaveRequest = Prisma.SchoolLeaveRequestModel
+/**
+ * Model SchoolPayrollLink
+ * 
+ */
+export type SchoolPayrollLink = Prisma.SchoolPayrollLinkModel
+/**
+ * Model SchoolStockIssue
+ * 
+ */
+export type SchoolStockIssue = Prisma.SchoolStockIssueModel
+/**
+ * Model SchoolItemUsage
+ * 
+ */
+export type SchoolItemUsage = Prisma.SchoolItemUsageModel
+/**
+ * Model SchoolAssetAssignment
+ * 
+ */
+export type SchoolAssetAssignment = Prisma.SchoolAssetAssignmentModel
+/**
+ * Model SchoolPurchaseRequestLink
+ * 
+ */
+export type SchoolPurchaseRequestLink = Prisma.SchoolPurchaseRequestLinkModel
+/**
+ * Model SchoolMessageTemplate
+ * 
+ */
+export type SchoolMessageTemplate = Prisma.SchoolMessageTemplateModel
+/**
+ * Model SchoolAnnouncement
+ * 
+ */
+export type SchoolAnnouncement = Prisma.SchoolAnnouncementModel
+/**
+ * Model SchoolParentMessage
+ * 
+ */
+export type SchoolParentMessage = Prisma.SchoolParentMessageModel
+/**
+ * Model SchoolCampaignLink
+ * 
+ */
+export type SchoolCampaignLink = Prisma.SchoolCampaignLinkModel
+/**
+ * Model SchoolSupportTicketLink
+ * 
+ */
+export type SchoolSupportTicketLink = Prisma.SchoolSupportTicketLinkModel
+/**
+ * Model SchoolNotificationRule
+ * 
+ */
+export type SchoolNotificationRule = Prisma.SchoolNotificationRuleModel
+/**
+ * Model SchoolTransportRoute
+ * 
+ */
+export type SchoolTransportRoute = Prisma.SchoolTransportRouteModel
+/**
+ * Model SchoolTransportStop
+ * 
+ */
+export type SchoolTransportStop = Prisma.SchoolTransportStopModel
+/**
+ * Model SchoolBus
+ * 
+ */
+export type SchoolBus = Prisma.SchoolBusModel
+/**
+ * Model SchoolTransportAssignment
+ * 
+ */
+export type SchoolTransportAssignment = Prisma.SchoolTransportAssignmentModel
+/**
+ * Model SchoolLibraryBook
+ * 
+ */
+export type SchoolLibraryBook = Prisma.SchoolLibraryBookModel
+/**
+ * Model SchoolLibraryIssue
+ * 
+ */
+export type SchoolLibraryIssue = Prisma.SchoolLibraryIssueModel
+/**
+ * Model SchoolHealthNote
+ * 
+ */
+export type SchoolHealthNote = Prisma.SchoolHealthNoteModel
+/**
+ * Model SchoolDisciplineRecord
+ * 
+ */
+export type SchoolDisciplineRecord = Prisma.SchoolDisciplineRecordModel

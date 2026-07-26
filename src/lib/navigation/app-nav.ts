@@ -61,6 +61,31 @@ import {
   ShoppingBag,
   ShoppingBasket,
   UsersRound,
+  BookOpen,
+  Bus,
+  CalendarCheck,
+  CalendarDays,
+  ClipboardPen,
+  DoorOpen,
+  FileBarChart,
+  FileQuestion,
+  Files,
+  GraduationCap,
+  LayoutGrid,
+  Library,
+  LifeBuoy,
+  Megaphone,
+  MessagesSquare,
+  NotebookPen,
+  Presentation,
+  School,
+  Send,
+  ShieldAlert,
+  SquareStack,
+  Stethoscope,
+  Undo2,
+  UserPlus,
+  Users,
 } from 'lucide-react'
 
 export type AppNavRouteTo =
@@ -191,6 +216,83 @@ export type AppNavRouteTo =
   | '/settings/notifications'
   | '/settings/integrations'
 
+  | '/school'
+  | '/school/setup'
+  | '/school/setup/campuses'
+  | '/school/setup/academic-years'
+  | '/school/setup/terms'
+  | '/school/setup/grade-levels'
+  | '/school/setup/classes'
+  | '/school/setup/sections'
+  | '/school/setup/subjects'
+  | '/school/setup/rooms'
+  | '/school/setup/calendar'
+  | '/school/setup/grading'
+  | '/school/setup/promotion-rules'
+  | '/school/admissions'
+  | '/school/admissions/inquiries'
+  | '/school/admissions/applications'
+  | '/school/admissions/documents'
+  | '/school/admissions/scheduling'
+  | '/school/admissions/review'
+  | '/school/admissions/enrolled'
+  | '/school/students'
+  | '/school/students/guardians'
+  | '/school/students/transfers'
+  | '/school/students/documents'
+  | '/school/attendance'
+  | '/school/attendance/staff'
+  | '/school/attendance/exceptions'
+  | '/school/attendance/analytics'
+  | '/school/academics/timetable'
+  | '/school/academics/teacher-timetable'
+  | '/school/academics/room-timetable'
+  | '/school/academics/substitutions'
+  | '/school/academics/assessments'
+  | '/school/exams'
+  | '/school/exams/grade-entry'
+  | '/school/exams/report-cards'
+  | '/school/exams/results'
+  | '/school/exams/promotion'
+  | '/school/finance'
+  | '/school/finance/fee-structures'
+  | '/school/finance/invoices'
+  | '/school/finance/payments'
+  | '/school/finance/scholarships'
+  | '/school/finance/discounts'
+  | '/school/finance/refunds'
+  | '/school/finance/reports'
+  | '/school/hr'
+  | '/school/hr/assignments'
+  | '/school/hr/contracts'
+  | '/school/hr/leave'
+  | '/school/hr/payroll'
+  | '/school/inventory'
+  | '/school/inventory/usage'
+  | '/school/inventory/assets'
+  | '/school/inventory/requests'
+  | '/school/crm'
+  | '/school/crm/announcements'
+  | '/school/crm/campaigns'
+  | '/school/crm/templates'
+  | '/school/crm/tickets'
+  | '/school/crm/automation'
+  | '/school/transport'
+  | '/school/transport/buses'
+  | '/school/transport/assignments'
+  | '/school/library'
+  | '/school/library/issues'
+  | '/school/health'
+  | '/school/discipline'
+  | '/school/reports'
+  | '/school/reports/admissions'
+  | '/school/reports/academics'
+  | '/school/reports/operations'
+  | '/school/settings'
+  | '/school/onboarding'
+  | '/school/students/$studentId'
+  | '/school/admissions/applications/$applicationId'
+
 export type AppNavSectionId =
   | 'overview'
   | 'inventory'
@@ -201,6 +303,18 @@ export type AppNavSectionId =
   | 'finance'
   | 'hr'
   | 'systemAdmin'
+  | 'school'
+  | 'schoolAdmissions'
+  | 'schoolStudents'
+  | 'schoolAttendance'
+  | 'schoolAcademics'
+  | 'schoolExams'
+  | 'schoolFinance'
+  | 'schoolHr'
+  | 'schoolInventory'
+  | 'schoolCrm'
+  | 'schoolServices'
+  | 'schoolReports'
 
 export type AppCommandGroup = 'navigation' | 'pages' | 'workspaces'
 
@@ -1663,6 +1777,879 @@ export const appNavSections: AppNavSection[] = [
         fallbackTitle: 'Integrations',
         keywords: ['integrations', 'apis', 'connections', 'webhooks'],
         permissions: ['tenant.manage_settings', 'res.settings.manage'],
+      },
+    ],
+  },
+  // --- School Management (spec 010) ------------------------------------------
+  {
+    id: 'school',
+    icon: GraduationCap,
+    titleKey: 'nav.school',
+    fallbackTitle: 'School',
+    rootTo: '/school',
+    keywords: ['school', 'education', 'academy', 'campus'],
+    permissions: ['school.setup.view', 'school.reports.view'],
+    items: [
+      {
+        id: 'school-dashboard',
+        sectionId: 'school',
+        to: '/school',
+        icon: LayoutDashboard,
+        titleKey: 'nav.schoolDashboard',
+        fallbackTitle: 'Dashboard',
+        keywords: ['school dashboard', 'principal', 'overview', 'kpi'],
+        permissions: ['school.reports.view'],
+      },
+      {
+        id: 'school-setup',
+        sectionId: 'school',
+        to: '/school/setup',
+        icon: School,
+        titleKey: 'nav.schoolSetup',
+        fallbackTitle: 'School Profile',
+        keywords: ['school profile', 'setup', 'identity', 'branding'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-campuses',
+        sectionId: 'school',
+        to: '/school/setup/campuses',
+        icon: Building2,
+        titleKey: 'nav.schoolCampuses',
+        fallbackTitle: 'Campuses',
+        keywords: ['campus', 'branch', 'site', 'location'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-academic-years',
+        sectionId: 'school',
+        to: '/school/setup/academic-years',
+        icon: CalendarRange,
+        titleKey: 'nav.schoolAcademicYears',
+        fallbackTitle: 'Academic Years',
+        keywords: ['academic year', 'session', 'year'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-terms',
+        sectionId: 'school',
+        to: '/school/setup/terms',
+        icon: CalendarClock,
+        titleKey: 'nav.schoolTerms',
+        fallbackTitle: 'Terms & Semesters',
+        keywords: ['term', 'semester', 'quarter'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-grade-levels',
+        sectionId: 'school',
+        to: '/school/setup/grade-levels',
+        icon: Layers,
+        titleKey: 'nav.schoolGradeLevels',
+        fallbackTitle: 'Grade Levels',
+        keywords: ['grade', 'level', 'stage', 'year group'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-classes',
+        sectionId: 'school',
+        to: '/school/setup/classes',
+        icon: Users,
+        titleKey: 'nav.schoolClasses',
+        fallbackTitle: 'Classes',
+        keywords: ['class', 'homeroom', 'cohort'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-sections',
+        sectionId: 'school',
+        to: '/school/setup/sections',
+        icon: SquareStack,
+        titleKey: 'nav.schoolSections',
+        fallbackTitle: 'Sections',
+        keywords: ['section', 'division', 'stream'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-subjects',
+        sectionId: 'school',
+        to: '/school/setup/subjects',
+        icon: BookOpen,
+        titleKey: 'nav.schoolSubjects',
+        fallbackTitle: 'Subjects',
+        keywords: ['subject', 'course', 'elective', 'curriculum'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-rooms',
+        sectionId: 'school',
+        to: '/school/setup/rooms',
+        icon: DoorOpen,
+        titleKey: 'nav.schoolRooms',
+        fallbackTitle: 'Rooms',
+        keywords: ['room', 'classroom', 'lab', 'hall'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-calendar',
+        sectionId: 'school',
+        to: '/school/setup/calendar',
+        icon: CalendarDays,
+        titleKey: 'nav.schoolCalendar',
+        fallbackTitle: 'Calendar & Holidays',
+        keywords: ['calendar', 'holiday', 'event', 'bell schedule'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-grading',
+        sectionId: 'school',
+        to: '/school/setup/grading',
+        icon: Award,
+        titleKey: 'nav.schoolGrading',
+        fallbackTitle: 'Grading Rules',
+        keywords: ['grading scale', 'gpa', 'band', 'pass mark'],
+        permissions: ['school.setup.view'],
+      },
+      {
+        id: 'school-promotion-rules',
+        sectionId: 'school',
+        to: '/school/setup/promotion-rules',
+        icon: TrendingUp,
+        titleKey: 'nav.schoolPromotionRules',
+        fallbackTitle: 'Promotion Rules',
+        keywords: ['promotion', 'retention', 'criteria'],
+        permissions: ['school.setup.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolAdmissions',
+    icon: FolderKanban,
+    titleKey: 'nav.schoolAdmissionsSection',
+    fallbackTitle: 'Admissions',
+    rootTo: '/school/admissions',
+    keywords: ['admissions', 'enrollment', 'applicants', 'intake'],
+    permissions: ['school.admissions.view'],
+    items: [
+      {
+        id: 'school-admissions-pipeline',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions',
+        icon: FolderKanban,
+        titleKey: 'nav.schoolAdmissionsPipeline',
+        fallbackTitle: 'Pipeline',
+        keywords: ['pipeline', 'funnel', 'stages', 'kanban'],
+        permissions: ['school.admissions.view'],
+      },
+      {
+        id: 'school-inquiries',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/inquiries',
+        icon: Inbox,
+        titleKey: 'nav.schoolInquiries',
+        fallbackTitle: 'Inquiries',
+        keywords: ['inquiry', 'lead', 'enquiry', 'prospect'],
+        permissions: ['school.admissions.view'],
+      },
+      {
+        id: 'school-applications',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/applications',
+        icon: FileText,
+        titleKey: 'nav.schoolApplications',
+        fallbackTitle: 'Applications',
+        keywords: ['application', 'applicant', 'form'],
+        permissions: ['school.admissions.view'],
+      },
+      {
+        id: 'school-admission-documents',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/documents',
+        icon: BadgeCheck,
+        titleKey: 'nav.schoolAdmissionDocuments',
+        fallbackTitle: 'Document Verification',
+        keywords: ['documents', 'verification', 'attachments'],
+        permissions: ['school.admissions.view'],
+      },
+      {
+        id: 'school-admission-scheduling',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/scheduling',
+        icon: CalendarCheck,
+        titleKey: 'nav.schoolAdmissionScheduling',
+        fallbackTitle: 'Interviews & Tests',
+        keywords: ['interview', 'test', 'assessment', 'schedule'],
+        permissions: ['school.admissions.view'],
+      },
+      {
+        id: 'school-admission-review',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/review',
+        icon: ClipboardCheck,
+        titleKey: 'nav.schoolAdmissionReview',
+        fallbackTitle: 'Review & Decisions',
+        keywords: ['review', 'approve', 'reject', 'waitlist'],
+        permissions: ['school.admissions.approve'],
+      },
+      {
+        id: 'school-enrolled',
+        sectionId: 'schoolAdmissions',
+        to: '/school/admissions/enrolled',
+        icon: UserPlus,
+        titleKey: 'nav.schoolEnrolled',
+        fallbackTitle: 'Enrolled Students',
+        keywords: ['enrolled', 'enrollment', 'admitted'],
+        permissions: ['school.admissions.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolStudents',
+    icon: BookUser,
+    titleKey: 'nav.schoolStudentsSection',
+    fallbackTitle: 'Students',
+    rootTo: '/school/students',
+    keywords: ['students', 'pupils', 'learners', 'guardians'],
+    permissions: ['school.students.view'],
+    items: [
+      {
+        id: 'school-students',
+        sectionId: 'schoolStudents',
+        to: '/school/students',
+        icon: BookUser,
+        titleKey: 'nav.schoolStudents',
+        fallbackTitle: 'Students',
+        keywords: ['student', 'pupil', 'directory', 'roster'],
+        permissions: ['school.students.view'],
+      },
+      {
+        id: 'school-guardians',
+        sectionId: 'schoolStudents',
+        to: '/school/students/guardians',
+        icon: Users,
+        titleKey: 'nav.schoolGuardians',
+        fallbackTitle: 'Guardians',
+        keywords: ['guardian', 'parent', 'contact'],
+        permissions: ['school.students.view'],
+      },
+      {
+        id: 'school-student-transfers',
+        sectionId: 'schoolStudents',
+        to: '/school/students/transfers',
+        icon: ArrowLeftRight,
+        titleKey: 'nav.schoolStudentTransfers',
+        fallbackTitle: 'Transfers & Withdrawals',
+        keywords: ['transfer', 'withdrawal', 'leaving'],
+        permissions: ['school.students.view'],
+      },
+      {
+        id: 'school-student-documents',
+        sectionId: 'schoolStudents',
+        to: '/school/students/documents',
+        icon: Files,
+        titleKey: 'nav.schoolStudentDocuments',
+        fallbackTitle: 'Student Documents',
+        keywords: ['documents', 'certificates', 'id copies'],
+        permissions: ['school.students.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolAttendance',
+    icon: ClipboardList,
+    titleKey: 'nav.schoolAttendanceSection',
+    fallbackTitle: 'Attendance',
+    rootTo: '/school/attendance',
+    keywords: ['attendance', 'absence', 'present', 'late'],
+    permissions: ['school.attendance.view'],
+    items: [
+      {
+        id: 'school-attendance-daily',
+        sectionId: 'schoolAttendance',
+        to: '/school/attendance',
+        icon: ClipboardList,
+        titleKey: 'nav.schoolAttendanceDaily',
+        fallbackTitle: 'Daily Attendance',
+        keywords: ['attendance', 'mark', 'register', 'roll call'],
+        permissions: ['school.attendance.view'],
+      },
+      {
+        id: 'school-attendance-staff',
+        sectionId: 'schoolAttendance',
+        to: '/school/attendance/staff',
+        icon: Clock,
+        titleKey: 'nav.schoolAttendanceStaff',
+        fallbackTitle: 'Staff Attendance',
+        keywords: ['staff attendance', 'teacher', 'check in'],
+        permissions: ['school.attendance.view'],
+      },
+      {
+        id: 'school-attendance-exceptions',
+        sectionId: 'schoolAttendance',
+        to: '/school/attendance/exceptions',
+        icon: FileQuestion,
+        titleKey: 'nav.schoolAttendanceExceptions',
+        fallbackTitle: 'Absence Requests',
+        keywords: ['excused', 'exception', 'leave', 'absence reason'],
+        permissions: ['school.attendance.view'],
+      },
+      {
+        id: 'school-attendance-analytics',
+        sectionId: 'schoolAttendance',
+        to: '/school/attendance/analytics',
+        icon: ChartSpline,
+        titleKey: 'nav.schoolAttendanceAnalytics',
+        fallbackTitle: 'Attendance Analytics',
+        keywords: ['analytics', 'trend', 'rate', 'chronic absence'],
+        permissions: ['school.attendance.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolAcademics',
+    icon: LayoutGrid,
+    titleKey: 'nav.schoolAcademicsSection',
+    fallbackTitle: 'Academics',
+    rootTo: '/school/academics/timetable',
+    keywords: ['academics', 'timetable', 'schedule', 'lessons'],
+    permissions: ['school.academics.view'],
+    items: [
+      {
+        id: 'school-timetable',
+        sectionId: 'schoolAcademics',
+        to: '/school/academics/timetable',
+        icon: LayoutGrid,
+        titleKey: 'nav.schoolTimetable',
+        fallbackTitle: 'Class Timetable',
+        keywords: ['timetable', 'schedule', 'periods', 'weekly'],
+        permissions: ['school.academics.view'],
+      },
+      {
+        id: 'school-teacher-timetable',
+        sectionId: 'schoolAcademics',
+        to: '/school/academics/teacher-timetable',
+        icon: Presentation,
+        titleKey: 'nav.schoolTeacherTimetable',
+        fallbackTitle: 'Teacher Timetable',
+        keywords: ['teacher timetable', 'load', 'periods'],
+        permissions: ['school.academics.view'],
+      },
+      {
+        id: 'school-room-timetable',
+        sectionId: 'schoolAcademics',
+        to: '/school/academics/room-timetable',
+        icon: DoorOpen,
+        titleKey: 'nav.schoolRoomTimetable',
+        fallbackTitle: 'Room Timetable',
+        keywords: ['room timetable', 'booking', 'occupancy'],
+        permissions: ['school.academics.view'],
+      },
+      {
+        id: 'school-substitutions',
+        sectionId: 'schoolAcademics',
+        to: '/school/academics/substitutions',
+        icon: Repeat,
+        titleKey: 'nav.schoolSubstitutions',
+        fallbackTitle: 'Substitutions',
+        keywords: ['substitution', 'cover', 'relief teacher'],
+        permissions: ['school.academics.manage'],
+      },
+      {
+        id: 'school-assessments',
+        sectionId: 'schoolAcademics',
+        to: '/school/academics/assessments',
+        icon: NotebookPen,
+        titleKey: 'nav.schoolAssessments',
+        fallbackTitle: 'Assignments & Quizzes',
+        keywords: ['assignment', 'quiz', 'homework', 'assessment'],
+        permissions: ['school.academics.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolExams',
+    icon: ScrollText,
+    titleKey: 'nav.schoolExamsSection',
+    fallbackTitle: 'Exams & Grades',
+    rootTo: '/school/exams',
+    keywords: ['exams', 'grades', 'results', 'report cards'],
+    permissions: ['school.exams.manage', 'school.grades.enter'],
+    items: [
+      {
+        id: 'school-exams',
+        sectionId: 'schoolExams',
+        to: '/school/exams',
+        icon: ScrollText,
+        titleKey: 'nav.schoolExams',
+        fallbackTitle: 'Exams',
+        keywords: ['exam', 'midterm', 'final', 'schedule'],
+        permissions: ['school.exams.manage'],
+      },
+      {
+        id: 'school-grade-entry',
+        sectionId: 'schoolExams',
+        to: '/school/exams/grade-entry',
+        icon: ClipboardPen,
+        titleKey: 'nav.schoolGradeEntry',
+        fallbackTitle: 'Grade Entry',
+        keywords: ['grade entry', 'marks', 'score sheet'],
+        permissions: ['school.grades.enter'],
+      },
+      {
+        id: 'school-report-cards',
+        sectionId: 'schoolExams',
+        to: '/school/exams/report-cards',
+        icon: FileBarChart,
+        titleKey: 'nav.schoolReportCards',
+        fallbackTitle: 'Report Cards',
+        keywords: ['report card', 'transcript', 'gpa'],
+        permissions: ['school.grades.enter', 'school.grades.publish'],
+      },
+      {
+        id: 'school-results',
+        sectionId: 'schoolExams',
+        to: '/school/exams/results',
+        icon: Megaphone,
+        titleKey: 'nav.schoolResults',
+        fallbackTitle: 'Publish Results',
+        keywords: ['publish', 'results', 'release'],
+        permissions: ['school.grades.publish'],
+      },
+      {
+        id: 'school-promotion',
+        sectionId: 'schoolExams',
+        to: '/school/exams/promotion',
+        icon: TrendingUp,
+        titleKey: 'nav.schoolPromotion',
+        fallbackTitle: 'Promotion Decisions',
+        keywords: ['promotion', 'retention', 'next grade'],
+        permissions: ['school.grades.publish'],
+      },
+    ],
+  },
+  {
+    id: 'schoolFinance',
+    icon: Landmark,
+    titleKey: 'nav.schoolFinanceSection',
+    fallbackTitle: 'School Finance',
+    rootTo: '/school/finance',
+    keywords: ['fees', 'invoices', 'payments', 'collections'],
+    permissions: ['school.finance.view'],
+    items: [
+      {
+        id: 'school-finance-dashboard',
+        sectionId: 'schoolFinance',
+        to: '/school/finance',
+        icon: Landmark,
+        titleKey: 'nav.schoolFinanceDashboard',
+        fallbackTitle: 'Fee Dashboard',
+        keywords: ['fee dashboard', 'collection', 'revenue'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-fee-structures',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/fee-structures',
+        icon: Tags,
+        titleKey: 'nav.schoolFeeStructures',
+        fallbackTitle: 'Fee Structures',
+        keywords: ['fee structure', 'tuition plan', 'categories'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-invoices',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/invoices',
+        icon: ReceiptText,
+        titleKey: 'nav.schoolInvoices',
+        fallbackTitle: 'Student Invoices',
+        keywords: ['invoice', 'bill', 'statement'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-payments',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/payments',
+        icon: HandCoins,
+        titleKey: 'nav.schoolPayments',
+        fallbackTitle: 'Payments & Receipts',
+        keywords: ['payment', 'receipt', 'collection', 'cash'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-scholarships',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/scholarships',
+        icon: Gift,
+        titleKey: 'nav.schoolScholarships',
+        fallbackTitle: 'Scholarships',
+        keywords: ['scholarship', 'sponsor', 'aid'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-discounts',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/discounts',
+        icon: Percent,
+        titleKey: 'nav.schoolDiscounts',
+        fallbackTitle: 'Discounts & Penalties',
+        keywords: ['discount', 'sibling', 'late fee', 'penalty'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-refunds',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/refunds',
+        icon: Undo2,
+        titleKey: 'nav.schoolRefunds',
+        fallbackTitle: 'Refunds',
+        keywords: ['refund', 'credit', 'reversal'],
+        permissions: ['school.finance.view'],
+      },
+      {
+        id: 'school-finance-reports',
+        sectionId: 'schoolFinance',
+        to: '/school/finance/reports',
+        icon: ChartBar,
+        titleKey: 'nav.schoolFinanceReports',
+        fallbackTitle: 'Fee Reports',
+        keywords: ['aging', 'outstanding', 'collection report'],
+        permissions: ['school.finance.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolHr',
+    icon: UsersRound,
+    titleKey: 'nav.schoolHrSection',
+    fallbackTitle: 'School Staff',
+    rootTo: '/school/hr',
+    keywords: ['staff', 'teachers', 'contracts', 'payroll'],
+    permissions: ['school.hr.view'],
+    items: [
+      {
+        id: 'school-staff',
+        sectionId: 'schoolHr',
+        to: '/school/hr',
+        icon: UsersRound,
+        titleKey: 'nav.schoolStaff',
+        fallbackTitle: 'Staff & Teachers',
+        keywords: ['staff', 'teacher', 'employee', 'directory'],
+        permissions: ['school.hr.view'],
+      },
+      {
+        id: 'school-assignments',
+        sectionId: 'schoolHr',
+        to: '/school/hr/assignments',
+        icon: Network,
+        titleKey: 'nav.schoolAssignments',
+        fallbackTitle: 'Teaching Assignments',
+        keywords: ['assignment', 'subject', 'class teacher', 'load'],
+        permissions: ['school.hr.view'],
+      },
+      {
+        id: 'school-contracts',
+        sectionId: 'schoolHr',
+        to: '/school/hr/contracts',
+        icon: ScrollText,
+        titleKey: 'nav.schoolContracts',
+        fallbackTitle: 'Contracts',
+        keywords: ['contract', 'probation', 'renewal'],
+        permissions: ['school.hr.view'],
+      },
+      {
+        id: 'school-leave',
+        sectionId: 'schoolHr',
+        to: '/school/hr/leave',
+        icon: CalendarClock,
+        titleKey: 'nav.schoolLeave',
+        fallbackTitle: 'Leave Requests',
+        keywords: ['leave', 'absence', 'approval'],
+        permissions: ['school.hr.view'],
+      },
+      {
+        id: 'school-payroll',
+        sectionId: 'schoolHr',
+        to: '/school/hr/payroll',
+        icon: Wallet,
+        titleKey: 'nav.schoolPayroll',
+        fallbackTitle: 'Payroll Overview',
+        keywords: ['payroll', 'salary', 'net pay'],
+        permissions: ['school.hr.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolInventory',
+    icon: Boxes,
+    titleKey: 'nav.schoolInventorySection',
+    fallbackTitle: 'School Inventory',
+    rootTo: '/school/inventory',
+    keywords: ['books', 'uniforms', 'stationery', 'assets'],
+    permissions: ['school.inventory.view'],
+    items: [
+      {
+        id: 'school-stock-issues',
+        sectionId: 'schoolInventory',
+        to: '/school/inventory',
+        icon: PackageCheck,
+        titleKey: 'nav.schoolStockIssues',
+        fallbackTitle: 'Stock Issues',
+        keywords: ['issue', 'uniform', 'books', 'stationery'],
+        permissions: ['school.inventory.view'],
+      },
+      {
+        id: 'school-item-usage',
+        sectionId: 'schoolInventory',
+        to: '/school/inventory/usage',
+        icon: Boxes,
+        titleKey: 'nav.schoolItemUsage',
+        fallbackTitle: 'Item Usage',
+        keywords: ['usage', 'consumption', 'damaged', 'lost'],
+        permissions: ['school.inventory.view'],
+      },
+      {
+        id: 'school-assets',
+        sectionId: 'schoolInventory',
+        to: '/school/inventory/assets',
+        icon: Monitor,
+        titleKey: 'nav.schoolAssets',
+        fallbackTitle: 'Asset Register',
+        keywords: ['asset', 'equipment', 'lab', 'projector'],
+        permissions: ['school.inventory.view'],
+      },
+      {
+        id: 'school-purchase-requests',
+        sectionId: 'schoolInventory',
+        to: '/school/inventory/requests',
+        icon: ShoppingCart,
+        titleKey: 'nav.schoolPurchaseRequests',
+        fallbackTitle: 'Purchase Requests',
+        keywords: ['purchase request', 'requisition', 'procurement'],
+        permissions: ['school.inventory.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolCrm',
+    icon: MessagesSquare,
+    titleKey: 'nav.schoolCrmSection',
+    fallbackTitle: 'Communication',
+    rootTo: '/school/crm',
+    keywords: ['communication', 'parents', 'announcements', 'tickets'],
+    permissions: ['school.crm.view'],
+    items: [
+      {
+        id: 'school-messages',
+        sectionId: 'schoolCrm',
+        to: '/school/crm',
+        icon: MessagesSquare,
+        titleKey: 'nav.schoolMessages',
+        fallbackTitle: 'Communication Log',
+        keywords: ['message', 'sms', 'email', 'whatsapp', 'log'],
+        permissions: ['school.crm.view'],
+      },
+      {
+        id: 'school-announcements',
+        sectionId: 'schoolCrm',
+        to: '/school/crm/announcements',
+        icon: Megaphone,
+        titleKey: 'nav.schoolAnnouncements',
+        fallbackTitle: 'Announcements',
+        keywords: ['announcement', 'broadcast', 'notice'],
+        permissions: ['school.crm.view'],
+      },
+      {
+        id: 'school-campaigns',
+        sectionId: 'schoolCrm',
+        to: '/school/crm/campaigns',
+        icon: Send,
+        titleKey: 'nav.schoolCampaigns',
+        fallbackTitle: 'Campaigns',
+        keywords: ['campaign', 'outreach', 'marketing'],
+        permissions: ['school.crm.view'],
+      },
+      {
+        id: 'school-templates',
+        sectionId: 'schoolCrm',
+        to: '/school/crm/templates',
+        icon: FileText,
+        titleKey: 'nav.schoolTemplates',
+        fallbackTitle: 'Message Templates',
+        keywords: ['template', 'sms template', 'email template'],
+        permissions: ['school.crm.view'],
+      },
+      {
+        id: 'school-tickets',
+        sectionId: 'schoolCrm',
+        to: '/school/crm/tickets',
+        icon: LifeBuoy,
+        titleKey: 'nav.schoolTickets',
+        fallbackTitle: 'Support Tickets',
+        keywords: ['ticket', 'complaint', 'support', 'issue'],
+        permissions: ['school.crm.view'],
+      },
+      {
+        id: 'school-automation',
+        sectionId: 'schoolCrm',
+        to: '/school/crm/automation',
+        icon: PlugZap,
+        titleKey: 'nav.schoolAutomation',
+        fallbackTitle: 'Automation Rules',
+        keywords: ['automation', 'trigger', 'reminder', 'alert'],
+        permissions: ['school.crm.view'],
+      },
+    ],
+  },
+  {
+    id: 'schoolServices',
+    icon: Bus,
+    titleKey: 'nav.schoolServicesSection',
+    fallbackTitle: 'Student Services',
+    rootTo: '/school/transport',
+    keywords: ['transport', 'library', 'health', 'discipline'],
+    permissions: ['school.transport.manage', 'school.library.manage', 'school.health.manage', 'school.discipline.manage'],
+    items: [
+      {
+        id: 'school-transport-routes',
+        sectionId: 'schoolServices',
+        to: '/school/transport',
+        icon: Bus,
+        titleKey: 'nav.schoolTransportRoutes',
+        fallbackTitle: 'Routes & Stops',
+        keywords: ['route', 'stop', 'bus route', 'transport'],
+        permissions: ['school.transport.manage'],
+      },
+      {
+        id: 'school-buses',
+        sectionId: 'schoolServices',
+        to: '/school/transport/buses',
+        icon: Truck,
+        titleKey: 'nav.schoolBuses',
+        fallbackTitle: 'Buses & Drivers',
+        keywords: ['bus', 'driver', 'vehicle', 'fleet'],
+        permissions: ['school.transport.manage'],
+      },
+      {
+        id: 'school-transport-assignments',
+        sectionId: 'schoolServices',
+        to: '/school/transport/assignments',
+        icon: MapPinned,
+        titleKey: 'nav.schoolTransportAssignments',
+        fallbackTitle: 'Transport Assignments',
+        keywords: ['transport assignment', 'seat', 'boarding'],
+        permissions: ['school.transport.manage'],
+      },
+      {
+        id: 'school-library',
+        sectionId: 'schoolServices',
+        to: '/school/library',
+        icon: Library,
+        titleKey: 'nav.schoolLibrary',
+        fallbackTitle: 'Library Catalog',
+        keywords: ['library', 'book', 'catalog', 'isbn'],
+        permissions: ['school.library.manage'],
+      },
+      {
+        id: 'school-library-issues',
+        sectionId: 'schoolServices',
+        to: '/school/library/issues',
+        icon: BookOpenCheck,
+        titleKey: 'nav.schoolLibraryIssues',
+        fallbackTitle: 'Issue & Return',
+        keywords: ['issue', 'return', 'borrow', 'late fee'],
+        permissions: ['school.library.manage'],
+      },
+      {
+        id: 'school-health',
+        sectionId: 'schoolServices',
+        to: '/school/health',
+        icon: Stethoscope,
+        titleKey: 'nav.schoolHealth',
+        fallbackTitle: 'Health & Clinic',
+        keywords: ['health', 'nurse', 'clinic', 'medical'],
+        permissions: ['school.health.manage'],
+      },
+      {
+        id: 'school-discipline',
+        sectionId: 'schoolServices',
+        to: '/school/discipline',
+        icon: ShieldAlert,
+        titleKey: 'nav.schoolDiscipline',
+        fallbackTitle: 'Discipline & Behavior',
+        keywords: ['discipline', 'behavior', 'incident', 'reward'],
+        permissions: ['school.discipline.manage'],
+      },
+    ],
+  },
+  {
+    id: 'schoolReports',
+    icon: ChartBar,
+    titleKey: 'nav.schoolReportsSection',
+    fallbackTitle: 'School Reports',
+    rootTo: '/school/reports',
+    keywords: ['reports', 'analytics', 'insights', 'dashboards'],
+    permissions: ['school.reports.view'],
+    items: [
+      {
+        id: 'school-reports',
+        sectionId: 'schoolReports',
+        to: '/school/reports',
+        icon: ChartBar,
+        titleKey: 'nav.schoolReports',
+        fallbackTitle: 'Performance',
+        keywords: ['performance', 'school report', 'kpi'],
+        permissions: ['school.reports.view'],
+      },
+      {
+        id: 'school-reports-admissions',
+        sectionId: 'schoolReports',
+        to: '/school/reports/admissions',
+        icon: FolderKanban,
+        titleKey: 'nav.schoolReportsAdmissions',
+        fallbackTitle: 'Admissions Funnel',
+        keywords: ['funnel', 'conversion', 'source'],
+        permissions: ['school.reports.view'],
+      },
+      {
+        id: 'school-reports-academics',
+        sectionId: 'schoolReports',
+        to: '/school/reports/academics',
+        icon: Award,
+        titleKey: 'nav.schoolReportsAcademics',
+        fallbackTitle: 'Academic Analytics',
+        keywords: ['grade distribution', 'subject average', 'progression'],
+        permissions: ['school.reports.view'],
+      },
+      {
+        id: 'school-reports-operations',
+        sectionId: 'schoolReports',
+        to: '/school/reports/operations',
+        icon: ChartSpline,
+        titleKey: 'nav.schoolReportsOperations',
+        fallbackTitle: 'Operations Analytics',
+        keywords: ['inventory usage', 'communication', 'staff load'],
+        permissions: ['school.reports.view'],
+      },
+      {
+        id: 'school-settings',
+        sectionId: 'schoolReports',
+        to: '/school/settings',
+        icon: Settings2,
+        titleKey: 'nav.schoolSettings',
+        fallbackTitle: 'School Settings',
+        keywords: ['settings', 'modules', 'notification rules', 'policies'],
+        permissions: ['school.settings.manage'],
+      },
+      {
+        id: 'school-onboarding',
+        sectionId: 'schoolReports',
+        to: '/school/onboarding',
+        icon: SlidersHorizontal,
+        titleKey: 'nav.schoolOnboarding',
+        fallbackTitle: 'Setup Wizard',
+        keywords: ['onboarding', 'wizard', 'getting started'],
+        permissions: ['school.settings.manage'],
       },
     ],
   },

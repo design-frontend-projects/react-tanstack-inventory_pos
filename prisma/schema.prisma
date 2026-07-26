@@ -572,6 +572,82 @@ model TenantAccount {
   platNotificationDeliveries    PlatNotificationDelivery[]
   platSecurityEvents            PlatSecurityEvent[]
   platImpersonationSessions     PlatImpersonationSession[]
+  schoolTenantProfile           SchoolTenantProfile?
+  schoolCampuses                SchoolCampus[]
+  schoolAcademicYears           SchoolAcademicYear[]
+  schoolTerms                   SchoolTerm[]
+  schoolGradeLevels             SchoolGradeLevel[]
+  schoolClasses                 SchoolClass[]
+  schoolSections                SchoolSection[]
+  schoolSubjects                SchoolSubject[]
+  schoolRooms                   SchoolRoom[]
+  schoolBellPeriods             SchoolBellPeriod[]
+  schoolCalendarEvents          SchoolCalendarEvent[]
+  schoolGradingScales           SchoolGradingScale[]
+  schoolGradingBands            SchoolGradingBand[]
+  schoolPromotionRules          SchoolPromotionRule[]
+  schoolInquirySources          SchoolInquirySource[]
+  schoolInquiries               SchoolInquiry[]
+  schoolApplications            SchoolApplication[]
+  schoolApplicationDocuments    SchoolApplicationDocument[]
+  schoolInterviews              SchoolInterview[]
+  schoolTests                   SchoolTest[]
+  schoolEnrollments             SchoolEnrollment[]
+  schoolApplicationStatusHistories SchoolApplicationStatusHistory[]
+  schoolStudents                SchoolStudent[]
+  schoolGuardians               SchoolGuardian[]
+  schoolStudentGuardians        SchoolStudentGuardian[]
+  schoolStudentDocuments        SchoolStudentDocument[]
+  schoolStudentHealthProfiles   SchoolStudentHealthProfile[]
+  schoolStudentTransfers        SchoolStudentTransfer[]
+  schoolStudentStatusHistories  SchoolStudentStatusHistory[]
+  schoolAttendanceSessions      SchoolAttendanceSession[]
+  schoolStudentAttendances      SchoolStudentAttendance[]
+  schoolStaffAttendances        SchoolStaffAttendance[]
+  schoolAttendanceExceptions    SchoolAttendanceException[]
+  schoolTimetables              SchoolTimetable[]
+  schoolTimetableSubstitutions  SchoolTimetableSubstitution[]
+  schoolExams                   SchoolExam[]
+  schoolExamSubjects            SchoolExamSubject[]
+  schoolAssessments             SchoolAssessment[]
+  schoolGradeEntries            SchoolGradeEntry[]
+  schoolReportCards             SchoolReportCard[]
+  schoolReportCardLines         SchoolReportCardLine[]
+  schoolPromotionResults        SchoolPromotionResult[]
+  schoolFeeCategories           SchoolFeeCategory[]
+  schoolFeeStructures           SchoolFeeStructure[]
+  schoolFeeStructureLines       SchoolFeeStructureLine[]
+  schoolStudentInvoices         SchoolStudentInvoice[]
+  schoolStudentInvoiceItems     SchoolStudentInvoiceItem[]
+  schoolFeeInstallments         SchoolFeeInstallment[]
+  schoolStudentPayments         SchoolStudentPayment[]
+  schoolScholarships            SchoolScholarship[]
+  schoolDiscountRules           SchoolDiscountRule[]
+  schoolFeePenaltyRules         SchoolFeePenaltyRule[]
+  schoolFeeRefunds              SchoolFeeRefund[]
+  schoolStaffProfiles           SchoolStaffProfile[]
+  schoolTeacherAssignments      SchoolTeacherAssignment[]
+  schoolStaffContracts          SchoolStaffContract[]
+  schoolLeaveRequests           SchoolLeaveRequest[]
+  schoolPayrollLinks            SchoolPayrollLink[]
+  schoolStockIssues             SchoolStockIssue[]
+  schoolItemUsages              SchoolItemUsage[]
+  schoolAssetAssignments        SchoolAssetAssignment[]
+  schoolPurchaseRequestLinks    SchoolPurchaseRequestLink[]
+  schoolMessageTemplates        SchoolMessageTemplate[]
+  schoolAnnouncements           SchoolAnnouncement[]
+  schoolParentMessages          SchoolParentMessage[]
+  schoolCampaignLinks           SchoolCampaignLink[]
+  schoolSupportTicketLinks      SchoolSupportTicketLink[]
+  schoolNotificationRules       SchoolNotificationRule[]
+  schoolTransportRoutes         SchoolTransportRoute[]
+  schoolTransportStops          SchoolTransportStop[]
+  schoolBuses                   SchoolBus[]
+  schoolTransportAssignments    SchoolTransportAssignment[]
+  schoolLibraryBooks            SchoolLibraryBook[]
+  schoolLibraryIssues           SchoolLibraryIssue[]
+  schoolHealthNotes             SchoolHealthNote[]
+  schoolDisciplineRecords       SchoolDisciplineRecord[]
 
   @@map("tenant_accounts")
 }
@@ -988,6 +1064,21 @@ enum DocumentType {
   POS_QUOTE            @map("pos_quote")
   POS_LAYAWAY          @map("pos_layaway")
   POS_CASH_MOVEMENT    @map("pos_cash_movement")
+  SCHOOL_INQUIRY       @map("school_inquiry")
+  SCHOOL_APPLICATION   @map("school_application")
+  SCHOOL_STUDENT       @map("school_student")
+  SCHOOL_INVOICE       @map("school_invoice")
+  SCHOOL_PAYMENT       @map("school_payment")
+  SCHOOL_REFUND        @map("school_refund")
+  SCHOOL_REPORT_CARD   @map("school_report_card")
+  SCHOOL_STOCK_ISSUE   @map("school_stock_issue")
+  SCHOOL_LIBRARY_ISSUE @map("school_library_issue")
+  SCHOOL_HEALTH_NOTE   @map("school_health_note")
+  SCHOOL_DISCIPLINE    @map("school_discipline")
+  SCHOOL_LEAVE_REQUEST @map("school_leave_request")
+  SCHOOL_CONTRACT      @map("school_contract")
+  SCHOOL_TICKET        @map("school_ticket")
+  SCHOOL_ANNOUNCEMENT  @map("school_announcement")
 
   @@map("DocumentType")
 }
@@ -12469,4 +12560,2580 @@ model CrmWalletTransaction {
   @@index([tenantId, customerId, createdAt], map: "crm_wallet_transactions_customer_idx")
   @@index([tenantId, sourceDocType, sourceDocId], map: "crm_wallet_transactions_source_idx")
   @@map("crm_wallet_transactions")
+}
+
+// ============================================================================
+// School Management (spec 010) — education vertical.
+// Every table is tenant-scoped and soft-deleted. Cross-module references (HR
+// employees, Finance invoices, Inventory products, CRM customers) are stored as
+// plain uuid link columns without FKs — the owning module's service remains the
+// only writer, mirroring the hr_* / pod_* convention.
+// ============================================================================
+
+// --- Setup ------------------------------------------------------------------
+
+model SchoolTenantProfile {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @unique @map("tenant_id") @db.Uuid
+  schoolName         String        @map("school_name")
+  schoolNameAr       String?       @map("school_name_ar")
+  schoolType         String        @default("k12") @map("school_type")
+  curriculum         String?
+  boardAffiliation   String?       @map("board_affiliation")
+  registrationNumber String?       @map("registration_number")
+  principalStaffId   String?       @map("principal_staff_id") @db.Uuid
+  email              String?
+  phone              String?
+  website            String?
+  addressLine        String?       @map("address_line")
+  city               String?
+  country            String?
+  logoPath           String?       @map("logo_path")
+  currencyCode       String        @default("USD") @map("currency_code")
+  weekStartDay       Int           @default(1) @map("week_start_day")
+  workingDays        Json          @default("[1,2,3,4,5]") @map("working_days")
+  gradingSystem      String        @default("percentage") @map("grading_system")
+  studentCodePrefix  String        @default("STU") @map("student_code_prefix")
+  settings           Json          @default("{}")
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@map("school_tenant_profile")
+}
+
+model SchoolCampus {
+  id               String        @id @default(uuid()) @db.Uuid
+  tenantId         String        @map("tenant_id") @db.Uuid
+  code             String
+  name             String
+  nameAr           String?       @map("name_ar")
+  campusType       String        @default("main") @map("campus_type")
+  principalStaffId String?       @map("principal_staff_id") @db.Uuid
+  locationId       String?       @map("location_id") @db.Uuid
+  addressLine      String?       @map("address_line")
+  city             String?
+  phone            String?
+  email            String?
+  timezone         String        @default("UTC")
+  capacity         Int?
+  isPrimary        Boolean       @default(false) @map("is_primary")
+  isActive         Boolean       @default(true) @map("is_active")
+  metadata         Json          @default("{}")
+  versionNumber    Int           @default(1) @map("version_number")
+  createdBy        String?       @map("created_by") @db.Uuid
+  updatedBy        String?       @map("updated_by") @db.Uuid
+  deletedBy        String?       @map("deleted_by") @db.Uuid
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  deletedAt        DateTime?     @map("deleted_at")
+  tenant           TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_campus_tenant_code_unique")
+  @@index([tenantId, isActive], map: "school_campus_tenant_active_idx")
+  @@map("school_campus")
+}
+
+model SchoolAcademicYear {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  campusId      String?       @map("campus_id") @db.Uuid
+  code          String
+  name          String
+  startDate     DateTime      @map("start_date") @db.Date
+  endDate       DateTime      @map("end_date") @db.Date
+  statusCode    String        @default("planning") @map("status_code")
+  isCurrent     Boolean       @default(false) @map("is_current")
+  resultsLocked Boolean       @default(false) @map("results_locked")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_year_tenant_code_unique")
+  @@index([tenantId, isCurrent], map: "school_year_tenant_current_idx")
+  @@map("school_academic_year")
+}
+
+model SchoolTerm {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  code           String
+  name           String
+  sequence       Int           @default(1)
+  startDate      DateTime      @map("start_date") @db.Date
+  endDate        DateTime      @map("end_date") @db.Date
+  statusCode     String        @default("planning") @map("status_code")
+  isCurrent      Boolean       @default(false) @map("is_current")
+  weightPercent  Decimal?      @map("weight_percent") @db.Decimal(6, 2)
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, academicYearId, code], map: "school_term_year_code_unique")
+  @@index([tenantId, academicYearId], map: "school_term_tenant_year_idx")
+  @@map("school_term")
+}
+
+model SchoolGradeLevel {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  code          String
+  name          String
+  nameAr        String?       @map("name_ar")
+  stageCode     String        @default("primary") @map("stage_code")
+  sequence      Int           @default(1)
+  minAge        Int?          @map("min_age")
+  maxAge        Int?          @map("max_age")
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_grade_tenant_code_unique")
+  @@index([tenantId, sequence], map: "school_grade_tenant_seq_idx")
+  @@map("school_grade_level")
+}
+
+model SchoolClass {
+  id                  String        @id @default(uuid()) @db.Uuid
+  tenantId            String        @map("tenant_id") @db.Uuid
+  campusId            String        @map("campus_id") @db.Uuid
+  gradeLevelId        String        @map("grade_level_id") @db.Uuid
+  academicYearId      String        @map("academic_year_id") @db.Uuid
+  code                String
+  name                String
+  capacity            Int?
+  classTeacherStaffId String?       @map("class_teacher_staff_id") @db.Uuid
+  statusCode          String        @default("active") @map("status_code")
+  isActive            Boolean       @default(true) @map("is_active")
+  metadata            Json          @default("{}")
+  versionNumber       Int           @default(1) @map("version_number")
+  createdBy           String?       @map("created_by") @db.Uuid
+  updatedBy           String?       @map("updated_by") @db.Uuid
+  deletedBy           String?       @map("deleted_by") @db.Uuid
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+  deletedAt           DateTime?     @map("deleted_at")
+  tenant              TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, academicYearId, code], map: "school_class_year_code_unique")
+  @@index([tenantId, campusId, gradeLevelId], map: "school_class_campus_grade_idx")
+  @@index([tenantId, academicYearId], map: "school_class_tenant_year_idx")
+  @@map("school_class")
+}
+
+model SchoolSection {
+  id                  String        @id @default(uuid()) @db.Uuid
+  tenantId            String        @map("tenant_id") @db.Uuid
+  classId             String        @map("class_id") @db.Uuid
+  roomId              String?       @map("room_id") @db.Uuid
+  code                String
+  name                String
+  capacity            Int?
+  enrolledCount       Int           @default(0) @map("enrolled_count")
+  classTeacherStaffId String?       @map("class_teacher_staff_id") @db.Uuid
+  isActive            Boolean       @default(true) @map("is_active")
+  metadata            Json          @default("{}")
+  versionNumber       Int           @default(1) @map("version_number")
+  createdBy           String?       @map("created_by") @db.Uuid
+  updatedBy           String?       @map("updated_by") @db.Uuid
+  deletedBy           String?       @map("deleted_by") @db.Uuid
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+  deletedAt           DateTime?     @map("deleted_at")
+  tenant              TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, classId, code], map: "school_section_class_code_unique")
+  @@index([tenantId, classId], map: "school_section_tenant_class_idx")
+  @@map("school_section")
+}
+
+model SchoolSubject {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  gradeLevelId  String?       @map("grade_level_id") @db.Uuid
+  departmentId  String?       @map("department_id") @db.Uuid
+  code          String
+  name          String
+  nameAr        String?       @map("name_ar")
+  subjectType   String        @default("core") @map("subject_type")
+  isElective    Boolean       @default(false) @map("is_elective")
+  creditHours   Decimal?      @map("credit_hours") @db.Decimal(6, 2)
+  maxMark       Decimal       @default(100) @map("max_mark") @db.Decimal(8, 2)
+  passMark      Decimal       @default(50) @map("pass_mark") @db.Decimal(8, 2)
+  weightPercent Decimal?      @map("weight_percent") @db.Decimal(6, 2)
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_subject_tenant_code_unique")
+  @@index([tenantId, gradeLevelId], map: "school_subject_tenant_grade_idx")
+  @@map("school_subject")
+}
+
+model SchoolRoom {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  campusId      String        @map("campus_id") @db.Uuid
+  code          String
+  name          String
+  roomType      String        @default("classroom") @map("room_type")
+  floorLabel    String?       @map("floor_label")
+  building      String?
+  capacity      Int?
+  isBookable    Boolean       @default(true) @map("is_bookable")
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, campusId, code], map: "school_room_campus_code_unique")
+  @@index([tenantId, campusId], map: "school_room_tenant_campus_idx")
+  @@map("school_room")
+}
+
+model SchoolBellPeriod {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  code           String
+  name           String
+  sequence       Int           @default(1)
+  startTime      String        @map("start_time")
+  endTime        String        @map("end_time")
+  periodType     String        @default("lesson") @map("period_type")
+  appliesToDays  Json          @default("[1,2,3,4,5]") @map("applies_to_days")
+  isInstructional Boolean      @default(true) @map("is_instructional")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_bell_tenant_code_unique")
+  @@index([tenantId, sequence], map: "school_bell_tenant_seq_idx")
+  @@map("school_bell_period")
+}
+
+model SchoolCalendarEvent {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  academicYearId String?       @map("academic_year_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  title          String
+  description    String?
+  eventType      String        @default("event") @map("event_type")
+  startDate      DateTime      @map("start_date")
+  endDate        DateTime      @map("end_date")
+  isAllDay       Boolean       @default(true) @map("is_all_day")
+  isHoliday      Boolean       @default(false) @map("is_holiday")
+  audienceCode   String        @default("all") @map("audience_code")
+  colorHex       String?       @map("color_hex")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, startDate], map: "school_calendar_tenant_start_idx")
+  @@index([tenantId, eventType], map: "school_calendar_tenant_type_idx")
+  @@map("school_calendar_event")
+}
+
+model SchoolGradingScale {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  gradeLevelId   String?       @map("grade_level_id") @db.Uuid
+  code           String
+  name           String
+  scaleType      String        @default("percentage") @map("scale_type")
+  passMark       Decimal       @default(50) @map("pass_mark") @db.Decimal(8, 2)
+  maxGpa         Decimal?      @map("max_gpa") @db.Decimal(6, 2)
+  roundingMode   String        @default("half_up") @map("rounding_mode")
+  decimalPlaces  Int           @default(2) @map("decimal_places")
+  isDefault      Boolean       @default(false) @map("is_default")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_grading_scale_code_unique")
+  @@index([tenantId, isDefault], map: "school_grading_scale_default_idx")
+  @@map("school_grading_scale")
+}
+
+model SchoolGradingBand {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  scaleId       String        @map("scale_id") @db.Uuid
+  gradeLabel    String        @map("grade_label")
+  minPercent    Decimal       @map("min_percent") @db.Decimal(8, 2)
+  maxPercent    Decimal       @map("max_percent") @db.Decimal(8, 2)
+  gpaPoint      Decimal?      @map("gpa_point") @db.Decimal(6, 2)
+  remark        String?
+  isPassing     Boolean       @default(true) @map("is_passing")
+  displayOrder  Int           @default(0) @map("display_order")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, scaleId, gradeLabel], map: "school_grading_band_unique")
+  @@index([tenantId, scaleId], map: "school_grading_band_scale_idx")
+  @@map("school_grading_band")
+}
+
+model SchoolPromotionRule {
+  id                  String        @id @default(uuid()) @db.Uuid
+  tenantId            String        @map("tenant_id") @db.Uuid
+  gradeLevelId        String?       @map("grade_level_id") @db.Uuid
+  code                String
+  name                String
+  minAveragePercent   Decimal       @default(50) @map("min_average_percent") @db.Decimal(8, 2)
+  minAttendancePercent Decimal      @default(75) @map("min_attendance_percent") @db.Decimal(8, 2)
+  maxFailedSubjects   Int           @default(2) @map("max_failed_subjects")
+  allowConditional    Boolean       @default(true) @map("allow_conditional")
+  requiresApproval    Boolean       @default(false) @map("requires_approval")
+  isActive            Boolean       @default(true) @map("is_active")
+  metadata            Json          @default("{}")
+  versionNumber       Int           @default(1) @map("version_number")
+  createdBy           String?       @map("created_by") @db.Uuid
+  updatedBy           String?       @map("updated_by") @db.Uuid
+  deletedBy           String?       @map("deleted_by") @db.Uuid
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+  deletedAt           DateTime?     @map("deleted_at")
+  tenant              TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_promotion_rule_code_unique")
+  @@index([tenantId, gradeLevelId], map: "school_promotion_rule_grade_idx")
+  @@map("school_promotion_rule")
+}
+
+// --- Admissions -------------------------------------------------------------
+
+model SchoolInquirySource {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  code          String
+  name          String
+  channelCode   String        @default("direct") @map("channel_code")
+  crmCampaignId String?       @map("crm_campaign_id") @db.Uuid
+  displayOrder  Int           @default(0) @map("display_order")
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_inquiry_source_code_unique")
+  @@map("school_inquiry_source")
+}
+
+model SchoolInquiry {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  campusId          String?       @map("campus_id") @db.Uuid
+  inquiryNumber     String        @map("inquiry_number")
+  sourceId          String?       @map("source_id") @db.Uuid
+  crmCustomerId     String?       @map("crm_customer_id") @db.Uuid
+  guardianName      String        @map("guardian_name")
+  guardianPhone     String?       @map("guardian_phone")
+  guardianEmail     String?       @map("guardian_email")
+  studentName       String        @map("student_name")
+  studentDateOfBirth DateTime?    @map("student_date_of_birth") @db.Date
+  genderCode        String?       @map("gender_code")
+  gradeLevelId      String?       @map("grade_level_id") @db.Uuid
+  academicYearId    String?       @map("academic_year_id") @db.Uuid
+  statusCode        String        @default("new") @map("status_code")
+  priorityCode      String        @default("normal") @map("priority_code")
+  assignedStaffId   String?       @map("assigned_staff_id") @db.Uuid
+  followUpAt        DateTime?     @map("follow_up_at")
+  lastContactedAt   DateTime?     @map("last_contacted_at")
+  convertedAt       DateTime?     @map("converted_at")
+  applicationId     String?       @map("application_id") @db.Uuid
+  lostReason        String?       @map("lost_reason")
+  notes             String?
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, inquiryNumber], map: "school_inquiry_number_unique")
+  @@index([tenantId, statusCode], map: "school_inquiry_tenant_status_idx")
+  @@index([tenantId, followUpAt], map: "school_inquiry_tenant_followup_idx")
+  @@map("school_inquiry")
+}
+
+model SchoolApplication {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  campusId           String        @map("campus_id") @db.Uuid
+  applicationNumber  String        @map("application_number")
+  inquiryId          String?       @map("inquiry_id") @db.Uuid
+  sourceId           String?       @map("source_id") @db.Uuid
+  academicYearId     String        @map("academic_year_id") @db.Uuid
+  gradeLevelId       String        @map("grade_level_id") @db.Uuid
+  preferredSectionId String?       @map("preferred_section_id") @db.Uuid
+  firstName          String        @map("first_name")
+  middleName         String?       @map("middle_name")
+  lastName           String        @map("last_name")
+  nameAr             String?       @map("name_ar")
+  dateOfBirth        DateTime      @map("date_of_birth") @db.Date
+  genderCode         String        @map("gender_code")
+  nationality        String?
+  nationalId         String?       @map("national_id")
+  bloodGroup         String?       @map("blood_group")
+  religion           String?
+  previousSchool     String?       @map("previous_school")
+  applicationType    String        @default("new") @map("application_type")
+  guardianName       String        @map("guardian_name")
+  guardianRelation   String?       @map("guardian_relation")
+  guardianPhone      String?       @map("guardian_phone")
+  guardianEmail      String?       @map("guardian_email")
+  addressLine        String?       @map("address_line")
+  city               String?
+  statusCode         String        @default("draft") @map("status_code")
+  stageCode          String        @default("submitted") @map("stage_code")
+  documentsVerified  Boolean       @default(false) @map("documents_verified")
+  reviewedByStaffId  String?       @map("reviewed_by_staff_id") @db.Uuid
+  reviewedAt         DateTime?     @map("reviewed_at")
+  decisionCode       String?       @map("decision_code")
+  decisionReason     String?       @map("decision_reason")
+  waitlistRank       Int?          @map("waitlist_rank")
+  submittedAt        DateTime?     @map("submitted_at")
+  enrolledAt         DateTime?     @map("enrolled_at")
+  studentId          String?       @map("student_id") @db.Uuid
+  formData           Json          @default("{}") @map("form_data")
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, applicationNumber], map: "school_application_number_unique")
+  @@index([tenantId, statusCode], map: "school_application_status_idx")
+  @@index([tenantId, academicYearId, gradeLevelId], map: "school_application_year_grade_idx")
+  @@map("school_application")
+}
+
+model SchoolApplicationDocument {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  applicationId  String        @map("application_id") @db.Uuid
+  documentType   String        @map("document_type")
+  documentName   String        @map("document_name")
+  filePath       String?       @map("file_path")
+  fileSizeBytes  Int?          @map("file_size_bytes")
+  mimeType       String?       @map("mime_type")
+  isRequired     Boolean       @default(true) @map("is_required")
+  isVerified     Boolean       @default(false) @map("is_verified")
+  verifiedByStaffId String?    @map("verified_by_staff_id") @db.Uuid
+  verifiedAt     DateTime?     @map("verified_at")
+  rejectionReason String?      @map("rejection_reason")
+  expiresAt      DateTime?     @map("expires_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, applicationId], map: "school_app_doc_application_idx")
+  @@map("school_application_document")
+}
+
+model SchoolInterview {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  applicationId     String        @map("application_id") @db.Uuid
+  interviewType     String        @default("parent") @map("interview_type")
+  scheduledAt       DateTime      @map("scheduled_at")
+  durationMinutes   Int           @default(30) @map("duration_minutes")
+  roomId            String?       @map("room_id") @db.Uuid
+  interviewerStaffId String?      @map("interviewer_staff_id") @db.Uuid
+  statusCode        String        @default("scheduled") @map("status_code")
+  outcomeCode       String?       @map("outcome_code")
+  score             Decimal?      @db.Decimal(8, 2)
+  notes             String?
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, applicationId], map: "school_interview_application_idx")
+  @@index([tenantId, scheduledAt], map: "school_interview_scheduled_idx")
+  @@map("school_interview")
+}
+
+model SchoolTest {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  applicationId  String        @map("application_id") @db.Uuid
+  testName       String        @map("test_name")
+  subjectId      String?       @map("subject_id") @db.Uuid
+  scheduledAt    DateTime      @map("scheduled_at")
+  roomId         String?       @map("room_id") @db.Uuid
+  invigilatorStaffId String?   @map("invigilator_staff_id") @db.Uuid
+  maxMark        Decimal       @default(100) @map("max_mark") @db.Decimal(8, 2)
+  passMark       Decimal       @default(50) @map("pass_mark") @db.Decimal(8, 2)
+  obtainedMark   Decimal?      @map("obtained_mark") @db.Decimal(8, 2)
+  statusCode     String        @default("scheduled") @map("status_code")
+  resultCode     String?       @map("result_code")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, applicationId], map: "school_test_application_idx")
+  @@index([tenantId, scheduledAt], map: "school_test_scheduled_idx")
+  @@map("school_test")
+}
+
+model SchoolEnrollment {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  studentId       String        @map("student_id") @db.Uuid
+  applicationId   String?       @map("application_id") @db.Uuid
+  academicYearId  String        @map("academic_year_id") @db.Uuid
+  campusId        String        @map("campus_id") @db.Uuid
+  gradeLevelId    String        @map("grade_level_id") @db.Uuid
+  classId         String        @map("class_id") @db.Uuid
+  sectionId       String        @map("section_id") @db.Uuid
+  rollNumber      String?       @map("roll_number")
+  enrollmentType  String        @default("new") @map("enrollment_type")
+  enrolledOn      DateTime      @map("enrolled_on") @db.Date
+  leftOn          DateTime?     @map("left_on") @db.Date
+  statusCode      String        @default("active") @map("status_code")
+  feeStructureId  String?       @map("fee_structure_id") @db.Uuid
+  isCurrent       Boolean       @default(true) @map("is_current")
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentId, academicYearId], map: "school_enrollment_student_year_unique")
+  @@index([tenantId, sectionId, statusCode], map: "school_enrollment_section_status_idx")
+  @@index([tenantId, studentId, isCurrent], map: "school_enrollment_student_current_idx")
+  @@map("school_enrollment")
+}
+
+model SchoolApplicationStatusHistory {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  applicationId String        @map("application_id") @db.Uuid
+  fromStatus    String?       @map("from_status")
+  toStatus      String        @map("to_status")
+  fromStage     String?       @map("from_stage")
+  toStage       String?       @map("to_stage")
+  changedByProfileId String?  @map("changed_by_profile_id") @db.Uuid
+  reason        String?
+  occurredAt    DateTime      @default(now()) @map("occurred_at")
+  metadata      Json          @default("{}")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, applicationId], map: "school_app_history_application_idx")
+  @@map("school_application_status_history")
+}
+
+// --- Students ---------------------------------------------------------------
+
+model SchoolStudent {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  campusId           String        @map("campus_id") @db.Uuid
+  studentCode         String       @map("student_code")
+  admissionNumber    String?       @map("admission_number")
+  profileId          String?       @map("profile_id") @db.Uuid
+  crmCustomerId      String?       @map("crm_customer_id") @db.Uuid
+  firstName          String        @map("first_name")
+  middleName         String?       @map("middle_name")
+  lastName           String        @map("last_name")
+  nameAr             String?       @map("name_ar")
+  dateOfBirth        DateTime      @map("date_of_birth") @db.Date
+  genderCode         String        @map("gender_code")
+  nationality        String?
+  nationalId         String?       @map("national_id")
+  bloodGroup         String?       @map("blood_group")
+  religion           String?
+  photoPath          String?       @map("photo_path")
+  email              String?
+  phone              String?
+  addressLine        String?       @map("address_line")
+  city               String?
+  country            String?
+  admissionDate      DateTime?     @map("admission_date") @db.Date
+  currentEnrollmentId String?      @map("current_enrollment_id") @db.Uuid
+  currentClassId     String?       @map("current_class_id") @db.Uuid
+  currentSectionId   String?       @map("current_section_id") @db.Uuid
+  statusCode         String        @default("active") @map("status_code")
+  hasPortalAccess    Boolean       @default(false) @map("has_portal_access")
+  transportRequired  Boolean       @default(false) @map("transport_required")
+  medicalAlert       String?       @map("medical_alert")
+  notes              String?
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentCode], map: "school_student_code_unique")
+  @@index([tenantId, statusCode], map: "school_student_tenant_status_idx")
+  @@index([tenantId, currentSectionId], map: "school_student_section_idx")
+  @@index([tenantId, lastName, firstName], map: "school_student_name_idx")
+  @@map("school_student")
+}
+
+model SchoolGuardian {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  guardianCode   String?       @map("guardian_code")
+  profileId      String?       @map("profile_id") @db.Uuid
+  crmCustomerId  String?       @map("crm_customer_id") @db.Uuid
+  firstName      String        @map("first_name")
+  lastName       String        @map("last_name")
+  nameAr         String?       @map("name_ar")
+  relationCode   String        @default("father") @map("relation_code")
+  nationalId     String?       @map("national_id")
+  occupation     String?
+  employer       String?
+  email          String?
+  phone          String?
+  altPhone       String?       @map("alt_phone")
+  whatsappPhone  String?       @map("whatsapp_phone")
+  addressLine    String?       @map("address_line")
+  city           String?
+  preferredLanguage String     @default("en") @map("preferred_language")
+  preferredChannel String      @default("email") @map("preferred_channel")
+  hasPortalAccess Boolean      @default(false) @map("has_portal_access")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, phone], map: "school_guardian_tenant_phone_idx")
+  @@index([tenantId, lastName], map: "school_guardian_tenant_name_idx")
+  @@map("school_guardian")
+}
+
+model SchoolStudentGuardian {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  studentId         String        @map("student_id") @db.Uuid
+  guardianId        String        @map("guardian_id") @db.Uuid
+  relationCode      String        @default("father") @map("relation_code")
+  isPrimary         Boolean       @default(false) @map("is_primary")
+  isEmergencyContact Boolean      @default(false) @map("is_emergency_contact")
+  isFeePayer        Boolean       @default(false) @map("is_fee_payer")
+  canPickup         Boolean       @default(true) @map("can_pickup")
+  receivesNotifications Boolean   @default(true) @map("receives_notifications")
+  priorityOrder     Int           @default(1) @map("priority_order")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentId, guardianId], map: "school_student_guardian_unique")
+  @@index([tenantId, guardianId], map: "school_student_guardian_guardian_idx")
+  @@map("school_student_guardian")
+}
+
+model SchoolStudentDocument {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  studentId      String        @map("student_id") @db.Uuid
+  documentType   String        @map("document_type")
+  documentName   String        @map("document_name")
+  documentNumber String?       @map("document_number")
+  filePath       String?       @map("file_path")
+  fileSizeBytes  Int?          @map("file_size_bytes")
+  mimeType       String?       @map("mime_type")
+  issuedOn       DateTime?     @map("issued_on") @db.Date
+  expiresAt      DateTime?     @map("expires_at") @db.Date
+  isVerified     Boolean       @default(false) @map("is_verified")
+  verifiedByStaffId String?    @map("verified_by_staff_id") @db.Uuid
+  verifiedAt     DateTime?     @map("verified_at")
+  isConfidential Boolean       @default(false) @map("is_confidential")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, studentId], map: "school_student_doc_student_idx")
+  @@map("school_student_document")
+}
+
+model SchoolStudentHealthProfile {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  studentId         String        @unique @map("student_id") @db.Uuid
+  bloodGroup        String?       @map("blood_group")
+  heightCm          Decimal?      @map("height_cm") @db.Decimal(8, 2)
+  weightKg          Decimal?      @map("weight_kg") @db.Decimal(8, 2)
+  allergies         String?
+  chronicConditions String?       @map("chronic_conditions")
+  medications       String?
+  disabilities      String?
+  dietaryRestrictions String?     @map("dietary_restrictions")
+  physicianName     String?       @map("physician_name")
+  physicianPhone    String?       @map("physician_phone")
+  insuranceProvider String?       @map("insurance_provider")
+  insuranceNumber   String?       @map("insurance_number")
+  emergencyContactName String?    @map("emergency_contact_name")
+  emergencyContactPhone String?   @map("emergency_contact_phone")
+  vaccinationStatus String?       @map("vaccination_status")
+  lastCheckupOn     DateTime?     @map("last_checkup_on") @db.Date
+  notes             String?
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId], map: "school_health_profile_tenant_idx")
+  @@map("school_student_health_profile")
+}
+
+model SchoolStudentTransfer {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  studentId         String        @map("student_id") @db.Uuid
+  transferType      String        @default("internal") @map("transfer_type")
+  fromCampusId      String?       @map("from_campus_id") @db.Uuid
+  toCampusId        String?       @map("to_campus_id") @db.Uuid
+  fromClassId       String?       @map("from_class_id") @db.Uuid
+  toClassId         String?       @map("to_class_id") @db.Uuid
+  fromSectionId     String?       @map("from_section_id") @db.Uuid
+  toSectionId       String?       @map("to_section_id") @db.Uuid
+  externalSchoolName String?      @map("external_school_name")
+  effectiveOn       DateTime      @map("effective_on") @db.Date
+  reason            String?
+  statusCode        String        @default("pending") @map("status_code")
+  approvalRequestId String?       @map("approval_request_id") @db.Uuid
+  approvedByProfileId String?     @map("approved_by_profile_id") @db.Uuid
+  approvedAt        DateTime?     @map("approved_at")
+  clearanceComplete Boolean       @default(false) @map("clearance_complete")
+  documentPath      String?       @map("document_path")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, studentId], map: "school_transfer_student_idx")
+  @@index([tenantId, statusCode], map: "school_transfer_status_idx")
+  @@map("school_student_transfer")
+}
+
+model SchoolStudentStatusHistory {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  studentId          String        @map("student_id") @db.Uuid
+  fromStatus         String?       @map("from_status")
+  toStatus           String        @map("to_status")
+  reasonCode         String?       @map("reason_code")
+  reason             String?
+  effectiveOn        DateTime      @map("effective_on") @db.Date
+  changedByProfileId String?       @map("changed_by_profile_id") @db.Uuid
+  occurredAt         DateTime      @default(now()) @map("occurred_at")
+  metadata           Json          @default("{}")
+  createdAt          DateTime      @default(now()) @map("created_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, studentId], map: "school_student_history_student_idx")
+  @@map("school_student_status_history")
+}
+
+// --- Attendance -------------------------------------------------------------
+
+model SchoolAttendanceSession {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String        @map("campus_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  classId        String        @map("class_id") @db.Uuid
+  sectionId      String        @map("section_id") @db.Uuid
+  subjectId      String?       @map("subject_id") @db.Uuid
+  bellPeriodId   String?       @map("bell_period_id") @db.Uuid
+  timetableId    String?       @map("timetable_id") @db.Uuid
+  sessionDate    DateTime      @map("session_date") @db.Date
+  sessionType    String        @default("daily") @map("session_type")
+  takenByStaffId String?       @map("taken_by_staff_id") @db.Uuid
+  statusCode     String        @default("open") @map("status_code")
+  presentCount   Int           @default(0) @map("present_count")
+  absentCount    Int           @default(0) @map("absent_count")
+  lateCount      Int           @default(0) @map("late_count")
+  excusedCount   Int           @default(0) @map("excused_count")
+  totalCount     Int           @default(0) @map("total_count")
+  lockedAt       DateTime?     @map("locked_at")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, sectionId, sessionDate, bellPeriodId], map: "school_att_session_unique")
+  @@index([tenantId, sessionDate], map: "school_att_session_date_idx")
+  @@index([tenantId, sectionId, sessionDate], map: "school_att_session_section_idx")
+  @@map("school_attendance_session")
+}
+
+model SchoolStudentAttendance {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  sessionId      String        @map("session_id") @db.Uuid
+  studentId      String        @map("student_id") @db.Uuid
+  enrollmentId   String?       @map("enrollment_id") @db.Uuid
+  sectionId      String        @map("section_id") @db.Uuid
+  sessionDate    DateTime      @map("session_date") @db.Date
+  statusCode     String        @default("present") @map("status_code")
+  isExcused      Boolean       @default(false) @map("is_excused")
+  minutesLate    Int?          @map("minutes_late")
+  reasonCode     String?       @map("reason_code")
+  reason         String?
+  markedByStaffId String?      @map("marked_by_staff_id") @db.Uuid
+  markedAt       DateTime      @default(now()) @map("marked_at")
+  notifiedAt     DateTime?     @map("notified_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, sessionId, studentId], map: "school_student_att_session_unique")
+  @@index([tenantId, studentId, sessionDate], map: "school_student_att_student_idx")
+  @@index([tenantId, sessionDate, statusCode], map: "school_student_att_date_status_idx")
+  @@map("school_student_attendance")
+}
+
+model SchoolStaffAttendance {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  staffProfileId String        @map("staff_profile_id") @db.Uuid
+  employeeId     String?       @map("employee_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  attendanceDate DateTime      @map("attendance_date") @db.Date
+  statusCode     String        @default("present") @map("status_code")
+  checkInAt      DateTime?     @map("check_in_at")
+  checkOutAt     DateTime?     @map("check_out_at")
+  minutesLate    Int?          @map("minutes_late")
+  workedMinutes  Int?          @map("worked_minutes")
+  leaveRequestId String?       @map("leave_request_id") @db.Uuid
+  hrDailyId      String?       @map("hr_daily_id") @db.Uuid
+  reason         String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, staffProfileId, attendanceDate], map: "school_staff_att_day_unique")
+  @@index([tenantId, attendanceDate], map: "school_staff_att_date_idx")
+  @@map("school_staff_attendance")
+}
+
+model SchoolAttendanceException {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  studentId      String?       @map("student_id") @db.Uuid
+  staffProfileId String?       @map("staff_profile_id") @db.Uuid
+  sectionId      String?       @map("section_id") @db.Uuid
+  exceptionType  String        @default("excused_absence") @map("exception_type")
+  fromDate       DateTime      @map("from_date") @db.Date
+  toDate         DateTime      @map("to_date") @db.Date
+  reasonCode     String?       @map("reason_code")
+  reason         String?
+  documentPath   String?       @map("document_path")
+  statusCode     String        @default("pending") @map("status_code")
+  approvedByProfileId String?  @map("approved_by_profile_id") @db.Uuid
+  approvedAt     DateTime?     @map("approved_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, studentId, fromDate], map: "school_att_exception_student_idx")
+  @@index([tenantId, statusCode], map: "school_att_exception_status_idx")
+  @@map("school_attendance_exception")
+}
+
+// --- Academics & timetable --------------------------------------------------
+
+model SchoolTimetable {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String        @map("campus_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  classId        String        @map("class_id") @db.Uuid
+  sectionId      String        @map("section_id") @db.Uuid
+  subjectId      String        @map("subject_id") @db.Uuid
+  teacherStaffId String?       @map("teacher_staff_id") @db.Uuid
+  roomId         String?       @map("room_id") @db.Uuid
+  bellPeriodId   String        @map("bell_period_id") @db.Uuid
+  dayOfWeek      Int           @map("day_of_week")
+  startTime      String        @map("start_time")
+  endTime        String        @map("end_time")
+  effectiveFrom  DateTime?     @map("effective_from") @db.Date
+  effectiveTo    DateTime?     @map("effective_to") @db.Date
+  isActive       Boolean       @default(true) @map("is_active")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, sectionId, dayOfWeek, bellPeriodId], map: "school_timetable_slot_unique")
+  @@index([tenantId, teacherStaffId, dayOfWeek], map: "school_timetable_teacher_idx")
+  @@index([tenantId, roomId, dayOfWeek], map: "school_timetable_room_idx")
+  @@index([tenantId, academicYearId, termId], map: "school_timetable_year_term_idx")
+  @@map("school_timetable")
+}
+
+model SchoolTimetableSubstitution {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  timetableId       String        @map("timetable_id") @db.Uuid
+  substituteDate    DateTime      @map("substitute_date") @db.Date
+  originalStaffId   String?       @map("original_staff_id") @db.Uuid
+  substituteStaffId String        @map("substitute_staff_id") @db.Uuid
+  roomId            String?       @map("room_id") @db.Uuid
+  reasonCode        String?       @map("reason_code")
+  reason            String?
+  leaveRequestId    String?       @map("leave_request_id") @db.Uuid
+  statusCode        String        @default("confirmed") @map("status_code")
+  notifiedAt        DateTime?     @map("notified_at")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, timetableId, substituteDate], map: "school_substitution_unique")
+  @@index([tenantId, substituteDate], map: "school_substitution_date_idx")
+  @@index([tenantId, substituteStaffId], map: "school_substitution_staff_idx")
+  @@map("school_timetable_substitution")
+}
+
+model SchoolExam {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String        @map("campus_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  gradeLevelId   String?       @map("grade_level_id") @db.Uuid
+  code           String
+  name           String
+  examType       String        @default("final") @map("exam_type")
+  gradingScaleId String?       @map("grading_scale_id") @db.Uuid
+  weightPercent  Decimal       @default(100) @map("weight_percent") @db.Decimal(6, 2)
+  startDate      DateTime      @map("start_date") @db.Date
+  endDate        DateTime      @map("end_date") @db.Date
+  statusCode     String        @default("draft") @map("status_code")
+  resultsPublished Boolean     @default(false) @map("results_published")
+  publishedAt    DateTime?     @map("published_at")
+  publishedByProfileId String? @map("published_by_profile_id") @db.Uuid
+  instructions   String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_exam_tenant_code_unique")
+  @@index([tenantId, academicYearId, termId], map: "school_exam_year_term_idx")
+  @@index([tenantId, statusCode], map: "school_exam_status_idx")
+  @@map("school_exam")
+}
+
+model SchoolExamSubject {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  examId         String        @map("exam_id") @db.Uuid
+  subjectId      String        @map("subject_id") @db.Uuid
+  classId        String?       @map("class_id") @db.Uuid
+  sectionId      String?       @map("section_id") @db.Uuid
+  roomId         String?       @map("room_id") @db.Uuid
+  examDate       DateTime?     @map("exam_date") @db.Date
+  startTime      String?       @map("start_time")
+  endTime        String?       @map("end_time")
+  maxMark        Decimal       @default(100) @map("max_mark") @db.Decimal(8, 2)
+  passMark       Decimal       @default(50) @map("pass_mark") @db.Decimal(8, 2)
+  weightPercent  Decimal       @default(100) @map("weight_percent") @db.Decimal(6, 2)
+  invigilatorStaffId String?   @map("invigilator_staff_id") @db.Uuid
+  statusCode     String        @default("scheduled") @map("status_code")
+  marksEntered   Boolean       @default(false) @map("marks_entered")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, examId, subjectId, sectionId], map: "school_exam_subject_unique")
+  @@index([tenantId, examId], map: "school_exam_subject_exam_idx")
+  @@index([tenantId, examDate], map: "school_exam_subject_date_idx")
+  @@map("school_exam_subject")
+}
+
+model SchoolAssessment {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  classId        String?       @map("class_id") @db.Uuid
+  sectionId      String        @map("section_id") @db.Uuid
+  subjectId      String        @map("subject_id") @db.Uuid
+  teacherStaffId String?       @map("teacher_staff_id") @db.Uuid
+  code           String
+  title          String
+  assessmentType String        @default("assignment") @map("assessment_type")
+  maxMark        Decimal       @default(100) @map("max_mark") @db.Decimal(8, 2)
+  passMark       Decimal       @default(50) @map("pass_mark") @db.Decimal(8, 2)
+  weightPercent  Decimal       @default(0) @map("weight_percent") @db.Decimal(6, 2)
+  assignedOn     DateTime?     @map("assigned_on") @db.Date
+  dueOn          DateTime?     @map("due_on") @db.Date
+  statusCode     String        @default("draft") @map("status_code")
+  marksEntered   Boolean       @default(false) @map("marks_entered")
+  instructions   String?
+  attachmentPath String?       @map("attachment_path")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_assessment_code_unique")
+  @@index([tenantId, sectionId, subjectId], map: "school_assessment_section_idx")
+  @@index([tenantId, dueOn], map: "school_assessment_due_idx")
+  @@map("school_assessment")
+}
+
+model SchoolGradeEntry {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  academicYearId  String        @map("academic_year_id") @db.Uuid
+  termId          String?       @map("term_id") @db.Uuid
+  studentId       String        @map("student_id") @db.Uuid
+  enrollmentId    String?       @map("enrollment_id") @db.Uuid
+  sectionId       String        @map("section_id") @db.Uuid
+  subjectId       String        @map("subject_id") @db.Uuid
+  examSubjectId   String?       @map("exam_subject_id") @db.Uuid
+  assessmentId    String?       @map("assessment_id") @db.Uuid
+  sourceType      String        @default("exam") @map("source_type")
+  maxMark         Decimal       @default(100) @map("max_mark") @db.Decimal(8, 2)
+  obtainedMark    Decimal?      @map("obtained_mark") @db.Decimal(8, 2)
+  percentage      Decimal?      @db.Decimal(8, 2)
+  gradeLabel      String?       @map("grade_label")
+  gpaPoint        Decimal?      @map("gpa_point") @db.Decimal(6, 2)
+  weightPercent   Decimal       @default(100) @map("weight_percent") @db.Decimal(6, 2)
+  isPassing       Boolean?      @map("is_passing")
+  isAbsent        Boolean       @default(false) @map("is_absent")
+  isExempt        Boolean       @default(false) @map("is_exempt")
+  statusCode      String        @default("draft") @map("status_code")
+  remark          String?
+  enteredByStaffId String?      @map("entered_by_staff_id") @db.Uuid
+  enteredAt       DateTime      @default(now()) @map("entered_at")
+  publishedAt     DateTime?     @map("published_at")
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentId, examSubjectId], map: "school_grade_entry_exam_unique")
+  @@unique([tenantId, studentId, assessmentId], map: "school_grade_entry_assessment_unique")
+  @@index([tenantId, sectionId, subjectId], map: "school_grade_entry_section_idx")
+  @@index([tenantId, studentId, academicYearId], map: "school_grade_entry_student_idx")
+  @@map("school_grade_entry")
+}
+
+model SchoolReportCard {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  academicYearId    String        @map("academic_year_id") @db.Uuid
+  termId            String?       @map("term_id") @db.Uuid
+  examId            String?       @map("exam_id") @db.Uuid
+  studentId         String        @map("student_id") @db.Uuid
+  enrollmentId      String?       @map("enrollment_id") @db.Uuid
+  sectionId         String        @map("section_id") @db.Uuid
+  cardNumber        String        @map("card_number")
+  gradingScaleId    String?       @map("grading_scale_id") @db.Uuid
+  totalMax          Decimal       @default(0) @map("total_max") @db.Decimal(12, 2)
+  totalObtained     Decimal       @default(0) @map("total_obtained") @db.Decimal(12, 2)
+  averagePercent    Decimal       @default(0) @map("average_percent") @db.Decimal(8, 2)
+  gpa               Decimal?      @db.Decimal(6, 2)
+  gradeLabel        String?       @map("grade_label")
+  rankInSection     Int?          @map("rank_in_section")
+  rankInGrade       Int?          @map("rank_in_grade")
+  subjectsPassed    Int           @default(0) @map("subjects_passed")
+  subjectsFailed    Int           @default(0) @map("subjects_failed")
+  attendancePercent Decimal?      @map("attendance_percent") @db.Decimal(8, 2)
+  daysPresent       Int?          @map("days_present")
+  daysAbsent        Int?          @map("days_absent")
+  resultCode        String?       @map("result_code")
+  statusCode        String        @default("draft") @map("status_code")
+  teacherRemark     String?       @map("teacher_remark")
+  principalRemark   String?       @map("principal_remark")
+  documentPath      String?       @map("document_path")
+  publishedAt       DateTime?     @map("published_at")
+  notifiedAt        DateTime?     @map("notified_at")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, cardNumber], map: "school_report_card_number_unique")
+  @@unique([tenantId, studentId, examId], map: "school_report_card_student_exam_unique")
+  @@index([tenantId, sectionId, statusCode], map: "school_report_card_section_idx")
+  @@map("school_report_card")
+}
+
+model SchoolReportCardLine {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  reportCardId  String        @map("report_card_id") @db.Uuid
+  subjectId     String        @map("subject_id") @db.Uuid
+  subjectName   String        @map("subject_name")
+  maxMark       Decimal       @default(0) @map("max_mark") @db.Decimal(12, 2)
+  obtainedMark  Decimal       @default(0) @map("obtained_mark") @db.Decimal(12, 2)
+  percentage    Decimal       @default(0) @db.Decimal(8, 2)
+  gradeLabel    String?       @map("grade_label")
+  gpaPoint      Decimal?      @map("gpa_point") @db.Decimal(6, 2)
+  isPassing     Boolean       @default(true) @map("is_passing")
+  teacherRemark String?       @map("teacher_remark")
+  displayOrder  Int           @default(0) @map("display_order")
+  metadata      Json          @default("{}")
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, reportCardId, subjectId], map: "school_report_card_line_unique")
+  @@index([tenantId, reportCardId], map: "school_report_card_line_card_idx")
+  @@map("school_report_card_line")
+}
+
+model SchoolPromotionResult {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  academicYearId     String        @map("academic_year_id") @db.Uuid
+  studentId          String        @map("student_id") @db.Uuid
+  enrollmentId       String?       @map("enrollment_id") @db.Uuid
+  fromGradeLevelId   String        @map("from_grade_level_id") @db.Uuid
+  toGradeLevelId     String?       @map("to_grade_level_id") @db.Uuid
+  fromSectionId      String?       @map("from_section_id") @db.Uuid
+  toSectionId        String?       @map("to_section_id") @db.Uuid
+  promotionRuleId    String?       @map("promotion_rule_id") @db.Uuid
+  averagePercent     Decimal?      @map("average_percent") @db.Decimal(8, 2)
+  attendancePercent  Decimal?      @map("attendance_percent") @db.Decimal(8, 2)
+  subjectsFailed     Int           @default(0) @map("subjects_failed")
+  decisionCode       String        @default("pending") @map("decision_code")
+  isOverridden       Boolean       @default(false) @map("is_overridden")
+  overrideReason     String?       @map("override_reason")
+  decidedByProfileId String?       @map("decided_by_profile_id") @db.Uuid
+  decidedAt          DateTime?     @map("decided_at")
+  appliedAt          DateTime?     @map("applied_at")
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentId, academicYearId], map: "school_promotion_result_unique")
+  @@index([tenantId, academicYearId, decisionCode], map: "school_promotion_result_year_idx")
+  @@map("school_promotion_result")
+}
+
+// --- School finance ---------------------------------------------------------
+// Student billing lives here (class/grade/campus dimensions Finance does not
+// carry); the GL side stays in fin_* via `fin_invoice_id` / `journal_entry_id`.
+
+model SchoolFeeCategory {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  code           String
+  name           String
+  nameAr         String?       @map("name_ar")
+  categoryType   String        @default("tuition") @map("category_type")
+  frequencyCode  String        @default("term") @map("frequency_code")
+  isRefundable   Boolean       @default(false) @map("is_refundable")
+  isMandatory    Boolean       @default(true) @map("is_mandatory")
+  isTaxable      Boolean       @default(false) @map("is_taxable")
+  taxRateId      String?       @map("tax_rate_id") @db.Uuid
+  revenueAccountId String?     @map("revenue_account_id") @db.Uuid
+  receivableAccountId String?  @map("receivable_account_id") @db.Uuid
+  displayOrder   Int           @default(0) @map("display_order")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_fee_category_code_unique")
+  @@index([tenantId, isActive], map: "school_fee_category_active_idx")
+  @@map("school_fee_category")
+}
+
+model SchoolFeeStructure {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  academicYearId String        @map("academic_year_id") @db.Uuid
+  gradeLevelId   String?       @map("grade_level_id") @db.Uuid
+  code           String
+  name           String
+  currencyCode   String        @default("USD") @map("currency_code")
+  billingCycle   String        @default("term") @map("billing_cycle")
+  installmentCount Int         @default(1) @map("installment_count")
+  totalAmount    Decimal       @default(0) @map("total_amount") @db.Decimal(14, 2)
+  dueDayOfMonth  Int?          @map("due_day_of_month")
+  statusCode     String        @default("draft") @map("status_code")
+  effectiveFrom  DateTime?     @map("effective_from") @db.Date
+  effectiveTo    DateTime?     @map("effective_to") @db.Date
+  isDefault      Boolean       @default(false) @map("is_default")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_fee_structure_code_unique")
+  @@index([tenantId, academicYearId, gradeLevelId], map: "school_fee_structure_year_idx")
+  @@map("school_fee_structure")
+}
+
+model SchoolFeeStructureLine {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  feeStructureId String        @map("fee_structure_id") @db.Uuid
+  feeCategoryId  String        @map("fee_category_id") @db.Uuid
+  termId         String?       @map("term_id") @db.Uuid
+  amount         Decimal       @default(0) @db.Decimal(14, 2)
+  frequencyCode  String        @default("term") @map("frequency_code")
+  isMandatory    Boolean       @default(true) @map("is_mandatory")
+  isProrated     Boolean       @default(false) @map("is_prorated")
+  dueOffsetDays  Int           @default(0) @map("due_offset_days")
+  displayOrder   Int           @default(0) @map("display_order")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, feeStructureId], map: "school_fee_line_structure_idx")
+  @@map("school_fee_structure_line")
+}
+
+model SchoolStudentInvoice {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  campusId        String        @map("campus_id") @db.Uuid
+  academicYearId  String        @map("academic_year_id") @db.Uuid
+  termId          String?       @map("term_id") @db.Uuid
+  studentId       String        @map("student_id") @db.Uuid
+  enrollmentId    String?       @map("enrollment_id") @db.Uuid
+  gradeLevelId    String?       @map("grade_level_id") @db.Uuid
+  sectionId       String?       @map("section_id") @db.Uuid
+  feeStructureId  String?       @map("fee_structure_id") @db.Uuid
+  invoiceNumber   String        @map("invoice_number")
+  invoiceDate     DateTime      @map("invoice_date") @db.Date
+  dueDate         DateTime      @map("due_date") @db.Date
+  currencyCode    String        @default("USD") @map("currency_code")
+  subtotalAmount  Decimal       @default(0) @map("subtotal_amount") @db.Decimal(14, 2)
+  discountAmount  Decimal       @default(0) @map("discount_amount") @db.Decimal(14, 2)
+  scholarshipAmount Decimal     @default(0) @map("scholarship_amount") @db.Decimal(14, 2)
+  taxAmount       Decimal       @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  penaltyAmount   Decimal       @default(0) @map("penalty_amount") @db.Decimal(14, 2)
+  totalAmount     Decimal       @default(0) @map("total_amount") @db.Decimal(14, 2)
+  paidAmount      Decimal       @default(0) @map("paid_amount") @db.Decimal(14, 2)
+  refundedAmount  Decimal       @default(0) @map("refunded_amount") @db.Decimal(14, 2)
+  balanceAmount   Decimal       @default(0) @map("balance_amount") @db.Decimal(14, 2)
+  statusCode      String        @default("draft") @map("status_code")
+  paymentStatus   String        @default("unpaid") @map("payment_status")
+  finInvoiceId    String?       @map("fin_invoice_id") @db.Uuid
+  journalEntryId  String?       @map("journal_entry_id") @db.Uuid
+  postedAt        DateTime?     @map("posted_at")
+  cancelledAt     DateTime?     @map("cancelled_at")
+  notifiedAt      DateTime?     @map("notified_at")
+  lastReminderAt  DateTime?     @map("last_reminder_at")
+  notes           String?
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, invoiceNumber], map: "school_invoice_number_unique")
+  @@index([tenantId, studentId, statusCode], map: "school_invoice_student_idx")
+  @@index([tenantId, dueDate, paymentStatus], map: "school_invoice_due_status_idx")
+  @@index([tenantId, academicYearId, termId], map: "school_invoice_year_term_idx")
+  @@map("school_student_invoice")
+}
+
+model SchoolStudentInvoiceItem {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  invoiceId      String        @map("invoice_id") @db.Uuid
+  feeCategoryId  String        @map("fee_category_id") @db.Uuid
+  feeStructureLineId String?   @map("fee_structure_line_id") @db.Uuid
+  description    String
+  quantity       Decimal       @default(1) @db.Decimal(12, 3)
+  unitAmount     Decimal       @default(0) @map("unit_amount") @db.Decimal(14, 2)
+  discountAmount Decimal       @default(0) @map("discount_amount") @db.Decimal(14, 2)
+  taxRateId      String?       @map("tax_rate_id") @db.Uuid
+  taxAmount      Decimal       @default(0) @map("tax_amount") @db.Decimal(14, 2)
+  lineTotal      Decimal       @default(0) @map("line_total") @db.Decimal(14, 2)
+  revenueAccountId String?     @map("revenue_account_id") @db.Uuid
+  displayOrder   Int           @default(0) @map("display_order")
+  metadata       Json          @default("{}")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, invoiceId], map: "school_invoice_item_invoice_idx")
+  @@map("school_student_invoice_item")
+}
+
+model SchoolFeeInstallment {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  studentId     String        @map("student_id") @db.Uuid
+  invoiceId     String?       @map("invoice_id") @db.Uuid
+  feeStructureId String?      @map("fee_structure_id") @db.Uuid
+  sequence      Int           @default(1)
+  dueDate       DateTime      @map("due_date") @db.Date
+  amount        Decimal       @default(0) @db.Decimal(14, 2)
+  paidAmount    Decimal       @default(0) @map("paid_amount") @db.Decimal(14, 2)
+  statusCode    String        @default("pending") @map("status_code")
+  paidAt        DateTime?     @map("paid_at")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, studentId, statusCode], map: "school_installment_student_idx")
+  @@index([tenantId, dueDate], map: "school_installment_due_idx")
+  @@map("school_fee_installment")
+}
+
+model SchoolStudentPayment {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  campusId        String?       @map("campus_id") @db.Uuid
+  studentId       String        @map("student_id") @db.Uuid
+  invoiceId       String?       @map("invoice_id") @db.Uuid
+  installmentId   String?       @map("installment_id") @db.Uuid
+  guardianId      String?       @map("guardian_id") @db.Uuid
+  paymentNumber   String        @map("payment_number")
+  receiptNumber   String?       @map("receipt_number")
+  paymentDate     DateTime      @map("payment_date") @db.Date
+  currencyCode    String        @default("USD") @map("currency_code")
+  amount          Decimal       @default(0) @db.Decimal(14, 2)
+  methodCode      String        @default("cash") @map("method_code")
+  referenceNumber String?       @map("reference_number")
+  bankName        String?       @map("bank_name")
+  chequeNumber    String?       @map("cheque_number")
+  chequeDate      DateTime?     @map("cheque_date") @db.Date
+  statusCode      String        @default("confirmed") @map("status_code")
+  cashAccountId   String?       @map("cash_account_id") @db.Uuid
+  finReceiptId    String?       @map("fin_receipt_id") @db.Uuid
+  journalEntryId  String?       @map("journal_entry_id") @db.Uuid
+  collectedByProfileId String?  @map("collected_by_profile_id") @db.Uuid
+  receiptPath     String?       @map("receipt_path")
+  notifiedAt      DateTime?     @map("notified_at")
+  notes           String?
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, paymentNumber], map: "school_payment_number_unique")
+  @@index([tenantId, studentId, paymentDate], map: "school_payment_student_idx")
+  @@index([tenantId, invoiceId], map: "school_payment_invoice_idx")
+  @@index([tenantId, paymentDate], map: "school_payment_date_idx")
+  @@map("school_student_payment")
+}
+
+model SchoolScholarship {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  studentId         String?       @map("student_id") @db.Uuid
+  academicYearId    String?       @map("academic_year_id") @db.Uuid
+  code              String
+  name              String
+  scholarshipType   String        @default("merit") @map("scholarship_type")
+  sponsorName       String?       @map("sponsor_name")
+  valueType         String        @default("percentage") @map("value_type")
+  valueAmount       Decimal       @default(0) @map("value_amount") @db.Decimal(14, 2)
+  maxAmount         Decimal?      @map("max_amount") @db.Decimal(14, 2)
+  appliesToCategoryId String?     @map("applies_to_category_id") @db.Uuid
+  validFrom         DateTime?     @map("valid_from") @db.Date
+  validTo           DateTime?     @map("valid_to") @db.Date
+  statusCode        String        @default("pending") @map("status_code")
+  approvalRequestId String?       @map("approval_request_id") @db.Uuid
+  approvedByProfileId String?     @map("approved_by_profile_id") @db.Uuid
+  approvedAt        DateTime?     @map("approved_at")
+  rejectionReason   String?       @map("rejection_reason")
+  documentPath      String?       @map("document_path")
+  notes             String?
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_scholarship_code_unique")
+  @@index([tenantId, studentId, statusCode], map: "school_scholarship_student_idx")
+  @@map("school_scholarship")
+}
+
+model SchoolDiscountRule {
+  id               String        @id @default(uuid()) @db.Uuid
+  tenantId         String        @map("tenant_id") @db.Uuid
+  code             String
+  name             String
+  discountType     String        @default("sibling") @map("discount_type")
+  valueType        String        @default("percentage") @map("value_type")
+  valueAmount      Decimal       @default(0) @map("value_amount") @db.Decimal(14, 2)
+  maxAmount        Decimal?      @map("max_amount") @db.Decimal(14, 2)
+  appliesToCategoryId String?    @map("applies_to_category_id") @db.Uuid
+  gradeLevelId     String?       @map("grade_level_id") @db.Uuid
+  minSiblings      Int?          @map("min_siblings")
+  conditionJson    Json          @default("{}") @map("condition_json")
+  priority         Int           @default(0)
+  isStackable      Boolean       @default(false) @map("is_stackable")
+  requiresApproval Boolean       @default(false) @map("requires_approval")
+  validFrom        DateTime?     @map("valid_from") @db.Date
+  validTo          DateTime?     @map("valid_to") @db.Date
+  isActive         Boolean       @default(true) @map("is_active")
+  metadata         Json          @default("{}")
+  versionNumber    Int           @default(1) @map("version_number")
+  createdBy        String?       @map("created_by") @db.Uuid
+  updatedBy        String?       @map("updated_by") @db.Uuid
+  deletedBy        String?       @map("deleted_by") @db.Uuid
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  deletedAt        DateTime?     @map("deleted_at")
+  tenant           TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_discount_rule_code_unique")
+  @@index([tenantId, isActive, priority], map: "school_discount_rule_active_idx")
+  @@map("school_discount_rule")
+}
+
+model SchoolFeePenaltyRule {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  code            String
+  name            String
+  appliesToCategoryId String?   @map("applies_to_category_id") @db.Uuid
+  graceDays       Int           @default(0) @map("grace_days")
+  valueType       String        @default("fixed") @map("value_type")
+  valueAmount     Decimal       @default(0) @map("value_amount") @db.Decimal(14, 2)
+  chargeFrequency String        @default("once") @map("charge_frequency")
+  maxAmount       Decimal?      @map("max_amount") @db.Decimal(14, 2)
+  isAutomatic     Boolean       @default(true) @map("is_automatic")
+  isActive        Boolean       @default(true) @map("is_active")
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_penalty_rule_code_unique")
+  @@index([tenantId, isActive], map: "school_penalty_rule_active_idx")
+  @@map("school_fee_penalty_rule")
+}
+
+model SchoolFeeRefund {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  studentId          String        @map("student_id") @db.Uuid
+  invoiceId          String?       @map("invoice_id") @db.Uuid
+  paymentId          String?       @map("payment_id") @db.Uuid
+  refundNumber       String        @map("refund_number")
+  refundDate         DateTime      @map("refund_date") @db.Date
+  currencyCode       String        @default("USD") @map("currency_code")
+  amount             Decimal       @default(0) @db.Decimal(14, 2)
+  reasonCode         String?       @map("reason_code")
+  reason             String?
+  methodCode         String        @default("bank_transfer") @map("method_code")
+  statusCode         String        @default("pending") @map("status_code")
+  approvalRequestId  String?       @map("approval_request_id") @db.Uuid
+  approvedByProfileId String?      @map("approved_by_profile_id") @db.Uuid
+  approvedAt         DateTime?     @map("approved_at")
+  journalEntryId     String?       @map("journal_entry_id") @db.Uuid
+  processedAt        DateTime?     @map("processed_at")
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, refundNumber], map: "school_refund_number_unique")
+  @@index([tenantId, studentId], map: "school_refund_student_idx")
+  @@index([tenantId, statusCode], map: "school_refund_status_idx")
+  @@map("school_fee_refund")
+}
+
+// --- School HR link ---------------------------------------------------------
+// `hr_employees` stays the employee master. These tables add only the
+// education-specific overlay (teaching load, class/subject assignment).
+
+model SchoolStaffProfile {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  employeeId     String?       @map("employee_id") @db.Uuid
+  profileId      String?       @map("profile_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  departmentId   String?       @map("department_id") @db.Uuid
+  staffCode      String        @map("staff_code")
+  firstName      String        @map("first_name")
+  lastName       String        @map("last_name")
+  nameAr         String?       @map("name_ar")
+  staffType      String        @default("teacher") @map("staff_type")
+  designation    String?
+  email          String?
+  phone          String?
+  photoPath      String?       @map("photo_path")
+  qualification  String?
+  specialization String?
+  experienceYears Decimal?     @map("experience_years") @db.Decimal(6, 2)
+  joinedOn       DateTime?     @map("joined_on") @db.Date
+  isTeaching     Boolean       @default(true) @map("is_teaching")
+  maxWeeklyPeriods Int?        @map("max_weekly_periods")
+  statusCode     String        @default("active") @map("status_code")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, staffCode], map: "school_staff_code_unique")
+  @@index([tenantId, statusCode, staffType], map: "school_staff_status_type_idx")
+  @@index([tenantId, employeeId], map: "school_staff_employee_idx")
+  @@index([tenantId, profileId], map: "school_staff_profile_idx")
+  @@map("school_staff_profile")
+}
+
+model SchoolTeacherAssignment {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  staffProfileId  String        @map("staff_profile_id") @db.Uuid
+  academicYearId  String        @map("academic_year_id") @db.Uuid
+  termId          String?       @map("term_id") @db.Uuid
+  classId         String?       @map("class_id") @db.Uuid
+  sectionId       String?       @map("section_id") @db.Uuid
+  subjectId       String?       @map("subject_id") @db.Uuid
+  assignmentType  String        @default("subject_teacher") @map("assignment_type")
+  weeklyPeriods   Int?          @map("weekly_periods")
+  isClassTeacher  Boolean       @default(false) @map("is_class_teacher")
+  canEnterGrades  Boolean       @default(true) @map("can_enter_grades")
+  canMarkAttendance Boolean     @default(true) @map("can_mark_attendance")
+  effectiveFrom   DateTime?     @map("effective_from") @db.Date
+  effectiveTo     DateTime?     @map("effective_to") @db.Date
+  statusCode      String        @default("active") @map("status_code")
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, staffProfileId, sectionId, subjectId, academicYearId], map: "school_teacher_assignment_unique")
+  @@index([tenantId, staffProfileId, statusCode], map: "school_teacher_assign_staff_idx")
+  @@index([tenantId, sectionId, subjectId], map: "school_teacher_assign_section_idx")
+  @@map("school_teacher_assignment")
+}
+
+model SchoolStaffContract {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  staffProfileId String        @map("staff_profile_id") @db.Uuid
+  employeeId     String?       @map("employee_id") @db.Uuid
+  contractNumber String        @map("contract_number")
+  contractType   String        @default("permanent") @map("contract_type")
+  startDate      DateTime      @map("start_date") @db.Date
+  endDate        DateTime?     @map("end_date") @db.Date
+  probationEndDate DateTime?   @map("probation_end_date") @db.Date
+  currencyCode   String        @default("USD") @map("currency_code")
+  baseSalary     Decimal?      @map("base_salary") @db.Decimal(14, 2)
+  weeklyHours    Decimal?      @map("weekly_hours") @db.Decimal(6, 2)
+  noticePeriodDays Int?        @map("notice_period_days")
+  statusCode     String        @default("active") @map("status_code")
+  documentPath   String?       @map("document_path")
+  renewedFromId  String?       @map("renewed_from_id") @db.Uuid
+  terminatedOn   DateTime?     @map("terminated_on") @db.Date
+  terminationReason String?    @map("termination_reason")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, contractNumber], map: "school_contract_number_unique")
+  @@index([tenantId, staffProfileId, statusCode], map: "school_contract_staff_idx")
+  @@index([tenantId, endDate], map: "school_contract_end_idx")
+  @@map("school_staff_contract")
+}
+
+model SchoolLeaveRequest {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  staffProfileId    String        @map("staff_profile_id") @db.Uuid
+  employeeId        String?       @map("employee_id") @db.Uuid
+  hrLeaveRequestId  String?       @map("hr_leave_request_id") @db.Uuid
+  requestNumber     String        @map("request_number")
+  leaveTypeCode     String        @map("leave_type_code")
+  fromDate          DateTime      @map("from_date") @db.Date
+  toDate            DateTime      @map("to_date") @db.Date
+  daysCount         Decimal       @default(0) @map("days_count") @db.Decimal(8, 2)
+  reason            String?
+  statusCode        String        @default("pending") @map("status_code")
+  approvalRequestId String?       @map("approval_request_id") @db.Uuid
+  approvedByProfileId String?     @map("approved_by_profile_id") @db.Uuid
+  approvedAt        DateTime?     @map("approved_at")
+  rejectionReason   String?       @map("rejection_reason")
+  substitutionArranged Boolean    @default(false) @map("substitution_arranged")
+  documentPath      String?       @map("document_path")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, requestNumber], map: "school_leave_number_unique")
+  @@index([tenantId, staffProfileId, statusCode], map: "school_leave_staff_idx")
+  @@index([tenantId, fromDate], map: "school_leave_from_idx")
+  @@map("school_leave_request")
+}
+
+model SchoolPayrollLink {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  staffProfileId String        @map("staff_profile_id") @db.Uuid
+  employeeId     String?       @map("employee_id") @db.Uuid
+  hrPayrollRunId String?       @map("hr_payroll_run_id") @db.Uuid
+  hrPayrollDetailId String?    @map("hr_payroll_detail_id") @db.Uuid
+  periodCode     String        @map("period_code")
+  currencyCode   String        @default("USD") @map("currency_code")
+  grossAmount    Decimal       @default(0) @map("gross_amount") @db.Decimal(14, 2)
+  deductionAmount Decimal      @default(0) @map("deduction_amount") @db.Decimal(14, 2)
+  netAmount      Decimal       @default(0) @map("net_amount") @db.Decimal(14, 2)
+  periodsTaught  Int?          @map("periods_taught")
+  daysPresent    Decimal?      @map("days_present") @db.Decimal(8, 2)
+  daysAbsent     Decimal?      @map("days_absent") @db.Decimal(8, 2)
+  statusCode     String        @default("draft") @map("status_code")
+  syncedAt       DateTime?     @map("synced_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, staffProfileId, periodCode], map: "school_payroll_link_period_unique")
+  @@index([tenantId, periodCode], map: "school_payroll_link_period_idx")
+  @@map("school_payroll_link")
+}
+
+// --- School inventory link --------------------------------------------------
+
+model SchoolStockIssue {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  issueNumber    String        @map("issue_number")
+  issueDate      DateTime      @map("issue_date") @db.Date
+  recipientType  String        @default("student") @map("recipient_type")
+  studentId      String?       @map("student_id") @db.Uuid
+  staffProfileId String?       @map("staff_profile_id") @db.Uuid
+  sectionId      String?       @map("section_id") @db.Uuid
+  warehouseId    String?       @map("warehouse_id") @db.Uuid
+  locationId     String?       @map("location_id") @db.Uuid
+  purposeCode    String        @default("issue") @map("purpose_code")
+  statusCode     String        @default("draft") @map("status_code")
+  totalQuantity  Decimal       @default(0) @map("total_quantity") @db.Decimal(14, 3)
+  totalValue     Decimal       @default(0) @map("total_value") @db.Decimal(14, 2)
+  movementId     String?       @map("movement_id") @db.Uuid
+  isChargeable   Boolean       @default(false) @map("is_chargeable")
+  invoiceId      String?       @map("invoice_id") @db.Uuid
+  issuedByProfileId String?    @map("issued_by_profile_id") @db.Uuid
+  issuedAt       DateTime?     @map("issued_at")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, issueNumber], map: "school_stock_issue_number_unique")
+  @@index([tenantId, studentId], map: "school_stock_issue_student_idx")
+  @@index([tenantId, issueDate], map: "school_stock_issue_date_idx")
+  @@map("school_stock_issue")
+}
+
+model SchoolItemUsage {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  stockIssueId   String?       @map("stock_issue_id") @db.Uuid
+  productId      String        @map("product_id") @db.Uuid
+  productName    String?       @map("product_name")
+  usageType      String        @default("issue") @map("usage_type")
+  campusId       String?       @map("campus_id") @db.Uuid
+  sectionId      String?       @map("section_id") @db.Uuid
+  departmentId   String?       @map("department_id") @db.Uuid
+  studentId      String?       @map("student_id") @db.Uuid
+  staffProfileId String?       @map("staff_profile_id") @db.Uuid
+  quantity       Decimal       @default(0) @db.Decimal(14, 3)
+  uomId          String?       @map("uom_id") @db.Uuid
+  unitCost       Decimal       @default(0) @map("unit_cost") @db.Decimal(14, 4)
+  totalCost      Decimal       @default(0) @map("total_cost") @db.Decimal(14, 2)
+  usedOn         DateTime      @map("used_on") @db.Date
+  isDamaged      Boolean       @default(false) @map("is_damaged")
+  isLost         Boolean       @default(false) @map("is_lost")
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, productId, usedOn], map: "school_item_usage_product_idx")
+  @@index([tenantId, stockIssueId], map: "school_item_usage_issue_idx")
+  @@map("school_item_usage")
+}
+
+model SchoolAssetAssignment {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  assetId        String?       @map("asset_id") @db.Uuid
+  productId      String?       @map("product_id") @db.Uuid
+  assetTag       String        @map("asset_tag")
+  assetName      String        @map("asset_name")
+  campusId       String?       @map("campus_id") @db.Uuid
+  roomId         String?       @map("room_id") @db.Uuid
+  assigneeType   String        @default("room") @map("assignee_type")
+  staffProfileId String?       @map("staff_profile_id") @db.Uuid
+  studentId      String?       @map("student_id") @db.Uuid
+  departmentId   String?       @map("department_id") @db.Uuid
+  assignedOn     DateTime      @map("assigned_on") @db.Date
+  dueBackOn      DateTime?     @map("due_back_on") @db.Date
+  returnedOn     DateTime?     @map("returned_on") @db.Date
+  conditionCode  String        @default("good") @map("condition_code")
+  statusCode     String        @default("assigned") @map("status_code")
+  isDamaged      Boolean       @default(false) @map("is_damaged")
+  isLost         Boolean       @default(false) @map("is_lost")
+  chargedAmount  Decimal?      @map("charged_amount") @db.Decimal(14, 2)
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, assetTag], map: "school_asset_tag_unique")
+  @@index([tenantId, statusCode], map: "school_asset_status_idx")
+  @@index([tenantId, campusId, roomId], map: "school_asset_location_idx")
+  @@map("school_asset_assignment")
+}
+
+model SchoolPurchaseRequestLink {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  purchaseRequisitionId String?    @map("purchase_requisition_id") @db.Uuid
+  campusId           String?       @map("campus_id") @db.Uuid
+  departmentId       String?       @map("department_id") @db.Uuid
+  requestedByStaffId String?       @map("requested_by_staff_id") @db.Uuid
+  purposeCode        String        @default("supplies") @map("purpose_code")
+  academicYearId     String?       @map("academic_year_id") @db.Uuid
+  budgetAmount       Decimal?      @map("budget_amount") @db.Decimal(14, 2)
+  statusCode         String        @default("draft") @map("status_code")
+  neededOn           DateTime?     @map("needed_on") @db.Date
+  notes              String?
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, statusCode], map: "school_pr_link_status_idx")
+  @@index([tenantId, purchaseRequisitionId], map: "school_pr_link_req_idx")
+  @@map("school_purchase_request_link")
+}
+
+// --- School CRM / communication link ---------------------------------------
+
+model SchoolMessageTemplate {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  code          String
+  name          String
+  channelCode   String        @default("email") @map("channel_code")
+  languageCode  String        @default("en") @map("language_code")
+  subject       String?
+  bodyTemplate  String        @map("body_template")
+  categoryCode  String        @default("general") @map("category_code")
+  variables     Json          @default("[]")
+  isSystem      Boolean       @default(false) @map("is_system")
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code, languageCode], map: "school_msg_template_code_unique")
+  @@index([tenantId, categoryCode], map: "school_msg_template_category_idx")
+  @@map("school_message_template")
+}
+
+// An announcement is the notice itself, with its own draft → published → expired
+// lifecycle. It is deliberately separate from school_parent_message: that table
+// is the per-recipient delivery log, so modelling a notice as N delivery rows
+// would lose the board view, the schedule, and the pin/expiry state.
+model SchoolAnnouncement {
+  id                 String        @id @default(uuid()) @db.Uuid
+  tenantId           String        @map("tenant_id") @db.Uuid
+  campusId           String?       @map("campus_id") @db.Uuid
+  academicYearId     String?       @map("academic_year_id") @db.Uuid
+  announcementNumber String        @map("announcement_number")
+  title              String
+  body               String
+  categoryCode       String        @default("general") @map("category_code")
+  audienceCode       String        @default("all") @map("audience_code")
+  gradeLevelId       String?       @map("grade_level_id") @db.Uuid
+  sectionId          String?       @map("section_id") @db.Uuid
+  templateId         String?       @map("template_id") @db.Uuid
+  channelCodes       Json          @default("[\"in_app\"]") @map("channel_codes")
+  priorityCode       String        @default("normal") @map("priority_code")
+  isPinned           Boolean       @default(false) @map("is_pinned")
+  attachmentPath     String?       @map("attachment_path")
+  publishAt          DateTime?     @map("publish_at")
+  expiresAt          DateTime?     @map("expires_at")
+  statusCode         String        @default("draft") @map("status_code")
+  recipientCount     Int           @default(0) @map("recipient_count")
+  deliveredCount     Int           @default(0) @map("delivered_count")
+  readCount          Int           @default(0) @map("read_count")
+  publishedAt        DateTime?     @map("published_at")
+  publishedByProfileId String?     @map("published_by_profile_id") @db.Uuid
+  metadata           Json          @default("{}")
+  versionNumber      Int           @default(1) @map("version_number")
+  createdBy          String?       @map("created_by") @db.Uuid
+  updatedBy          String?       @map("updated_by") @db.Uuid
+  deletedBy          String?       @map("deleted_by") @db.Uuid
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+  deletedAt          DateTime?     @map("deleted_at")
+  tenant             TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, announcementNumber], map: "school_announcement_number_unique")
+  @@index([tenantId, statusCode, publishAt], map: "school_announcement_status_idx")
+  @@index([tenantId, audienceCode], map: "school_announcement_audience_idx")
+  @@map("school_announcement")
+}
+
+model SchoolParentMessage {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  guardianId     String?       @map("guardian_id") @db.Uuid
+  studentId      String?       @map("student_id") @db.Uuid
+  sectionId      String?       @map("section_id") @db.Uuid
+  templateId     String?       @map("template_id") @db.Uuid
+  campaignLinkId String?       @map("campaign_link_id") @db.Uuid
+  announcementId String?       @map("announcement_id") @db.Uuid
+  messageType    String        @default("announcement") @map("message_type")
+  channelCode    String        @default("email") @map("channel_code")
+  directionCode  String        @default("outbound") @map("direction_code")
+  recipientName  String?       @map("recipient_name")
+  recipientAddress String?     @map("recipient_address")
+  subject        String?
+  body           String
+  triggerCode    String?       @map("trigger_code")
+  relatedEntityType String?    @map("related_entity_type")
+  relatedEntityId String?      @map("related_entity_id") @db.Uuid
+  statusCode     String        @default("queued") @map("status_code")
+  sentAt         DateTime?     @map("sent_at")
+  deliveredAt    DateTime?     @map("delivered_at")
+  readAt         DateTime?     @map("read_at")
+  failureReason  String?       @map("failure_reason")
+  sentByProfileId String?      @map("sent_by_profile_id") @db.Uuid
+  notificationId String?       @map("notification_id") @db.Uuid
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, guardianId, createdAt], map: "school_parent_msg_guardian_idx")
+  @@index([tenantId, studentId], map: "school_parent_msg_student_idx")
+  @@index([tenantId, statusCode], map: "school_parent_msg_status_idx")
+  @@index([tenantId, announcementId], map: "school_parent_msg_announcement_idx")
+  @@map("school_parent_message")
+}
+
+model SchoolCampaignLink {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  crmCampaignId  String?       @map("crm_campaign_id") @db.Uuid
+  code           String
+  name           String
+  campaignType   String        @default("admissions") @map("campaign_type")
+  audienceCode   String        @default("guardians") @map("audience_code")
+  templateId     String?       @map("template_id") @db.Uuid
+  academicYearId String?       @map("academic_year_id") @db.Uuid
+  gradeLevelId   String?       @map("grade_level_id") @db.Uuid
+  startsAt       DateTime?     @map("starts_at")
+  endsAt         DateTime?     @map("ends_at")
+  statusCode     String        @default("draft") @map("status_code")
+  targetCount    Int           @default(0) @map("target_count")
+  sentCount      Int           @default(0) @map("sent_count")
+  deliveredCount Int           @default(0) @map("delivered_count")
+  responseCount  Int           @default(0) @map("response_count")
+  conversionCount Int          @default(0) @map("conversion_count")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_campaign_code_unique")
+  @@index([tenantId, statusCode], map: "school_campaign_status_idx")
+  @@map("school_campaign_link")
+}
+
+model SchoolSupportTicketLink {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  ticketNumber      String        @map("ticket_number")
+  crmTicketId       String?       @map("crm_ticket_id") @db.Uuid
+  campusId          String?       @map("campus_id") @db.Uuid
+  subjectType       String        @default("student") @map("subject_type")
+  studentId         String?       @map("student_id") @db.Uuid
+  guardianId        String?       @map("guardian_id") @db.Uuid
+  staffProfileId    String?       @map("staff_profile_id") @db.Uuid
+  categoryCode      String        @default("general") @map("category_code")
+  priorityCode      String        @default("normal") @map("priority_code")
+  title             String
+  description       String?
+  statusCode        String        @default("open") @map("status_code")
+  assignedStaffId   String?       @map("assigned_staff_id") @db.Uuid
+  dueAt             DateTime?     @map("due_at")
+  resolvedAt        DateTime?     @map("resolved_at")
+  resolutionNote    String?       @map("resolution_note")
+  satisfactionScore Int?          @map("satisfaction_score")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, ticketNumber], map: "school_ticket_number_unique")
+  @@index([tenantId, statusCode, priorityCode], map: "school_ticket_status_idx")
+  @@index([tenantId, studentId], map: "school_ticket_student_idx")
+  @@map("school_support_ticket_link")
+}
+
+model SchoolNotificationRule {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  code           String
+  name           String
+  triggerCode    String        @map("trigger_code")
+  channelCodes   Json          @default("[\"in_app\"]") @map("channel_codes")
+  templateId     String?       @map("template_id") @db.Uuid
+  audienceCode   String        @default("guardians") @map("audience_code")
+  conditionJson  Json          @default("{}") @map("condition_json")
+  delayMinutes   Int           @default(0) @map("delay_minutes")
+  quietHoursFrom String?       @map("quiet_hours_from")
+  quietHoursTo   String?       @map("quiet_hours_to")
+  isActive       Boolean       @default(true) @map("is_active")
+  lastFiredAt    DateTime?     @map("last_fired_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_notification_rule_code_unique")
+  @@index([tenantId, triggerCode, isActive], map: "school_notification_rule_trigger_idx")
+  @@map("school_notification_rule")
+}
+
+// --- Optional extensions: transport ----------------------------------------
+
+model SchoolTransportRoute {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  campusId       String?       @map("campus_id") @db.Uuid
+  code           String
+  name           String
+  directionCode  String        @default("both") @map("direction_code")
+  distanceKm     Decimal?      @map("distance_km") @db.Decimal(10, 2)
+  estimatedMinutes Int?        @map("estimated_minutes")
+  departureTime  String?       @map("departure_time")
+  returnTime     String?       @map("return_time")
+  monthlyFee     Decimal?      @map("monthly_fee") @db.Decimal(14, 2)
+  feeCategoryId  String?       @map("fee_category_id") @db.Uuid
+  capacity       Int?
+  assignedCount  Int           @default(0) @map("assigned_count")
+  statusCode     String        @default("active") @map("status_code")
+  isActive       Boolean       @default(true) @map("is_active")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, code], map: "school_route_code_unique")
+  @@index([tenantId, isActive], map: "school_route_active_idx")
+  @@map("school_transport_route")
+}
+
+model SchoolTransportStop {
+  id            String        @id @default(uuid()) @db.Uuid
+  tenantId      String        @map("tenant_id") @db.Uuid
+  routeId       String        @map("route_id") @db.Uuid
+  code          String
+  name          String
+  sequence      Int           @default(1)
+  landmark      String?
+  latitude      Decimal?      @db.Decimal(10, 7)
+  longitude     Decimal?      @db.Decimal(10, 7)
+  pickupTime    String?       @map("pickup_time")
+  dropTime      String?       @map("drop_time")
+  monthlyFee    Decimal?      @map("monthly_fee") @db.Decimal(14, 2)
+  isActive      Boolean       @default(true) @map("is_active")
+  metadata      Json          @default("{}")
+  versionNumber Int           @default(1) @map("version_number")
+  createdBy     String?       @map("created_by") @db.Uuid
+  updatedBy     String?       @map("updated_by") @db.Uuid
+  deletedBy     String?       @map("deleted_by") @db.Uuid
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
+  deletedAt     DateTime?     @map("deleted_at")
+  tenant        TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, routeId, code], map: "school_stop_route_code_unique")
+  @@index([tenantId, routeId, sequence], map: "school_stop_route_seq_idx")
+  @@map("school_transport_stop")
+}
+
+model SchoolBus {
+  id              String        @id @default(uuid()) @db.Uuid
+  tenantId        String        @map("tenant_id") @db.Uuid
+  campusId        String?       @map("campus_id") @db.Uuid
+  routeId         String?       @map("route_id") @db.Uuid
+  busCode         String        @map("bus_code")
+  plateNumber     String        @map("plate_number")
+  model           String?
+  manufactureYear Int?          @map("manufacture_year")
+  seatCapacity    Int           @default(0) @map("seat_capacity")
+  driverStaffId   String?       @map("driver_staff_id") @db.Uuid
+  attendantStaffId String?      @map("attendant_staff_id") @db.Uuid
+  assetId         String?       @map("asset_id") @db.Uuid
+  gpsDeviceId     String?       @map("gps_device_id")
+  insuranceExpiry DateTime?     @map("insurance_expiry") @db.Date
+  licenseExpiry   DateTime?     @map("license_expiry") @db.Date
+  lastServiceOn   DateTime?     @map("last_service_on") @db.Date
+  nextServiceOn   DateTime?     @map("next_service_on") @db.Date
+  statusCode      String        @default("active") @map("status_code")
+  isActive        Boolean       @default(true) @map("is_active")
+  metadata        Json          @default("{}")
+  versionNumber   Int           @default(1) @map("version_number")
+  createdBy       String?       @map("created_by") @db.Uuid
+  updatedBy       String?       @map("updated_by") @db.Uuid
+  deletedBy       String?       @map("deleted_by") @db.Uuid
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+  deletedAt       DateTime?     @map("deleted_at")
+  tenant          TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, busCode], map: "school_bus_code_unique")
+  @@index([tenantId, routeId], map: "school_bus_route_idx")
+  @@map("school_bus")
+}
+
+model SchoolTransportAssignment {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  studentId      String        @map("student_id") @db.Uuid
+  academicYearId String?       @map("academic_year_id") @db.Uuid
+  routeId        String        @map("route_id") @db.Uuid
+  stopId         String?       @map("stop_id") @db.Uuid
+  busId          String?       @map("bus_id") @db.Uuid
+  directionCode  String        @default("both") @map("direction_code")
+  seatNumber     String?       @map("seat_number")
+  monthlyFee     Decimal?      @map("monthly_fee") @db.Decimal(14, 2)
+  startDate      DateTime      @map("start_date") @db.Date
+  endDate        DateTime?     @map("end_date") @db.Date
+  statusCode     String        @default("active") @map("status_code")
+  lastBoardedAt  DateTime?     @map("last_boarded_at")
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, studentId, routeId, startDate], map: "school_transport_assign_unique")
+  @@index([tenantId, routeId, statusCode], map: "school_transport_assign_route_idx")
+  @@index([tenantId, studentId], map: "school_transport_assign_student_idx")
+  @@map("school_transport_assignment")
+}
+
+// --- Optional extensions: library ------------------------------------------
+
+model SchoolLibraryBook {
+  id               String        @id @default(uuid()) @db.Uuid
+  tenantId         String        @map("tenant_id") @db.Uuid
+  campusId         String?       @map("campus_id") @db.Uuid
+  productId        String?       @map("product_id") @db.Uuid
+  accessionNumber  String        @map("accession_number")
+  isbn             String?
+  title            String
+  author           String?
+  publisher        String?
+  edition          String?
+  publishedYear    Int?          @map("published_year")
+  languageCode     String        @default("en") @map("language_code")
+  categoryCode     String        @default("general") @map("category_code")
+  deweyCode        String?       @map("dewey_code")
+  shelfLocation    String?       @map("shelf_location")
+  totalCopies      Int           @default(1) @map("total_copies")
+  availableCopies  Int           @default(1) @map("available_copies")
+  issuedCopies     Int           @default(0) @map("issued_copies")
+  lostCopies       Int           @default(0) @map("lost_copies")
+  damagedCopies    Int           @default(0) @map("damaged_copies")
+  unitPrice        Decimal?      @map("unit_price") @db.Decimal(14, 2)
+  loanDays         Int           @default(14) @map("loan_days")
+  isReferenceOnly  Boolean       @default(false) @map("is_reference_only")
+  coverPath        String?       @map("cover_path")
+  statusCode       String        @default("available") @map("status_code")
+  isActive         Boolean       @default(true) @map("is_active")
+  metadata         Json          @default("{}")
+  versionNumber    Int           @default(1) @map("version_number")
+  createdBy        String?       @map("created_by") @db.Uuid
+  updatedBy        String?       @map("updated_by") @db.Uuid
+  deletedBy        String?       @map("deleted_by") @db.Uuid
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  deletedAt        DateTime?     @map("deleted_at")
+  tenant           TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, accessionNumber], map: "school_book_accession_unique")
+  @@index([tenantId, title], map: "school_book_title_idx")
+  @@index([tenantId, categoryCode], map: "school_book_category_idx")
+  @@map("school_library_book")
+}
+
+model SchoolLibraryIssue {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  bookId         String        @map("book_id") @db.Uuid
+  borrowerType   String        @default("student") @map("borrower_type")
+  studentId      String?       @map("student_id") @db.Uuid
+  staffProfileId String?       @map("staff_profile_id") @db.Uuid
+  issueNumber    String        @map("issue_number")
+  issuedOn       DateTime      @map("issued_on") @db.Date
+  dueOn          DateTime      @map("due_on") @db.Date
+  returnedOn     DateTime?     @map("returned_on") @db.Date
+  renewCount     Int           @default(0) @map("renew_count")
+  statusCode     String        @default("issued") @map("status_code")
+  isReservation  Boolean       @default(false) @map("is_reservation")
+  conditionOnReturn String?    @map("condition_on_return")
+  lateDays       Int           @default(0) @map("late_days")
+  lateFeeAmount  Decimal       @default(0) @map("late_fee_amount") @db.Decimal(14, 2)
+  damageFeeAmount Decimal      @default(0) @map("damage_fee_amount") @db.Decimal(14, 2)
+  feeWaived      Boolean       @default(false) @map("fee_waived")
+  invoiceId      String?       @map("invoice_id") @db.Uuid
+  issuedByStaffId String?      @map("issued_by_staff_id") @db.Uuid
+  notes          String?
+  metadata       Json          @default("{}")
+  versionNumber  Int           @default(1) @map("version_number")
+  createdBy      String?       @map("created_by") @db.Uuid
+  updatedBy      String?       @map("updated_by") @db.Uuid
+  deletedBy      String?       @map("deleted_by") @db.Uuid
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, issueNumber], map: "school_library_issue_number_unique")
+  @@index([tenantId, bookId, statusCode], map: "school_library_issue_book_idx")
+  @@index([tenantId, studentId, statusCode], map: "school_library_issue_student_idx")
+  @@index([tenantId, dueOn, statusCode], map: "school_library_issue_due_idx")
+  @@map("school_library_issue")
+}
+
+// --- Optional extensions: health -------------------------------------------
+
+model SchoolHealthNote {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  campusId          String?       @map("campus_id") @db.Uuid
+  studentId         String?       @map("student_id") @db.Uuid
+  staffProfileId    String?       @map("staff_profile_id") @db.Uuid
+  noteNumber        String        @map("note_number")
+  noteType          String        @default("clinic_visit") @map("note_type")
+  occurredAt        DateTime      @map("occurred_at")
+  complaint         String?
+  diagnosis         String?
+  treatment         String?
+  medicationGiven   String?       @map("medication_given")
+  dosage            String?
+  temperatureC      Decimal?      @map("temperature_c") @db.Decimal(6, 2)
+  bloodPressure     String?       @map("blood_pressure")
+  pulseRate         Int?          @map("pulse_rate")
+  severityCode      String        @default("low") @map("severity_code")
+  attendedByStaffId String?       @map("attended_by_staff_id") @db.Uuid
+  outcomeCode       String        @default("returned_to_class") @map("outcome_code")
+  referredTo        String?       @map("referred_to")
+  followUpOn        DateTime?     @map("follow_up_on") @db.Date
+  parentNotified    Boolean       @default(false) @map("parent_notified")
+  parentNotifiedAt  DateTime?     @map("parent_notified_at")
+  sentHome          Boolean       @default(false) @map("sent_home")
+  documentPath      String?       @map("document_path")
+  isConfidential    Boolean       @default(true) @map("is_confidential")
+  notes             String?
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, noteNumber], map: "school_health_note_number_unique")
+  @@index([tenantId, studentId, occurredAt], map: "school_health_note_student_idx")
+  @@index([tenantId, occurredAt], map: "school_health_note_date_idx")
+  @@map("school_health_note")
+}
+
+// --- Optional extensions: discipline ---------------------------------------
+
+model SchoolDisciplineRecord {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  campusId          String?       @map("campus_id") @db.Uuid
+  studentId         String        @map("student_id") @db.Uuid
+  sectionId         String?       @map("section_id") @db.Uuid
+  academicYearId    String?       @map("academic_year_id") @db.Uuid
+  recordNumber      String        @map("record_number")
+  recordType        String        @default("incident") @map("record_type")
+  categoryCode      String        @default("behavior") @map("category_code")
+  severityCode      String        @default("minor") @map("severity_code")
+  occurredAt        DateTime      @map("occurred_at")
+  location          String?
+  title             String
+  description       String?
+  pointsDelta       Int           @default(0) @map("points_delta")
+  reportedByStaffId String?       @map("reported_by_staff_id") @db.Uuid
+  witnessNames      String?       @map("witness_names")
+  actionCode        String?       @map("action_code")
+  actionDetail      String?       @map("action_detail")
+  actionFromDate    DateTime?     @map("action_from_date") @db.Date
+  actionToDate      DateTime?     @map("action_to_date") @db.Date
+  counselingNotes   String?       @map("counseling_notes")
+  counselorStaffId  String?       @map("counselor_staff_id") @db.Uuid
+  statusCode        String        @default("open") @map("status_code")
+  parentNotified    Boolean       @default(false) @map("parent_notified")
+  parentNotifiedAt  DateTime?     @map("parent_notified_at")
+  parentAcknowledged Boolean      @default(false) @map("parent_acknowledged")
+  resolvedAt        DateTime?     @map("resolved_at")
+  documentPath      String?       @map("document_path")
+  isConfidential    Boolean       @default(false) @map("is_confidential")
+  metadata          Json          @default("{}")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  deletedBy         String?       @map("deleted_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  deletedAt         DateTime?     @map("deleted_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, recordNumber], map: "school_discipline_number_unique")
+  @@index([tenantId, studentId, occurredAt], map: "school_discipline_student_idx")
+  @@index([tenantId, statusCode, severityCode], map: "school_discipline_status_idx")
+  @@map("school_discipline_record")
 }

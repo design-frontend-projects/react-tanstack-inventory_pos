@@ -52,6 +52,7 @@ import {
 } from '#/server/repos/tenant-repo'
 import { findActiveActivityOptionByCode } from '#/server/repos/owner-activity-option-repo'
 import { provisionDefaultSubscription } from '#/server/owner/subscription-provisioning'
+import { provisionSchoolTenant } from '#/server/school/provisioning-service'
 import {
   findAuthUserById,
   findAuthUserByEmail,
@@ -63,6 +64,9 @@ import { getRoleRank } from '#/features/auth/rbac-catalog'
 
 const OWNER_DEFAULT_ROLE_CODE = 'super_admin'
 const REGISTRATION_EXPIRY_IN_DAYS = 2
+
+// Business activities that trigger School module provisioning at onboarding.
+const SCHOOL_ACTIVITY_CODES: ReadonlyArray<string> = ['school', 'education']
 
 function buildOwnerCompletionUrl(origin: string, registrationId: string) {
   const redirectUrl = new URL('/complete-account', origin)
@@ -307,6 +311,16 @@ export async function completeOwnerOnboarding(
   }
 
   await provisionDefaultSubscription(tenant.id, profile.id)
+
+  // A school tenant needs its academic structure before the workspace is usable,
+  // so the vertical's defaults are seeded as part of onboarding. Provisioning is
+  // idempotent and the owner can revisit every step from /school/onboarding.
+  if (SCHOOL_ACTIVITY_CODES.includes(registration.activity)) {
+    await provisionSchoolTenant(tenant.id, profile.id, {
+      schoolName: input.tenantName,
+      timezone: input.timezone,
+    })
+  }
 
   const tenantUser = await upsertTenantUser({
     tenantId: tenant.id,

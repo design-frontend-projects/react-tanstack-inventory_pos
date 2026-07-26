@@ -23,9 +23,6 @@
 -- Run with `prisma migrate deploy` — NEVER `migrate dev`, which wants a full
 -- reset against this database.
 
-
-Loaded Prisma config from prisma.config.ts.
-
 -- CreateEnum
 CREATE TYPE "PosTenderKind" AS ENUM ('cash', 'card', 'bank_transfer', 'wallet', 'credit', 'cheque', 'gift_card', 'store_credit', 'loyalty_points', 'voucher', 'external');
 
@@ -1114,10 +1111,11 @@ WHERE r."tenant_id" IS NULL
 -- credit-terms return and wrong for a walk-in cash refund.
 INSERT INTO "fin_posting_rules" (
   "id", "tenant_id", "event_type", "source_doc_type", "journal_type_code",
-  "description", "priority"
+  "description", "priority", "created_at", "updated_at"
 )
 SELECT gen_random_uuid(), NULL, 'pos_sale.refunded', 'pos_sale', 'sales',
-       'POS refund: reverse revenue and tax, settle from the drawer', 100
+       'POS refund: reverse revenue and tax, settle from the drawer', 100,
+       now(), now()
 WHERE NOT EXISTS (
   SELECT 1 FROM "fin_posting_rules"
   WHERE "tenant_id" IS NULL AND "event_type" = 'pos_sale.refunded'

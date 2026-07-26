@@ -253,6 +253,112 @@ export const ROLE_DEFINITIONS = [
     isSystem: true,
     rank: 150,
   },
+
+  // --- School Management (spec 010) ------------------------------------------
+  {
+    code: 'school:principal',
+    name: 'School Principal',
+    description:
+      'School head: full academic, admissions, finance, staff, and reporting oversight.',
+    isSystem: true,
+    rank: 85,
+  },
+  {
+    code: 'school:registrar',
+    name: 'School Registrar',
+    description:
+      'Student records custodian: enrollment, transfers, documents, and status changes.',
+    isSystem: true,
+    rank: 65,
+  },
+  {
+    code: 'school:academic_manager',
+    name: 'Academic Manager',
+    description:
+      'Owns academic structure, timetable, exams, grading, and promotion decisions.',
+    isSystem: true,
+    rank: 75,
+  },
+  {
+    code: 'school:admissions_officer',
+    name: 'Admissions Officer',
+    description:
+      'Runs the admissions funnel: inquiries, applications, interviews, and enrollment.',
+    isSystem: true,
+    rank: 60,
+  },
+  {
+    code: 'school:accountant',
+    name: 'School Accountant',
+    description:
+      'School billing: fee structures, invoices, collections, scholarships, and refunds.',
+    isSystem: true,
+    rank: 60,
+  },
+  {
+    code: 'school:hr_manager',
+    name: 'School HR Manager',
+    description:
+      'School staffing: staff profiles, contracts, leave, and payroll coordination.',
+    isSystem: true,
+    rank: 60,
+  },
+  {
+    code: 'school:class_teacher',
+    name: 'Class Teacher',
+    description:
+      'Homeroom owner: section attendance, report cards, behavior, and parent contact.',
+    isSystem: true,
+    rank: 50,
+  },
+  {
+    code: 'school:teacher',
+    name: 'Teacher',
+    description:
+      'Subject teacher: marks attendance and enters grades for assigned classes only.',
+    isSystem: true,
+    rank: 45,
+  },
+  {
+    code: 'school:librarian',
+    name: 'Librarian',
+    description:
+      'Library catalog, issuing, returns, reservations, and late-fee handling.',
+    isSystem: true,
+    rank: 35,
+  },
+  {
+    code: 'school:nurse',
+    name: 'School Nurse',
+    description:
+      'Student health profiles, clinic visits, medication log, and incident alerts.',
+    isSystem: true,
+    rank: 35,
+  },
+  {
+    code: 'school:transport_coordinator',
+    name: 'Transport Coordinator',
+    description:
+      'Routes, stops, buses, driver assignment, and student transport allocation.',
+    isSystem: true,
+    rank: 35,
+  },
+  {
+    code: 'school:parent',
+    name: 'Parent',
+    description:
+      'Guardian portal: own children only — attendance, grades, invoices, and messages.',
+    isSystem: true,
+    rank: 10,
+  },
+  {
+    code: 'school:student',
+    name: 'Student',
+    description:
+      'Student portal: own timetable, attendance, assessments, and report cards.',
+    isSystem: true,
+    rank: 5,
+  },
 ] as const
 
 export const PERMISSION_DEFINITIONS = [
@@ -2155,6 +2261,232 @@ export const PERMISSION_DEFINITIONS = [
     actionKey: 'audit_view',
     description: 'View cross-tenant and platform-level audit logs.',
   },
+
+  // --- School Management (spec 010) ------------------------------------------
+  {
+    code: 'school.setup.view',
+    name: 'View School Setup',
+    moduleKey: 'school_setup',
+    actionKey: 'view',
+    description:
+      'View campuses, academic years, terms, grades, classes, sections, subjects, and rooms.',
+  },
+  {
+    code: 'school.setup.manage',
+    name: 'Manage School Setup',
+    moduleKey: 'school_setup',
+    actionKey: 'manage',
+    description:
+      'Create and edit the academic structure, calendar, grading scales, and promotion rules.',
+  },
+  {
+    code: 'school.admissions.view',
+    name: 'View Admissions',
+    moduleKey: 'school_admissions',
+    actionKey: 'view',
+    description:
+      'View inquiries, applications, interviews, tests, and the admissions pipeline.',
+  },
+  {
+    code: 'school.admissions.create',
+    name: 'Create Admissions Records',
+    moduleKey: 'school_admissions',
+    actionKey: 'create',
+    description:
+      'Capture inquiries, create/edit applications, upload and verify documents, schedule tests.',
+  },
+  {
+    code: 'school.admissions.approve',
+    name: 'Approve Admissions',
+    moduleKey: 'school_admissions',
+    actionKey: 'approve',
+    description:
+      'Accept, reject, waitlist, and enroll applicants.',
+  },
+  {
+    code: 'school.students.view',
+    name: 'View Students',
+    moduleKey: 'school_students',
+    actionKey: 'view',
+    description:
+      'View student master records, guardians, documents, and history.',
+  },
+  {
+    code: 'school.students.manage',
+    name: 'Manage Students',
+    moduleKey: 'school_students',
+    actionKey: 'manage',
+    description:
+      'Create and edit students, guardians, documents, transfers, and withdrawals.',
+  },
+  {
+    code: 'school.attendance.view',
+    name: 'View Attendance',
+    moduleKey: 'school_attendance',
+    actionKey: 'view',
+    description:
+      'View student and staff attendance, exceptions, and analytics.',
+  },
+  {
+    code: 'school.attendance.mark',
+    name: 'Mark Attendance',
+    moduleKey: 'school_attendance',
+    actionKey: 'mark',
+    description:
+      'Open sessions and mark student or staff attendance.',
+  },
+  {
+    code: 'school.academics.view',
+    name: 'View Academics',
+    moduleKey: 'school_academics',
+    actionKey: 'view',
+    description:
+      'View timetables, assessments, and academic schedules.',
+  },
+  {
+    code: 'school.academics.manage',
+    name: 'Manage Academics',
+    moduleKey: 'school_academics',
+    actionKey: 'manage',
+    description:
+      'Build timetables, manage substitutions, and maintain assessments.',
+  },
+  {
+    code: 'school.exams.manage',
+    name: 'Manage Exams',
+    moduleKey: 'school_exams',
+    actionKey: 'manage',
+    description:
+      'Create exams, schedule exam subjects, and configure weightings.',
+  },
+  {
+    code: 'school.grades.enter',
+    name: 'Enter Grades',
+    moduleKey: 'school_grades',
+    actionKey: 'enter',
+    description:
+      'Enter and edit marks for assigned classes and subjects.',
+  },
+  {
+    code: 'school.grades.publish',
+    name: 'Publish Results',
+    moduleKey: 'school_grades',
+    actionKey: 'publish',
+    description:
+      'Generate report cards, publish results, and record promotion decisions.',
+  },
+  {
+    code: 'school.finance.view',
+    name: 'View School Finance',
+    moduleKey: 'school_finance',
+    actionKey: 'view',
+    description:
+      'View fee structures, student invoices, payments, and collection reports.',
+  },
+  {
+    code: 'school.finance.manage',
+    name: 'Manage School Finance',
+    moduleKey: 'school_finance',
+    actionKey: 'manage',
+    description:
+      'Manage fee setup, issue invoices, collect payments, and process refunds.',
+  },
+  {
+    code: 'school.hr.view',
+    name: 'View School Staff',
+    moduleKey: 'school_hr',
+    actionKey: 'view',
+    description:
+      'View school staff profiles, contracts, assignments, and leave.',
+  },
+  {
+    code: 'school.hr.manage',
+    name: 'Manage School Staff',
+    moduleKey: 'school_hr',
+    actionKey: 'manage',
+    description:
+      'Manage staff profiles, contracts, teaching assignments, and leave decisions.',
+  },
+  {
+    code: 'school.inventory.view',
+    name: 'View School Inventory',
+    moduleKey: 'school_inventory',
+    actionKey: 'view',
+    description:
+      'View school stock issues, item usage, and asset assignments.',
+  },
+  {
+    code: 'school.inventory.manage',
+    name: 'Manage School Inventory',
+    moduleKey: 'school_inventory',
+    actionKey: 'manage',
+    description:
+      'Issue stock to students and staff, assign assets, and report damage or loss.',
+  },
+  {
+    code: 'school.crm.view',
+    name: 'View School Communication',
+    moduleKey: 'school_crm',
+    actionKey: 'view',
+    description:
+      'View parent communication logs, campaigns, templates, and support tickets.',
+  },
+  {
+    code: 'school.crm.send',
+    name: 'Send School Communication',
+    moduleKey: 'school_crm',
+    actionKey: 'send',
+    description:
+      'Send announcements and parent messages, and manage templates and automation rules.',
+  },
+  {
+    code: 'school.transport.manage',
+    name: 'Manage Transport',
+    moduleKey: 'school_transport',
+    actionKey: 'manage',
+    description:
+      'Manage routes, stops, buses, drivers, and student transport assignments.',
+  },
+  {
+    code: 'school.library.manage',
+    name: 'Manage Library',
+    moduleKey: 'school_library',
+    actionKey: 'manage',
+    description:
+      'Manage the library catalog, issue and return books, and handle late fees.',
+  },
+  {
+    code: 'school.health.manage',
+    name: 'Manage Health Records',
+    moduleKey: 'school_health',
+    actionKey: 'manage',
+    description:
+      'Manage student health profiles, clinic visits, and medication logs.',
+  },
+  {
+    code: 'school.discipline.manage',
+    name: 'Manage Discipline',
+    moduleKey: 'school_discipline',
+    actionKey: 'manage',
+    description:
+      'Record behavior incidents, actions, rewards, and counseling notes.',
+  },
+  {
+    code: 'school.reports.view',
+    name: 'View School Reports',
+    moduleKey: 'school_reports',
+    actionKey: 'view',
+    description:
+      'View school dashboards, analytics, and cross-module reports.',
+  },
+  {
+    code: 'school.settings.manage',
+    name: 'Manage School Settings',
+    moduleKey: 'school_settings',
+    actionKey: 'manage',
+    description:
+      'Manage the school profile, module activation, and notification rules.',
+  },
 ] as const
 
 export type RoleCode = (typeof ROLE_DEFINITIONS)[number]['code']
@@ -2855,7 +3187,6 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'customer.view',
     'customer.manage',
     'inventory.view_stock',
-    'pricing.view',
     'pos.access',
     'pos.sell',
     'pos.void',
@@ -3041,7 +3372,199 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'platform.audit_view',
   ],
   'platform:read_only': PLATFORM_VIEW_PERMISSION_CODES,
+
+  // --- School Management (spec 010) ------------------------------------------
+  // Teachers additionally pass a service-layer scope check: grade entry and
+  // attendance marking require an active school_teacher_assignment row.
+  'school:principal': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'user.view',
+    'school.setup.view',
+    'school.setup.manage',
+    'school.admissions.view',
+    'school.admissions.create',
+    'school.admissions.approve',
+    'school.students.view',
+    'school.students.manage',
+    'school.attendance.view',
+    'school.attendance.mark',
+    'school.academics.view',
+    'school.academics.manage',
+    'school.exams.manage',
+    'school.grades.enter',
+    'school.grades.publish',
+    'school.finance.view',
+    'school.finance.manage',
+    'school.hr.view',
+    'school.hr.manage',
+    'school.inventory.view',
+    'school.inventory.manage',
+    'school.crm.view',
+    'school.crm.send',
+    'school.transport.manage',
+    'school.library.manage',
+    'school.health.manage',
+    'school.discipline.manage',
+    'school.reports.view',
+    'school.settings.manage',
+  ],
+  'school:academic_manager': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.setup.manage',
+    'school.students.view',
+    'school.attendance.view',
+    'school.attendance.mark',
+    'school.academics.view',
+    'school.academics.manage',
+    'school.exams.manage',
+    'school.grades.enter',
+    'school.grades.publish',
+    'school.hr.view',
+    'school.reports.view',
+  ],
+  'school:registrar': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.admissions.view',
+    'school.admissions.create',
+    'school.admissions.approve',
+    'school.students.view',
+    'school.students.manage',
+    'school.attendance.view',
+    'school.academics.view',
+    'school.crm.view',
+    'school.reports.view',
+  ],
+  'school:admissions_officer': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.admissions.view',
+    'school.admissions.create',
+    'school.students.view',
+    'school.crm.view',
+    'school.crm.send',
+    'school.reports.view',
+  ],
+  'school:accountant': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.students.view',
+    'school.finance.view',
+    'school.finance.manage',
+    'school.inventory.view',
+    'school.crm.view',
+    'school.crm.send',
+    'school.reports.view',
+  ],
+  'school:hr_manager': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.hr.view',
+    'school.hr.manage',
+    'school.attendance.view',
+    'school.attendance.mark',
+    'school.academics.view',
+    'school.academics.manage',
+    'school.reports.view',
+  ],
+  'school:class_teacher': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.students.view',
+    'school.attendance.view',
+    'school.attendance.mark',
+    'school.academics.view',
+    'school.grades.enter',
+    'school.discipline.manage',
+    'school.crm.view',
+    'school.crm.send',
+    'school.reports.view',
+  ],
+  'school:teacher': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.setup.view',
+    'school.students.view',
+    'school.attendance.view',
+    'school.attendance.mark',
+    'school.academics.view',
+    'school.grades.enter',
+  ],
+  'school:librarian': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.students.view',
+    'school.library.manage',
+    'school.inventory.view',
+  ],
+  'school:nurse': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.students.view',
+    'school.health.manage',
+    'school.crm.view',
+  ],
+  'school:transport_coordinator': [
+    'profile.view_self',
+    'profile.update_self',
+    'dashboard.view',
+    'school.students.view',
+    'school.transport.manage',
+    'school.inventory.view',
+  ],
+  'school:parent': [
+    'profile.view_self',
+    'profile.update_self',
+    'school.students.view',
+    'school.attendance.view',
+    'school.finance.view',
+    'school.crm.view',
+  ],
+  'school:student': [
+    'profile.view_self',
+    'profile.update_self',
+    'school.students.view',
+    'school.attendance.view',
+    'school.academics.view',
+  ],
 }
+
+export const SCHOOL_ROLE_PREFIX = 'school:'
+export const SCHOOL_PERMISSION_PREFIX = 'school.'
+
+export const SCHOOL_ROLE_CODES: Array<RoleCode> = ROLE_DEFINITIONS.filter(
+  (definition) => definition.code.startsWith(SCHOOL_ROLE_PREFIX),
+).map((definition) => definition.code)
+
+export const SCHOOL_PERMISSION_CODES: Array<PermissionCode> =
+  PERMISSION_DEFINITIONS.filter((definition) =>
+    definition.code.startsWith(SCHOOL_PERMISSION_PREFIX),
+  ).map((definition) => definition.code)
+
+// Portal roles are self-service only: they must never be handed out from the
+// tenant user-management screens alongside back-office roles.
+export const SCHOOL_PORTAL_ROLE_CODES: Array<RoleCode> = [
+  'school:parent',
+  'school:student',
+]
 
 export function getRoleDefinition(roleCode: string) {
   const normalizedRoleCode = normalizeRoleCode(roleCode)

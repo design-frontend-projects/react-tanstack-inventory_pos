@@ -481,7 +481,83 @@ export const ModelName = {
   PosLayawayPlan: 'PosLayawayPlan',
   PosExchange: 'PosExchange',
   PosSyncLog: 'PosSyncLog',
-  CrmWalletTransaction: 'CrmWalletTransaction'
+  CrmWalletTransaction: 'CrmWalletTransaction',
+  SchoolTenantProfile: 'SchoolTenantProfile',
+  SchoolCampus: 'SchoolCampus',
+  SchoolAcademicYear: 'SchoolAcademicYear',
+  SchoolTerm: 'SchoolTerm',
+  SchoolGradeLevel: 'SchoolGradeLevel',
+  SchoolClass: 'SchoolClass',
+  SchoolSection: 'SchoolSection',
+  SchoolSubject: 'SchoolSubject',
+  SchoolRoom: 'SchoolRoom',
+  SchoolBellPeriod: 'SchoolBellPeriod',
+  SchoolCalendarEvent: 'SchoolCalendarEvent',
+  SchoolGradingScale: 'SchoolGradingScale',
+  SchoolGradingBand: 'SchoolGradingBand',
+  SchoolPromotionRule: 'SchoolPromotionRule',
+  SchoolInquirySource: 'SchoolInquirySource',
+  SchoolInquiry: 'SchoolInquiry',
+  SchoolApplication: 'SchoolApplication',
+  SchoolApplicationDocument: 'SchoolApplicationDocument',
+  SchoolInterview: 'SchoolInterview',
+  SchoolTest: 'SchoolTest',
+  SchoolEnrollment: 'SchoolEnrollment',
+  SchoolApplicationStatusHistory: 'SchoolApplicationStatusHistory',
+  SchoolStudent: 'SchoolStudent',
+  SchoolGuardian: 'SchoolGuardian',
+  SchoolStudentGuardian: 'SchoolStudentGuardian',
+  SchoolStudentDocument: 'SchoolStudentDocument',
+  SchoolStudentHealthProfile: 'SchoolStudentHealthProfile',
+  SchoolStudentTransfer: 'SchoolStudentTransfer',
+  SchoolStudentStatusHistory: 'SchoolStudentStatusHistory',
+  SchoolAttendanceSession: 'SchoolAttendanceSession',
+  SchoolStudentAttendance: 'SchoolStudentAttendance',
+  SchoolStaffAttendance: 'SchoolStaffAttendance',
+  SchoolAttendanceException: 'SchoolAttendanceException',
+  SchoolTimetable: 'SchoolTimetable',
+  SchoolTimetableSubstitution: 'SchoolTimetableSubstitution',
+  SchoolExam: 'SchoolExam',
+  SchoolExamSubject: 'SchoolExamSubject',
+  SchoolAssessment: 'SchoolAssessment',
+  SchoolGradeEntry: 'SchoolGradeEntry',
+  SchoolReportCard: 'SchoolReportCard',
+  SchoolReportCardLine: 'SchoolReportCardLine',
+  SchoolPromotionResult: 'SchoolPromotionResult',
+  SchoolFeeCategory: 'SchoolFeeCategory',
+  SchoolFeeStructure: 'SchoolFeeStructure',
+  SchoolFeeStructureLine: 'SchoolFeeStructureLine',
+  SchoolStudentInvoice: 'SchoolStudentInvoice',
+  SchoolStudentInvoiceItem: 'SchoolStudentInvoiceItem',
+  SchoolFeeInstallment: 'SchoolFeeInstallment',
+  SchoolStudentPayment: 'SchoolStudentPayment',
+  SchoolScholarship: 'SchoolScholarship',
+  SchoolDiscountRule: 'SchoolDiscountRule',
+  SchoolFeePenaltyRule: 'SchoolFeePenaltyRule',
+  SchoolFeeRefund: 'SchoolFeeRefund',
+  SchoolStaffProfile: 'SchoolStaffProfile',
+  SchoolTeacherAssignment: 'SchoolTeacherAssignment',
+  SchoolStaffContract: 'SchoolStaffContract',
+  SchoolLeaveRequest: 'SchoolLeaveRequest',
+  SchoolPayrollLink: 'SchoolPayrollLink',
+  SchoolStockIssue: 'SchoolStockIssue',
+  SchoolItemUsage: 'SchoolItemUsage',
+  SchoolAssetAssignment: 'SchoolAssetAssignment',
+  SchoolPurchaseRequestLink: 'SchoolPurchaseRequestLink',
+  SchoolMessageTemplate: 'SchoolMessageTemplate',
+  SchoolAnnouncement: 'SchoolAnnouncement',
+  SchoolParentMessage: 'SchoolParentMessage',
+  SchoolCampaignLink: 'SchoolCampaignLink',
+  SchoolSupportTicketLink: 'SchoolSupportTicketLink',
+  SchoolNotificationRule: 'SchoolNotificationRule',
+  SchoolTransportRoute: 'SchoolTransportRoute',
+  SchoolTransportStop: 'SchoolTransportStop',
+  SchoolBus: 'SchoolBus',
+  SchoolTransportAssignment: 'SchoolTransportAssignment',
+  SchoolLibraryBook: 'SchoolLibraryBook',
+  SchoolLibraryIssue: 'SchoolLibraryIssue',
+  SchoolHealthNote: 'SchoolHealthNote',
+  SchoolDisciplineRecord: 'SchoolDisciplineRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -9422,6 +9498,2359 @@ export const CrmWalletTransactionScalarFieldEnum = {
 } as const
 
 export type CrmWalletTransactionScalarFieldEnum = (typeof CrmWalletTransactionScalarFieldEnum)[keyof typeof CrmWalletTransactionScalarFieldEnum]
+
+
+export const SchoolTenantProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  schoolName: 'schoolName',
+  schoolNameAr: 'schoolNameAr',
+  schoolType: 'schoolType',
+  curriculum: 'curriculum',
+  boardAffiliation: 'boardAffiliation',
+  registrationNumber: 'registrationNumber',
+  principalStaffId: 'principalStaffId',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
+  addressLine: 'addressLine',
+  city: 'city',
+  country: 'country',
+  logoPath: 'logoPath',
+  currencyCode: 'currencyCode',
+  weekStartDay: 'weekStartDay',
+  workingDays: 'workingDays',
+  gradingSystem: 'gradingSystem',
+  studentCodePrefix: 'studentCodePrefix',
+  settings: 'settings',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTenantProfileScalarFieldEnum = (typeof SchoolTenantProfileScalarFieldEnum)[keyof typeof SchoolTenantProfileScalarFieldEnum]
+
+
+export const SchoolCampusScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  campusType: 'campusType',
+  principalStaffId: 'principalStaffId',
+  locationId: 'locationId',
+  addressLine: 'addressLine',
+  city: 'city',
+  phone: 'phone',
+  email: 'email',
+  timezone: 'timezone',
+  capacity: 'capacity',
+  isPrimary: 'isPrimary',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCampusScalarFieldEnum = (typeof SchoolCampusScalarFieldEnum)[keyof typeof SchoolCampusScalarFieldEnum]
+
+
+export const SchoolAcademicYearScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  isCurrent: 'isCurrent',
+  resultsLocked: 'resultsLocked',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAcademicYearScalarFieldEnum = (typeof SchoolAcademicYearScalarFieldEnum)[keyof typeof SchoolAcademicYearScalarFieldEnum]
+
+
+export const SchoolTermScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  isCurrent: 'isCurrent',
+  weightPercent: 'weightPercent',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTermScalarFieldEnum = (typeof SchoolTermScalarFieldEnum)[keyof typeof SchoolTermScalarFieldEnum]
+
+
+export const SchoolGradeLevelScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  stageCode: 'stageCode',
+  sequence: 'sequence',
+  minAge: 'minAge',
+  maxAge: 'maxAge',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradeLevelScalarFieldEnum = (typeof SchoolGradeLevelScalarFieldEnum)[keyof typeof SchoolGradeLevelScalarFieldEnum]
+
+
+export const SchoolClassScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  gradeLevelId: 'gradeLevelId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  capacity: 'capacity',
+  classTeacherStaffId: 'classTeacherStaffId',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolClassScalarFieldEnum = (typeof SchoolClassScalarFieldEnum)[keyof typeof SchoolClassScalarFieldEnum]
+
+
+export const SchoolSectionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  classId: 'classId',
+  roomId: 'roomId',
+  code: 'code',
+  name: 'name',
+  capacity: 'capacity',
+  enrolledCount: 'enrolledCount',
+  classTeacherStaffId: 'classTeacherStaffId',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSectionScalarFieldEnum = (typeof SchoolSectionScalarFieldEnum)[keyof typeof SchoolSectionScalarFieldEnum]
+
+
+export const SchoolSubjectScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  departmentId: 'departmentId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  subjectType: 'subjectType',
+  isElective: 'isElective',
+  creditHours: 'creditHours',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSubjectScalarFieldEnum = (typeof SchoolSubjectScalarFieldEnum)[keyof typeof SchoolSubjectScalarFieldEnum]
+
+
+export const SchoolRoomScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  roomType: 'roomType',
+  floorLabel: 'floorLabel',
+  building: 'building',
+  capacity: 'capacity',
+  isBookable: 'isBookable',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolRoomScalarFieldEnum = (typeof SchoolRoomScalarFieldEnum)[keyof typeof SchoolRoomScalarFieldEnum]
+
+
+export const SchoolBellPeriodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  periodType: 'periodType',
+  appliesToDays: 'appliesToDays',
+  isInstructional: 'isInstructional',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolBellPeriodScalarFieldEnum = (typeof SchoolBellPeriodScalarFieldEnum)[keyof typeof SchoolBellPeriodScalarFieldEnum]
+
+
+export const SchoolCalendarEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  title: 'title',
+  description: 'description',
+  eventType: 'eventType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isAllDay: 'isAllDay',
+  isHoliday: 'isHoliday',
+  audienceCode: 'audienceCode',
+  colorHex: 'colorHex',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCalendarEventScalarFieldEnum = (typeof SchoolCalendarEventScalarFieldEnum)[keyof typeof SchoolCalendarEventScalarFieldEnum]
+
+
+export const SchoolGradingScaleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  scaleType: 'scaleType',
+  passMark: 'passMark',
+  maxGpa: 'maxGpa',
+  roundingMode: 'roundingMode',
+  decimalPlaces: 'decimalPlaces',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradingScaleScalarFieldEnum = (typeof SchoolGradingScaleScalarFieldEnum)[keyof typeof SchoolGradingScaleScalarFieldEnum]
+
+
+export const SchoolGradingBandScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scaleId: 'scaleId',
+  gradeLabel: 'gradeLabel',
+  minPercent: 'minPercent',
+  maxPercent: 'maxPercent',
+  gpaPoint: 'gpaPoint',
+  remark: 'remark',
+  isPassing: 'isPassing',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradingBandScalarFieldEnum = (typeof SchoolGradingBandScalarFieldEnum)[keyof typeof SchoolGradingBandScalarFieldEnum]
+
+
+export const SchoolPromotionRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  minAveragePercent: 'minAveragePercent',
+  minAttendancePercent: 'minAttendancePercent',
+  maxFailedSubjects: 'maxFailedSubjects',
+  allowConditional: 'allowConditional',
+  requiresApproval: 'requiresApproval',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPromotionRuleScalarFieldEnum = (typeof SchoolPromotionRuleScalarFieldEnum)[keyof typeof SchoolPromotionRuleScalarFieldEnum]
+
+
+export const SchoolInquirySourceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  channelCode: 'channelCode',
+  crmCampaignId: 'crmCampaignId',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInquirySourceScalarFieldEnum = (typeof SchoolInquirySourceScalarFieldEnum)[keyof typeof SchoolInquirySourceScalarFieldEnum]
+
+
+export const SchoolInquiryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  inquiryNumber: 'inquiryNumber',
+  sourceId: 'sourceId',
+  crmCustomerId: 'crmCustomerId',
+  guardianName: 'guardianName',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  studentName: 'studentName',
+  studentDateOfBirth: 'studentDateOfBirth',
+  genderCode: 'genderCode',
+  gradeLevelId: 'gradeLevelId',
+  academicYearId: 'academicYearId',
+  statusCode: 'statusCode',
+  priorityCode: 'priorityCode',
+  assignedStaffId: 'assignedStaffId',
+  followUpAt: 'followUpAt',
+  lastContactedAt: 'lastContactedAt',
+  convertedAt: 'convertedAt',
+  applicationId: 'applicationId',
+  lostReason: 'lostReason',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInquiryScalarFieldEnum = (typeof SchoolInquiryScalarFieldEnum)[keyof typeof SchoolInquiryScalarFieldEnum]
+
+
+export const SchoolApplicationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  applicationNumber: 'applicationNumber',
+  inquiryId: 'inquiryId',
+  sourceId: 'sourceId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  preferredSectionId: 'preferredSectionId',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  dateOfBirth: 'dateOfBirth',
+  genderCode: 'genderCode',
+  nationality: 'nationality',
+  nationalId: 'nationalId',
+  bloodGroup: 'bloodGroup',
+  religion: 'religion',
+  previousSchool: 'previousSchool',
+  applicationType: 'applicationType',
+  guardianName: 'guardianName',
+  guardianRelation: 'guardianRelation',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  addressLine: 'addressLine',
+  city: 'city',
+  statusCode: 'statusCode',
+  stageCode: 'stageCode',
+  documentsVerified: 'documentsVerified',
+  reviewedByStaffId: 'reviewedByStaffId',
+  reviewedAt: 'reviewedAt',
+  decisionCode: 'decisionCode',
+  decisionReason: 'decisionReason',
+  waitlistRank: 'waitlistRank',
+  submittedAt: 'submittedAt',
+  enrolledAt: 'enrolledAt',
+  studentId: 'studentId',
+  formData: 'formData',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolApplicationScalarFieldEnum = (typeof SchoolApplicationScalarFieldEnum)[keyof typeof SchoolApplicationScalarFieldEnum]
+
+
+export const SchoolApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  filePath: 'filePath',
+  fileSizeBytes: 'fileSizeBytes',
+  mimeType: 'mimeType',
+  isRequired: 'isRequired',
+  isVerified: 'isVerified',
+  verifiedByStaffId: 'verifiedByStaffId',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  expiresAt: 'expiresAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolApplicationDocumentScalarFieldEnum = (typeof SchoolApplicationDocumentScalarFieldEnum)[keyof typeof SchoolApplicationDocumentScalarFieldEnum]
+
+
+export const SchoolInterviewScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  interviewType: 'interviewType',
+  scheduledAt: 'scheduledAt',
+  durationMinutes: 'durationMinutes',
+  roomId: 'roomId',
+  interviewerStaffId: 'interviewerStaffId',
+  statusCode: 'statusCode',
+  outcomeCode: 'outcomeCode',
+  score: 'score',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInterviewScalarFieldEnum = (typeof SchoolInterviewScalarFieldEnum)[keyof typeof SchoolInterviewScalarFieldEnum]
+
+
+export const SchoolTestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  testName: 'testName',
+  subjectId: 'subjectId',
+  scheduledAt: 'scheduledAt',
+  roomId: 'roomId',
+  invigilatorStaffId: 'invigilatorStaffId',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  obtainedMark: 'obtainedMark',
+  statusCode: 'statusCode',
+  resultCode: 'resultCode',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTestScalarFieldEnum = (typeof SchoolTestScalarFieldEnum)[keyof typeof SchoolTestScalarFieldEnum]
+
+
+export const SchoolEnrollmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  applicationId: 'applicationId',
+  academicYearId: 'academicYearId',
+  campusId: 'campusId',
+  gradeLevelId: 'gradeLevelId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  rollNumber: 'rollNumber',
+  enrollmentType: 'enrollmentType',
+  enrolledOn: 'enrolledOn',
+  leftOn: 'leftOn',
+  statusCode: 'statusCode',
+  feeStructureId: 'feeStructureId',
+  isCurrent: 'isCurrent',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolEnrollmentScalarFieldEnum = (typeof SchoolEnrollmentScalarFieldEnum)[keyof typeof SchoolEnrollmentScalarFieldEnum]
+
+
+export const SchoolApplicationStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  fromStage: 'fromStage',
+  toStage: 'toStage',
+  changedByProfileId: 'changedByProfileId',
+  reason: 'reason',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type SchoolApplicationStatusHistoryScalarFieldEnum = (typeof SchoolApplicationStatusHistoryScalarFieldEnum)[keyof typeof SchoolApplicationStatusHistoryScalarFieldEnum]
+
+
+export const SchoolStudentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentCode: 'studentCode',
+  admissionNumber: 'admissionNumber',
+  profileId: 'profileId',
+  crmCustomerId: 'crmCustomerId',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  dateOfBirth: 'dateOfBirth',
+  genderCode: 'genderCode',
+  nationality: 'nationality',
+  nationalId: 'nationalId',
+  bloodGroup: 'bloodGroup',
+  religion: 'religion',
+  photoPath: 'photoPath',
+  email: 'email',
+  phone: 'phone',
+  addressLine: 'addressLine',
+  city: 'city',
+  country: 'country',
+  admissionDate: 'admissionDate',
+  currentEnrollmentId: 'currentEnrollmentId',
+  currentClassId: 'currentClassId',
+  currentSectionId: 'currentSectionId',
+  statusCode: 'statusCode',
+  hasPortalAccess: 'hasPortalAccess',
+  transportRequired: 'transportRequired',
+  medicalAlert: 'medicalAlert',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentScalarFieldEnum = (typeof SchoolStudentScalarFieldEnum)[keyof typeof SchoolStudentScalarFieldEnum]
+
+
+export const SchoolGuardianScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  guardianCode: 'guardianCode',
+  profileId: 'profileId',
+  crmCustomerId: 'crmCustomerId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  relationCode: 'relationCode',
+  nationalId: 'nationalId',
+  occupation: 'occupation',
+  employer: 'employer',
+  email: 'email',
+  phone: 'phone',
+  altPhone: 'altPhone',
+  whatsappPhone: 'whatsappPhone',
+  addressLine: 'addressLine',
+  city: 'city',
+  preferredLanguage: 'preferredLanguage',
+  preferredChannel: 'preferredChannel',
+  hasPortalAccess: 'hasPortalAccess',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGuardianScalarFieldEnum = (typeof SchoolGuardianScalarFieldEnum)[keyof typeof SchoolGuardianScalarFieldEnum]
+
+
+export const SchoolStudentGuardianScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  guardianId: 'guardianId',
+  relationCode: 'relationCode',
+  isPrimary: 'isPrimary',
+  isEmergencyContact: 'isEmergencyContact',
+  isFeePayer: 'isFeePayer',
+  canPickup: 'canPickup',
+  receivesNotifications: 'receivesNotifications',
+  priorityOrder: 'priorityOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentGuardianScalarFieldEnum = (typeof SchoolStudentGuardianScalarFieldEnum)[keyof typeof SchoolStudentGuardianScalarFieldEnum]
+
+
+export const SchoolStudentDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  documentNumber: 'documentNumber',
+  filePath: 'filePath',
+  fileSizeBytes: 'fileSizeBytes',
+  mimeType: 'mimeType',
+  issuedOn: 'issuedOn',
+  expiresAt: 'expiresAt',
+  isVerified: 'isVerified',
+  verifiedByStaffId: 'verifiedByStaffId',
+  verifiedAt: 'verifiedAt',
+  isConfidential: 'isConfidential',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentDocumentScalarFieldEnum = (typeof SchoolStudentDocumentScalarFieldEnum)[keyof typeof SchoolStudentDocumentScalarFieldEnum]
+
+
+export const SchoolStudentHealthProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  bloodGroup: 'bloodGroup',
+  heightCm: 'heightCm',
+  weightKg: 'weightKg',
+  allergies: 'allergies',
+  chronicConditions: 'chronicConditions',
+  medications: 'medications',
+  disabilities: 'disabilities',
+  dietaryRestrictions: 'dietaryRestrictions',
+  physicianName: 'physicianName',
+  physicianPhone: 'physicianPhone',
+  insuranceProvider: 'insuranceProvider',
+  insuranceNumber: 'insuranceNumber',
+  emergencyContactName: 'emergencyContactName',
+  emergencyContactPhone: 'emergencyContactPhone',
+  vaccinationStatus: 'vaccinationStatus',
+  lastCheckupOn: 'lastCheckupOn',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentHealthProfileScalarFieldEnum = (typeof SchoolStudentHealthProfileScalarFieldEnum)[keyof typeof SchoolStudentHealthProfileScalarFieldEnum]
+
+
+export const SchoolStudentTransferScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  transferType: 'transferType',
+  fromCampusId: 'fromCampusId',
+  toCampusId: 'toCampusId',
+  fromClassId: 'fromClassId',
+  toClassId: 'toClassId',
+  fromSectionId: 'fromSectionId',
+  toSectionId: 'toSectionId',
+  externalSchoolName: 'externalSchoolName',
+  effectiveOn: 'effectiveOn',
+  reason: 'reason',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  clearanceComplete: 'clearanceComplete',
+  documentPath: 'documentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentTransferScalarFieldEnum = (typeof SchoolStudentTransferScalarFieldEnum)[keyof typeof SchoolStudentTransferScalarFieldEnum]
+
+
+export const SchoolStudentStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  effectiveOn: 'effectiveOn',
+  changedByProfileId: 'changedByProfileId',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type SchoolStudentStatusHistoryScalarFieldEnum = (typeof SchoolStudentStatusHistoryScalarFieldEnum)[keyof typeof SchoolStudentStatusHistoryScalarFieldEnum]
+
+
+export const SchoolAttendanceSessionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  bellPeriodId: 'bellPeriodId',
+  timetableId: 'timetableId',
+  sessionDate: 'sessionDate',
+  sessionType: 'sessionType',
+  takenByStaffId: 'takenByStaffId',
+  statusCode: 'statusCode',
+  presentCount: 'presentCount',
+  absentCount: 'absentCount',
+  lateCount: 'lateCount',
+  excusedCount: 'excusedCount',
+  totalCount: 'totalCount',
+  lockedAt: 'lockedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAttendanceSessionScalarFieldEnum = (typeof SchoolAttendanceSessionScalarFieldEnum)[keyof typeof SchoolAttendanceSessionScalarFieldEnum]
+
+
+export const SchoolStudentAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sessionId: 'sessionId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  sessionDate: 'sessionDate',
+  statusCode: 'statusCode',
+  isExcused: 'isExcused',
+  minutesLate: 'minutesLate',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  markedByStaffId: 'markedByStaffId',
+  markedAt: 'markedAt',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentAttendanceScalarFieldEnum = (typeof SchoolStudentAttendanceScalarFieldEnum)[keyof typeof SchoolStudentAttendanceScalarFieldEnum]
+
+
+export const SchoolStaffAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  campusId: 'campusId',
+  attendanceDate: 'attendanceDate',
+  statusCode: 'statusCode',
+  checkInAt: 'checkInAt',
+  checkOutAt: 'checkOutAt',
+  minutesLate: 'minutesLate',
+  workedMinutes: 'workedMinutes',
+  leaveRequestId: 'leaveRequestId',
+  hrDailyId: 'hrDailyId',
+  reason: 'reason',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffAttendanceScalarFieldEnum = (typeof SchoolStaffAttendanceScalarFieldEnum)[keyof typeof SchoolStaffAttendanceScalarFieldEnum]
+
+
+export const SchoolAttendanceExceptionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  sectionId: 'sectionId',
+  exceptionType: 'exceptionType',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  documentPath: 'documentPath',
+  statusCode: 'statusCode',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAttendanceExceptionScalarFieldEnum = (typeof SchoolAttendanceExceptionScalarFieldEnum)[keyof typeof SchoolAttendanceExceptionScalarFieldEnum]
+
+
+export const SchoolTimetableScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  teacherStaffId: 'teacherStaffId',
+  roomId: 'roomId',
+  bellPeriodId: 'bellPeriodId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  isActive: 'isActive',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTimetableScalarFieldEnum = (typeof SchoolTimetableScalarFieldEnum)[keyof typeof SchoolTimetableScalarFieldEnum]
+
+
+export const SchoolTimetableSubstitutionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  timetableId: 'timetableId',
+  substituteDate: 'substituteDate',
+  originalStaffId: 'originalStaffId',
+  substituteStaffId: 'substituteStaffId',
+  roomId: 'roomId',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  leaveRequestId: 'leaveRequestId',
+  statusCode: 'statusCode',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTimetableSubstitutionScalarFieldEnum = (typeof SchoolTimetableSubstitutionScalarFieldEnum)[keyof typeof SchoolTimetableSubstitutionScalarFieldEnum]
+
+
+export const SchoolExamScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  examType: 'examType',
+  gradingScaleId: 'gradingScaleId',
+  weightPercent: 'weightPercent',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  resultsPublished: 'resultsPublished',
+  publishedAt: 'publishedAt',
+  publishedByProfileId: 'publishedByProfileId',
+  instructions: 'instructions',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolExamScalarFieldEnum = (typeof SchoolExamScalarFieldEnum)[keyof typeof SchoolExamScalarFieldEnum]
+
+
+export const SchoolExamSubjectScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  examId: 'examId',
+  subjectId: 'subjectId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  roomId: 'roomId',
+  examDate: 'examDate',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  invigilatorStaffId: 'invigilatorStaffId',
+  statusCode: 'statusCode',
+  marksEntered: 'marksEntered',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolExamSubjectScalarFieldEnum = (typeof SchoolExamSubjectScalarFieldEnum)[keyof typeof SchoolExamSubjectScalarFieldEnum]
+
+
+export const SchoolAssessmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  teacherStaffId: 'teacherStaffId',
+  code: 'code',
+  title: 'title',
+  assessmentType: 'assessmentType',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  assignedOn: 'assignedOn',
+  dueOn: 'dueOn',
+  statusCode: 'statusCode',
+  marksEntered: 'marksEntered',
+  instructions: 'instructions',
+  attachmentPath: 'attachmentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAssessmentScalarFieldEnum = (typeof SchoolAssessmentScalarFieldEnum)[keyof typeof SchoolAssessmentScalarFieldEnum]
+
+
+export const SchoolGradeEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  examSubjectId: 'examSubjectId',
+  assessmentId: 'assessmentId',
+  sourceType: 'sourceType',
+  maxMark: 'maxMark',
+  obtainedMark: 'obtainedMark',
+  percentage: 'percentage',
+  gradeLabel: 'gradeLabel',
+  gpaPoint: 'gpaPoint',
+  weightPercent: 'weightPercent',
+  isPassing: 'isPassing',
+  isAbsent: 'isAbsent',
+  isExempt: 'isExempt',
+  statusCode: 'statusCode',
+  remark: 'remark',
+  enteredByStaffId: 'enteredByStaffId',
+  enteredAt: 'enteredAt',
+  publishedAt: 'publishedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradeEntryScalarFieldEnum = (typeof SchoolGradeEntryScalarFieldEnum)[keyof typeof SchoolGradeEntryScalarFieldEnum]
+
+
+export const SchoolReportCardScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  examId: 'examId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  cardNumber: 'cardNumber',
+  gradingScaleId: 'gradingScaleId',
+  totalMax: 'totalMax',
+  totalObtained: 'totalObtained',
+  averagePercent: 'averagePercent',
+  gpa: 'gpa',
+  gradeLabel: 'gradeLabel',
+  rankInSection: 'rankInSection',
+  rankInGrade: 'rankInGrade',
+  subjectsPassed: 'subjectsPassed',
+  subjectsFailed: 'subjectsFailed',
+  attendancePercent: 'attendancePercent',
+  daysPresent: 'daysPresent',
+  daysAbsent: 'daysAbsent',
+  resultCode: 'resultCode',
+  statusCode: 'statusCode',
+  teacherRemark: 'teacherRemark',
+  principalRemark: 'principalRemark',
+  documentPath: 'documentPath',
+  publishedAt: 'publishedAt',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolReportCardScalarFieldEnum = (typeof SchoolReportCardScalarFieldEnum)[keyof typeof SchoolReportCardScalarFieldEnum]
+
+
+export const SchoolReportCardLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  reportCardId: 'reportCardId',
+  subjectId: 'subjectId',
+  subjectName: 'subjectName',
+  maxMark: 'maxMark',
+  obtainedMark: 'obtainedMark',
+  percentage: 'percentage',
+  gradeLabel: 'gradeLabel',
+  gpaPoint: 'gpaPoint',
+  isPassing: 'isPassing',
+  teacherRemark: 'teacherRemark',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SchoolReportCardLineScalarFieldEnum = (typeof SchoolReportCardLineScalarFieldEnum)[keyof typeof SchoolReportCardLineScalarFieldEnum]
+
+
+export const SchoolPromotionResultScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  fromGradeLevelId: 'fromGradeLevelId',
+  toGradeLevelId: 'toGradeLevelId',
+  fromSectionId: 'fromSectionId',
+  toSectionId: 'toSectionId',
+  promotionRuleId: 'promotionRuleId',
+  averagePercent: 'averagePercent',
+  attendancePercent: 'attendancePercent',
+  subjectsFailed: 'subjectsFailed',
+  decisionCode: 'decisionCode',
+  isOverridden: 'isOverridden',
+  overrideReason: 'overrideReason',
+  decidedByProfileId: 'decidedByProfileId',
+  decidedAt: 'decidedAt',
+  appliedAt: 'appliedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPromotionResultScalarFieldEnum = (typeof SchoolPromotionResultScalarFieldEnum)[keyof typeof SchoolPromotionResultScalarFieldEnum]
+
+
+export const SchoolFeeCategoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  categoryType: 'categoryType',
+  frequencyCode: 'frequencyCode',
+  isRefundable: 'isRefundable',
+  isMandatory: 'isMandatory',
+  isTaxable: 'isTaxable',
+  taxRateId: 'taxRateId',
+  revenueAccountId: 'revenueAccountId',
+  receivableAccountId: 'receivableAccountId',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeCategoryScalarFieldEnum = (typeof SchoolFeeCategoryScalarFieldEnum)[keyof typeof SchoolFeeCategoryScalarFieldEnum]
+
+
+export const SchoolFeeStructureScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  currencyCode: 'currencyCode',
+  billingCycle: 'billingCycle',
+  installmentCount: 'installmentCount',
+  totalAmount: 'totalAmount',
+  dueDayOfMonth: 'dueDayOfMonth',
+  statusCode: 'statusCode',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeStructureScalarFieldEnum = (typeof SchoolFeeStructureScalarFieldEnum)[keyof typeof SchoolFeeStructureScalarFieldEnum]
+
+
+export const SchoolFeeStructureLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  feeStructureId: 'feeStructureId',
+  feeCategoryId: 'feeCategoryId',
+  termId: 'termId',
+  amount: 'amount',
+  frequencyCode: 'frequencyCode',
+  isMandatory: 'isMandatory',
+  isProrated: 'isProrated',
+  dueOffsetDays: 'dueOffsetDays',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeStructureLineScalarFieldEnum = (typeof SchoolFeeStructureLineScalarFieldEnum)[keyof typeof SchoolFeeStructureLineScalarFieldEnum]
+
+
+export const SchoolStudentInvoiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  gradeLevelId: 'gradeLevelId',
+  sectionId: 'sectionId',
+  feeStructureId: 'feeStructureId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceDate: 'invoiceDate',
+  dueDate: 'dueDate',
+  currencyCode: 'currencyCode',
+  subtotalAmount: 'subtotalAmount',
+  discountAmount: 'discountAmount',
+  scholarshipAmount: 'scholarshipAmount',
+  taxAmount: 'taxAmount',
+  penaltyAmount: 'penaltyAmount',
+  totalAmount: 'totalAmount',
+  paidAmount: 'paidAmount',
+  refundedAmount: 'refundedAmount',
+  balanceAmount: 'balanceAmount',
+  statusCode: 'statusCode',
+  paymentStatus: 'paymentStatus',
+  finInvoiceId: 'finInvoiceId',
+  journalEntryId: 'journalEntryId',
+  postedAt: 'postedAt',
+  cancelledAt: 'cancelledAt',
+  notifiedAt: 'notifiedAt',
+  lastReminderAt: 'lastReminderAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentInvoiceScalarFieldEnum = (typeof SchoolStudentInvoiceScalarFieldEnum)[keyof typeof SchoolStudentInvoiceScalarFieldEnum]
+
+
+export const SchoolStudentInvoiceItemScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  invoiceId: 'invoiceId',
+  feeCategoryId: 'feeCategoryId',
+  feeStructureLineId: 'feeStructureLineId',
+  description: 'description',
+  quantity: 'quantity',
+  unitAmount: 'unitAmount',
+  discountAmount: 'discountAmount',
+  taxRateId: 'taxRateId',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  revenueAccountId: 'revenueAccountId',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentInvoiceItemScalarFieldEnum = (typeof SchoolStudentInvoiceItemScalarFieldEnum)[keyof typeof SchoolStudentInvoiceItemScalarFieldEnum]
+
+
+export const SchoolFeeInstallmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  feeStructureId: 'feeStructureId',
+  sequence: 'sequence',
+  dueDate: 'dueDate',
+  amount: 'amount',
+  paidAmount: 'paidAmount',
+  statusCode: 'statusCode',
+  paidAt: 'paidAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeInstallmentScalarFieldEnum = (typeof SchoolFeeInstallmentScalarFieldEnum)[keyof typeof SchoolFeeInstallmentScalarFieldEnum]
+
+
+export const SchoolStudentPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  installmentId: 'installmentId',
+  guardianId: 'guardianId',
+  paymentNumber: 'paymentNumber',
+  receiptNumber: 'receiptNumber',
+  paymentDate: 'paymentDate',
+  currencyCode: 'currencyCode',
+  amount: 'amount',
+  methodCode: 'methodCode',
+  referenceNumber: 'referenceNumber',
+  bankName: 'bankName',
+  chequeNumber: 'chequeNumber',
+  chequeDate: 'chequeDate',
+  statusCode: 'statusCode',
+  cashAccountId: 'cashAccountId',
+  finReceiptId: 'finReceiptId',
+  journalEntryId: 'journalEntryId',
+  collectedByProfileId: 'collectedByProfileId',
+  receiptPath: 'receiptPath',
+  notifiedAt: 'notifiedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentPaymentScalarFieldEnum = (typeof SchoolStudentPaymentScalarFieldEnum)[keyof typeof SchoolStudentPaymentScalarFieldEnum]
+
+
+export const SchoolScholarshipScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  scholarshipType: 'scholarshipType',
+  sponsorName: 'sponsorName',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  maxAmount: 'maxAmount',
+  appliesToCategoryId: 'appliesToCategoryId',
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  documentPath: 'documentPath',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolScholarshipScalarFieldEnum = (typeof SchoolScholarshipScalarFieldEnum)[keyof typeof SchoolScholarshipScalarFieldEnum]
+
+
+export const SchoolDiscountRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  discountType: 'discountType',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  maxAmount: 'maxAmount',
+  appliesToCategoryId: 'appliesToCategoryId',
+  gradeLevelId: 'gradeLevelId',
+  minSiblings: 'minSiblings',
+  conditionJson: 'conditionJson',
+  priority: 'priority',
+  isStackable: 'isStackable',
+  requiresApproval: 'requiresApproval',
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolDiscountRuleScalarFieldEnum = (typeof SchoolDiscountRuleScalarFieldEnum)[keyof typeof SchoolDiscountRuleScalarFieldEnum]
+
+
+export const SchoolFeePenaltyRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  appliesToCategoryId: 'appliesToCategoryId',
+  graceDays: 'graceDays',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  chargeFrequency: 'chargeFrequency',
+  maxAmount: 'maxAmount',
+  isAutomatic: 'isAutomatic',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeePenaltyRuleScalarFieldEnum = (typeof SchoolFeePenaltyRuleScalarFieldEnum)[keyof typeof SchoolFeePenaltyRuleScalarFieldEnum]
+
+
+export const SchoolFeeRefundScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  paymentId: 'paymentId',
+  refundNumber: 'refundNumber',
+  refundDate: 'refundDate',
+  currencyCode: 'currencyCode',
+  amount: 'amount',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  methodCode: 'methodCode',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  journalEntryId: 'journalEntryId',
+  processedAt: 'processedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeRefundScalarFieldEnum = (typeof SchoolFeeRefundScalarFieldEnum)[keyof typeof SchoolFeeRefundScalarFieldEnum]
+
+
+export const SchoolStaffProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  profileId: 'profileId',
+  campusId: 'campusId',
+  departmentId: 'departmentId',
+  staffCode: 'staffCode',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  staffType: 'staffType',
+  designation: 'designation',
+  email: 'email',
+  phone: 'phone',
+  photoPath: 'photoPath',
+  qualification: 'qualification',
+  specialization: 'specialization',
+  experienceYears: 'experienceYears',
+  joinedOn: 'joinedOn',
+  isTeaching: 'isTeaching',
+  maxWeeklyPeriods: 'maxWeeklyPeriods',
+  statusCode: 'statusCode',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffProfileScalarFieldEnum = (typeof SchoolStaffProfileScalarFieldEnum)[keyof typeof SchoolStaffProfileScalarFieldEnum]
+
+
+export const SchoolTeacherAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  assignmentType: 'assignmentType',
+  weeklyPeriods: 'weeklyPeriods',
+  isClassTeacher: 'isClassTeacher',
+  canEnterGrades: 'canEnterGrades',
+  canMarkAttendance: 'canMarkAttendance',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  statusCode: 'statusCode',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTeacherAssignmentScalarFieldEnum = (typeof SchoolTeacherAssignmentScalarFieldEnum)[keyof typeof SchoolTeacherAssignmentScalarFieldEnum]
+
+
+export const SchoolStaffContractScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  contractNumber: 'contractNumber',
+  contractType: 'contractType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  probationEndDate: 'probationEndDate',
+  currencyCode: 'currencyCode',
+  baseSalary: 'baseSalary',
+  weeklyHours: 'weeklyHours',
+  noticePeriodDays: 'noticePeriodDays',
+  statusCode: 'statusCode',
+  documentPath: 'documentPath',
+  renewedFromId: 'renewedFromId',
+  terminatedOn: 'terminatedOn',
+  terminationReason: 'terminationReason',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffContractScalarFieldEnum = (typeof SchoolStaffContractScalarFieldEnum)[keyof typeof SchoolStaffContractScalarFieldEnum]
+
+
+export const SchoolLeaveRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  hrLeaveRequestId: 'hrLeaveRequestId',
+  requestNumber: 'requestNumber',
+  leaveTypeCode: 'leaveTypeCode',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  daysCount: 'daysCount',
+  reason: 'reason',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  substitutionArranged: 'substitutionArranged',
+  documentPath: 'documentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLeaveRequestScalarFieldEnum = (typeof SchoolLeaveRequestScalarFieldEnum)[keyof typeof SchoolLeaveRequestScalarFieldEnum]
+
+
+export const SchoolPayrollLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  hrPayrollRunId: 'hrPayrollRunId',
+  hrPayrollDetailId: 'hrPayrollDetailId',
+  periodCode: 'periodCode',
+  currencyCode: 'currencyCode',
+  grossAmount: 'grossAmount',
+  deductionAmount: 'deductionAmount',
+  netAmount: 'netAmount',
+  periodsTaught: 'periodsTaught',
+  daysPresent: 'daysPresent',
+  daysAbsent: 'daysAbsent',
+  statusCode: 'statusCode',
+  syncedAt: 'syncedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPayrollLinkScalarFieldEnum = (typeof SchoolPayrollLinkScalarFieldEnum)[keyof typeof SchoolPayrollLinkScalarFieldEnum]
+
+
+export const SchoolStockIssueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  issueNumber: 'issueNumber',
+  issueDate: 'issueDate',
+  recipientType: 'recipientType',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  sectionId: 'sectionId',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  purposeCode: 'purposeCode',
+  statusCode: 'statusCode',
+  totalQuantity: 'totalQuantity',
+  totalValue: 'totalValue',
+  movementId: 'movementId',
+  isChargeable: 'isChargeable',
+  invoiceId: 'invoiceId',
+  issuedByProfileId: 'issuedByProfileId',
+  issuedAt: 'issuedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStockIssueScalarFieldEnum = (typeof SchoolStockIssueScalarFieldEnum)[keyof typeof SchoolStockIssueScalarFieldEnum]
+
+
+export const SchoolItemUsageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  stockIssueId: 'stockIssueId',
+  productId: 'productId',
+  productName: 'productName',
+  usageType: 'usageType',
+  campusId: 'campusId',
+  sectionId: 'sectionId',
+  departmentId: 'departmentId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  quantity: 'quantity',
+  uomId: 'uomId',
+  unitCost: 'unitCost',
+  totalCost: 'totalCost',
+  usedOn: 'usedOn',
+  isDamaged: 'isDamaged',
+  isLost: 'isLost',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolItemUsageScalarFieldEnum = (typeof SchoolItemUsageScalarFieldEnum)[keyof typeof SchoolItemUsageScalarFieldEnum]
+
+
+export const SchoolAssetAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  assetId: 'assetId',
+  productId: 'productId',
+  assetTag: 'assetTag',
+  assetName: 'assetName',
+  campusId: 'campusId',
+  roomId: 'roomId',
+  assigneeType: 'assigneeType',
+  staffProfileId: 'staffProfileId',
+  studentId: 'studentId',
+  departmentId: 'departmentId',
+  assignedOn: 'assignedOn',
+  dueBackOn: 'dueBackOn',
+  returnedOn: 'returnedOn',
+  conditionCode: 'conditionCode',
+  statusCode: 'statusCode',
+  isDamaged: 'isDamaged',
+  isLost: 'isLost',
+  chargedAmount: 'chargedAmount',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAssetAssignmentScalarFieldEnum = (typeof SchoolAssetAssignmentScalarFieldEnum)[keyof typeof SchoolAssetAssignmentScalarFieldEnum]
+
+
+export const SchoolPurchaseRequestLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  purchaseRequisitionId: 'purchaseRequisitionId',
+  campusId: 'campusId',
+  departmentId: 'departmentId',
+  requestedByStaffId: 'requestedByStaffId',
+  purposeCode: 'purposeCode',
+  academicYearId: 'academicYearId',
+  budgetAmount: 'budgetAmount',
+  statusCode: 'statusCode',
+  neededOn: 'neededOn',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPurchaseRequestLinkScalarFieldEnum = (typeof SchoolPurchaseRequestLinkScalarFieldEnum)[keyof typeof SchoolPurchaseRequestLinkScalarFieldEnum]
+
+
+export const SchoolMessageTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  channelCode: 'channelCode',
+  languageCode: 'languageCode',
+  subject: 'subject',
+  bodyTemplate: 'bodyTemplate',
+  categoryCode: 'categoryCode',
+  variables: 'variables',
+  isSystem: 'isSystem',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolMessageTemplateScalarFieldEnum = (typeof SchoolMessageTemplateScalarFieldEnum)[keyof typeof SchoolMessageTemplateScalarFieldEnum]
+
+
+export const SchoolAnnouncementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  announcementNumber: 'announcementNumber',
+  title: 'title',
+  body: 'body',
+  categoryCode: 'categoryCode',
+  audienceCode: 'audienceCode',
+  gradeLevelId: 'gradeLevelId',
+  sectionId: 'sectionId',
+  templateId: 'templateId',
+  channelCodes: 'channelCodes',
+  priorityCode: 'priorityCode',
+  isPinned: 'isPinned',
+  attachmentPath: 'attachmentPath',
+  publishAt: 'publishAt',
+  expiresAt: 'expiresAt',
+  statusCode: 'statusCode',
+  recipientCount: 'recipientCount',
+  deliveredCount: 'deliveredCount',
+  readCount: 'readCount',
+  publishedAt: 'publishedAt',
+  publishedByProfileId: 'publishedByProfileId',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAnnouncementScalarFieldEnum = (typeof SchoolAnnouncementScalarFieldEnum)[keyof typeof SchoolAnnouncementScalarFieldEnum]
+
+
+export const SchoolParentMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  guardianId: 'guardianId',
+  studentId: 'studentId',
+  sectionId: 'sectionId',
+  templateId: 'templateId',
+  campaignLinkId: 'campaignLinkId',
+  announcementId: 'announcementId',
+  messageType: 'messageType',
+  channelCode: 'channelCode',
+  directionCode: 'directionCode',
+  recipientName: 'recipientName',
+  recipientAddress: 'recipientAddress',
+  subject: 'subject',
+  body: 'body',
+  triggerCode: 'triggerCode',
+  relatedEntityType: 'relatedEntityType',
+  relatedEntityId: 'relatedEntityId',
+  statusCode: 'statusCode',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  failureReason: 'failureReason',
+  sentByProfileId: 'sentByProfileId',
+  notificationId: 'notificationId',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolParentMessageScalarFieldEnum = (typeof SchoolParentMessageScalarFieldEnum)[keyof typeof SchoolParentMessageScalarFieldEnum]
+
+
+export const SchoolCampaignLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  crmCampaignId: 'crmCampaignId',
+  code: 'code',
+  name: 'name',
+  campaignType: 'campaignType',
+  audienceCode: 'audienceCode',
+  templateId: 'templateId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  statusCode: 'statusCode',
+  targetCount: 'targetCount',
+  sentCount: 'sentCount',
+  deliveredCount: 'deliveredCount',
+  responseCount: 'responseCount',
+  conversionCount: 'conversionCount',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCampaignLinkScalarFieldEnum = (typeof SchoolCampaignLinkScalarFieldEnum)[keyof typeof SchoolCampaignLinkScalarFieldEnum]
+
+
+export const SchoolSupportTicketLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketNumber: 'ticketNumber',
+  crmTicketId: 'crmTicketId',
+  campusId: 'campusId',
+  subjectType: 'subjectType',
+  studentId: 'studentId',
+  guardianId: 'guardianId',
+  staffProfileId: 'staffProfileId',
+  categoryCode: 'categoryCode',
+  priorityCode: 'priorityCode',
+  title: 'title',
+  description: 'description',
+  statusCode: 'statusCode',
+  assignedStaffId: 'assignedStaffId',
+  dueAt: 'dueAt',
+  resolvedAt: 'resolvedAt',
+  resolutionNote: 'resolutionNote',
+  satisfactionScore: 'satisfactionScore',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSupportTicketLinkScalarFieldEnum = (typeof SchoolSupportTicketLinkScalarFieldEnum)[keyof typeof SchoolSupportTicketLinkScalarFieldEnum]
+
+
+export const SchoolNotificationRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  triggerCode: 'triggerCode',
+  channelCodes: 'channelCodes',
+  templateId: 'templateId',
+  audienceCode: 'audienceCode',
+  conditionJson: 'conditionJson',
+  delayMinutes: 'delayMinutes',
+  quietHoursFrom: 'quietHoursFrom',
+  quietHoursTo: 'quietHoursTo',
+  isActive: 'isActive',
+  lastFiredAt: 'lastFiredAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolNotificationRuleScalarFieldEnum = (typeof SchoolNotificationRuleScalarFieldEnum)[keyof typeof SchoolNotificationRuleScalarFieldEnum]
+
+
+export const SchoolTransportRouteScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  directionCode: 'directionCode',
+  distanceKm: 'distanceKm',
+  estimatedMinutes: 'estimatedMinutes',
+  departureTime: 'departureTime',
+  returnTime: 'returnTime',
+  monthlyFee: 'monthlyFee',
+  feeCategoryId: 'feeCategoryId',
+  capacity: 'capacity',
+  assignedCount: 'assignedCount',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportRouteScalarFieldEnum = (typeof SchoolTransportRouteScalarFieldEnum)[keyof typeof SchoolTransportRouteScalarFieldEnum]
+
+
+export const SchoolTransportStopScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  routeId: 'routeId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  landmark: 'landmark',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  pickupTime: 'pickupTime',
+  dropTime: 'dropTime',
+  monthlyFee: 'monthlyFee',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportStopScalarFieldEnum = (typeof SchoolTransportStopScalarFieldEnum)[keyof typeof SchoolTransportStopScalarFieldEnum]
+
+
+export const SchoolBusScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  routeId: 'routeId',
+  busCode: 'busCode',
+  plateNumber: 'plateNumber',
+  model: 'model',
+  manufactureYear: 'manufactureYear',
+  seatCapacity: 'seatCapacity',
+  driverStaffId: 'driverStaffId',
+  attendantStaffId: 'attendantStaffId',
+  assetId: 'assetId',
+  gpsDeviceId: 'gpsDeviceId',
+  insuranceExpiry: 'insuranceExpiry',
+  licenseExpiry: 'licenseExpiry',
+  lastServiceOn: 'lastServiceOn',
+  nextServiceOn: 'nextServiceOn',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolBusScalarFieldEnum = (typeof SchoolBusScalarFieldEnum)[keyof typeof SchoolBusScalarFieldEnum]
+
+
+export const SchoolTransportAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  routeId: 'routeId',
+  stopId: 'stopId',
+  busId: 'busId',
+  directionCode: 'directionCode',
+  seatNumber: 'seatNumber',
+  monthlyFee: 'monthlyFee',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  lastBoardedAt: 'lastBoardedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportAssignmentScalarFieldEnum = (typeof SchoolTransportAssignmentScalarFieldEnum)[keyof typeof SchoolTransportAssignmentScalarFieldEnum]
+
+
+export const SchoolLibraryBookScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  productId: 'productId',
+  accessionNumber: 'accessionNumber',
+  isbn: 'isbn',
+  title: 'title',
+  author: 'author',
+  publisher: 'publisher',
+  edition: 'edition',
+  publishedYear: 'publishedYear',
+  languageCode: 'languageCode',
+  categoryCode: 'categoryCode',
+  deweyCode: 'deweyCode',
+  shelfLocation: 'shelfLocation',
+  totalCopies: 'totalCopies',
+  availableCopies: 'availableCopies',
+  issuedCopies: 'issuedCopies',
+  lostCopies: 'lostCopies',
+  damagedCopies: 'damagedCopies',
+  unitPrice: 'unitPrice',
+  loanDays: 'loanDays',
+  isReferenceOnly: 'isReferenceOnly',
+  coverPath: 'coverPath',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLibraryBookScalarFieldEnum = (typeof SchoolLibraryBookScalarFieldEnum)[keyof typeof SchoolLibraryBookScalarFieldEnum]
+
+
+export const SchoolLibraryIssueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bookId: 'bookId',
+  borrowerType: 'borrowerType',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  issueNumber: 'issueNumber',
+  issuedOn: 'issuedOn',
+  dueOn: 'dueOn',
+  returnedOn: 'returnedOn',
+  renewCount: 'renewCount',
+  statusCode: 'statusCode',
+  isReservation: 'isReservation',
+  conditionOnReturn: 'conditionOnReturn',
+  lateDays: 'lateDays',
+  lateFeeAmount: 'lateFeeAmount',
+  damageFeeAmount: 'damageFeeAmount',
+  feeWaived: 'feeWaived',
+  invoiceId: 'invoiceId',
+  issuedByStaffId: 'issuedByStaffId',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLibraryIssueScalarFieldEnum = (typeof SchoolLibraryIssueScalarFieldEnum)[keyof typeof SchoolLibraryIssueScalarFieldEnum]
+
+
+export const SchoolHealthNoteScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  noteNumber: 'noteNumber',
+  noteType: 'noteType',
+  occurredAt: 'occurredAt',
+  complaint: 'complaint',
+  diagnosis: 'diagnosis',
+  treatment: 'treatment',
+  medicationGiven: 'medicationGiven',
+  dosage: 'dosage',
+  temperatureC: 'temperatureC',
+  bloodPressure: 'bloodPressure',
+  pulseRate: 'pulseRate',
+  severityCode: 'severityCode',
+  attendedByStaffId: 'attendedByStaffId',
+  outcomeCode: 'outcomeCode',
+  referredTo: 'referredTo',
+  followUpOn: 'followUpOn',
+  parentNotified: 'parentNotified',
+  parentNotifiedAt: 'parentNotifiedAt',
+  sentHome: 'sentHome',
+  documentPath: 'documentPath',
+  isConfidential: 'isConfidential',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolHealthNoteScalarFieldEnum = (typeof SchoolHealthNoteScalarFieldEnum)[keyof typeof SchoolHealthNoteScalarFieldEnum]
+
+
+export const SchoolDisciplineRecordScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  recordNumber: 'recordNumber',
+  recordType: 'recordType',
+  categoryCode: 'categoryCode',
+  severityCode: 'severityCode',
+  occurredAt: 'occurredAt',
+  location: 'location',
+  title: 'title',
+  description: 'description',
+  pointsDelta: 'pointsDelta',
+  reportedByStaffId: 'reportedByStaffId',
+  witnessNames: 'witnessNames',
+  actionCode: 'actionCode',
+  actionDetail: 'actionDetail',
+  actionFromDate: 'actionFromDate',
+  actionToDate: 'actionToDate',
+  counselingNotes: 'counselingNotes',
+  counselorStaffId: 'counselorStaffId',
+  statusCode: 'statusCode',
+  parentNotified: 'parentNotified',
+  parentNotifiedAt: 'parentNotifiedAt',
+  parentAcknowledged: 'parentAcknowledged',
+  resolvedAt: 'resolvedAt',
+  documentPath: 'documentPath',
+  isConfidential: 'isConfidential',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolDisciplineRecordScalarFieldEnum = (typeof SchoolDisciplineRecordScalarFieldEnum)[keyof typeof SchoolDisciplineRecordScalarFieldEnum]
 
 
 export const SortOrder = {

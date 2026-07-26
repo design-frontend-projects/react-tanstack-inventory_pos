@@ -1,0 +1,16 @@
+{
+  // Scoped type-check for the School module (spec 010). The full-project
+  // `tsc --noEmit` needs more heap than a 32 GB machine can give it once the
+  // generated Prisma client is loaded, so this narrows the program to the
+  // school sources plus whatever they import. Run with:
+  //   NODE_OPTIONS=--max-old-space-size=12000 npx tsc -p tsconfig.school.json
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/features/school/**/*.ts",
+    "src/features/school/**/*.tsx",
+    "src/server/school/**/*.ts",
+    "src/server/repos/school-*.ts",
+    "src/routes/_app/school/**/*.tsx",
+    "tests/unit/school-*.test.ts"
+  ]
+}

@@ -23,6 +23,7 @@ import { Route as AuthCompleteProfileRouteImport } from './routes/_auth/complete
 import { Route as AuthCompleteAccountRouteImport } from './routes/_auth/complete-account'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
+import { Route as AppSchoolIndexRouteImport } from './routes/_app/school/index'
 import { Route as AppPurchaseIndexRouteImport } from './routes/_app/purchase/index'
 import { Route as AppPosIndexRouteImport } from './routes/_app/pos/index'
 import { Route as AppOutletsIndexRouteImport } from './routes/_app/outlets/index'
@@ -50,6 +51,10 @@ import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/sett
 import { Route as AppSettingsModulesRouteImport } from './routes/_app/settings/modules'
 import { Route as AppSettingsIntegrationsRouteImport } from './routes/_app/settings/integrations'
 import { Route as AppSettingsAccessRouteImport } from './routes/_app/settings/access'
+import { Route as AppSchoolSettingsRouteImport } from './routes/_app/school/settings'
+import { Route as AppSchoolOnboardingRouteImport } from './routes/_app/school/onboarding'
+import { Route as AppSchoolHealthRouteImport } from './routes/_app/school/health'
+import { Route as AppSchoolDisciplineRouteImport } from './routes/_app/school/discipline'
 import { Route as AppRestaurantWaitlistRouteImport } from './routes/_app/restaurant/waitlist'
 import { Route as AppRestaurantTakeawayRouteImport } from './routes/_app/restaurant/takeaway'
 import { Route as AppRestaurantTablesRouteImport } from './routes/_app/restaurant/tables'
@@ -128,10 +133,79 @@ import { Route as AppCrmLoyaltyRouteImport } from './routes/_app/crm/loyalty'
 import { Route as AppCrmDashboardRouteImport } from './routes/_app/crm/dashboard'
 import { Route as AppCrmCustomersRouteImport } from './routes/_app/crm/customers'
 import { Route as AppCrmAnalyticsRouteImport } from './routes/_app/crm/analytics'
+import { Route as AppSchoolTransportIndexRouteImport } from './routes/_app/school/transport/index'
+import { Route as AppSchoolStudentsIndexRouteImport } from './routes/_app/school/students/index'
+import { Route as AppSchoolSetupIndexRouteImport } from './routes/_app/school/setup/index'
+import { Route as AppSchoolReportsIndexRouteImport } from './routes/_app/school/reports/index'
+import { Route as AppSchoolLibraryIndexRouteImport } from './routes/_app/school/library/index'
+import { Route as AppSchoolInventoryIndexRouteImport } from './routes/_app/school/inventory/index'
+import { Route as AppSchoolHrIndexRouteImport } from './routes/_app/school/hr/index'
+import { Route as AppSchoolFinanceIndexRouteImport } from './routes/_app/school/finance/index'
+import { Route as AppSchoolExamsIndexRouteImport } from './routes/_app/school/exams/index'
+import { Route as AppSchoolCrmIndexRouteImport } from './routes/_app/school/crm/index'
+import { Route as AppSchoolAttendanceIndexRouteImport } from './routes/_app/school/attendance/index'
+import { Route as AppSchoolAdmissionsIndexRouteImport } from './routes/_app/school/admissions/index'
 import { Route as AppRestaurantOrdersIndexRouteImport } from './routes/_app/restaurant/orders/index'
 import { Route as PlatformPlatformTenantsNewRouteImport } from './routes/_platform/platform/tenants_.new'
 import { Route as PlatformPlatformTenantsTenantIdRouteImport } from './routes/_platform/platform/tenants_.$tenantId'
 import { Route as PlatformPlatformSubscriptionsSubscriptionIdRouteImport } from './routes/_platform/platform/subscriptions_.$subscriptionId'
+import { Route as AppSchoolTransportBusesRouteImport } from './routes/_app/school/transport/buses'
+import { Route as AppSchoolTransportAssignmentsRouteImport } from './routes/_app/school/transport/assignments'
+import { Route as AppSchoolStudentsTransfersRouteImport } from './routes/_app/school/students/transfers'
+import { Route as AppSchoolStudentsGuardiansRouteImport } from './routes/_app/school/students/guardians'
+import { Route as AppSchoolStudentsDocumentsRouteImport } from './routes/_app/school/students/documents'
+import { Route as AppSchoolSetupTermsRouteImport } from './routes/_app/school/setup/terms'
+import { Route as AppSchoolSetupSubjectsRouteImport } from './routes/_app/school/setup/subjects'
+import { Route as AppSchoolSetupSectionsRouteImport } from './routes/_app/school/setup/sections'
+import { Route as AppSchoolSetupRoomsRouteImport } from './routes/_app/school/setup/rooms'
+import { Route as AppSchoolSetupPromotionRulesRouteImport } from './routes/_app/school/setup/promotion-rules'
+import { Route as AppSchoolSetupGradingRouteImport } from './routes/_app/school/setup/grading'
+import { Route as AppSchoolSetupGradeLevelsRouteImport } from './routes/_app/school/setup/grade-levels'
+import { Route as AppSchoolSetupClassesRouteImport } from './routes/_app/school/setup/classes'
+import { Route as AppSchoolSetupCampusesRouteImport } from './routes/_app/school/setup/campuses'
+import { Route as AppSchoolSetupCalendarRouteImport } from './routes/_app/school/setup/calendar'
+import { Route as AppSchoolSetupAcademicYearsRouteImport } from './routes/_app/school/setup/academic-years'
+import { Route as AppSchoolReportsOperationsRouteImport } from './routes/_app/school/reports/operations'
+import { Route as AppSchoolReportsAdmissionsRouteImport } from './routes/_app/school/reports/admissions'
+import { Route as AppSchoolReportsAcademicsRouteImport } from './routes/_app/school/reports/academics'
+import { Route as AppSchoolLibraryIssuesRouteImport } from './routes/_app/school/library/issues'
+import { Route as AppSchoolInventoryUsageRouteImport } from './routes/_app/school/inventory/usage'
+import { Route as AppSchoolInventoryRequestsRouteImport } from './routes/_app/school/inventory/requests'
+import { Route as AppSchoolInventoryAssetsRouteImport } from './routes/_app/school/inventory/assets'
+import { Route as AppSchoolHrPayrollRouteImport } from './routes/_app/school/hr/payroll'
+import { Route as AppSchoolHrLeaveRouteImport } from './routes/_app/school/hr/leave'
+import { Route as AppSchoolHrContractsRouteImport } from './routes/_app/school/hr/contracts'
+import { Route as AppSchoolHrAssignmentsRouteImport } from './routes/_app/school/hr/assignments'
+import { Route as AppSchoolFinanceScholarshipsRouteImport } from './routes/_app/school/finance/scholarships'
+import { Route as AppSchoolFinanceReportsRouteImport } from './routes/_app/school/finance/reports'
+import { Route as AppSchoolFinanceRefundsRouteImport } from './routes/_app/school/finance/refunds'
+import { Route as AppSchoolFinancePaymentsRouteImport } from './routes/_app/school/finance/payments'
+import { Route as AppSchoolFinanceInvoicesRouteImport } from './routes/_app/school/finance/invoices'
+import { Route as AppSchoolFinanceFeeStructuresRouteImport } from './routes/_app/school/finance/fee-structures'
+import { Route as AppSchoolFinanceDiscountsRouteImport } from './routes/_app/school/finance/discounts'
+import { Route as AppSchoolExamsResultsRouteImport } from './routes/_app/school/exams/results'
+import { Route as AppSchoolExamsReportCardsRouteImport } from './routes/_app/school/exams/report-cards'
+import { Route as AppSchoolExamsPromotionRouteImport } from './routes/_app/school/exams/promotion'
+import { Route as AppSchoolExamsGradeEntryRouteImport } from './routes/_app/school/exams/grade-entry'
+import { Route as AppSchoolCrmTicketsRouteImport } from './routes/_app/school/crm/tickets'
+import { Route as AppSchoolCrmTemplatesRouteImport } from './routes/_app/school/crm/templates'
+import { Route as AppSchoolCrmCampaignsRouteImport } from './routes/_app/school/crm/campaigns'
+import { Route as AppSchoolCrmAutomationRouteImport } from './routes/_app/school/crm/automation'
+import { Route as AppSchoolCrmAnnouncementsRouteImport } from './routes/_app/school/crm/announcements'
+import { Route as AppSchoolAttendanceStaffRouteImport } from './routes/_app/school/attendance/staff'
+import { Route as AppSchoolAttendanceExceptionsRouteImport } from './routes/_app/school/attendance/exceptions'
+import { Route as AppSchoolAttendanceAnalyticsRouteImport } from './routes/_app/school/attendance/analytics'
+import { Route as AppSchoolAdmissionsSchedulingRouteImport } from './routes/_app/school/admissions/scheduling'
+import { Route as AppSchoolAdmissionsReviewRouteImport } from './routes/_app/school/admissions/review'
+import { Route as AppSchoolAdmissionsInquiriesRouteImport } from './routes/_app/school/admissions/inquiries'
+import { Route as AppSchoolAdmissionsEnrolledRouteImport } from './routes/_app/school/admissions/enrolled'
+import { Route as AppSchoolAdmissionsDocumentsRouteImport } from './routes/_app/school/admissions/documents'
+import { Route as AppSchoolAdmissionsApplicationsRouteImport } from './routes/_app/school/admissions/applications'
+import { Route as AppSchoolAcademicsTimetableRouteImport } from './routes/_app/school/academics/timetable'
+import { Route as AppSchoolAcademicsTeacherTimetableRouteImport } from './routes/_app/school/academics/teacher-timetable'
+import { Route as AppSchoolAcademicsSubstitutionsRouteImport } from './routes/_app/school/academics/substitutions'
+import { Route as AppSchoolAcademicsRoomTimetableRouteImport } from './routes/_app/school/academics/room-timetable'
+import { Route as AppSchoolAcademicsAssessmentsRouteImport } from './routes/_app/school/academics/assessments'
 import { Route as AppRestaurantOrdersOrderIdRouteImport } from './routes/_app/restaurant/orders/$orderId'
 import { Route as AppInventoryCatalogProductIdRouteImport } from './routes/_app/inventory/catalog_.$productId'
 import { Route as AppHrEmployeesEmployeeIdRouteImport } from './routes/_app/hr/employees_.$employeeId'
@@ -231,6 +305,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
 const AppDashboardRoute = AppDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolIndexRoute = AppSchoolIndexRouteImport.update({
+  id: '/school/',
+  path: '/school/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPurchaseIndexRoute = AppPurchaseIndexRouteImport.update({
@@ -377,6 +456,26 @@ const AppSettingsIntegrationsRoute = AppSettingsIntegrationsRouteImport.update({
 const AppSettingsAccessRoute = AppSettingsAccessRouteImport.update({
   id: '/settings/access',
   path: '/settings/access',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSettingsRoute = AppSchoolSettingsRouteImport.update({
+  id: '/school/settings',
+  path: '/school/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolOnboardingRoute = AppSchoolOnboardingRouteImport.update({
+  id: '/school/onboarding',
+  path: '/school/onboarding',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolHealthRoute = AppSchoolHealthRouteImport.update({
+  id: '/school/health',
+  path: '/school/health',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolDisciplineRoute = AppSchoolDisciplineRouteImport.update({
+  id: '/school/discipline',
+  path: '/school/discipline',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRestaurantWaitlistRoute = AppRestaurantWaitlistRouteImport.update({
@@ -772,6 +871,68 @@ const AppCrmAnalyticsRoute = AppCrmAnalyticsRouteImport.update({
   path: '/crm/analytics',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSchoolTransportIndexRoute = AppSchoolTransportIndexRouteImport.update({
+  id: '/school/transport/',
+  path: '/school/transport/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolStudentsIndexRoute = AppSchoolStudentsIndexRouteImport.update({
+  id: '/school/students/',
+  path: '/school/students/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupIndexRoute = AppSchoolSetupIndexRouteImport.update({
+  id: '/school/setup/',
+  path: '/school/setup/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolReportsIndexRoute = AppSchoolReportsIndexRouteImport.update({
+  id: '/school/reports/',
+  path: '/school/reports/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolLibraryIndexRoute = AppSchoolLibraryIndexRouteImport.update({
+  id: '/school/library/',
+  path: '/school/library/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolInventoryIndexRoute = AppSchoolInventoryIndexRouteImport.update({
+  id: '/school/inventory/',
+  path: '/school/inventory/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolHrIndexRoute = AppSchoolHrIndexRouteImport.update({
+  id: '/school/hr/',
+  path: '/school/hr/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolFinanceIndexRoute = AppSchoolFinanceIndexRouteImport.update({
+  id: '/school/finance/',
+  path: '/school/finance/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolExamsIndexRoute = AppSchoolExamsIndexRouteImport.update({
+  id: '/school/exams/',
+  path: '/school/exams/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolCrmIndexRoute = AppSchoolCrmIndexRouteImport.update({
+  id: '/school/crm/',
+  path: '/school/crm/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolAttendanceIndexRoute =
+  AppSchoolAttendanceIndexRouteImport.update({
+    id: '/school/attendance/',
+    path: '/school/attendance/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsIndexRoute =
+  AppSchoolAdmissionsIndexRouteImport.update({
+    id: '/school/admissions/',
+    path: '/school/admissions/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppRestaurantOrdersIndexRoute =
   AppRestaurantOrdersIndexRouteImport.update({
     id: '/restaurant/orders/',
@@ -795,6 +956,325 @@ const PlatformPlatformSubscriptionsSubscriptionIdRoute =
     id: '/platform/subscriptions_/$subscriptionId',
     path: '/platform/subscriptions/$subscriptionId',
     getParentRoute: () => PlatformRoute,
+  } as any)
+const AppSchoolTransportBusesRoute = AppSchoolTransportBusesRouteImport.update({
+  id: '/school/transport/buses',
+  path: '/school/transport/buses',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolTransportAssignmentsRoute =
+  AppSchoolTransportAssignmentsRouteImport.update({
+    id: '/school/transport/assignments',
+    path: '/school/transport/assignments',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolStudentsTransfersRoute =
+  AppSchoolStudentsTransfersRouteImport.update({
+    id: '/school/students/transfers',
+    path: '/school/students/transfers',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolStudentsGuardiansRoute =
+  AppSchoolStudentsGuardiansRouteImport.update({
+    id: '/school/students/guardians',
+    path: '/school/students/guardians',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolStudentsDocumentsRoute =
+  AppSchoolStudentsDocumentsRouteImport.update({
+    id: '/school/students/documents',
+    path: '/school/students/documents',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolSetupTermsRoute = AppSchoolSetupTermsRouteImport.update({
+  id: '/school/setup/terms',
+  path: '/school/setup/terms',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupSubjectsRoute = AppSchoolSetupSubjectsRouteImport.update({
+  id: '/school/setup/subjects',
+  path: '/school/setup/subjects',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupSectionsRoute = AppSchoolSetupSectionsRouteImport.update({
+  id: '/school/setup/sections',
+  path: '/school/setup/sections',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupRoomsRoute = AppSchoolSetupRoomsRouteImport.update({
+  id: '/school/setup/rooms',
+  path: '/school/setup/rooms',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupPromotionRulesRoute =
+  AppSchoolSetupPromotionRulesRouteImport.update({
+    id: '/school/setup/promotion-rules',
+    path: '/school/setup/promotion-rules',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolSetupGradingRoute = AppSchoolSetupGradingRouteImport.update({
+  id: '/school/setup/grading',
+  path: '/school/setup/grading',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupGradeLevelsRoute =
+  AppSchoolSetupGradeLevelsRouteImport.update({
+    id: '/school/setup/grade-levels',
+    path: '/school/setup/grade-levels',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolSetupClassesRoute = AppSchoolSetupClassesRouteImport.update({
+  id: '/school/setup/classes',
+  path: '/school/setup/classes',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupCampusesRoute = AppSchoolSetupCampusesRouteImport.update({
+  id: '/school/setup/campuses',
+  path: '/school/setup/campuses',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupCalendarRoute = AppSchoolSetupCalendarRouteImport.update({
+  id: '/school/setup/calendar',
+  path: '/school/setup/calendar',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolSetupAcademicYearsRoute =
+  AppSchoolSetupAcademicYearsRouteImport.update({
+    id: '/school/setup/academic-years',
+    path: '/school/setup/academic-years',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolReportsOperationsRoute =
+  AppSchoolReportsOperationsRouteImport.update({
+    id: '/school/reports/operations',
+    path: '/school/reports/operations',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolReportsAdmissionsRoute =
+  AppSchoolReportsAdmissionsRouteImport.update({
+    id: '/school/reports/admissions',
+    path: '/school/reports/admissions',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolReportsAcademicsRoute =
+  AppSchoolReportsAcademicsRouteImport.update({
+    id: '/school/reports/academics',
+    path: '/school/reports/academics',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolLibraryIssuesRoute = AppSchoolLibraryIssuesRouteImport.update({
+  id: '/school/library/issues',
+  path: '/school/library/issues',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolInventoryUsageRoute = AppSchoolInventoryUsageRouteImport.update({
+  id: '/school/inventory/usage',
+  path: '/school/inventory/usage',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolInventoryRequestsRoute =
+  AppSchoolInventoryRequestsRouteImport.update({
+    id: '/school/inventory/requests',
+    path: '/school/inventory/requests',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolInventoryAssetsRoute =
+  AppSchoolInventoryAssetsRouteImport.update({
+    id: '/school/inventory/assets',
+    path: '/school/inventory/assets',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolHrPayrollRoute = AppSchoolHrPayrollRouteImport.update({
+  id: '/school/hr/payroll',
+  path: '/school/hr/payroll',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolHrLeaveRoute = AppSchoolHrLeaveRouteImport.update({
+  id: '/school/hr/leave',
+  path: '/school/hr/leave',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolHrContractsRoute = AppSchoolHrContractsRouteImport.update({
+  id: '/school/hr/contracts',
+  path: '/school/hr/contracts',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolHrAssignmentsRoute = AppSchoolHrAssignmentsRouteImport.update({
+  id: '/school/hr/assignments',
+  path: '/school/hr/assignments',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolFinanceScholarshipsRoute =
+  AppSchoolFinanceScholarshipsRouteImport.update({
+    id: '/school/finance/scholarships',
+    path: '/school/finance/scholarships',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolFinanceReportsRoute = AppSchoolFinanceReportsRouteImport.update({
+  id: '/school/finance/reports',
+  path: '/school/finance/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolFinanceRefundsRoute = AppSchoolFinanceRefundsRouteImport.update({
+  id: '/school/finance/refunds',
+  path: '/school/finance/refunds',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolFinancePaymentsRoute =
+  AppSchoolFinancePaymentsRouteImport.update({
+    id: '/school/finance/payments',
+    path: '/school/finance/payments',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolFinanceInvoicesRoute =
+  AppSchoolFinanceInvoicesRouteImport.update({
+    id: '/school/finance/invoices',
+    path: '/school/finance/invoices',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolFinanceFeeStructuresRoute =
+  AppSchoolFinanceFeeStructuresRouteImport.update({
+    id: '/school/finance/fee-structures',
+    path: '/school/finance/fee-structures',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolFinanceDiscountsRoute =
+  AppSchoolFinanceDiscountsRouteImport.update({
+    id: '/school/finance/discounts',
+    path: '/school/finance/discounts',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolExamsResultsRoute = AppSchoolExamsResultsRouteImport.update({
+  id: '/school/exams/results',
+  path: '/school/exams/results',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolExamsReportCardsRoute =
+  AppSchoolExamsReportCardsRouteImport.update({
+    id: '/school/exams/report-cards',
+    path: '/school/exams/report-cards',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolExamsPromotionRoute = AppSchoolExamsPromotionRouteImport.update({
+  id: '/school/exams/promotion',
+  path: '/school/exams/promotion',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolExamsGradeEntryRoute =
+  AppSchoolExamsGradeEntryRouteImport.update({
+    id: '/school/exams/grade-entry',
+    path: '/school/exams/grade-entry',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolCrmTicketsRoute = AppSchoolCrmTicketsRouteImport.update({
+  id: '/school/crm/tickets',
+  path: '/school/crm/tickets',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolCrmTemplatesRoute = AppSchoolCrmTemplatesRouteImport.update({
+  id: '/school/crm/templates',
+  path: '/school/crm/templates',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolCrmCampaignsRoute = AppSchoolCrmCampaignsRouteImport.update({
+  id: '/school/crm/campaigns',
+  path: '/school/crm/campaigns',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolCrmAutomationRoute = AppSchoolCrmAutomationRouteImport.update({
+  id: '/school/crm/automation',
+  path: '/school/crm/automation',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSchoolCrmAnnouncementsRoute =
+  AppSchoolCrmAnnouncementsRouteImport.update({
+    id: '/school/crm/announcements',
+    path: '/school/crm/announcements',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAttendanceStaffRoute =
+  AppSchoolAttendanceStaffRouteImport.update({
+    id: '/school/attendance/staff',
+    path: '/school/attendance/staff',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAttendanceExceptionsRoute =
+  AppSchoolAttendanceExceptionsRouteImport.update({
+    id: '/school/attendance/exceptions',
+    path: '/school/attendance/exceptions',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAttendanceAnalyticsRoute =
+  AppSchoolAttendanceAnalyticsRouteImport.update({
+    id: '/school/attendance/analytics',
+    path: '/school/attendance/analytics',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsSchedulingRoute =
+  AppSchoolAdmissionsSchedulingRouteImport.update({
+    id: '/school/admissions/scheduling',
+    path: '/school/admissions/scheduling',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsReviewRoute =
+  AppSchoolAdmissionsReviewRouteImport.update({
+    id: '/school/admissions/review',
+    path: '/school/admissions/review',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsInquiriesRoute =
+  AppSchoolAdmissionsInquiriesRouteImport.update({
+    id: '/school/admissions/inquiries',
+    path: '/school/admissions/inquiries',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsEnrolledRoute =
+  AppSchoolAdmissionsEnrolledRouteImport.update({
+    id: '/school/admissions/enrolled',
+    path: '/school/admissions/enrolled',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsDocumentsRoute =
+  AppSchoolAdmissionsDocumentsRouteImport.update({
+    id: '/school/admissions/documents',
+    path: '/school/admissions/documents',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAdmissionsApplicationsRoute =
+  AppSchoolAdmissionsApplicationsRouteImport.update({
+    id: '/school/admissions/applications',
+    path: '/school/admissions/applications',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAcademicsTimetableRoute =
+  AppSchoolAcademicsTimetableRouteImport.update({
+    id: '/school/academics/timetable',
+    path: '/school/academics/timetable',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAcademicsTeacherTimetableRoute =
+  AppSchoolAcademicsTeacherTimetableRouteImport.update({
+    id: '/school/academics/teacher-timetable',
+    path: '/school/academics/teacher-timetable',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAcademicsSubstitutionsRoute =
+  AppSchoolAcademicsSubstitutionsRouteImport.update({
+    id: '/school/academics/substitutions',
+    path: '/school/academics/substitutions',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAcademicsRoomTimetableRoute =
+  AppSchoolAcademicsRoomTimetableRouteImport.update({
+    id: '/school/academics/room-timetable',
+    path: '/school/academics/room-timetable',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSchoolAcademicsAssessmentsRoute =
+  AppSchoolAcademicsAssessmentsRouteImport.update({
+    id: '/school/academics/assessments',
+    path: '/school/academics/assessments',
+    getParentRoute: () => AppRoute,
   } as any)
 const AppRestaurantOrdersOrderIdRoute =
   AppRestaurantOrdersOrderIdRouteImport.update({
@@ -1078,6 +1558,10 @@ export interface FileRoutesByFullPath {
   '/restaurant/tables': typeof AppRestaurantTablesRoute
   '/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
   '/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
+  '/school/discipline': typeof AppSchoolDisciplineRoute
+  '/school/health': typeof AppSchoolHealthRoute
+  '/school/onboarding': typeof AppSchoolOnboardingRoute
+  '/school/settings': typeof AppSchoolSettingsRoute
   '/settings/access': typeof AppSettingsAccessRoute
   '/settings/integrations': typeof AppSettingsIntegrationsRoute
   '/settings/modules': typeof AppSettingsModulesRoute
@@ -1105,6 +1589,7 @@ export interface FileRoutesByFullPath {
   '/outlets/': typeof AppOutletsIndexRoute
   '/pos/': typeof AppPosIndexRoute
   '/purchase/': typeof AppPurchaseIndexRoute
+  '/school/': typeof AppSchoolIndexRoute
   '/crm/customers/$customerId': typeof AppCrmCustomersCustomerIdRoute
   '/finance/assets/categories': typeof AppFinanceAssetsCategoriesRoute
   '/finance/assets/depreciation': typeof AppFinanceAssetsDepreciationRoute
@@ -1137,10 +1622,79 @@ export interface FileRoutesByFullPath {
   '/hr/employees/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/inventory/catalog/$productId': typeof AppInventoryCatalogProductIdRoute
   '/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/school/academics/assessments': typeof AppSchoolAcademicsAssessmentsRoute
+  '/school/academics/room-timetable': typeof AppSchoolAcademicsRoomTimetableRoute
+  '/school/academics/substitutions': typeof AppSchoolAcademicsSubstitutionsRoute
+  '/school/academics/teacher-timetable': typeof AppSchoolAcademicsTeacherTimetableRoute
+  '/school/academics/timetable': typeof AppSchoolAcademicsTimetableRoute
+  '/school/admissions/applications': typeof AppSchoolAdmissionsApplicationsRoute
+  '/school/admissions/documents': typeof AppSchoolAdmissionsDocumentsRoute
+  '/school/admissions/enrolled': typeof AppSchoolAdmissionsEnrolledRoute
+  '/school/admissions/inquiries': typeof AppSchoolAdmissionsInquiriesRoute
+  '/school/admissions/review': typeof AppSchoolAdmissionsReviewRoute
+  '/school/admissions/scheduling': typeof AppSchoolAdmissionsSchedulingRoute
+  '/school/attendance/analytics': typeof AppSchoolAttendanceAnalyticsRoute
+  '/school/attendance/exceptions': typeof AppSchoolAttendanceExceptionsRoute
+  '/school/attendance/staff': typeof AppSchoolAttendanceStaffRoute
+  '/school/crm/announcements': typeof AppSchoolCrmAnnouncementsRoute
+  '/school/crm/automation': typeof AppSchoolCrmAutomationRoute
+  '/school/crm/campaigns': typeof AppSchoolCrmCampaignsRoute
+  '/school/crm/templates': typeof AppSchoolCrmTemplatesRoute
+  '/school/crm/tickets': typeof AppSchoolCrmTicketsRoute
+  '/school/exams/grade-entry': typeof AppSchoolExamsGradeEntryRoute
+  '/school/exams/promotion': typeof AppSchoolExamsPromotionRoute
+  '/school/exams/report-cards': typeof AppSchoolExamsReportCardsRoute
+  '/school/exams/results': typeof AppSchoolExamsResultsRoute
+  '/school/finance/discounts': typeof AppSchoolFinanceDiscountsRoute
+  '/school/finance/fee-structures': typeof AppSchoolFinanceFeeStructuresRoute
+  '/school/finance/invoices': typeof AppSchoolFinanceInvoicesRoute
+  '/school/finance/payments': typeof AppSchoolFinancePaymentsRoute
+  '/school/finance/refunds': typeof AppSchoolFinanceRefundsRoute
+  '/school/finance/reports': typeof AppSchoolFinanceReportsRoute
+  '/school/finance/scholarships': typeof AppSchoolFinanceScholarshipsRoute
+  '/school/hr/assignments': typeof AppSchoolHrAssignmentsRoute
+  '/school/hr/contracts': typeof AppSchoolHrContractsRoute
+  '/school/hr/leave': typeof AppSchoolHrLeaveRoute
+  '/school/hr/payroll': typeof AppSchoolHrPayrollRoute
+  '/school/inventory/assets': typeof AppSchoolInventoryAssetsRoute
+  '/school/inventory/requests': typeof AppSchoolInventoryRequestsRoute
+  '/school/inventory/usage': typeof AppSchoolInventoryUsageRoute
+  '/school/library/issues': typeof AppSchoolLibraryIssuesRoute
+  '/school/reports/academics': typeof AppSchoolReportsAcademicsRoute
+  '/school/reports/admissions': typeof AppSchoolReportsAdmissionsRoute
+  '/school/reports/operations': typeof AppSchoolReportsOperationsRoute
+  '/school/setup/academic-years': typeof AppSchoolSetupAcademicYearsRoute
+  '/school/setup/calendar': typeof AppSchoolSetupCalendarRoute
+  '/school/setup/campuses': typeof AppSchoolSetupCampusesRoute
+  '/school/setup/classes': typeof AppSchoolSetupClassesRoute
+  '/school/setup/grade-levels': typeof AppSchoolSetupGradeLevelsRoute
+  '/school/setup/grading': typeof AppSchoolSetupGradingRoute
+  '/school/setup/promotion-rules': typeof AppSchoolSetupPromotionRulesRoute
+  '/school/setup/rooms': typeof AppSchoolSetupRoomsRoute
+  '/school/setup/sections': typeof AppSchoolSetupSectionsRoute
+  '/school/setup/subjects': typeof AppSchoolSetupSubjectsRoute
+  '/school/setup/terms': typeof AppSchoolSetupTermsRoute
+  '/school/students/documents': typeof AppSchoolStudentsDocumentsRoute
+  '/school/students/guardians': typeof AppSchoolStudentsGuardiansRoute
+  '/school/students/transfers': typeof AppSchoolStudentsTransfersRoute
+  '/school/transport/assignments': typeof AppSchoolTransportAssignmentsRoute
+  '/school/transport/buses': typeof AppSchoolTransportBusesRoute
   '/platform/subscriptions/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
   '/platform/tenants/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
   '/platform/tenants/new': typeof PlatformPlatformTenantsNewRoute
   '/restaurant/orders/': typeof AppRestaurantOrdersIndexRoute
+  '/school/admissions/': typeof AppSchoolAdmissionsIndexRoute
+  '/school/attendance/': typeof AppSchoolAttendanceIndexRoute
+  '/school/crm/': typeof AppSchoolCrmIndexRoute
+  '/school/exams/': typeof AppSchoolExamsIndexRoute
+  '/school/finance/': typeof AppSchoolFinanceIndexRoute
+  '/school/hr/': typeof AppSchoolHrIndexRoute
+  '/school/inventory/': typeof AppSchoolInventoryIndexRoute
+  '/school/library/': typeof AppSchoolLibraryIndexRoute
+  '/school/reports/': typeof AppSchoolReportsIndexRoute
+  '/school/setup/': typeof AppSchoolSetupIndexRoute
+  '/school/students/': typeof AppSchoolStudentsIndexRoute
+  '/school/transport/': typeof AppSchoolTransportIndexRoute
   '/finance/journals/$entryId/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
 export interface FileRoutesByTo {
@@ -1233,6 +1787,10 @@ export interface FileRoutesByTo {
   '/restaurant/tables': typeof AppRestaurantTablesRoute
   '/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
   '/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
+  '/school/discipline': typeof AppSchoolDisciplineRoute
+  '/school/health': typeof AppSchoolHealthRoute
+  '/school/onboarding': typeof AppSchoolOnboardingRoute
+  '/school/settings': typeof AppSchoolSettingsRoute
   '/settings/access': typeof AppSettingsAccessRoute
   '/settings/integrations': typeof AppSettingsIntegrationsRoute
   '/settings/modules': typeof AppSettingsModulesRoute
@@ -1260,6 +1818,7 @@ export interface FileRoutesByTo {
   '/outlets': typeof AppOutletsIndexRoute
   '/pos': typeof AppPosIndexRoute
   '/purchase': typeof AppPurchaseIndexRoute
+  '/school': typeof AppSchoolIndexRoute
   '/crm/customers/$customerId': typeof AppCrmCustomersCustomerIdRoute
   '/finance/assets/categories': typeof AppFinanceAssetsCategoriesRoute
   '/finance/assets/depreciation': typeof AppFinanceAssetsDepreciationRoute
@@ -1292,10 +1851,79 @@ export interface FileRoutesByTo {
   '/hr/employees/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/inventory/catalog/$productId': typeof AppInventoryCatalogProductIdRoute
   '/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/school/academics/assessments': typeof AppSchoolAcademicsAssessmentsRoute
+  '/school/academics/room-timetable': typeof AppSchoolAcademicsRoomTimetableRoute
+  '/school/academics/substitutions': typeof AppSchoolAcademicsSubstitutionsRoute
+  '/school/academics/teacher-timetable': typeof AppSchoolAcademicsTeacherTimetableRoute
+  '/school/academics/timetable': typeof AppSchoolAcademicsTimetableRoute
+  '/school/admissions/applications': typeof AppSchoolAdmissionsApplicationsRoute
+  '/school/admissions/documents': typeof AppSchoolAdmissionsDocumentsRoute
+  '/school/admissions/enrolled': typeof AppSchoolAdmissionsEnrolledRoute
+  '/school/admissions/inquiries': typeof AppSchoolAdmissionsInquiriesRoute
+  '/school/admissions/review': typeof AppSchoolAdmissionsReviewRoute
+  '/school/admissions/scheduling': typeof AppSchoolAdmissionsSchedulingRoute
+  '/school/attendance/analytics': typeof AppSchoolAttendanceAnalyticsRoute
+  '/school/attendance/exceptions': typeof AppSchoolAttendanceExceptionsRoute
+  '/school/attendance/staff': typeof AppSchoolAttendanceStaffRoute
+  '/school/crm/announcements': typeof AppSchoolCrmAnnouncementsRoute
+  '/school/crm/automation': typeof AppSchoolCrmAutomationRoute
+  '/school/crm/campaigns': typeof AppSchoolCrmCampaignsRoute
+  '/school/crm/templates': typeof AppSchoolCrmTemplatesRoute
+  '/school/crm/tickets': typeof AppSchoolCrmTicketsRoute
+  '/school/exams/grade-entry': typeof AppSchoolExamsGradeEntryRoute
+  '/school/exams/promotion': typeof AppSchoolExamsPromotionRoute
+  '/school/exams/report-cards': typeof AppSchoolExamsReportCardsRoute
+  '/school/exams/results': typeof AppSchoolExamsResultsRoute
+  '/school/finance/discounts': typeof AppSchoolFinanceDiscountsRoute
+  '/school/finance/fee-structures': typeof AppSchoolFinanceFeeStructuresRoute
+  '/school/finance/invoices': typeof AppSchoolFinanceInvoicesRoute
+  '/school/finance/payments': typeof AppSchoolFinancePaymentsRoute
+  '/school/finance/refunds': typeof AppSchoolFinanceRefundsRoute
+  '/school/finance/reports': typeof AppSchoolFinanceReportsRoute
+  '/school/finance/scholarships': typeof AppSchoolFinanceScholarshipsRoute
+  '/school/hr/assignments': typeof AppSchoolHrAssignmentsRoute
+  '/school/hr/contracts': typeof AppSchoolHrContractsRoute
+  '/school/hr/leave': typeof AppSchoolHrLeaveRoute
+  '/school/hr/payroll': typeof AppSchoolHrPayrollRoute
+  '/school/inventory/assets': typeof AppSchoolInventoryAssetsRoute
+  '/school/inventory/requests': typeof AppSchoolInventoryRequestsRoute
+  '/school/inventory/usage': typeof AppSchoolInventoryUsageRoute
+  '/school/library/issues': typeof AppSchoolLibraryIssuesRoute
+  '/school/reports/academics': typeof AppSchoolReportsAcademicsRoute
+  '/school/reports/admissions': typeof AppSchoolReportsAdmissionsRoute
+  '/school/reports/operations': typeof AppSchoolReportsOperationsRoute
+  '/school/setup/academic-years': typeof AppSchoolSetupAcademicYearsRoute
+  '/school/setup/calendar': typeof AppSchoolSetupCalendarRoute
+  '/school/setup/campuses': typeof AppSchoolSetupCampusesRoute
+  '/school/setup/classes': typeof AppSchoolSetupClassesRoute
+  '/school/setup/grade-levels': typeof AppSchoolSetupGradeLevelsRoute
+  '/school/setup/grading': typeof AppSchoolSetupGradingRoute
+  '/school/setup/promotion-rules': typeof AppSchoolSetupPromotionRulesRoute
+  '/school/setup/rooms': typeof AppSchoolSetupRoomsRoute
+  '/school/setup/sections': typeof AppSchoolSetupSectionsRoute
+  '/school/setup/subjects': typeof AppSchoolSetupSubjectsRoute
+  '/school/setup/terms': typeof AppSchoolSetupTermsRoute
+  '/school/students/documents': typeof AppSchoolStudentsDocumentsRoute
+  '/school/students/guardians': typeof AppSchoolStudentsGuardiansRoute
+  '/school/students/transfers': typeof AppSchoolStudentsTransfersRoute
+  '/school/transport/assignments': typeof AppSchoolTransportAssignmentsRoute
+  '/school/transport/buses': typeof AppSchoolTransportBusesRoute
   '/platform/subscriptions/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
   '/platform/tenants/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
   '/platform/tenants/new': typeof PlatformPlatformTenantsNewRoute
   '/restaurant/orders': typeof AppRestaurantOrdersIndexRoute
+  '/school/admissions': typeof AppSchoolAdmissionsIndexRoute
+  '/school/attendance': typeof AppSchoolAttendanceIndexRoute
+  '/school/crm': typeof AppSchoolCrmIndexRoute
+  '/school/exams': typeof AppSchoolExamsIndexRoute
+  '/school/finance': typeof AppSchoolFinanceIndexRoute
+  '/school/hr': typeof AppSchoolHrIndexRoute
+  '/school/inventory': typeof AppSchoolInventoryIndexRoute
+  '/school/library': typeof AppSchoolLibraryIndexRoute
+  '/school/reports': typeof AppSchoolReportsIndexRoute
+  '/school/setup': typeof AppSchoolSetupIndexRoute
+  '/school/students': typeof AppSchoolStudentsIndexRoute
+  '/school/transport': typeof AppSchoolTransportIndexRoute
   '/finance/journals/$entryId/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
 export interface FileRoutesById {
@@ -1392,6 +2020,10 @@ export interface FileRoutesById {
   '/_app/restaurant/tables': typeof AppRestaurantTablesRoute
   '/_app/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
   '/_app/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
+  '/_app/school/discipline': typeof AppSchoolDisciplineRoute
+  '/_app/school/health': typeof AppSchoolHealthRoute
+  '/_app/school/onboarding': typeof AppSchoolOnboardingRoute
+  '/_app/school/settings': typeof AppSchoolSettingsRoute
   '/_app/settings/access': typeof AppSettingsAccessRoute
   '/_app/settings/integrations': typeof AppSettingsIntegrationsRoute
   '/_app/settings/modules': typeof AppSettingsModulesRoute
@@ -1419,6 +2051,7 @@ export interface FileRoutesById {
   '/_app/outlets/': typeof AppOutletsIndexRoute
   '/_app/pos/': typeof AppPosIndexRoute
   '/_app/purchase/': typeof AppPurchaseIndexRoute
+  '/_app/school/': typeof AppSchoolIndexRoute
   '/_app/crm/customers_/$customerId': typeof AppCrmCustomersCustomerIdRoute
   '/_app/finance/assets/categories': typeof AppFinanceAssetsCategoriesRoute
   '/_app/finance/assets/depreciation': typeof AppFinanceAssetsDepreciationRoute
@@ -1451,10 +2084,79 @@ export interface FileRoutesById {
   '/_app/hr/employees_/$employeeId': typeof AppHrEmployeesEmployeeIdRoute
   '/_app/inventory/catalog_/$productId': typeof AppInventoryCatalogProductIdRoute
   '/_app/restaurant/orders/$orderId': typeof AppRestaurantOrdersOrderIdRoute
+  '/_app/school/academics/assessments': typeof AppSchoolAcademicsAssessmentsRoute
+  '/_app/school/academics/room-timetable': typeof AppSchoolAcademicsRoomTimetableRoute
+  '/_app/school/academics/substitutions': typeof AppSchoolAcademicsSubstitutionsRoute
+  '/_app/school/academics/teacher-timetable': typeof AppSchoolAcademicsTeacherTimetableRoute
+  '/_app/school/academics/timetable': typeof AppSchoolAcademicsTimetableRoute
+  '/_app/school/admissions/applications': typeof AppSchoolAdmissionsApplicationsRoute
+  '/_app/school/admissions/documents': typeof AppSchoolAdmissionsDocumentsRoute
+  '/_app/school/admissions/enrolled': typeof AppSchoolAdmissionsEnrolledRoute
+  '/_app/school/admissions/inquiries': typeof AppSchoolAdmissionsInquiriesRoute
+  '/_app/school/admissions/review': typeof AppSchoolAdmissionsReviewRoute
+  '/_app/school/admissions/scheduling': typeof AppSchoolAdmissionsSchedulingRoute
+  '/_app/school/attendance/analytics': typeof AppSchoolAttendanceAnalyticsRoute
+  '/_app/school/attendance/exceptions': typeof AppSchoolAttendanceExceptionsRoute
+  '/_app/school/attendance/staff': typeof AppSchoolAttendanceStaffRoute
+  '/_app/school/crm/announcements': typeof AppSchoolCrmAnnouncementsRoute
+  '/_app/school/crm/automation': typeof AppSchoolCrmAutomationRoute
+  '/_app/school/crm/campaigns': typeof AppSchoolCrmCampaignsRoute
+  '/_app/school/crm/templates': typeof AppSchoolCrmTemplatesRoute
+  '/_app/school/crm/tickets': typeof AppSchoolCrmTicketsRoute
+  '/_app/school/exams/grade-entry': typeof AppSchoolExamsGradeEntryRoute
+  '/_app/school/exams/promotion': typeof AppSchoolExamsPromotionRoute
+  '/_app/school/exams/report-cards': typeof AppSchoolExamsReportCardsRoute
+  '/_app/school/exams/results': typeof AppSchoolExamsResultsRoute
+  '/_app/school/finance/discounts': typeof AppSchoolFinanceDiscountsRoute
+  '/_app/school/finance/fee-structures': typeof AppSchoolFinanceFeeStructuresRoute
+  '/_app/school/finance/invoices': typeof AppSchoolFinanceInvoicesRoute
+  '/_app/school/finance/payments': typeof AppSchoolFinancePaymentsRoute
+  '/_app/school/finance/refunds': typeof AppSchoolFinanceRefundsRoute
+  '/_app/school/finance/reports': typeof AppSchoolFinanceReportsRoute
+  '/_app/school/finance/scholarships': typeof AppSchoolFinanceScholarshipsRoute
+  '/_app/school/hr/assignments': typeof AppSchoolHrAssignmentsRoute
+  '/_app/school/hr/contracts': typeof AppSchoolHrContractsRoute
+  '/_app/school/hr/leave': typeof AppSchoolHrLeaveRoute
+  '/_app/school/hr/payroll': typeof AppSchoolHrPayrollRoute
+  '/_app/school/inventory/assets': typeof AppSchoolInventoryAssetsRoute
+  '/_app/school/inventory/requests': typeof AppSchoolInventoryRequestsRoute
+  '/_app/school/inventory/usage': typeof AppSchoolInventoryUsageRoute
+  '/_app/school/library/issues': typeof AppSchoolLibraryIssuesRoute
+  '/_app/school/reports/academics': typeof AppSchoolReportsAcademicsRoute
+  '/_app/school/reports/admissions': typeof AppSchoolReportsAdmissionsRoute
+  '/_app/school/reports/operations': typeof AppSchoolReportsOperationsRoute
+  '/_app/school/setup/academic-years': typeof AppSchoolSetupAcademicYearsRoute
+  '/_app/school/setup/calendar': typeof AppSchoolSetupCalendarRoute
+  '/_app/school/setup/campuses': typeof AppSchoolSetupCampusesRoute
+  '/_app/school/setup/classes': typeof AppSchoolSetupClassesRoute
+  '/_app/school/setup/grade-levels': typeof AppSchoolSetupGradeLevelsRoute
+  '/_app/school/setup/grading': typeof AppSchoolSetupGradingRoute
+  '/_app/school/setup/promotion-rules': typeof AppSchoolSetupPromotionRulesRoute
+  '/_app/school/setup/rooms': typeof AppSchoolSetupRoomsRoute
+  '/_app/school/setup/sections': typeof AppSchoolSetupSectionsRoute
+  '/_app/school/setup/subjects': typeof AppSchoolSetupSubjectsRoute
+  '/_app/school/setup/terms': typeof AppSchoolSetupTermsRoute
+  '/_app/school/students/documents': typeof AppSchoolStudentsDocumentsRoute
+  '/_app/school/students/guardians': typeof AppSchoolStudentsGuardiansRoute
+  '/_app/school/students/transfers': typeof AppSchoolStudentsTransfersRoute
+  '/_app/school/transport/assignments': typeof AppSchoolTransportAssignmentsRoute
+  '/_app/school/transport/buses': typeof AppSchoolTransportBusesRoute
   '/_platform/platform/subscriptions_/$subscriptionId': typeof PlatformPlatformSubscriptionsSubscriptionIdRoute
   '/_platform/platform/tenants_/$tenantId': typeof PlatformPlatformTenantsTenantIdRoute
   '/_platform/platform/tenants_/new': typeof PlatformPlatformTenantsNewRoute
   '/_app/restaurant/orders/': typeof AppRestaurantOrdersIndexRoute
+  '/_app/school/admissions/': typeof AppSchoolAdmissionsIndexRoute
+  '/_app/school/attendance/': typeof AppSchoolAttendanceIndexRoute
+  '/_app/school/crm/': typeof AppSchoolCrmIndexRoute
+  '/_app/school/exams/': typeof AppSchoolExamsIndexRoute
+  '/_app/school/finance/': typeof AppSchoolFinanceIndexRoute
+  '/_app/school/hr/': typeof AppSchoolHrIndexRoute
+  '/_app/school/inventory/': typeof AppSchoolInventoryIndexRoute
+  '/_app/school/library/': typeof AppSchoolLibraryIndexRoute
+  '/_app/school/reports/': typeof AppSchoolReportsIndexRoute
+  '/_app/school/setup/': typeof AppSchoolSetupIndexRoute
+  '/_app/school/students/': typeof AppSchoolStudentsIndexRoute
+  '/_app/school/transport/': typeof AppSchoolTransportIndexRoute
   '/_app/finance/journals_/$entryId_/edit': typeof AppFinanceJournalsEntryIdEditRoute
 }
 export interface FileRouteTypes {
@@ -1549,6 +2251,10 @@ export interface FileRouteTypes {
     | '/restaurant/tables'
     | '/restaurant/takeaway'
     | '/restaurant/waitlist'
+    | '/school/discipline'
+    | '/school/health'
+    | '/school/onboarding'
+    | '/school/settings'
     | '/settings/access'
     | '/settings/integrations'
     | '/settings/modules'
@@ -1576,6 +2282,7 @@ export interface FileRouteTypes {
     | '/outlets/'
     | '/pos/'
     | '/purchase/'
+    | '/school/'
     | '/crm/customers/$customerId'
     | '/finance/assets/categories'
     | '/finance/assets/depreciation'
@@ -1608,10 +2315,79 @@ export interface FileRouteTypes {
     | '/hr/employees/$employeeId'
     | '/inventory/catalog/$productId'
     | '/restaurant/orders/$orderId'
+    | '/school/academics/assessments'
+    | '/school/academics/room-timetable'
+    | '/school/academics/substitutions'
+    | '/school/academics/teacher-timetable'
+    | '/school/academics/timetable'
+    | '/school/admissions/applications'
+    | '/school/admissions/documents'
+    | '/school/admissions/enrolled'
+    | '/school/admissions/inquiries'
+    | '/school/admissions/review'
+    | '/school/admissions/scheduling'
+    | '/school/attendance/analytics'
+    | '/school/attendance/exceptions'
+    | '/school/attendance/staff'
+    | '/school/crm/announcements'
+    | '/school/crm/automation'
+    | '/school/crm/campaigns'
+    | '/school/crm/templates'
+    | '/school/crm/tickets'
+    | '/school/exams/grade-entry'
+    | '/school/exams/promotion'
+    | '/school/exams/report-cards'
+    | '/school/exams/results'
+    | '/school/finance/discounts'
+    | '/school/finance/fee-structures'
+    | '/school/finance/invoices'
+    | '/school/finance/payments'
+    | '/school/finance/refunds'
+    | '/school/finance/reports'
+    | '/school/finance/scholarships'
+    | '/school/hr/assignments'
+    | '/school/hr/contracts'
+    | '/school/hr/leave'
+    | '/school/hr/payroll'
+    | '/school/inventory/assets'
+    | '/school/inventory/requests'
+    | '/school/inventory/usage'
+    | '/school/library/issues'
+    | '/school/reports/academics'
+    | '/school/reports/admissions'
+    | '/school/reports/operations'
+    | '/school/setup/academic-years'
+    | '/school/setup/calendar'
+    | '/school/setup/campuses'
+    | '/school/setup/classes'
+    | '/school/setup/grade-levels'
+    | '/school/setup/grading'
+    | '/school/setup/promotion-rules'
+    | '/school/setup/rooms'
+    | '/school/setup/sections'
+    | '/school/setup/subjects'
+    | '/school/setup/terms'
+    | '/school/students/documents'
+    | '/school/students/guardians'
+    | '/school/students/transfers'
+    | '/school/transport/assignments'
+    | '/school/transport/buses'
     | '/platform/subscriptions/$subscriptionId'
     | '/platform/tenants/$tenantId'
     | '/platform/tenants/new'
     | '/restaurant/orders/'
+    | '/school/admissions/'
+    | '/school/attendance/'
+    | '/school/crm/'
+    | '/school/exams/'
+    | '/school/finance/'
+    | '/school/hr/'
+    | '/school/inventory/'
+    | '/school/library/'
+    | '/school/reports/'
+    | '/school/setup/'
+    | '/school/students/'
+    | '/school/transport/'
     | '/finance/journals/$entryId/edit'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -1704,6 +2480,10 @@ export interface FileRouteTypes {
     | '/restaurant/tables'
     | '/restaurant/takeaway'
     | '/restaurant/waitlist'
+    | '/school/discipline'
+    | '/school/health'
+    | '/school/onboarding'
+    | '/school/settings'
     | '/settings/access'
     | '/settings/integrations'
     | '/settings/modules'
@@ -1731,6 +2511,7 @@ export interface FileRouteTypes {
     | '/outlets'
     | '/pos'
     | '/purchase'
+    | '/school'
     | '/crm/customers/$customerId'
     | '/finance/assets/categories'
     | '/finance/assets/depreciation'
@@ -1763,10 +2544,79 @@ export interface FileRouteTypes {
     | '/hr/employees/$employeeId'
     | '/inventory/catalog/$productId'
     | '/restaurant/orders/$orderId'
+    | '/school/academics/assessments'
+    | '/school/academics/room-timetable'
+    | '/school/academics/substitutions'
+    | '/school/academics/teacher-timetable'
+    | '/school/academics/timetable'
+    | '/school/admissions/applications'
+    | '/school/admissions/documents'
+    | '/school/admissions/enrolled'
+    | '/school/admissions/inquiries'
+    | '/school/admissions/review'
+    | '/school/admissions/scheduling'
+    | '/school/attendance/analytics'
+    | '/school/attendance/exceptions'
+    | '/school/attendance/staff'
+    | '/school/crm/announcements'
+    | '/school/crm/automation'
+    | '/school/crm/campaigns'
+    | '/school/crm/templates'
+    | '/school/crm/tickets'
+    | '/school/exams/grade-entry'
+    | '/school/exams/promotion'
+    | '/school/exams/report-cards'
+    | '/school/exams/results'
+    | '/school/finance/discounts'
+    | '/school/finance/fee-structures'
+    | '/school/finance/invoices'
+    | '/school/finance/payments'
+    | '/school/finance/refunds'
+    | '/school/finance/reports'
+    | '/school/finance/scholarships'
+    | '/school/hr/assignments'
+    | '/school/hr/contracts'
+    | '/school/hr/leave'
+    | '/school/hr/payroll'
+    | '/school/inventory/assets'
+    | '/school/inventory/requests'
+    | '/school/inventory/usage'
+    | '/school/library/issues'
+    | '/school/reports/academics'
+    | '/school/reports/admissions'
+    | '/school/reports/operations'
+    | '/school/setup/academic-years'
+    | '/school/setup/calendar'
+    | '/school/setup/campuses'
+    | '/school/setup/classes'
+    | '/school/setup/grade-levels'
+    | '/school/setup/grading'
+    | '/school/setup/promotion-rules'
+    | '/school/setup/rooms'
+    | '/school/setup/sections'
+    | '/school/setup/subjects'
+    | '/school/setup/terms'
+    | '/school/students/documents'
+    | '/school/students/guardians'
+    | '/school/students/transfers'
+    | '/school/transport/assignments'
+    | '/school/transport/buses'
     | '/platform/subscriptions/$subscriptionId'
     | '/platform/tenants/$tenantId'
     | '/platform/tenants/new'
     | '/restaurant/orders'
+    | '/school/admissions'
+    | '/school/attendance'
+    | '/school/crm'
+    | '/school/exams'
+    | '/school/finance'
+    | '/school/hr'
+    | '/school/inventory'
+    | '/school/library'
+    | '/school/reports'
+    | '/school/setup'
+    | '/school/students'
+    | '/school/transport'
     | '/finance/journals/$entryId/edit'
   id:
     | '__root__'
@@ -1862,6 +2712,10 @@ export interface FileRouteTypes {
     | '/_app/restaurant/tables'
     | '/_app/restaurant/takeaway'
     | '/_app/restaurant/waitlist'
+    | '/_app/school/discipline'
+    | '/_app/school/health'
+    | '/_app/school/onboarding'
+    | '/_app/school/settings'
     | '/_app/settings/access'
     | '/_app/settings/integrations'
     | '/_app/settings/modules'
@@ -1889,6 +2743,7 @@ export interface FileRouteTypes {
     | '/_app/outlets/'
     | '/_app/pos/'
     | '/_app/purchase/'
+    | '/_app/school/'
     | '/_app/crm/customers_/$customerId'
     | '/_app/finance/assets/categories'
     | '/_app/finance/assets/depreciation'
@@ -1921,10 +2776,79 @@ export interface FileRouteTypes {
     | '/_app/hr/employees_/$employeeId'
     | '/_app/inventory/catalog_/$productId'
     | '/_app/restaurant/orders/$orderId'
+    | '/_app/school/academics/assessments'
+    | '/_app/school/academics/room-timetable'
+    | '/_app/school/academics/substitutions'
+    | '/_app/school/academics/teacher-timetable'
+    | '/_app/school/academics/timetable'
+    | '/_app/school/admissions/applications'
+    | '/_app/school/admissions/documents'
+    | '/_app/school/admissions/enrolled'
+    | '/_app/school/admissions/inquiries'
+    | '/_app/school/admissions/review'
+    | '/_app/school/admissions/scheduling'
+    | '/_app/school/attendance/analytics'
+    | '/_app/school/attendance/exceptions'
+    | '/_app/school/attendance/staff'
+    | '/_app/school/crm/announcements'
+    | '/_app/school/crm/automation'
+    | '/_app/school/crm/campaigns'
+    | '/_app/school/crm/templates'
+    | '/_app/school/crm/tickets'
+    | '/_app/school/exams/grade-entry'
+    | '/_app/school/exams/promotion'
+    | '/_app/school/exams/report-cards'
+    | '/_app/school/exams/results'
+    | '/_app/school/finance/discounts'
+    | '/_app/school/finance/fee-structures'
+    | '/_app/school/finance/invoices'
+    | '/_app/school/finance/payments'
+    | '/_app/school/finance/refunds'
+    | '/_app/school/finance/reports'
+    | '/_app/school/finance/scholarships'
+    | '/_app/school/hr/assignments'
+    | '/_app/school/hr/contracts'
+    | '/_app/school/hr/leave'
+    | '/_app/school/hr/payroll'
+    | '/_app/school/inventory/assets'
+    | '/_app/school/inventory/requests'
+    | '/_app/school/inventory/usage'
+    | '/_app/school/library/issues'
+    | '/_app/school/reports/academics'
+    | '/_app/school/reports/admissions'
+    | '/_app/school/reports/operations'
+    | '/_app/school/setup/academic-years'
+    | '/_app/school/setup/calendar'
+    | '/_app/school/setup/campuses'
+    | '/_app/school/setup/classes'
+    | '/_app/school/setup/grade-levels'
+    | '/_app/school/setup/grading'
+    | '/_app/school/setup/promotion-rules'
+    | '/_app/school/setup/rooms'
+    | '/_app/school/setup/sections'
+    | '/_app/school/setup/subjects'
+    | '/_app/school/setup/terms'
+    | '/_app/school/students/documents'
+    | '/_app/school/students/guardians'
+    | '/_app/school/students/transfers'
+    | '/_app/school/transport/assignments'
+    | '/_app/school/transport/buses'
     | '/_platform/platform/subscriptions_/$subscriptionId'
     | '/_platform/platform/tenants_/$tenantId'
     | '/_platform/platform/tenants_/new'
     | '/_app/restaurant/orders/'
+    | '/_app/school/admissions/'
+    | '/_app/school/attendance/'
+    | '/_app/school/crm/'
+    | '/_app/school/exams/'
+    | '/_app/school/finance/'
+    | '/_app/school/hr/'
+    | '/_app/school/inventory/'
+    | '/_app/school/library/'
+    | '/_app/school/reports/'
+    | '/_app/school/setup/'
+    | '/_app/school/students/'
+    | '/_app/school/transport/'
     | '/_app/finance/journals_/$entryId_/edit'
   fileRoutesById: FileRoutesById
 }
@@ -2034,6 +2958,13 @@ declare module '@tanstack/react-router' {
       path: '/dashboard'
       fullPath: '/dashboard'
       preLoaderRoute: typeof AppDashboardRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/': {
+      id: '/_app/school/'
+      path: '/school'
+      fullPath: '/school/'
+      preLoaderRoute: typeof AppSchoolIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/purchase/': {
@@ -2223,6 +3154,34 @@ declare module '@tanstack/react-router' {
       path: '/settings/access'
       fullPath: '/settings/access'
       preLoaderRoute: typeof AppSettingsAccessRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/settings': {
+      id: '/_app/school/settings'
+      path: '/school/settings'
+      fullPath: '/school/settings'
+      preLoaderRoute: typeof AppSchoolSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/onboarding': {
+      id: '/_app/school/onboarding'
+      path: '/school/onboarding'
+      fullPath: '/school/onboarding'
+      preLoaderRoute: typeof AppSchoolOnboardingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/health': {
+      id: '/_app/school/health'
+      path: '/school/health'
+      fullPath: '/school/health'
+      preLoaderRoute: typeof AppSchoolHealthRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/discipline': {
+      id: '/_app/school/discipline'
+      path: '/school/discipline'
+      fullPath: '/school/discipline'
+      preLoaderRoute: typeof AppSchoolDisciplineRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/restaurant/waitlist': {
@@ -2771,6 +3730,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCrmAnalyticsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/school/transport/': {
+      id: '/_app/school/transport/'
+      path: '/school/transport'
+      fullPath: '/school/transport/'
+      preLoaderRoute: typeof AppSchoolTransportIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/students/': {
+      id: '/_app/school/students/'
+      path: '/school/students'
+      fullPath: '/school/students/'
+      preLoaderRoute: typeof AppSchoolStudentsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/': {
+      id: '/_app/school/setup/'
+      path: '/school/setup'
+      fullPath: '/school/setup/'
+      preLoaderRoute: typeof AppSchoolSetupIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/reports/': {
+      id: '/_app/school/reports/'
+      path: '/school/reports'
+      fullPath: '/school/reports/'
+      preLoaderRoute: typeof AppSchoolReportsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/library/': {
+      id: '/_app/school/library/'
+      path: '/school/library'
+      fullPath: '/school/library/'
+      preLoaderRoute: typeof AppSchoolLibraryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/inventory/': {
+      id: '/_app/school/inventory/'
+      path: '/school/inventory'
+      fullPath: '/school/inventory/'
+      preLoaderRoute: typeof AppSchoolInventoryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/hr/': {
+      id: '/_app/school/hr/'
+      path: '/school/hr'
+      fullPath: '/school/hr/'
+      preLoaderRoute: typeof AppSchoolHrIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/': {
+      id: '/_app/school/finance/'
+      path: '/school/finance'
+      fullPath: '/school/finance/'
+      preLoaderRoute: typeof AppSchoolFinanceIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/exams/': {
+      id: '/_app/school/exams/'
+      path: '/school/exams'
+      fullPath: '/school/exams/'
+      preLoaderRoute: typeof AppSchoolExamsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/': {
+      id: '/_app/school/crm/'
+      path: '/school/crm'
+      fullPath: '/school/crm/'
+      preLoaderRoute: typeof AppSchoolCrmIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/attendance/': {
+      id: '/_app/school/attendance/'
+      path: '/school/attendance'
+      fullPath: '/school/attendance/'
+      preLoaderRoute: typeof AppSchoolAttendanceIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/': {
+      id: '/_app/school/admissions/'
+      path: '/school/admissions'
+      fullPath: '/school/admissions/'
+      preLoaderRoute: typeof AppSchoolAdmissionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/restaurant/orders/': {
       id: '/_app/restaurant/orders/'
       path: '/restaurant/orders'
@@ -2798,6 +3841,405 @@ declare module '@tanstack/react-router' {
       fullPath: '/platform/subscriptions/$subscriptionId'
       preLoaderRoute: typeof PlatformPlatformSubscriptionsSubscriptionIdRouteImport
       parentRoute: typeof PlatformRoute
+    }
+    '/_app/school/transport/buses': {
+      id: '/_app/school/transport/buses'
+      path: '/school/transport/buses'
+      fullPath: '/school/transport/buses'
+      preLoaderRoute: typeof AppSchoolTransportBusesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/transport/assignments': {
+      id: '/_app/school/transport/assignments'
+      path: '/school/transport/assignments'
+      fullPath: '/school/transport/assignments'
+      preLoaderRoute: typeof AppSchoolTransportAssignmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/students/transfers': {
+      id: '/_app/school/students/transfers'
+      path: '/school/students/transfers'
+      fullPath: '/school/students/transfers'
+      preLoaderRoute: typeof AppSchoolStudentsTransfersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/students/guardians': {
+      id: '/_app/school/students/guardians'
+      path: '/school/students/guardians'
+      fullPath: '/school/students/guardians'
+      preLoaderRoute: typeof AppSchoolStudentsGuardiansRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/students/documents': {
+      id: '/_app/school/students/documents'
+      path: '/school/students/documents'
+      fullPath: '/school/students/documents'
+      preLoaderRoute: typeof AppSchoolStudentsDocumentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/terms': {
+      id: '/_app/school/setup/terms'
+      path: '/school/setup/terms'
+      fullPath: '/school/setup/terms'
+      preLoaderRoute: typeof AppSchoolSetupTermsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/subjects': {
+      id: '/_app/school/setup/subjects'
+      path: '/school/setup/subjects'
+      fullPath: '/school/setup/subjects'
+      preLoaderRoute: typeof AppSchoolSetupSubjectsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/sections': {
+      id: '/_app/school/setup/sections'
+      path: '/school/setup/sections'
+      fullPath: '/school/setup/sections'
+      preLoaderRoute: typeof AppSchoolSetupSectionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/rooms': {
+      id: '/_app/school/setup/rooms'
+      path: '/school/setup/rooms'
+      fullPath: '/school/setup/rooms'
+      preLoaderRoute: typeof AppSchoolSetupRoomsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/promotion-rules': {
+      id: '/_app/school/setup/promotion-rules'
+      path: '/school/setup/promotion-rules'
+      fullPath: '/school/setup/promotion-rules'
+      preLoaderRoute: typeof AppSchoolSetupPromotionRulesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/grading': {
+      id: '/_app/school/setup/grading'
+      path: '/school/setup/grading'
+      fullPath: '/school/setup/grading'
+      preLoaderRoute: typeof AppSchoolSetupGradingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/grade-levels': {
+      id: '/_app/school/setup/grade-levels'
+      path: '/school/setup/grade-levels'
+      fullPath: '/school/setup/grade-levels'
+      preLoaderRoute: typeof AppSchoolSetupGradeLevelsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/classes': {
+      id: '/_app/school/setup/classes'
+      path: '/school/setup/classes'
+      fullPath: '/school/setup/classes'
+      preLoaderRoute: typeof AppSchoolSetupClassesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/campuses': {
+      id: '/_app/school/setup/campuses'
+      path: '/school/setup/campuses'
+      fullPath: '/school/setup/campuses'
+      preLoaderRoute: typeof AppSchoolSetupCampusesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/calendar': {
+      id: '/_app/school/setup/calendar'
+      path: '/school/setup/calendar'
+      fullPath: '/school/setup/calendar'
+      preLoaderRoute: typeof AppSchoolSetupCalendarRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/setup/academic-years': {
+      id: '/_app/school/setup/academic-years'
+      path: '/school/setup/academic-years'
+      fullPath: '/school/setup/academic-years'
+      preLoaderRoute: typeof AppSchoolSetupAcademicYearsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/reports/operations': {
+      id: '/_app/school/reports/operations'
+      path: '/school/reports/operations'
+      fullPath: '/school/reports/operations'
+      preLoaderRoute: typeof AppSchoolReportsOperationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/reports/admissions': {
+      id: '/_app/school/reports/admissions'
+      path: '/school/reports/admissions'
+      fullPath: '/school/reports/admissions'
+      preLoaderRoute: typeof AppSchoolReportsAdmissionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/reports/academics': {
+      id: '/_app/school/reports/academics'
+      path: '/school/reports/academics'
+      fullPath: '/school/reports/academics'
+      preLoaderRoute: typeof AppSchoolReportsAcademicsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/library/issues': {
+      id: '/_app/school/library/issues'
+      path: '/school/library/issues'
+      fullPath: '/school/library/issues'
+      preLoaderRoute: typeof AppSchoolLibraryIssuesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/inventory/usage': {
+      id: '/_app/school/inventory/usage'
+      path: '/school/inventory/usage'
+      fullPath: '/school/inventory/usage'
+      preLoaderRoute: typeof AppSchoolInventoryUsageRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/inventory/requests': {
+      id: '/_app/school/inventory/requests'
+      path: '/school/inventory/requests'
+      fullPath: '/school/inventory/requests'
+      preLoaderRoute: typeof AppSchoolInventoryRequestsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/inventory/assets': {
+      id: '/_app/school/inventory/assets'
+      path: '/school/inventory/assets'
+      fullPath: '/school/inventory/assets'
+      preLoaderRoute: typeof AppSchoolInventoryAssetsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/hr/payroll': {
+      id: '/_app/school/hr/payroll'
+      path: '/school/hr/payroll'
+      fullPath: '/school/hr/payroll'
+      preLoaderRoute: typeof AppSchoolHrPayrollRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/hr/leave': {
+      id: '/_app/school/hr/leave'
+      path: '/school/hr/leave'
+      fullPath: '/school/hr/leave'
+      preLoaderRoute: typeof AppSchoolHrLeaveRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/hr/contracts': {
+      id: '/_app/school/hr/contracts'
+      path: '/school/hr/contracts'
+      fullPath: '/school/hr/contracts'
+      preLoaderRoute: typeof AppSchoolHrContractsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/hr/assignments': {
+      id: '/_app/school/hr/assignments'
+      path: '/school/hr/assignments'
+      fullPath: '/school/hr/assignments'
+      preLoaderRoute: typeof AppSchoolHrAssignmentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/scholarships': {
+      id: '/_app/school/finance/scholarships'
+      path: '/school/finance/scholarships'
+      fullPath: '/school/finance/scholarships'
+      preLoaderRoute: typeof AppSchoolFinanceScholarshipsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/reports': {
+      id: '/_app/school/finance/reports'
+      path: '/school/finance/reports'
+      fullPath: '/school/finance/reports'
+      preLoaderRoute: typeof AppSchoolFinanceReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/refunds': {
+      id: '/_app/school/finance/refunds'
+      path: '/school/finance/refunds'
+      fullPath: '/school/finance/refunds'
+      preLoaderRoute: typeof AppSchoolFinanceRefundsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/payments': {
+      id: '/_app/school/finance/payments'
+      path: '/school/finance/payments'
+      fullPath: '/school/finance/payments'
+      preLoaderRoute: typeof AppSchoolFinancePaymentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/invoices': {
+      id: '/_app/school/finance/invoices'
+      path: '/school/finance/invoices'
+      fullPath: '/school/finance/invoices'
+      preLoaderRoute: typeof AppSchoolFinanceInvoicesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/fee-structures': {
+      id: '/_app/school/finance/fee-structures'
+      path: '/school/finance/fee-structures'
+      fullPath: '/school/finance/fee-structures'
+      preLoaderRoute: typeof AppSchoolFinanceFeeStructuresRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/finance/discounts': {
+      id: '/_app/school/finance/discounts'
+      path: '/school/finance/discounts'
+      fullPath: '/school/finance/discounts'
+      preLoaderRoute: typeof AppSchoolFinanceDiscountsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/exams/results': {
+      id: '/_app/school/exams/results'
+      path: '/school/exams/results'
+      fullPath: '/school/exams/results'
+      preLoaderRoute: typeof AppSchoolExamsResultsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/exams/report-cards': {
+      id: '/_app/school/exams/report-cards'
+      path: '/school/exams/report-cards'
+      fullPath: '/school/exams/report-cards'
+      preLoaderRoute: typeof AppSchoolExamsReportCardsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/exams/promotion': {
+      id: '/_app/school/exams/promotion'
+      path: '/school/exams/promotion'
+      fullPath: '/school/exams/promotion'
+      preLoaderRoute: typeof AppSchoolExamsPromotionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/exams/grade-entry': {
+      id: '/_app/school/exams/grade-entry'
+      path: '/school/exams/grade-entry'
+      fullPath: '/school/exams/grade-entry'
+      preLoaderRoute: typeof AppSchoolExamsGradeEntryRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/tickets': {
+      id: '/_app/school/crm/tickets'
+      path: '/school/crm/tickets'
+      fullPath: '/school/crm/tickets'
+      preLoaderRoute: typeof AppSchoolCrmTicketsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/templates': {
+      id: '/_app/school/crm/templates'
+      path: '/school/crm/templates'
+      fullPath: '/school/crm/templates'
+      preLoaderRoute: typeof AppSchoolCrmTemplatesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/campaigns': {
+      id: '/_app/school/crm/campaigns'
+      path: '/school/crm/campaigns'
+      fullPath: '/school/crm/campaigns'
+      preLoaderRoute: typeof AppSchoolCrmCampaignsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/automation': {
+      id: '/_app/school/crm/automation'
+      path: '/school/crm/automation'
+      fullPath: '/school/crm/automation'
+      preLoaderRoute: typeof AppSchoolCrmAutomationRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/crm/announcements': {
+      id: '/_app/school/crm/announcements'
+      path: '/school/crm/announcements'
+      fullPath: '/school/crm/announcements'
+      preLoaderRoute: typeof AppSchoolCrmAnnouncementsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/attendance/staff': {
+      id: '/_app/school/attendance/staff'
+      path: '/school/attendance/staff'
+      fullPath: '/school/attendance/staff'
+      preLoaderRoute: typeof AppSchoolAttendanceStaffRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/attendance/exceptions': {
+      id: '/_app/school/attendance/exceptions'
+      path: '/school/attendance/exceptions'
+      fullPath: '/school/attendance/exceptions'
+      preLoaderRoute: typeof AppSchoolAttendanceExceptionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/attendance/analytics': {
+      id: '/_app/school/attendance/analytics'
+      path: '/school/attendance/analytics'
+      fullPath: '/school/attendance/analytics'
+      preLoaderRoute: typeof AppSchoolAttendanceAnalyticsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/scheduling': {
+      id: '/_app/school/admissions/scheduling'
+      path: '/school/admissions/scheduling'
+      fullPath: '/school/admissions/scheduling'
+      preLoaderRoute: typeof AppSchoolAdmissionsSchedulingRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/review': {
+      id: '/_app/school/admissions/review'
+      path: '/school/admissions/review'
+      fullPath: '/school/admissions/review'
+      preLoaderRoute: typeof AppSchoolAdmissionsReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/inquiries': {
+      id: '/_app/school/admissions/inquiries'
+      path: '/school/admissions/inquiries'
+      fullPath: '/school/admissions/inquiries'
+      preLoaderRoute: typeof AppSchoolAdmissionsInquiriesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/enrolled': {
+      id: '/_app/school/admissions/enrolled'
+      path: '/school/admissions/enrolled'
+      fullPath: '/school/admissions/enrolled'
+      preLoaderRoute: typeof AppSchoolAdmissionsEnrolledRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/documents': {
+      id: '/_app/school/admissions/documents'
+      path: '/school/admissions/documents'
+      fullPath: '/school/admissions/documents'
+      preLoaderRoute: typeof AppSchoolAdmissionsDocumentsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/admissions/applications': {
+      id: '/_app/school/admissions/applications'
+      path: '/school/admissions/applications'
+      fullPath: '/school/admissions/applications'
+      preLoaderRoute: typeof AppSchoolAdmissionsApplicationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/academics/timetable': {
+      id: '/_app/school/academics/timetable'
+      path: '/school/academics/timetable'
+      fullPath: '/school/academics/timetable'
+      preLoaderRoute: typeof AppSchoolAcademicsTimetableRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/academics/teacher-timetable': {
+      id: '/_app/school/academics/teacher-timetable'
+      path: '/school/academics/teacher-timetable'
+      fullPath: '/school/academics/teacher-timetable'
+      preLoaderRoute: typeof AppSchoolAcademicsTeacherTimetableRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/academics/substitutions': {
+      id: '/_app/school/academics/substitutions'
+      path: '/school/academics/substitutions'
+      fullPath: '/school/academics/substitutions'
+      preLoaderRoute: typeof AppSchoolAcademicsSubstitutionsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/academics/room-timetable': {
+      id: '/_app/school/academics/room-timetable'
+      path: '/school/academics/room-timetable'
+      fullPath: '/school/academics/room-timetable'
+      preLoaderRoute: typeof AppSchoolAcademicsRoomTimetableRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/school/academics/assessments': {
+      id: '/_app/school/academics/assessments'
+      path: '/school/academics/assessments'
+      fullPath: '/school/academics/assessments'
+      preLoaderRoute: typeof AppSchoolAcademicsAssessmentsRouteImport
+      parentRoute: typeof AppRoute
     }
     '/_app/restaurant/orders/$orderId': {
       id: '/_app/restaurant/orders/$orderId'
@@ -3114,6 +4556,10 @@ interface AppRouteChildren {
   AppRestaurantTablesRoute: typeof AppRestaurantTablesRoute
   AppRestaurantTakeawayRoute: typeof AppRestaurantTakeawayRoute
   AppRestaurantWaitlistRoute: typeof AppRestaurantWaitlistRoute
+  AppSchoolDisciplineRoute: typeof AppSchoolDisciplineRoute
+  AppSchoolHealthRoute: typeof AppSchoolHealthRoute
+  AppSchoolOnboardingRoute: typeof AppSchoolOnboardingRoute
+  AppSchoolSettingsRoute: typeof AppSchoolSettingsRoute
   AppSettingsAccessRoute: typeof AppSettingsAccessRoute
   AppSettingsIntegrationsRoute: typeof AppSettingsIntegrationsRoute
   AppSettingsModulesRoute: typeof AppSettingsModulesRoute
@@ -3126,6 +4572,7 @@ interface AppRouteChildren {
   AppOutletsIndexRoute: typeof AppOutletsIndexRoute
   AppPosIndexRoute: typeof AppPosIndexRoute
   AppPurchaseIndexRoute: typeof AppPurchaseIndexRoute
+  AppSchoolIndexRoute: typeof AppSchoolIndexRoute
   AppCrmCustomersCustomerIdRoute: typeof AppCrmCustomersCustomerIdRoute
   AppFinanceAssetsCategoriesRoute: typeof AppFinanceAssetsCategoriesRoute
   AppFinanceAssetsDepreciationRoute: typeof AppFinanceAssetsDepreciationRoute
@@ -3158,7 +4605,76 @@ interface AppRouteChildren {
   AppHrEmployeesEmployeeIdRoute: typeof AppHrEmployeesEmployeeIdRoute
   AppInventoryCatalogProductIdRoute: typeof AppInventoryCatalogProductIdRoute
   AppRestaurantOrdersOrderIdRoute: typeof AppRestaurantOrdersOrderIdRoute
+  AppSchoolAcademicsAssessmentsRoute: typeof AppSchoolAcademicsAssessmentsRoute
+  AppSchoolAcademicsRoomTimetableRoute: typeof AppSchoolAcademicsRoomTimetableRoute
+  AppSchoolAcademicsSubstitutionsRoute: typeof AppSchoolAcademicsSubstitutionsRoute
+  AppSchoolAcademicsTeacherTimetableRoute: typeof AppSchoolAcademicsTeacherTimetableRoute
+  AppSchoolAcademicsTimetableRoute: typeof AppSchoolAcademicsTimetableRoute
+  AppSchoolAdmissionsApplicationsRoute: typeof AppSchoolAdmissionsApplicationsRoute
+  AppSchoolAdmissionsDocumentsRoute: typeof AppSchoolAdmissionsDocumentsRoute
+  AppSchoolAdmissionsEnrolledRoute: typeof AppSchoolAdmissionsEnrolledRoute
+  AppSchoolAdmissionsInquiriesRoute: typeof AppSchoolAdmissionsInquiriesRoute
+  AppSchoolAdmissionsReviewRoute: typeof AppSchoolAdmissionsReviewRoute
+  AppSchoolAdmissionsSchedulingRoute: typeof AppSchoolAdmissionsSchedulingRoute
+  AppSchoolAttendanceAnalyticsRoute: typeof AppSchoolAttendanceAnalyticsRoute
+  AppSchoolAttendanceExceptionsRoute: typeof AppSchoolAttendanceExceptionsRoute
+  AppSchoolAttendanceStaffRoute: typeof AppSchoolAttendanceStaffRoute
+  AppSchoolCrmAnnouncementsRoute: typeof AppSchoolCrmAnnouncementsRoute
+  AppSchoolCrmAutomationRoute: typeof AppSchoolCrmAutomationRoute
+  AppSchoolCrmCampaignsRoute: typeof AppSchoolCrmCampaignsRoute
+  AppSchoolCrmTemplatesRoute: typeof AppSchoolCrmTemplatesRoute
+  AppSchoolCrmTicketsRoute: typeof AppSchoolCrmTicketsRoute
+  AppSchoolExamsGradeEntryRoute: typeof AppSchoolExamsGradeEntryRoute
+  AppSchoolExamsPromotionRoute: typeof AppSchoolExamsPromotionRoute
+  AppSchoolExamsReportCardsRoute: typeof AppSchoolExamsReportCardsRoute
+  AppSchoolExamsResultsRoute: typeof AppSchoolExamsResultsRoute
+  AppSchoolFinanceDiscountsRoute: typeof AppSchoolFinanceDiscountsRoute
+  AppSchoolFinanceFeeStructuresRoute: typeof AppSchoolFinanceFeeStructuresRoute
+  AppSchoolFinanceInvoicesRoute: typeof AppSchoolFinanceInvoicesRoute
+  AppSchoolFinancePaymentsRoute: typeof AppSchoolFinancePaymentsRoute
+  AppSchoolFinanceRefundsRoute: typeof AppSchoolFinanceRefundsRoute
+  AppSchoolFinanceReportsRoute: typeof AppSchoolFinanceReportsRoute
+  AppSchoolFinanceScholarshipsRoute: typeof AppSchoolFinanceScholarshipsRoute
+  AppSchoolHrAssignmentsRoute: typeof AppSchoolHrAssignmentsRoute
+  AppSchoolHrContractsRoute: typeof AppSchoolHrContractsRoute
+  AppSchoolHrLeaveRoute: typeof AppSchoolHrLeaveRoute
+  AppSchoolHrPayrollRoute: typeof AppSchoolHrPayrollRoute
+  AppSchoolInventoryAssetsRoute: typeof AppSchoolInventoryAssetsRoute
+  AppSchoolInventoryRequestsRoute: typeof AppSchoolInventoryRequestsRoute
+  AppSchoolInventoryUsageRoute: typeof AppSchoolInventoryUsageRoute
+  AppSchoolLibraryIssuesRoute: typeof AppSchoolLibraryIssuesRoute
+  AppSchoolReportsAcademicsRoute: typeof AppSchoolReportsAcademicsRoute
+  AppSchoolReportsAdmissionsRoute: typeof AppSchoolReportsAdmissionsRoute
+  AppSchoolReportsOperationsRoute: typeof AppSchoolReportsOperationsRoute
+  AppSchoolSetupAcademicYearsRoute: typeof AppSchoolSetupAcademicYearsRoute
+  AppSchoolSetupCalendarRoute: typeof AppSchoolSetupCalendarRoute
+  AppSchoolSetupCampusesRoute: typeof AppSchoolSetupCampusesRoute
+  AppSchoolSetupClassesRoute: typeof AppSchoolSetupClassesRoute
+  AppSchoolSetupGradeLevelsRoute: typeof AppSchoolSetupGradeLevelsRoute
+  AppSchoolSetupGradingRoute: typeof AppSchoolSetupGradingRoute
+  AppSchoolSetupPromotionRulesRoute: typeof AppSchoolSetupPromotionRulesRoute
+  AppSchoolSetupRoomsRoute: typeof AppSchoolSetupRoomsRoute
+  AppSchoolSetupSectionsRoute: typeof AppSchoolSetupSectionsRoute
+  AppSchoolSetupSubjectsRoute: typeof AppSchoolSetupSubjectsRoute
+  AppSchoolSetupTermsRoute: typeof AppSchoolSetupTermsRoute
+  AppSchoolStudentsDocumentsRoute: typeof AppSchoolStudentsDocumentsRoute
+  AppSchoolStudentsGuardiansRoute: typeof AppSchoolStudentsGuardiansRoute
+  AppSchoolStudentsTransfersRoute: typeof AppSchoolStudentsTransfersRoute
+  AppSchoolTransportAssignmentsRoute: typeof AppSchoolTransportAssignmentsRoute
+  AppSchoolTransportBusesRoute: typeof AppSchoolTransportBusesRoute
   AppRestaurantOrdersIndexRoute: typeof AppRestaurantOrdersIndexRoute
+  AppSchoolAdmissionsIndexRoute: typeof AppSchoolAdmissionsIndexRoute
+  AppSchoolAttendanceIndexRoute: typeof AppSchoolAttendanceIndexRoute
+  AppSchoolCrmIndexRoute: typeof AppSchoolCrmIndexRoute
+  AppSchoolExamsIndexRoute: typeof AppSchoolExamsIndexRoute
+  AppSchoolFinanceIndexRoute: typeof AppSchoolFinanceIndexRoute
+  AppSchoolHrIndexRoute: typeof AppSchoolHrIndexRoute
+  AppSchoolInventoryIndexRoute: typeof AppSchoolInventoryIndexRoute
+  AppSchoolLibraryIndexRoute: typeof AppSchoolLibraryIndexRoute
+  AppSchoolReportsIndexRoute: typeof AppSchoolReportsIndexRoute
+  AppSchoolSetupIndexRoute: typeof AppSchoolSetupIndexRoute
+  AppSchoolStudentsIndexRoute: typeof AppSchoolStudentsIndexRoute
+  AppSchoolTransportIndexRoute: typeof AppSchoolTransportIndexRoute
   AppFinanceJournalsEntryIdEditRoute: typeof AppFinanceJournalsEntryIdEditRoute
 }
 
@@ -3243,6 +4759,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppRestaurantTablesRoute: AppRestaurantTablesRoute,
   AppRestaurantTakeawayRoute: AppRestaurantTakeawayRoute,
   AppRestaurantWaitlistRoute: AppRestaurantWaitlistRoute,
+  AppSchoolDisciplineRoute: AppSchoolDisciplineRoute,
+  AppSchoolHealthRoute: AppSchoolHealthRoute,
+  AppSchoolOnboardingRoute: AppSchoolOnboardingRoute,
+  AppSchoolSettingsRoute: AppSchoolSettingsRoute,
   AppSettingsAccessRoute: AppSettingsAccessRoute,
   AppSettingsIntegrationsRoute: AppSettingsIntegrationsRoute,
   AppSettingsModulesRoute: AppSettingsModulesRoute,
@@ -3255,6 +4775,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppOutletsIndexRoute: AppOutletsIndexRoute,
   AppPosIndexRoute: AppPosIndexRoute,
   AppPurchaseIndexRoute: AppPurchaseIndexRoute,
+  AppSchoolIndexRoute: AppSchoolIndexRoute,
   AppCrmCustomersCustomerIdRoute: AppCrmCustomersCustomerIdRoute,
   AppFinanceAssetsCategoriesRoute: AppFinanceAssetsCategoriesRoute,
   AppFinanceAssetsDepreciationRoute: AppFinanceAssetsDepreciationRoute,
@@ -3287,7 +4808,77 @@ const AppRouteChildren: AppRouteChildren = {
   AppHrEmployeesEmployeeIdRoute: AppHrEmployeesEmployeeIdRoute,
   AppInventoryCatalogProductIdRoute: AppInventoryCatalogProductIdRoute,
   AppRestaurantOrdersOrderIdRoute: AppRestaurantOrdersOrderIdRoute,
+  AppSchoolAcademicsAssessmentsRoute: AppSchoolAcademicsAssessmentsRoute,
+  AppSchoolAcademicsRoomTimetableRoute: AppSchoolAcademicsRoomTimetableRoute,
+  AppSchoolAcademicsSubstitutionsRoute: AppSchoolAcademicsSubstitutionsRoute,
+  AppSchoolAcademicsTeacherTimetableRoute:
+    AppSchoolAcademicsTeacherTimetableRoute,
+  AppSchoolAcademicsTimetableRoute: AppSchoolAcademicsTimetableRoute,
+  AppSchoolAdmissionsApplicationsRoute: AppSchoolAdmissionsApplicationsRoute,
+  AppSchoolAdmissionsDocumentsRoute: AppSchoolAdmissionsDocumentsRoute,
+  AppSchoolAdmissionsEnrolledRoute: AppSchoolAdmissionsEnrolledRoute,
+  AppSchoolAdmissionsInquiriesRoute: AppSchoolAdmissionsInquiriesRoute,
+  AppSchoolAdmissionsReviewRoute: AppSchoolAdmissionsReviewRoute,
+  AppSchoolAdmissionsSchedulingRoute: AppSchoolAdmissionsSchedulingRoute,
+  AppSchoolAttendanceAnalyticsRoute: AppSchoolAttendanceAnalyticsRoute,
+  AppSchoolAttendanceExceptionsRoute: AppSchoolAttendanceExceptionsRoute,
+  AppSchoolAttendanceStaffRoute: AppSchoolAttendanceStaffRoute,
+  AppSchoolCrmAnnouncementsRoute: AppSchoolCrmAnnouncementsRoute,
+  AppSchoolCrmAutomationRoute: AppSchoolCrmAutomationRoute,
+  AppSchoolCrmCampaignsRoute: AppSchoolCrmCampaignsRoute,
+  AppSchoolCrmTemplatesRoute: AppSchoolCrmTemplatesRoute,
+  AppSchoolCrmTicketsRoute: AppSchoolCrmTicketsRoute,
+  AppSchoolExamsGradeEntryRoute: AppSchoolExamsGradeEntryRoute,
+  AppSchoolExamsPromotionRoute: AppSchoolExamsPromotionRoute,
+  AppSchoolExamsReportCardsRoute: AppSchoolExamsReportCardsRoute,
+  AppSchoolExamsResultsRoute: AppSchoolExamsResultsRoute,
+  AppSchoolFinanceDiscountsRoute: AppSchoolFinanceDiscountsRoute,
+  AppSchoolFinanceFeeStructuresRoute: AppSchoolFinanceFeeStructuresRoute,
+  AppSchoolFinanceInvoicesRoute: AppSchoolFinanceInvoicesRoute,
+  AppSchoolFinancePaymentsRoute: AppSchoolFinancePaymentsRoute,
+  AppSchoolFinanceRefundsRoute: AppSchoolFinanceRefundsRoute,
+  AppSchoolFinanceReportsRoute: AppSchoolFinanceReportsRoute,
+  AppSchoolFinanceScholarshipsRoute: AppSchoolFinanceScholarshipsRoute,
+  AppSchoolHrAssignmentsRoute: AppSchoolHrAssignmentsRoute,
+  AppSchoolHrContractsRoute: AppSchoolHrContractsRoute,
+  AppSchoolHrLeaveRoute: AppSchoolHrLeaveRoute,
+  AppSchoolHrPayrollRoute: AppSchoolHrPayrollRoute,
+  AppSchoolInventoryAssetsRoute: AppSchoolInventoryAssetsRoute,
+  AppSchoolInventoryRequestsRoute: AppSchoolInventoryRequestsRoute,
+  AppSchoolInventoryUsageRoute: AppSchoolInventoryUsageRoute,
+  AppSchoolLibraryIssuesRoute: AppSchoolLibraryIssuesRoute,
+  AppSchoolReportsAcademicsRoute: AppSchoolReportsAcademicsRoute,
+  AppSchoolReportsAdmissionsRoute: AppSchoolReportsAdmissionsRoute,
+  AppSchoolReportsOperationsRoute: AppSchoolReportsOperationsRoute,
+  AppSchoolSetupAcademicYearsRoute: AppSchoolSetupAcademicYearsRoute,
+  AppSchoolSetupCalendarRoute: AppSchoolSetupCalendarRoute,
+  AppSchoolSetupCampusesRoute: AppSchoolSetupCampusesRoute,
+  AppSchoolSetupClassesRoute: AppSchoolSetupClassesRoute,
+  AppSchoolSetupGradeLevelsRoute: AppSchoolSetupGradeLevelsRoute,
+  AppSchoolSetupGradingRoute: AppSchoolSetupGradingRoute,
+  AppSchoolSetupPromotionRulesRoute: AppSchoolSetupPromotionRulesRoute,
+  AppSchoolSetupRoomsRoute: AppSchoolSetupRoomsRoute,
+  AppSchoolSetupSectionsRoute: AppSchoolSetupSectionsRoute,
+  AppSchoolSetupSubjectsRoute: AppSchoolSetupSubjectsRoute,
+  AppSchoolSetupTermsRoute: AppSchoolSetupTermsRoute,
+  AppSchoolStudentsDocumentsRoute: AppSchoolStudentsDocumentsRoute,
+  AppSchoolStudentsGuardiansRoute: AppSchoolStudentsGuardiansRoute,
+  AppSchoolStudentsTransfersRoute: AppSchoolStudentsTransfersRoute,
+  AppSchoolTransportAssignmentsRoute: AppSchoolTransportAssignmentsRoute,
+  AppSchoolTransportBusesRoute: AppSchoolTransportBusesRoute,
   AppRestaurantOrdersIndexRoute: AppRestaurantOrdersIndexRoute,
+  AppSchoolAdmissionsIndexRoute: AppSchoolAdmissionsIndexRoute,
+  AppSchoolAttendanceIndexRoute: AppSchoolAttendanceIndexRoute,
+  AppSchoolCrmIndexRoute: AppSchoolCrmIndexRoute,
+  AppSchoolExamsIndexRoute: AppSchoolExamsIndexRoute,
+  AppSchoolFinanceIndexRoute: AppSchoolFinanceIndexRoute,
+  AppSchoolHrIndexRoute: AppSchoolHrIndexRoute,
+  AppSchoolInventoryIndexRoute: AppSchoolInventoryIndexRoute,
+  AppSchoolLibraryIndexRoute: AppSchoolLibraryIndexRoute,
+  AppSchoolReportsIndexRoute: AppSchoolReportsIndexRoute,
+  AppSchoolSetupIndexRoute: AppSchoolSetupIndexRoute,
+  AppSchoolStudentsIndexRoute: AppSchoolStudentsIndexRoute,
+  AppSchoolTransportIndexRoute: AppSchoolTransportIndexRoute,
   AppFinanceJournalsEntryIdEditRoute: AppFinanceJournalsEntryIdEditRoute,
 }
 
@@ -3372,12 +4963,3 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

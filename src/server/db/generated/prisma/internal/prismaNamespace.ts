@@ -814,7 +814,83 @@ export const ModelName = {
   PosLayawayPlan: 'PosLayawayPlan',
   PosExchange: 'PosExchange',
   PosSyncLog: 'PosSyncLog',
-  CrmWalletTransaction: 'CrmWalletTransaction'
+  CrmWalletTransaction: 'CrmWalletTransaction',
+  SchoolTenantProfile: 'SchoolTenantProfile',
+  SchoolCampus: 'SchoolCampus',
+  SchoolAcademicYear: 'SchoolAcademicYear',
+  SchoolTerm: 'SchoolTerm',
+  SchoolGradeLevel: 'SchoolGradeLevel',
+  SchoolClass: 'SchoolClass',
+  SchoolSection: 'SchoolSection',
+  SchoolSubject: 'SchoolSubject',
+  SchoolRoom: 'SchoolRoom',
+  SchoolBellPeriod: 'SchoolBellPeriod',
+  SchoolCalendarEvent: 'SchoolCalendarEvent',
+  SchoolGradingScale: 'SchoolGradingScale',
+  SchoolGradingBand: 'SchoolGradingBand',
+  SchoolPromotionRule: 'SchoolPromotionRule',
+  SchoolInquirySource: 'SchoolInquirySource',
+  SchoolInquiry: 'SchoolInquiry',
+  SchoolApplication: 'SchoolApplication',
+  SchoolApplicationDocument: 'SchoolApplicationDocument',
+  SchoolInterview: 'SchoolInterview',
+  SchoolTest: 'SchoolTest',
+  SchoolEnrollment: 'SchoolEnrollment',
+  SchoolApplicationStatusHistory: 'SchoolApplicationStatusHistory',
+  SchoolStudent: 'SchoolStudent',
+  SchoolGuardian: 'SchoolGuardian',
+  SchoolStudentGuardian: 'SchoolStudentGuardian',
+  SchoolStudentDocument: 'SchoolStudentDocument',
+  SchoolStudentHealthProfile: 'SchoolStudentHealthProfile',
+  SchoolStudentTransfer: 'SchoolStudentTransfer',
+  SchoolStudentStatusHistory: 'SchoolStudentStatusHistory',
+  SchoolAttendanceSession: 'SchoolAttendanceSession',
+  SchoolStudentAttendance: 'SchoolStudentAttendance',
+  SchoolStaffAttendance: 'SchoolStaffAttendance',
+  SchoolAttendanceException: 'SchoolAttendanceException',
+  SchoolTimetable: 'SchoolTimetable',
+  SchoolTimetableSubstitution: 'SchoolTimetableSubstitution',
+  SchoolExam: 'SchoolExam',
+  SchoolExamSubject: 'SchoolExamSubject',
+  SchoolAssessment: 'SchoolAssessment',
+  SchoolGradeEntry: 'SchoolGradeEntry',
+  SchoolReportCard: 'SchoolReportCard',
+  SchoolReportCardLine: 'SchoolReportCardLine',
+  SchoolPromotionResult: 'SchoolPromotionResult',
+  SchoolFeeCategory: 'SchoolFeeCategory',
+  SchoolFeeStructure: 'SchoolFeeStructure',
+  SchoolFeeStructureLine: 'SchoolFeeStructureLine',
+  SchoolStudentInvoice: 'SchoolStudentInvoice',
+  SchoolStudentInvoiceItem: 'SchoolStudentInvoiceItem',
+  SchoolFeeInstallment: 'SchoolFeeInstallment',
+  SchoolStudentPayment: 'SchoolStudentPayment',
+  SchoolScholarship: 'SchoolScholarship',
+  SchoolDiscountRule: 'SchoolDiscountRule',
+  SchoolFeePenaltyRule: 'SchoolFeePenaltyRule',
+  SchoolFeeRefund: 'SchoolFeeRefund',
+  SchoolStaffProfile: 'SchoolStaffProfile',
+  SchoolTeacherAssignment: 'SchoolTeacherAssignment',
+  SchoolStaffContract: 'SchoolStaffContract',
+  SchoolLeaveRequest: 'SchoolLeaveRequest',
+  SchoolPayrollLink: 'SchoolPayrollLink',
+  SchoolStockIssue: 'SchoolStockIssue',
+  SchoolItemUsage: 'SchoolItemUsage',
+  SchoolAssetAssignment: 'SchoolAssetAssignment',
+  SchoolPurchaseRequestLink: 'SchoolPurchaseRequestLink',
+  SchoolMessageTemplate: 'SchoolMessageTemplate',
+  SchoolAnnouncement: 'SchoolAnnouncement',
+  SchoolParentMessage: 'SchoolParentMessage',
+  SchoolCampaignLink: 'SchoolCampaignLink',
+  SchoolSupportTicketLink: 'SchoolSupportTicketLink',
+  SchoolNotificationRule: 'SchoolNotificationRule',
+  SchoolTransportRoute: 'SchoolTransportRoute',
+  SchoolTransportStop: 'SchoolTransportStop',
+  SchoolBus: 'SchoolBus',
+  SchoolTransportAssignment: 'SchoolTransportAssignment',
+  SchoolLibraryBook: 'SchoolLibraryBook',
+  SchoolLibraryIssue: 'SchoolLibraryIssue',
+  SchoolHealthNote: 'SchoolHealthNote',
+  SchoolDisciplineRecord: 'SchoolDisciplineRecord'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -830,7 +906,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction"
+    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction" | "schoolTenantProfile" | "schoolCampus" | "schoolAcademicYear" | "schoolTerm" | "schoolGradeLevel" | "schoolClass" | "schoolSection" | "schoolSubject" | "schoolRoom" | "schoolBellPeriod" | "schoolCalendarEvent" | "schoolGradingScale" | "schoolGradingBand" | "schoolPromotionRule" | "schoolInquirySource" | "schoolInquiry" | "schoolApplication" | "schoolApplicationDocument" | "schoolInterview" | "schoolTest" | "schoolEnrollment" | "schoolApplicationStatusHistory" | "schoolStudent" | "schoolGuardian" | "schoolStudentGuardian" | "schoolStudentDocument" | "schoolStudentHealthProfile" | "schoolStudentTransfer" | "schoolStudentStatusHistory" | "schoolAttendanceSession" | "schoolStudentAttendance" | "schoolStaffAttendance" | "schoolAttendanceException" | "schoolTimetable" | "schoolTimetableSubstitution" | "schoolExam" | "schoolExamSubject" | "schoolAssessment" | "schoolGradeEntry" | "schoolReportCard" | "schoolReportCardLine" | "schoolPromotionResult" | "schoolFeeCategory" | "schoolFeeStructure" | "schoolFeeStructureLine" | "schoolStudentInvoice" | "schoolStudentInvoiceItem" | "schoolFeeInstallment" | "schoolStudentPayment" | "schoolScholarship" | "schoolDiscountRule" | "schoolFeePenaltyRule" | "schoolFeeRefund" | "schoolStaffProfile" | "schoolTeacherAssignment" | "schoolStaffContract" | "schoolLeaveRequest" | "schoolPayrollLink" | "schoolStockIssue" | "schoolItemUsage" | "schoolAssetAssignment" | "schoolPurchaseRequestLink" | "schoolMessageTemplate" | "schoolAnnouncement" | "schoolParentMessage" | "schoolCampaignLink" | "schoolSupportTicketLink" | "schoolNotificationRule" | "schoolTransportRoute" | "schoolTransportStop" | "schoolBus" | "schoolTransportAssignment" | "schoolLibraryBook" | "schoolLibraryIssue" | "schoolHealthNote" | "schoolDisciplineRecord"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -32728,6 +32804,5630 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SchoolTenantProfile: {
+      payload: Prisma.$SchoolTenantProfilePayload<ExtArgs>
+      fields: Prisma.SchoolTenantProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTenantProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTenantProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTenantProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTenantProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTenantProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTenantProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTenantProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTenantProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTenantProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        update: {
+          args: Prisma.SchoolTenantProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTenantProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTenantProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTenantProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTenantProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTenantProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTenantProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTenantProfile>
+        }
+        groupBy: {
+          args: Prisma.SchoolTenantProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTenantProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTenantProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTenantProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolCampus: {
+      payload: Prisma.$SchoolCampusPayload<ExtArgs>
+      fields: Prisma.SchoolCampusFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolCampusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolCampusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolCampusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolCampusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolCampusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolCampusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolCampusCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolCampusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolCampusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        update: {
+          args: Prisma.SchoolCampusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolCampusDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolCampusUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolCampusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolCampusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampusPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolCampusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolCampus>
+        }
+        groupBy: {
+          args: Prisma.SchoolCampusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCampusGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolCampusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCampusCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAcademicYear: {
+      payload: Prisma.$SchoolAcademicYearPayload<ExtArgs>
+      fields: Prisma.SchoolAcademicYearFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAcademicYearFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAcademicYearFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAcademicYearFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAcademicYearFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAcademicYearFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAcademicYearCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAcademicYearCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAcademicYearCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAcademicYearDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        update: {
+          args: Prisma.SchoolAcademicYearUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAcademicYearDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAcademicYearUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAcademicYearUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAcademicYearUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAcademicYearPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAcademicYearAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAcademicYear>
+        }
+        groupBy: {
+          args: Prisma.SchoolAcademicYearGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAcademicYearGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAcademicYearCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAcademicYearCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTerm: {
+      payload: Prisma.$SchoolTermPayload<ExtArgs>
+      fields: Prisma.SchoolTermFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTermFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTermFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTermFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTermFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTermFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTermCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTermCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTermCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTermDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        update: {
+          args: Prisma.SchoolTermUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTermDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTermUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTermUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTermUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTermPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTermAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTerm>
+        }
+        groupBy: {
+          args: Prisma.SchoolTermGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTermGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTermCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTermCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolGradeLevel: {
+      payload: Prisma.$SchoolGradeLevelPayload<ExtArgs>
+      fields: Prisma.SchoolGradeLevelFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolGradeLevelFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolGradeLevelFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolGradeLevelFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolGradeLevelFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolGradeLevelFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolGradeLevelCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolGradeLevelCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolGradeLevelCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolGradeLevelDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        update: {
+          args: Prisma.SchoolGradeLevelUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolGradeLevelDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolGradeLevelUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolGradeLevelUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolGradeLevelUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeLevelPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolGradeLevelAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolGradeLevel>
+        }
+        groupBy: {
+          args: Prisma.SchoolGradeLevelGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradeLevelGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolGradeLevelCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradeLevelCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolClass: {
+      payload: Prisma.$SchoolClassPayload<ExtArgs>
+      fields: Prisma.SchoolClassFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolClassFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolClassFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolClassFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolClassFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolClassFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolClassCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolClassCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolClassCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolClassDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        update: {
+          args: Prisma.SchoolClassUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolClassDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolClassUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolClassUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolClassUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolClassPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolClassAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolClass>
+        }
+        groupBy: {
+          args: Prisma.SchoolClassGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolClassGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolClassCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolClassCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolSection: {
+      payload: Prisma.$SchoolSectionPayload<ExtArgs>
+      fields: Prisma.SchoolSectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolSectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolSectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolSectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolSectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolSectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolSectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolSectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolSectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolSectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        update: {
+          args: Prisma.SchoolSectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolSectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolSectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolSectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolSectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSectionPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolSectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolSection>
+        }
+        groupBy: {
+          args: Prisma.SchoolSectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolSectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolSubject: {
+      payload: Prisma.$SchoolSubjectPayload<ExtArgs>
+      fields: Prisma.SchoolSubjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolSubjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolSubjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolSubjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolSubjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolSubjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolSubjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolSubjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolSubjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolSubjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        update: {
+          args: Prisma.SchoolSubjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolSubjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolSubjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolSubjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolSubjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSubjectPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolSubjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolSubject>
+        }
+        groupBy: {
+          args: Prisma.SchoolSubjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSubjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolSubjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSubjectCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolRoom: {
+      payload: Prisma.$SchoolRoomPayload<ExtArgs>
+      fields: Prisma.SchoolRoomFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolRoomFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolRoomFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolRoomFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolRoomFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolRoomFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolRoomCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolRoomCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolRoomCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolRoomDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        update: {
+          args: Prisma.SchoolRoomUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolRoomDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolRoomUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolRoomUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolRoomUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolRoomPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolRoomAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolRoom>
+        }
+        groupBy: {
+          args: Prisma.SchoolRoomGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolRoomGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolRoomCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolRoomCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolBellPeriod: {
+      payload: Prisma.$SchoolBellPeriodPayload<ExtArgs>
+      fields: Prisma.SchoolBellPeriodFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolBellPeriodFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolBellPeriodFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolBellPeriodFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolBellPeriodFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolBellPeriodFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolBellPeriodCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolBellPeriodCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolBellPeriodCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolBellPeriodDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        update: {
+          args: Prisma.SchoolBellPeriodUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolBellPeriodDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolBellPeriodUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolBellPeriodUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolBellPeriodUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBellPeriodPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolBellPeriodAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolBellPeriod>
+        }
+        groupBy: {
+          args: Prisma.SchoolBellPeriodGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolBellPeriodGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolBellPeriodCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolBellPeriodCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolCalendarEvent: {
+      payload: Prisma.$SchoolCalendarEventPayload<ExtArgs>
+      fields: Prisma.SchoolCalendarEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolCalendarEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolCalendarEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolCalendarEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolCalendarEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolCalendarEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolCalendarEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolCalendarEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolCalendarEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolCalendarEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        update: {
+          args: Prisma.SchoolCalendarEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolCalendarEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolCalendarEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolCalendarEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolCalendarEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCalendarEventPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolCalendarEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolCalendarEvent>
+        }
+        groupBy: {
+          args: Prisma.SchoolCalendarEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCalendarEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolCalendarEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCalendarEventCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolGradingScale: {
+      payload: Prisma.$SchoolGradingScalePayload<ExtArgs>
+      fields: Prisma.SchoolGradingScaleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolGradingScaleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolGradingScaleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolGradingScaleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolGradingScaleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolGradingScaleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolGradingScaleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolGradingScaleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolGradingScaleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolGradingScaleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        update: {
+          args: Prisma.SchoolGradingScaleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolGradingScaleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolGradingScaleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolGradingScaleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolGradingScaleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingScalePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolGradingScaleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolGradingScale>
+        }
+        groupBy: {
+          args: Prisma.SchoolGradingScaleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradingScaleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolGradingScaleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradingScaleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolGradingBand: {
+      payload: Prisma.$SchoolGradingBandPayload<ExtArgs>
+      fields: Prisma.SchoolGradingBandFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolGradingBandFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolGradingBandFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolGradingBandFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolGradingBandFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolGradingBandFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolGradingBandCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolGradingBandCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolGradingBandCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolGradingBandDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        update: {
+          args: Prisma.SchoolGradingBandUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolGradingBandDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolGradingBandUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolGradingBandUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolGradingBandUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradingBandPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolGradingBandAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolGradingBand>
+        }
+        groupBy: {
+          args: Prisma.SchoolGradingBandGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradingBandGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolGradingBandCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradingBandCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolPromotionRule: {
+      payload: Prisma.$SchoolPromotionRulePayload<ExtArgs>
+      fields: Prisma.SchoolPromotionRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolPromotionRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolPromotionRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolPromotionRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolPromotionRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolPromotionRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolPromotionRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolPromotionRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolPromotionRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolPromotionRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        update: {
+          args: Prisma.SchoolPromotionRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolPromotionRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolPromotionRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolPromotionRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolPromotionRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionRulePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolPromotionRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolPromotionRule>
+        }
+        groupBy: {
+          args: Prisma.SchoolPromotionRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPromotionRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolPromotionRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPromotionRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolInquirySource: {
+      payload: Prisma.$SchoolInquirySourcePayload<ExtArgs>
+      fields: Prisma.SchoolInquirySourceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolInquirySourceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolInquirySourceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolInquirySourceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolInquirySourceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolInquirySourceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolInquirySourceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolInquirySourceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolInquirySourceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolInquirySourceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        update: {
+          args: Prisma.SchoolInquirySourceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolInquirySourceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolInquirySourceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolInquirySourceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolInquirySourceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquirySourcePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolInquirySourceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolInquirySource>
+        }
+        groupBy: {
+          args: Prisma.SchoolInquirySourceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInquirySourceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolInquirySourceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInquirySourceCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolInquiry: {
+      payload: Prisma.$SchoolInquiryPayload<ExtArgs>
+      fields: Prisma.SchoolInquiryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolInquiryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolInquiryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolInquiryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolInquiryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolInquiryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolInquiryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolInquiryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolInquiryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolInquiryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        update: {
+          args: Prisma.SchoolInquiryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolInquiryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolInquiryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolInquiryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolInquiryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInquiryPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolInquiryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolInquiry>
+        }
+        groupBy: {
+          args: Prisma.SchoolInquiryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInquiryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolInquiryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInquiryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolApplication: {
+      payload: Prisma.$SchoolApplicationPayload<ExtArgs>
+      fields: Prisma.SchoolApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        update: {
+          args: Prisma.SchoolApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolApplication>
+        }
+        groupBy: {
+          args: Prisma.SchoolApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolApplicationDocument: {
+      payload: Prisma.$SchoolApplicationDocumentPayload<ExtArgs>
+      fields: Prisma.SchoolApplicationDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolApplicationDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolApplicationDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolApplicationDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolApplicationDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolApplicationDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolApplicationDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolApplicationDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolApplicationDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolApplicationDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        update: {
+          args: Prisma.SchoolApplicationDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolApplicationDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolApplicationDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolApplicationDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolApplicationDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolApplicationDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolApplicationDocument>
+        }
+        groupBy: {
+          args: Prisma.SchoolApplicationDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolApplicationDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolInterview: {
+      payload: Prisma.$SchoolInterviewPayload<ExtArgs>
+      fields: Prisma.SchoolInterviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolInterviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolInterviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolInterviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolInterviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolInterviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolInterviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolInterviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolInterviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolInterviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        update: {
+          args: Prisma.SchoolInterviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolInterviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolInterviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolInterviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolInterviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolInterviewPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolInterviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolInterview>
+        }
+        groupBy: {
+          args: Prisma.SchoolInterviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInterviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolInterviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolInterviewCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTest: {
+      payload: Prisma.$SchoolTestPayload<ExtArgs>
+      fields: Prisma.SchoolTestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        update: {
+          args: Prisma.SchoolTestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTestPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTest>
+        }
+        groupBy: {
+          args: Prisma.SchoolTestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTestCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolEnrollment: {
+      payload: Prisma.$SchoolEnrollmentPayload<ExtArgs>
+      fields: Prisma.SchoolEnrollmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolEnrollmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolEnrollmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolEnrollmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolEnrollmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolEnrollmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolEnrollmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolEnrollmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolEnrollmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolEnrollmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolEnrollmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolEnrollmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolEnrollmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolEnrollmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolEnrollmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolEnrollmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolEnrollmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolEnrollment>
+        }
+        groupBy: {
+          args: Prisma.SchoolEnrollmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolEnrollmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolEnrollmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolEnrollmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolApplicationStatusHistory: {
+      payload: Prisma.$SchoolApplicationStatusHistoryPayload<ExtArgs>
+      fields: Prisma.SchoolApplicationStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolApplicationStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolApplicationStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolApplicationStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolApplicationStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolApplicationStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolApplicationStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolApplicationStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolApplicationStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolApplicationStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.SchoolApplicationStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolApplicationStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolApplicationStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolApplicationStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolApplicationStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolApplicationStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolApplicationStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolApplicationStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.SchoolApplicationStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolApplicationStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolApplicationStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudent: {
+      payload: Prisma.$SchoolStudentPayload<ExtArgs>
+      fields: Prisma.SchoolStudentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudent>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolGuardian: {
+      payload: Prisma.$SchoolGuardianPayload<ExtArgs>
+      fields: Prisma.SchoolGuardianFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolGuardianFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolGuardianFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolGuardianFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolGuardianFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolGuardianFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolGuardianCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolGuardianCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolGuardianCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolGuardianDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        update: {
+          args: Prisma.SchoolGuardianUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolGuardianDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolGuardianUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolGuardianUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolGuardianUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGuardianPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolGuardianAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolGuardian>
+        }
+        groupBy: {
+          args: Prisma.SchoolGuardianGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGuardianGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolGuardianCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGuardianCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentGuardian: {
+      payload: Prisma.$SchoolStudentGuardianPayload<ExtArgs>
+      fields: Prisma.SchoolStudentGuardianFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentGuardianFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentGuardianFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentGuardianFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentGuardianFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentGuardianFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentGuardianCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentGuardianCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentGuardianCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentGuardianDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentGuardianUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentGuardianDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentGuardianUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentGuardianUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentGuardianUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentGuardianPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentGuardianAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentGuardian>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentGuardianGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentGuardianGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentGuardianCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentGuardianCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentDocument: {
+      payload: Prisma.$SchoolStudentDocumentPayload<ExtArgs>
+      fields: Prisma.SchoolStudentDocumentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentDocumentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentDocumentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentDocumentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentDocumentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentDocumentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentDocumentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentDocumentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentDocumentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentDocumentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentDocumentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentDocumentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentDocumentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentDocumentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentDocumentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentDocumentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentDocumentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentDocument>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentDocumentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentDocumentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentDocumentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentDocumentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentHealthProfile: {
+      payload: Prisma.$SchoolStudentHealthProfilePayload<ExtArgs>
+      fields: Prisma.SchoolStudentHealthProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentHealthProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentHealthProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentHealthProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentHealthProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentHealthProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentHealthProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentHealthProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentHealthProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentHealthProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentHealthProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentHealthProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentHealthProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentHealthProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentHealthProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentHealthProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentHealthProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentHealthProfile>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentHealthProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentHealthProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentHealthProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentHealthProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentTransfer: {
+      payload: Prisma.$SchoolStudentTransferPayload<ExtArgs>
+      fields: Prisma.SchoolStudentTransferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentTransferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentTransferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentTransferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentTransferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentTransferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentTransferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentTransferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentTransferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentTransferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentTransferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentTransferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentTransferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentTransferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentTransferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentTransferPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentTransferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentTransfer>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentTransferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentTransferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentTransferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentTransferCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentStatusHistory: {
+      payload: Prisma.$SchoolStudentStatusHistoryPayload<ExtArgs>
+      fields: Prisma.SchoolStudentStatusHistoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentStatusHistoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentStatusHistoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentStatusHistoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentStatusHistoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentStatusHistoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentStatusHistoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentStatusHistoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentStatusHistoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentStatusHistoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentStatusHistoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentStatusHistoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentStatusHistoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentStatusHistoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentStatusHistoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentStatusHistoryPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentStatusHistoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentStatusHistory>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentStatusHistoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentStatusHistoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentStatusHistoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentStatusHistoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAttendanceSession: {
+      payload: Prisma.$SchoolAttendanceSessionPayload<ExtArgs>
+      fields: Prisma.SchoolAttendanceSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAttendanceSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAttendanceSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAttendanceSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAttendanceSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAttendanceSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAttendanceSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAttendanceSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAttendanceSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAttendanceSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        update: {
+          args: Prisma.SchoolAttendanceSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAttendanceSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAttendanceSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAttendanceSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAttendanceSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAttendanceSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAttendanceSession>
+        }
+        groupBy: {
+          args: Prisma.SchoolAttendanceSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAttendanceSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAttendanceSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAttendanceSessionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentAttendance: {
+      payload: Prisma.$SchoolStudentAttendancePayload<ExtArgs>
+      fields: Prisma.SchoolStudentAttendanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentAttendanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentAttendanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentAttendanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentAttendanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentAttendanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentAttendanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentAttendanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentAttendanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentAttendanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentAttendanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentAttendanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentAttendanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentAttendanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentAttendanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentAttendancePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentAttendanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentAttendance>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentAttendanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentAttendanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentAttendanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentAttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStaffAttendance: {
+      payload: Prisma.$SchoolStaffAttendancePayload<ExtArgs>
+      fields: Prisma.SchoolStaffAttendanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStaffAttendanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStaffAttendanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStaffAttendanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStaffAttendanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStaffAttendanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStaffAttendanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStaffAttendanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStaffAttendanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStaffAttendanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        update: {
+          args: Prisma.SchoolStaffAttendanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStaffAttendanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStaffAttendanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStaffAttendanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStaffAttendanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffAttendancePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStaffAttendanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStaffAttendance>
+        }
+        groupBy: {
+          args: Prisma.SchoolStaffAttendanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffAttendanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStaffAttendanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffAttendanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAttendanceException: {
+      payload: Prisma.$SchoolAttendanceExceptionPayload<ExtArgs>
+      fields: Prisma.SchoolAttendanceExceptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAttendanceExceptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAttendanceExceptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAttendanceExceptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAttendanceExceptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAttendanceExceptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAttendanceExceptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAttendanceExceptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAttendanceExceptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAttendanceExceptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        update: {
+          args: Prisma.SchoolAttendanceExceptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAttendanceExceptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAttendanceExceptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAttendanceExceptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAttendanceExceptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAttendanceExceptionPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAttendanceExceptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAttendanceException>
+        }
+        groupBy: {
+          args: Prisma.SchoolAttendanceExceptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAttendanceExceptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAttendanceExceptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAttendanceExceptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTimetable: {
+      payload: Prisma.$SchoolTimetablePayload<ExtArgs>
+      fields: Prisma.SchoolTimetableFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTimetableFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTimetableFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTimetableFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTimetableFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTimetableFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTimetableCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTimetableCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTimetableCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTimetableDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        update: {
+          args: Prisma.SchoolTimetableUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTimetableDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTimetableUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTimetableUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTimetableUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetablePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTimetableAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTimetable>
+        }
+        groupBy: {
+          args: Prisma.SchoolTimetableGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTimetableGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTimetableCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTimetableCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTimetableSubstitution: {
+      payload: Prisma.$SchoolTimetableSubstitutionPayload<ExtArgs>
+      fields: Prisma.SchoolTimetableSubstitutionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTimetableSubstitutionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTimetableSubstitutionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTimetableSubstitutionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTimetableSubstitutionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTimetableSubstitutionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTimetableSubstitutionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTimetableSubstitutionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTimetableSubstitutionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTimetableSubstitutionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        update: {
+          args: Prisma.SchoolTimetableSubstitutionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTimetableSubstitutionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTimetableSubstitutionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTimetableSubstitutionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTimetableSubstitutionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTimetableSubstitutionPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTimetableSubstitutionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTimetableSubstitution>
+        }
+        groupBy: {
+          args: Prisma.SchoolTimetableSubstitutionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTimetableSubstitutionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTimetableSubstitutionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTimetableSubstitutionCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolExam: {
+      payload: Prisma.$SchoolExamPayload<ExtArgs>
+      fields: Prisma.SchoolExamFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolExamFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolExamFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolExamFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolExamFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolExamFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolExamCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolExamCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolExamCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolExamDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        update: {
+          args: Prisma.SchoolExamUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolExamDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolExamUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolExamUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolExamUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolExamAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolExam>
+        }
+        groupBy: {
+          args: Prisma.SchoolExamGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolExamGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolExamCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolExamCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolExamSubject: {
+      payload: Prisma.$SchoolExamSubjectPayload<ExtArgs>
+      fields: Prisma.SchoolExamSubjectFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolExamSubjectFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolExamSubjectFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolExamSubjectFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolExamSubjectFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolExamSubjectFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolExamSubjectCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolExamSubjectCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolExamSubjectCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolExamSubjectDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        update: {
+          args: Prisma.SchoolExamSubjectUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolExamSubjectDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolExamSubjectUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolExamSubjectUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolExamSubjectUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolExamSubjectPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolExamSubjectAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolExamSubject>
+        }
+        groupBy: {
+          args: Prisma.SchoolExamSubjectGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolExamSubjectGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolExamSubjectCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolExamSubjectCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAssessment: {
+      payload: Prisma.$SchoolAssessmentPayload<ExtArgs>
+      fields: Prisma.SchoolAssessmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAssessmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAssessmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAssessmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAssessmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAssessmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAssessmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAssessmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAssessmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAssessmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolAssessmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAssessmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAssessmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAssessmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAssessmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssessmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAssessmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAssessment>
+        }
+        groupBy: {
+          args: Prisma.SchoolAssessmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAssessmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAssessmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAssessmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolGradeEntry: {
+      payload: Prisma.$SchoolGradeEntryPayload<ExtArgs>
+      fields: Prisma.SchoolGradeEntryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolGradeEntryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolGradeEntryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolGradeEntryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolGradeEntryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolGradeEntryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolGradeEntryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolGradeEntryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolGradeEntryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolGradeEntryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        update: {
+          args: Prisma.SchoolGradeEntryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolGradeEntryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolGradeEntryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolGradeEntryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolGradeEntryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolGradeEntryPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolGradeEntryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolGradeEntry>
+        }
+        groupBy: {
+          args: Prisma.SchoolGradeEntryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradeEntryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolGradeEntryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolGradeEntryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolReportCard: {
+      payload: Prisma.$SchoolReportCardPayload<ExtArgs>
+      fields: Prisma.SchoolReportCardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolReportCardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolReportCardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolReportCardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolReportCardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolReportCardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolReportCardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolReportCardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolReportCardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolReportCardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        update: {
+          args: Prisma.SchoolReportCardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolReportCardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolReportCardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolReportCardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolReportCardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolReportCardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolReportCard>
+        }
+        groupBy: {
+          args: Prisma.SchoolReportCardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolReportCardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolReportCardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolReportCardCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolReportCardLine: {
+      payload: Prisma.$SchoolReportCardLinePayload<ExtArgs>
+      fields: Prisma.SchoolReportCardLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolReportCardLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolReportCardLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolReportCardLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolReportCardLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolReportCardLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolReportCardLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolReportCardLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolReportCardLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolReportCardLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        update: {
+          args: Prisma.SchoolReportCardLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolReportCardLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolReportCardLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolReportCardLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolReportCardLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolReportCardLinePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolReportCardLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolReportCardLine>
+        }
+        groupBy: {
+          args: Prisma.SchoolReportCardLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolReportCardLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolReportCardLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolReportCardLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolPromotionResult: {
+      payload: Prisma.$SchoolPromotionResultPayload<ExtArgs>
+      fields: Prisma.SchoolPromotionResultFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolPromotionResultFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolPromotionResultFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolPromotionResultFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolPromotionResultFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolPromotionResultFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolPromotionResultCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolPromotionResultCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolPromotionResultCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolPromotionResultDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        update: {
+          args: Prisma.SchoolPromotionResultUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolPromotionResultDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolPromotionResultUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolPromotionResultUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolPromotionResultUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPromotionResultPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolPromotionResultAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolPromotionResult>
+        }
+        groupBy: {
+          args: Prisma.SchoolPromotionResultGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPromotionResultGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolPromotionResultCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPromotionResultCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeeCategory: {
+      payload: Prisma.$SchoolFeeCategoryPayload<ExtArgs>
+      fields: Prisma.SchoolFeeCategoryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeeCategoryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeeCategoryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeeCategoryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeeCategoryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeeCategoryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeeCategoryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeeCategoryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeeCategoryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeeCategoryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        update: {
+          args: Prisma.SchoolFeeCategoryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeeCategoryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeeCategoryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeeCategoryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeeCategoryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeCategoryPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeeCategoryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeeCategory>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeeCategoryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeCategoryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeeCategoryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeCategoryCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeeStructure: {
+      payload: Prisma.$SchoolFeeStructurePayload<ExtArgs>
+      fields: Prisma.SchoolFeeStructureFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeeStructureFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeeStructureFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeeStructureFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeeStructureFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeeStructureFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeeStructureCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeeStructureCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeeStructureCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeeStructureDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        update: {
+          args: Prisma.SchoolFeeStructureUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeeStructureDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeeStructureUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeeStructureUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeeStructureUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructurePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeeStructureAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeeStructure>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeeStructureGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeStructureGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeeStructureCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeStructureCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeeStructureLine: {
+      payload: Prisma.$SchoolFeeStructureLinePayload<ExtArgs>
+      fields: Prisma.SchoolFeeStructureLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeeStructureLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeeStructureLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeeStructureLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeeStructureLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeeStructureLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeeStructureLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeeStructureLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeeStructureLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeeStructureLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        update: {
+          args: Prisma.SchoolFeeStructureLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeeStructureLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeeStructureLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeeStructureLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeeStructureLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeStructureLinePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeeStructureLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeeStructureLine>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeeStructureLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeStructureLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeeStructureLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeStructureLineCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentInvoice: {
+      payload: Prisma.$SchoolStudentInvoicePayload<ExtArgs>
+      fields: Prisma.SchoolStudentInvoiceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentInvoiceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentInvoiceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentInvoiceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentInvoiceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentInvoiceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentInvoiceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentInvoiceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentInvoiceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentInvoiceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentInvoiceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentInvoiceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentInvoiceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentInvoiceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentInvoiceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoicePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentInvoiceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentInvoice>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentInvoiceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentInvoiceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentInvoiceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentInvoiceCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentInvoiceItem: {
+      payload: Prisma.$SchoolStudentInvoiceItemPayload<ExtArgs>
+      fields: Prisma.SchoolStudentInvoiceItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentInvoiceItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentInvoiceItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentInvoiceItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentInvoiceItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentInvoiceItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentInvoiceItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentInvoiceItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentInvoiceItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentInvoiceItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentInvoiceItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentInvoiceItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentInvoiceItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentInvoiceItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentInvoiceItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentInvoiceItemPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentInvoiceItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentInvoiceItem>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentInvoiceItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentInvoiceItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentInvoiceItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentInvoiceItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeeInstallment: {
+      payload: Prisma.$SchoolFeeInstallmentPayload<ExtArgs>
+      fields: Prisma.SchoolFeeInstallmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeeInstallmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeeInstallmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeeInstallmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeeInstallmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeeInstallmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeeInstallmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeeInstallmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeeInstallmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeeInstallmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolFeeInstallmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeeInstallmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeeInstallmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeeInstallmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeeInstallmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeInstallmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeeInstallmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeeInstallment>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeeInstallmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeInstallmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeeInstallmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeInstallmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStudentPayment: {
+      payload: Prisma.$SchoolStudentPaymentPayload<ExtArgs>
+      fields: Prisma.SchoolStudentPaymentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStudentPaymentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStudentPaymentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStudentPaymentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStudentPaymentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStudentPaymentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStudentPaymentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStudentPaymentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStudentPaymentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStudentPaymentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        update: {
+          args: Prisma.SchoolStudentPaymentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStudentPaymentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStudentPaymentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStudentPaymentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStudentPaymentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStudentPaymentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStudentPaymentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStudentPayment>
+        }
+        groupBy: {
+          args: Prisma.SchoolStudentPaymentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentPaymentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStudentPaymentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStudentPaymentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolScholarship: {
+      payload: Prisma.$SchoolScholarshipPayload<ExtArgs>
+      fields: Prisma.SchoolScholarshipFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolScholarshipFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolScholarshipFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolScholarshipFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolScholarshipFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolScholarshipFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolScholarshipCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolScholarshipCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolScholarshipCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolScholarshipDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        update: {
+          args: Prisma.SchoolScholarshipUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolScholarshipDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolScholarshipUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolScholarshipUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolScholarshipUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolScholarshipPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolScholarshipAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolScholarship>
+        }
+        groupBy: {
+          args: Prisma.SchoolScholarshipGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolScholarshipGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolScholarshipCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolScholarshipCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolDiscountRule: {
+      payload: Prisma.$SchoolDiscountRulePayload<ExtArgs>
+      fields: Prisma.SchoolDiscountRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolDiscountRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolDiscountRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolDiscountRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolDiscountRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolDiscountRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolDiscountRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolDiscountRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolDiscountRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolDiscountRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        update: {
+          args: Prisma.SchoolDiscountRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolDiscountRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolDiscountRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolDiscountRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolDiscountRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDiscountRulePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolDiscountRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolDiscountRule>
+        }
+        groupBy: {
+          args: Prisma.SchoolDiscountRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolDiscountRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolDiscountRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolDiscountRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeePenaltyRule: {
+      payload: Prisma.$SchoolFeePenaltyRulePayload<ExtArgs>
+      fields: Prisma.SchoolFeePenaltyRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeePenaltyRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeePenaltyRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeePenaltyRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeePenaltyRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeePenaltyRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeePenaltyRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeePenaltyRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeePenaltyRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeePenaltyRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        update: {
+          args: Prisma.SchoolFeePenaltyRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeePenaltyRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeePenaltyRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeePenaltyRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeePenaltyRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeePenaltyRulePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeePenaltyRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeePenaltyRule>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeePenaltyRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeePenaltyRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeePenaltyRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeePenaltyRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolFeeRefund: {
+      payload: Prisma.$SchoolFeeRefundPayload<ExtArgs>
+      fields: Prisma.SchoolFeeRefundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolFeeRefundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolFeeRefundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolFeeRefundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolFeeRefundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolFeeRefundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolFeeRefundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolFeeRefundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolFeeRefundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolFeeRefundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        update: {
+          args: Prisma.SchoolFeeRefundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolFeeRefundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolFeeRefundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolFeeRefundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolFeeRefundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolFeeRefundPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolFeeRefundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolFeeRefund>
+        }
+        groupBy: {
+          args: Prisma.SchoolFeeRefundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeRefundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolFeeRefundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolFeeRefundCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStaffProfile: {
+      payload: Prisma.$SchoolStaffProfilePayload<ExtArgs>
+      fields: Prisma.SchoolStaffProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStaffProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStaffProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStaffProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStaffProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStaffProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStaffProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStaffProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStaffProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStaffProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        update: {
+          args: Prisma.SchoolStaffProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStaffProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStaffProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStaffProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStaffProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStaffProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStaffProfile>
+        }
+        groupBy: {
+          args: Prisma.SchoolStaffProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStaffProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffProfileCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTeacherAssignment: {
+      payload: Prisma.$SchoolTeacherAssignmentPayload<ExtArgs>
+      fields: Prisma.SchoolTeacherAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTeacherAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTeacherAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTeacherAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTeacherAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTeacherAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTeacherAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTeacherAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTeacherAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTeacherAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolTeacherAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTeacherAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTeacherAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTeacherAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTeacherAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTeacherAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTeacherAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTeacherAssignment>
+        }
+        groupBy: {
+          args: Prisma.SchoolTeacherAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTeacherAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTeacherAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTeacherAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStaffContract: {
+      payload: Prisma.$SchoolStaffContractPayload<ExtArgs>
+      fields: Prisma.SchoolStaffContractFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStaffContractFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStaffContractFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStaffContractFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStaffContractFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStaffContractFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStaffContractCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStaffContractCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStaffContractCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStaffContractDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        update: {
+          args: Prisma.SchoolStaffContractUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStaffContractDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStaffContractUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStaffContractUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStaffContractUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStaffContractPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStaffContractAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStaffContract>
+        }
+        groupBy: {
+          args: Prisma.SchoolStaffContractGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffContractGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStaffContractCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStaffContractCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolLeaveRequest: {
+      payload: Prisma.$SchoolLeaveRequestPayload<ExtArgs>
+      fields: Prisma.SchoolLeaveRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolLeaveRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolLeaveRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolLeaveRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolLeaveRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolLeaveRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolLeaveRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolLeaveRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolLeaveRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolLeaveRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        update: {
+          args: Prisma.SchoolLeaveRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolLeaveRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolLeaveRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolLeaveRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolLeaveRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLeaveRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolLeaveRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolLeaveRequest>
+        }
+        groupBy: {
+          args: Prisma.SchoolLeaveRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLeaveRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolLeaveRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLeaveRequestCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolPayrollLink: {
+      payload: Prisma.$SchoolPayrollLinkPayload<ExtArgs>
+      fields: Prisma.SchoolPayrollLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolPayrollLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolPayrollLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolPayrollLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolPayrollLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolPayrollLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolPayrollLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolPayrollLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolPayrollLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolPayrollLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        update: {
+          args: Prisma.SchoolPayrollLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolPayrollLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolPayrollLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolPayrollLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolPayrollLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPayrollLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolPayrollLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolPayrollLink>
+        }
+        groupBy: {
+          args: Prisma.SchoolPayrollLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPayrollLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolPayrollLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPayrollLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolStockIssue: {
+      payload: Prisma.$SchoolStockIssuePayload<ExtArgs>
+      fields: Prisma.SchoolStockIssueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolStockIssueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolStockIssueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolStockIssueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolStockIssueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolStockIssueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolStockIssueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolStockIssueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolStockIssueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolStockIssueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        update: {
+          args: Prisma.SchoolStockIssueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolStockIssueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolStockIssueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolStockIssueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolStockIssueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolStockIssuePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolStockIssueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolStockIssue>
+        }
+        groupBy: {
+          args: Prisma.SchoolStockIssueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStockIssueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolStockIssueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolStockIssueCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolItemUsage: {
+      payload: Prisma.$SchoolItemUsagePayload<ExtArgs>
+      fields: Prisma.SchoolItemUsageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolItemUsageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolItemUsageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolItemUsageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolItemUsageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolItemUsageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolItemUsageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolItemUsageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolItemUsageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolItemUsageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        update: {
+          args: Prisma.SchoolItemUsageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolItemUsageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolItemUsageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolItemUsageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolItemUsageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolItemUsagePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolItemUsageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolItemUsage>
+        }
+        groupBy: {
+          args: Prisma.SchoolItemUsageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolItemUsageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolItemUsageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolItemUsageCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAssetAssignment: {
+      payload: Prisma.$SchoolAssetAssignmentPayload<ExtArgs>
+      fields: Prisma.SchoolAssetAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAssetAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAssetAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAssetAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAssetAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAssetAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAssetAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAssetAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAssetAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAssetAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolAssetAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAssetAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAssetAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAssetAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAssetAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAssetAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAssetAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAssetAssignment>
+        }
+        groupBy: {
+          args: Prisma.SchoolAssetAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAssetAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAssetAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAssetAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolPurchaseRequestLink: {
+      payload: Prisma.$SchoolPurchaseRequestLinkPayload<ExtArgs>
+      fields: Prisma.SchoolPurchaseRequestLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolPurchaseRequestLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolPurchaseRequestLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolPurchaseRequestLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolPurchaseRequestLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolPurchaseRequestLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolPurchaseRequestLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolPurchaseRequestLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolPurchaseRequestLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolPurchaseRequestLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        update: {
+          args: Prisma.SchoolPurchaseRequestLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolPurchaseRequestLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolPurchaseRequestLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolPurchaseRequestLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolPurchaseRequestLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolPurchaseRequestLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolPurchaseRequestLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolPurchaseRequestLink>
+        }
+        groupBy: {
+          args: Prisma.SchoolPurchaseRequestLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPurchaseRequestLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolPurchaseRequestLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolPurchaseRequestLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolMessageTemplate: {
+      payload: Prisma.$SchoolMessageTemplatePayload<ExtArgs>
+      fields: Prisma.SchoolMessageTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolMessageTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolMessageTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolMessageTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolMessageTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolMessageTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolMessageTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolMessageTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolMessageTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolMessageTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        update: {
+          args: Prisma.SchoolMessageTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolMessageTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolMessageTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolMessageTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolMessageTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolMessageTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolMessageTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolMessageTemplate>
+        }
+        groupBy: {
+          args: Prisma.SchoolMessageTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolMessageTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolMessageTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolMessageTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolAnnouncement: {
+      payload: Prisma.$SchoolAnnouncementPayload<ExtArgs>
+      fields: Prisma.SchoolAnnouncementFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolAnnouncementFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolAnnouncementFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolAnnouncementFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolAnnouncementFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolAnnouncementFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolAnnouncementCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolAnnouncementCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolAnnouncementCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolAnnouncementDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        update: {
+          args: Prisma.SchoolAnnouncementUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolAnnouncementDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolAnnouncementUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolAnnouncementUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolAnnouncementUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolAnnouncementPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolAnnouncementAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolAnnouncement>
+        }
+        groupBy: {
+          args: Prisma.SchoolAnnouncementGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAnnouncementGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolAnnouncementCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolAnnouncementCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolParentMessage: {
+      payload: Prisma.$SchoolParentMessagePayload<ExtArgs>
+      fields: Prisma.SchoolParentMessageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolParentMessageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolParentMessageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolParentMessageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolParentMessageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolParentMessageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolParentMessageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolParentMessageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolParentMessageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolParentMessageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        update: {
+          args: Prisma.SchoolParentMessageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolParentMessageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolParentMessageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolParentMessageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolParentMessageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolParentMessagePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolParentMessageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolParentMessage>
+        }
+        groupBy: {
+          args: Prisma.SchoolParentMessageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolParentMessageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolParentMessageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolParentMessageCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolCampaignLink: {
+      payload: Prisma.$SchoolCampaignLinkPayload<ExtArgs>
+      fields: Prisma.SchoolCampaignLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolCampaignLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolCampaignLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolCampaignLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolCampaignLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolCampaignLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolCampaignLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolCampaignLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolCampaignLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolCampaignLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        update: {
+          args: Prisma.SchoolCampaignLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolCampaignLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolCampaignLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolCampaignLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolCampaignLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolCampaignLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolCampaignLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolCampaignLink>
+        }
+        groupBy: {
+          args: Prisma.SchoolCampaignLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCampaignLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolCampaignLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolCampaignLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolSupportTicketLink: {
+      payload: Prisma.$SchoolSupportTicketLinkPayload<ExtArgs>
+      fields: Prisma.SchoolSupportTicketLinkFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolSupportTicketLinkFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolSupportTicketLinkFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolSupportTicketLinkFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolSupportTicketLinkFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolSupportTicketLinkFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolSupportTicketLinkCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolSupportTicketLinkCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolSupportTicketLinkCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolSupportTicketLinkDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        update: {
+          args: Prisma.SchoolSupportTicketLinkUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolSupportTicketLinkDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolSupportTicketLinkUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolSupportTicketLinkUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolSupportTicketLinkUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolSupportTicketLinkPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolSupportTicketLinkAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolSupportTicketLink>
+        }
+        groupBy: {
+          args: Prisma.SchoolSupportTicketLinkGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSupportTicketLinkGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolSupportTicketLinkCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolSupportTicketLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolNotificationRule: {
+      payload: Prisma.$SchoolNotificationRulePayload<ExtArgs>
+      fields: Prisma.SchoolNotificationRuleFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolNotificationRuleFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolNotificationRuleFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolNotificationRuleFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolNotificationRuleFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolNotificationRuleFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolNotificationRuleCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolNotificationRuleCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolNotificationRuleCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolNotificationRuleDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        update: {
+          args: Prisma.SchoolNotificationRuleUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolNotificationRuleDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolNotificationRuleUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolNotificationRuleUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolNotificationRuleUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolNotificationRulePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolNotificationRuleAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolNotificationRule>
+        }
+        groupBy: {
+          args: Prisma.SchoolNotificationRuleGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolNotificationRuleGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolNotificationRuleCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolNotificationRuleCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTransportRoute: {
+      payload: Prisma.$SchoolTransportRoutePayload<ExtArgs>
+      fields: Prisma.SchoolTransportRouteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTransportRouteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTransportRouteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTransportRouteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTransportRouteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTransportRouteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTransportRouteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTransportRouteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTransportRouteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTransportRouteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        update: {
+          args: Prisma.SchoolTransportRouteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTransportRouteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTransportRouteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTransportRouteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTransportRouteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportRoutePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTransportRouteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTransportRoute>
+        }
+        groupBy: {
+          args: Prisma.SchoolTransportRouteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportRouteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTransportRouteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportRouteCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTransportStop: {
+      payload: Prisma.$SchoolTransportStopPayload<ExtArgs>
+      fields: Prisma.SchoolTransportStopFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTransportStopFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTransportStopFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTransportStopFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTransportStopFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTransportStopFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTransportStopCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTransportStopCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTransportStopCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTransportStopDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        update: {
+          args: Prisma.SchoolTransportStopUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTransportStopDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTransportStopUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTransportStopUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTransportStopUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportStopPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTransportStopAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTransportStop>
+        }
+        groupBy: {
+          args: Prisma.SchoolTransportStopGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportStopGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTransportStopCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportStopCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolBus: {
+      payload: Prisma.$SchoolBusPayload<ExtArgs>
+      fields: Prisma.SchoolBusFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolBusFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolBusFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolBusFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolBusFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolBusFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolBusCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolBusCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolBusCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolBusDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        update: {
+          args: Prisma.SchoolBusUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolBusDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolBusUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolBusUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolBusUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolBusPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolBusAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolBus>
+        }
+        groupBy: {
+          args: Prisma.SchoolBusGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolBusGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolBusCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolBusCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolTransportAssignment: {
+      payload: Prisma.$SchoolTransportAssignmentPayload<ExtArgs>
+      fields: Prisma.SchoolTransportAssignmentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolTransportAssignmentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolTransportAssignmentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolTransportAssignmentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolTransportAssignmentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolTransportAssignmentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolTransportAssignmentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolTransportAssignmentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolTransportAssignmentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolTransportAssignmentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        update: {
+          args: Prisma.SchoolTransportAssignmentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolTransportAssignmentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolTransportAssignmentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolTransportAssignmentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolTransportAssignmentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolTransportAssignmentPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolTransportAssignmentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolTransportAssignment>
+        }
+        groupBy: {
+          args: Prisma.SchoolTransportAssignmentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportAssignmentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolTransportAssignmentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolTransportAssignmentCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolLibraryBook: {
+      payload: Prisma.$SchoolLibraryBookPayload<ExtArgs>
+      fields: Prisma.SchoolLibraryBookFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolLibraryBookFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolLibraryBookFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolLibraryBookFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolLibraryBookFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolLibraryBookFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolLibraryBookCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolLibraryBookCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolLibraryBookCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolLibraryBookDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        update: {
+          args: Prisma.SchoolLibraryBookUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolLibraryBookDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolLibraryBookUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolLibraryBookUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolLibraryBookUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryBookPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolLibraryBookAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolLibraryBook>
+        }
+        groupBy: {
+          args: Prisma.SchoolLibraryBookGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLibraryBookGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolLibraryBookCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLibraryBookCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolLibraryIssue: {
+      payload: Prisma.$SchoolLibraryIssuePayload<ExtArgs>
+      fields: Prisma.SchoolLibraryIssueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolLibraryIssueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolLibraryIssueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolLibraryIssueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolLibraryIssueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolLibraryIssueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolLibraryIssueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolLibraryIssueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolLibraryIssueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolLibraryIssueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        update: {
+          args: Prisma.SchoolLibraryIssueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolLibraryIssueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolLibraryIssueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolLibraryIssueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolLibraryIssueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolLibraryIssuePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolLibraryIssueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolLibraryIssue>
+        }
+        groupBy: {
+          args: Prisma.SchoolLibraryIssueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLibraryIssueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolLibraryIssueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolLibraryIssueCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolHealthNote: {
+      payload: Prisma.$SchoolHealthNotePayload<ExtArgs>
+      fields: Prisma.SchoolHealthNoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolHealthNoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolHealthNoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolHealthNoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolHealthNoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        findMany: {
+          args: Prisma.SchoolHealthNoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>[]
+        }
+        create: {
+          args: Prisma.SchoolHealthNoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        createMany: {
+          args: Prisma.SchoolHealthNoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolHealthNoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolHealthNoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        update: {
+          args: Prisma.SchoolHealthNoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolHealthNoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolHealthNoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolHealthNoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolHealthNoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolHealthNotePayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolHealthNoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolHealthNote>
+        }
+        groupBy: {
+          args: Prisma.SchoolHealthNoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolHealthNoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolHealthNoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolHealthNoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    SchoolDisciplineRecord: {
+      payload: Prisma.$SchoolDisciplineRecordPayload<ExtArgs>
+      fields: Prisma.SchoolDisciplineRecordFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SchoolDisciplineRecordFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SchoolDisciplineRecordFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        findFirst: {
+          args: Prisma.SchoolDisciplineRecordFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SchoolDisciplineRecordFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        findMany: {
+          args: Prisma.SchoolDisciplineRecordFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>[]
+        }
+        create: {
+          args: Prisma.SchoolDisciplineRecordCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        createMany: {
+          args: Prisma.SchoolDisciplineRecordCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SchoolDisciplineRecordCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>[]
+        }
+        delete: {
+          args: Prisma.SchoolDisciplineRecordDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        update: {
+          args: Prisma.SchoolDisciplineRecordUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        deleteMany: {
+          args: Prisma.SchoolDisciplineRecordDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SchoolDisciplineRecordUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SchoolDisciplineRecordUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>[]
+        }
+        upsert: {
+          args: Prisma.SchoolDisciplineRecordUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SchoolDisciplineRecordPayload>
+        }
+        aggregate: {
+          args: Prisma.SchoolDisciplineRecordAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSchoolDisciplineRecord>
+        }
+        groupBy: {
+          args: Prisma.SchoolDisciplineRecordGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolDisciplineRecordGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SchoolDisciplineRecordCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SchoolDisciplineRecordCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -41691,6 +47391,2359 @@ export const CrmWalletTransactionScalarFieldEnum = {
 export type CrmWalletTransactionScalarFieldEnum = (typeof CrmWalletTransactionScalarFieldEnum)[keyof typeof CrmWalletTransactionScalarFieldEnum]
 
 
+export const SchoolTenantProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  schoolName: 'schoolName',
+  schoolNameAr: 'schoolNameAr',
+  schoolType: 'schoolType',
+  curriculum: 'curriculum',
+  boardAffiliation: 'boardAffiliation',
+  registrationNumber: 'registrationNumber',
+  principalStaffId: 'principalStaffId',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
+  addressLine: 'addressLine',
+  city: 'city',
+  country: 'country',
+  logoPath: 'logoPath',
+  currencyCode: 'currencyCode',
+  weekStartDay: 'weekStartDay',
+  workingDays: 'workingDays',
+  gradingSystem: 'gradingSystem',
+  studentCodePrefix: 'studentCodePrefix',
+  settings: 'settings',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTenantProfileScalarFieldEnum = (typeof SchoolTenantProfileScalarFieldEnum)[keyof typeof SchoolTenantProfileScalarFieldEnum]
+
+
+export const SchoolCampusScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  campusType: 'campusType',
+  principalStaffId: 'principalStaffId',
+  locationId: 'locationId',
+  addressLine: 'addressLine',
+  city: 'city',
+  phone: 'phone',
+  email: 'email',
+  timezone: 'timezone',
+  capacity: 'capacity',
+  isPrimary: 'isPrimary',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCampusScalarFieldEnum = (typeof SchoolCampusScalarFieldEnum)[keyof typeof SchoolCampusScalarFieldEnum]
+
+
+export const SchoolAcademicYearScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  isCurrent: 'isCurrent',
+  resultsLocked: 'resultsLocked',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAcademicYearScalarFieldEnum = (typeof SchoolAcademicYearScalarFieldEnum)[keyof typeof SchoolAcademicYearScalarFieldEnum]
+
+
+export const SchoolTermScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  isCurrent: 'isCurrent',
+  weightPercent: 'weightPercent',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTermScalarFieldEnum = (typeof SchoolTermScalarFieldEnum)[keyof typeof SchoolTermScalarFieldEnum]
+
+
+export const SchoolGradeLevelScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  stageCode: 'stageCode',
+  sequence: 'sequence',
+  minAge: 'minAge',
+  maxAge: 'maxAge',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradeLevelScalarFieldEnum = (typeof SchoolGradeLevelScalarFieldEnum)[keyof typeof SchoolGradeLevelScalarFieldEnum]
+
+
+export const SchoolClassScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  gradeLevelId: 'gradeLevelId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  capacity: 'capacity',
+  classTeacherStaffId: 'classTeacherStaffId',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolClassScalarFieldEnum = (typeof SchoolClassScalarFieldEnum)[keyof typeof SchoolClassScalarFieldEnum]
+
+
+export const SchoolSectionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  classId: 'classId',
+  roomId: 'roomId',
+  code: 'code',
+  name: 'name',
+  capacity: 'capacity',
+  enrolledCount: 'enrolledCount',
+  classTeacherStaffId: 'classTeacherStaffId',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSectionScalarFieldEnum = (typeof SchoolSectionScalarFieldEnum)[keyof typeof SchoolSectionScalarFieldEnum]
+
+
+export const SchoolSubjectScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  departmentId: 'departmentId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  subjectType: 'subjectType',
+  isElective: 'isElective',
+  creditHours: 'creditHours',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSubjectScalarFieldEnum = (typeof SchoolSubjectScalarFieldEnum)[keyof typeof SchoolSubjectScalarFieldEnum]
+
+
+export const SchoolRoomScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  roomType: 'roomType',
+  floorLabel: 'floorLabel',
+  building: 'building',
+  capacity: 'capacity',
+  isBookable: 'isBookable',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolRoomScalarFieldEnum = (typeof SchoolRoomScalarFieldEnum)[keyof typeof SchoolRoomScalarFieldEnum]
+
+
+export const SchoolBellPeriodScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  periodType: 'periodType',
+  appliesToDays: 'appliesToDays',
+  isInstructional: 'isInstructional',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolBellPeriodScalarFieldEnum = (typeof SchoolBellPeriodScalarFieldEnum)[keyof typeof SchoolBellPeriodScalarFieldEnum]
+
+
+export const SchoolCalendarEventScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  title: 'title',
+  description: 'description',
+  eventType: 'eventType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  isAllDay: 'isAllDay',
+  isHoliday: 'isHoliday',
+  audienceCode: 'audienceCode',
+  colorHex: 'colorHex',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCalendarEventScalarFieldEnum = (typeof SchoolCalendarEventScalarFieldEnum)[keyof typeof SchoolCalendarEventScalarFieldEnum]
+
+
+export const SchoolGradingScaleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  scaleType: 'scaleType',
+  passMark: 'passMark',
+  maxGpa: 'maxGpa',
+  roundingMode: 'roundingMode',
+  decimalPlaces: 'decimalPlaces',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradingScaleScalarFieldEnum = (typeof SchoolGradingScaleScalarFieldEnum)[keyof typeof SchoolGradingScaleScalarFieldEnum]
+
+
+export const SchoolGradingBandScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scaleId: 'scaleId',
+  gradeLabel: 'gradeLabel',
+  minPercent: 'minPercent',
+  maxPercent: 'maxPercent',
+  gpaPoint: 'gpaPoint',
+  remark: 'remark',
+  isPassing: 'isPassing',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradingBandScalarFieldEnum = (typeof SchoolGradingBandScalarFieldEnum)[keyof typeof SchoolGradingBandScalarFieldEnum]
+
+
+export const SchoolPromotionRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  minAveragePercent: 'minAveragePercent',
+  minAttendancePercent: 'minAttendancePercent',
+  maxFailedSubjects: 'maxFailedSubjects',
+  allowConditional: 'allowConditional',
+  requiresApproval: 'requiresApproval',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPromotionRuleScalarFieldEnum = (typeof SchoolPromotionRuleScalarFieldEnum)[keyof typeof SchoolPromotionRuleScalarFieldEnum]
+
+
+export const SchoolInquirySourceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  channelCode: 'channelCode',
+  crmCampaignId: 'crmCampaignId',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInquirySourceScalarFieldEnum = (typeof SchoolInquirySourceScalarFieldEnum)[keyof typeof SchoolInquirySourceScalarFieldEnum]
+
+
+export const SchoolInquiryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  inquiryNumber: 'inquiryNumber',
+  sourceId: 'sourceId',
+  crmCustomerId: 'crmCustomerId',
+  guardianName: 'guardianName',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  studentName: 'studentName',
+  studentDateOfBirth: 'studentDateOfBirth',
+  genderCode: 'genderCode',
+  gradeLevelId: 'gradeLevelId',
+  academicYearId: 'academicYearId',
+  statusCode: 'statusCode',
+  priorityCode: 'priorityCode',
+  assignedStaffId: 'assignedStaffId',
+  followUpAt: 'followUpAt',
+  lastContactedAt: 'lastContactedAt',
+  convertedAt: 'convertedAt',
+  applicationId: 'applicationId',
+  lostReason: 'lostReason',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInquiryScalarFieldEnum = (typeof SchoolInquiryScalarFieldEnum)[keyof typeof SchoolInquiryScalarFieldEnum]
+
+
+export const SchoolApplicationScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  applicationNumber: 'applicationNumber',
+  inquiryId: 'inquiryId',
+  sourceId: 'sourceId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  preferredSectionId: 'preferredSectionId',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  dateOfBirth: 'dateOfBirth',
+  genderCode: 'genderCode',
+  nationality: 'nationality',
+  nationalId: 'nationalId',
+  bloodGroup: 'bloodGroup',
+  religion: 'religion',
+  previousSchool: 'previousSchool',
+  applicationType: 'applicationType',
+  guardianName: 'guardianName',
+  guardianRelation: 'guardianRelation',
+  guardianPhone: 'guardianPhone',
+  guardianEmail: 'guardianEmail',
+  addressLine: 'addressLine',
+  city: 'city',
+  statusCode: 'statusCode',
+  stageCode: 'stageCode',
+  documentsVerified: 'documentsVerified',
+  reviewedByStaffId: 'reviewedByStaffId',
+  reviewedAt: 'reviewedAt',
+  decisionCode: 'decisionCode',
+  decisionReason: 'decisionReason',
+  waitlistRank: 'waitlistRank',
+  submittedAt: 'submittedAt',
+  enrolledAt: 'enrolledAt',
+  studentId: 'studentId',
+  formData: 'formData',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolApplicationScalarFieldEnum = (typeof SchoolApplicationScalarFieldEnum)[keyof typeof SchoolApplicationScalarFieldEnum]
+
+
+export const SchoolApplicationDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  filePath: 'filePath',
+  fileSizeBytes: 'fileSizeBytes',
+  mimeType: 'mimeType',
+  isRequired: 'isRequired',
+  isVerified: 'isVerified',
+  verifiedByStaffId: 'verifiedByStaffId',
+  verifiedAt: 'verifiedAt',
+  rejectionReason: 'rejectionReason',
+  expiresAt: 'expiresAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolApplicationDocumentScalarFieldEnum = (typeof SchoolApplicationDocumentScalarFieldEnum)[keyof typeof SchoolApplicationDocumentScalarFieldEnum]
+
+
+export const SchoolInterviewScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  interviewType: 'interviewType',
+  scheduledAt: 'scheduledAt',
+  durationMinutes: 'durationMinutes',
+  roomId: 'roomId',
+  interviewerStaffId: 'interviewerStaffId',
+  statusCode: 'statusCode',
+  outcomeCode: 'outcomeCode',
+  score: 'score',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolInterviewScalarFieldEnum = (typeof SchoolInterviewScalarFieldEnum)[keyof typeof SchoolInterviewScalarFieldEnum]
+
+
+export const SchoolTestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  testName: 'testName',
+  subjectId: 'subjectId',
+  scheduledAt: 'scheduledAt',
+  roomId: 'roomId',
+  invigilatorStaffId: 'invigilatorStaffId',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  obtainedMark: 'obtainedMark',
+  statusCode: 'statusCode',
+  resultCode: 'resultCode',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTestScalarFieldEnum = (typeof SchoolTestScalarFieldEnum)[keyof typeof SchoolTestScalarFieldEnum]
+
+
+export const SchoolEnrollmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  applicationId: 'applicationId',
+  academicYearId: 'academicYearId',
+  campusId: 'campusId',
+  gradeLevelId: 'gradeLevelId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  rollNumber: 'rollNumber',
+  enrollmentType: 'enrollmentType',
+  enrolledOn: 'enrolledOn',
+  leftOn: 'leftOn',
+  statusCode: 'statusCode',
+  feeStructureId: 'feeStructureId',
+  isCurrent: 'isCurrent',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolEnrollmentScalarFieldEnum = (typeof SchoolEnrollmentScalarFieldEnum)[keyof typeof SchoolEnrollmentScalarFieldEnum]
+
+
+export const SchoolApplicationStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  applicationId: 'applicationId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  fromStage: 'fromStage',
+  toStage: 'toStage',
+  changedByProfileId: 'changedByProfileId',
+  reason: 'reason',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type SchoolApplicationStatusHistoryScalarFieldEnum = (typeof SchoolApplicationStatusHistoryScalarFieldEnum)[keyof typeof SchoolApplicationStatusHistoryScalarFieldEnum]
+
+
+export const SchoolStudentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentCode: 'studentCode',
+  admissionNumber: 'admissionNumber',
+  profileId: 'profileId',
+  crmCustomerId: 'crmCustomerId',
+  firstName: 'firstName',
+  middleName: 'middleName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  dateOfBirth: 'dateOfBirth',
+  genderCode: 'genderCode',
+  nationality: 'nationality',
+  nationalId: 'nationalId',
+  bloodGroup: 'bloodGroup',
+  religion: 'religion',
+  photoPath: 'photoPath',
+  email: 'email',
+  phone: 'phone',
+  addressLine: 'addressLine',
+  city: 'city',
+  country: 'country',
+  admissionDate: 'admissionDate',
+  currentEnrollmentId: 'currentEnrollmentId',
+  currentClassId: 'currentClassId',
+  currentSectionId: 'currentSectionId',
+  statusCode: 'statusCode',
+  hasPortalAccess: 'hasPortalAccess',
+  transportRequired: 'transportRequired',
+  medicalAlert: 'medicalAlert',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentScalarFieldEnum = (typeof SchoolStudentScalarFieldEnum)[keyof typeof SchoolStudentScalarFieldEnum]
+
+
+export const SchoolGuardianScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  guardianCode: 'guardianCode',
+  profileId: 'profileId',
+  crmCustomerId: 'crmCustomerId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  relationCode: 'relationCode',
+  nationalId: 'nationalId',
+  occupation: 'occupation',
+  employer: 'employer',
+  email: 'email',
+  phone: 'phone',
+  altPhone: 'altPhone',
+  whatsappPhone: 'whatsappPhone',
+  addressLine: 'addressLine',
+  city: 'city',
+  preferredLanguage: 'preferredLanguage',
+  preferredChannel: 'preferredChannel',
+  hasPortalAccess: 'hasPortalAccess',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGuardianScalarFieldEnum = (typeof SchoolGuardianScalarFieldEnum)[keyof typeof SchoolGuardianScalarFieldEnum]
+
+
+export const SchoolStudentGuardianScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  guardianId: 'guardianId',
+  relationCode: 'relationCode',
+  isPrimary: 'isPrimary',
+  isEmergencyContact: 'isEmergencyContact',
+  isFeePayer: 'isFeePayer',
+  canPickup: 'canPickup',
+  receivesNotifications: 'receivesNotifications',
+  priorityOrder: 'priorityOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentGuardianScalarFieldEnum = (typeof SchoolStudentGuardianScalarFieldEnum)[keyof typeof SchoolStudentGuardianScalarFieldEnum]
+
+
+export const SchoolStudentDocumentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  documentType: 'documentType',
+  documentName: 'documentName',
+  documentNumber: 'documentNumber',
+  filePath: 'filePath',
+  fileSizeBytes: 'fileSizeBytes',
+  mimeType: 'mimeType',
+  issuedOn: 'issuedOn',
+  expiresAt: 'expiresAt',
+  isVerified: 'isVerified',
+  verifiedByStaffId: 'verifiedByStaffId',
+  verifiedAt: 'verifiedAt',
+  isConfidential: 'isConfidential',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentDocumentScalarFieldEnum = (typeof SchoolStudentDocumentScalarFieldEnum)[keyof typeof SchoolStudentDocumentScalarFieldEnum]
+
+
+export const SchoolStudentHealthProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  bloodGroup: 'bloodGroup',
+  heightCm: 'heightCm',
+  weightKg: 'weightKg',
+  allergies: 'allergies',
+  chronicConditions: 'chronicConditions',
+  medications: 'medications',
+  disabilities: 'disabilities',
+  dietaryRestrictions: 'dietaryRestrictions',
+  physicianName: 'physicianName',
+  physicianPhone: 'physicianPhone',
+  insuranceProvider: 'insuranceProvider',
+  insuranceNumber: 'insuranceNumber',
+  emergencyContactName: 'emergencyContactName',
+  emergencyContactPhone: 'emergencyContactPhone',
+  vaccinationStatus: 'vaccinationStatus',
+  lastCheckupOn: 'lastCheckupOn',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentHealthProfileScalarFieldEnum = (typeof SchoolStudentHealthProfileScalarFieldEnum)[keyof typeof SchoolStudentHealthProfileScalarFieldEnum]
+
+
+export const SchoolStudentTransferScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  transferType: 'transferType',
+  fromCampusId: 'fromCampusId',
+  toCampusId: 'toCampusId',
+  fromClassId: 'fromClassId',
+  toClassId: 'toClassId',
+  fromSectionId: 'fromSectionId',
+  toSectionId: 'toSectionId',
+  externalSchoolName: 'externalSchoolName',
+  effectiveOn: 'effectiveOn',
+  reason: 'reason',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  clearanceComplete: 'clearanceComplete',
+  documentPath: 'documentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentTransferScalarFieldEnum = (typeof SchoolStudentTransferScalarFieldEnum)[keyof typeof SchoolStudentTransferScalarFieldEnum]
+
+
+export const SchoolStudentStatusHistoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  fromStatus: 'fromStatus',
+  toStatus: 'toStatus',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  effectiveOn: 'effectiveOn',
+  changedByProfileId: 'changedByProfileId',
+  occurredAt: 'occurredAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type SchoolStudentStatusHistoryScalarFieldEnum = (typeof SchoolStudentStatusHistoryScalarFieldEnum)[keyof typeof SchoolStudentStatusHistoryScalarFieldEnum]
+
+
+export const SchoolAttendanceSessionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  bellPeriodId: 'bellPeriodId',
+  timetableId: 'timetableId',
+  sessionDate: 'sessionDate',
+  sessionType: 'sessionType',
+  takenByStaffId: 'takenByStaffId',
+  statusCode: 'statusCode',
+  presentCount: 'presentCount',
+  absentCount: 'absentCount',
+  lateCount: 'lateCount',
+  excusedCount: 'excusedCount',
+  totalCount: 'totalCount',
+  lockedAt: 'lockedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAttendanceSessionScalarFieldEnum = (typeof SchoolAttendanceSessionScalarFieldEnum)[keyof typeof SchoolAttendanceSessionScalarFieldEnum]
+
+
+export const SchoolStudentAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  sessionId: 'sessionId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  sessionDate: 'sessionDate',
+  statusCode: 'statusCode',
+  isExcused: 'isExcused',
+  minutesLate: 'minutesLate',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  markedByStaffId: 'markedByStaffId',
+  markedAt: 'markedAt',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentAttendanceScalarFieldEnum = (typeof SchoolStudentAttendanceScalarFieldEnum)[keyof typeof SchoolStudentAttendanceScalarFieldEnum]
+
+
+export const SchoolStaffAttendanceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  campusId: 'campusId',
+  attendanceDate: 'attendanceDate',
+  statusCode: 'statusCode',
+  checkInAt: 'checkInAt',
+  checkOutAt: 'checkOutAt',
+  minutesLate: 'minutesLate',
+  workedMinutes: 'workedMinutes',
+  leaveRequestId: 'leaveRequestId',
+  hrDailyId: 'hrDailyId',
+  reason: 'reason',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffAttendanceScalarFieldEnum = (typeof SchoolStaffAttendanceScalarFieldEnum)[keyof typeof SchoolStaffAttendanceScalarFieldEnum]
+
+
+export const SchoolAttendanceExceptionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  sectionId: 'sectionId',
+  exceptionType: 'exceptionType',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  documentPath: 'documentPath',
+  statusCode: 'statusCode',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAttendanceExceptionScalarFieldEnum = (typeof SchoolAttendanceExceptionScalarFieldEnum)[keyof typeof SchoolAttendanceExceptionScalarFieldEnum]
+
+
+export const SchoolTimetableScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  teacherStaffId: 'teacherStaffId',
+  roomId: 'roomId',
+  bellPeriodId: 'bellPeriodId',
+  dayOfWeek: 'dayOfWeek',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  isActive: 'isActive',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTimetableScalarFieldEnum = (typeof SchoolTimetableScalarFieldEnum)[keyof typeof SchoolTimetableScalarFieldEnum]
+
+
+export const SchoolTimetableSubstitutionScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  timetableId: 'timetableId',
+  substituteDate: 'substituteDate',
+  originalStaffId: 'originalStaffId',
+  substituteStaffId: 'substituteStaffId',
+  roomId: 'roomId',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  leaveRequestId: 'leaveRequestId',
+  statusCode: 'statusCode',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTimetableSubstitutionScalarFieldEnum = (typeof SchoolTimetableSubstitutionScalarFieldEnum)[keyof typeof SchoolTimetableSubstitutionScalarFieldEnum]
+
+
+export const SchoolExamScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  examType: 'examType',
+  gradingScaleId: 'gradingScaleId',
+  weightPercent: 'weightPercent',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  resultsPublished: 'resultsPublished',
+  publishedAt: 'publishedAt',
+  publishedByProfileId: 'publishedByProfileId',
+  instructions: 'instructions',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolExamScalarFieldEnum = (typeof SchoolExamScalarFieldEnum)[keyof typeof SchoolExamScalarFieldEnum]
+
+
+export const SchoolExamSubjectScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  examId: 'examId',
+  subjectId: 'subjectId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  roomId: 'roomId',
+  examDate: 'examDate',
+  startTime: 'startTime',
+  endTime: 'endTime',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  invigilatorStaffId: 'invigilatorStaffId',
+  statusCode: 'statusCode',
+  marksEntered: 'marksEntered',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolExamSubjectScalarFieldEnum = (typeof SchoolExamSubjectScalarFieldEnum)[keyof typeof SchoolExamSubjectScalarFieldEnum]
+
+
+export const SchoolAssessmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  teacherStaffId: 'teacherStaffId',
+  code: 'code',
+  title: 'title',
+  assessmentType: 'assessmentType',
+  maxMark: 'maxMark',
+  passMark: 'passMark',
+  weightPercent: 'weightPercent',
+  assignedOn: 'assignedOn',
+  dueOn: 'dueOn',
+  statusCode: 'statusCode',
+  marksEntered: 'marksEntered',
+  instructions: 'instructions',
+  attachmentPath: 'attachmentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAssessmentScalarFieldEnum = (typeof SchoolAssessmentScalarFieldEnum)[keyof typeof SchoolAssessmentScalarFieldEnum]
+
+
+export const SchoolGradeEntryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  examSubjectId: 'examSubjectId',
+  assessmentId: 'assessmentId',
+  sourceType: 'sourceType',
+  maxMark: 'maxMark',
+  obtainedMark: 'obtainedMark',
+  percentage: 'percentage',
+  gradeLabel: 'gradeLabel',
+  gpaPoint: 'gpaPoint',
+  weightPercent: 'weightPercent',
+  isPassing: 'isPassing',
+  isAbsent: 'isAbsent',
+  isExempt: 'isExempt',
+  statusCode: 'statusCode',
+  remark: 'remark',
+  enteredByStaffId: 'enteredByStaffId',
+  enteredAt: 'enteredAt',
+  publishedAt: 'publishedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolGradeEntryScalarFieldEnum = (typeof SchoolGradeEntryScalarFieldEnum)[keyof typeof SchoolGradeEntryScalarFieldEnum]
+
+
+export const SchoolReportCardScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  examId: 'examId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  sectionId: 'sectionId',
+  cardNumber: 'cardNumber',
+  gradingScaleId: 'gradingScaleId',
+  totalMax: 'totalMax',
+  totalObtained: 'totalObtained',
+  averagePercent: 'averagePercent',
+  gpa: 'gpa',
+  gradeLabel: 'gradeLabel',
+  rankInSection: 'rankInSection',
+  rankInGrade: 'rankInGrade',
+  subjectsPassed: 'subjectsPassed',
+  subjectsFailed: 'subjectsFailed',
+  attendancePercent: 'attendancePercent',
+  daysPresent: 'daysPresent',
+  daysAbsent: 'daysAbsent',
+  resultCode: 'resultCode',
+  statusCode: 'statusCode',
+  teacherRemark: 'teacherRemark',
+  principalRemark: 'principalRemark',
+  documentPath: 'documentPath',
+  publishedAt: 'publishedAt',
+  notifiedAt: 'notifiedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolReportCardScalarFieldEnum = (typeof SchoolReportCardScalarFieldEnum)[keyof typeof SchoolReportCardScalarFieldEnum]
+
+
+export const SchoolReportCardLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  reportCardId: 'reportCardId',
+  subjectId: 'subjectId',
+  subjectName: 'subjectName',
+  maxMark: 'maxMark',
+  obtainedMark: 'obtainedMark',
+  percentage: 'percentage',
+  gradeLabel: 'gradeLabel',
+  gpaPoint: 'gpaPoint',
+  isPassing: 'isPassing',
+  teacherRemark: 'teacherRemark',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SchoolReportCardLineScalarFieldEnum = (typeof SchoolReportCardLineScalarFieldEnum)[keyof typeof SchoolReportCardLineScalarFieldEnum]
+
+
+export const SchoolPromotionResultScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  academicYearId: 'academicYearId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  fromGradeLevelId: 'fromGradeLevelId',
+  toGradeLevelId: 'toGradeLevelId',
+  fromSectionId: 'fromSectionId',
+  toSectionId: 'toSectionId',
+  promotionRuleId: 'promotionRuleId',
+  averagePercent: 'averagePercent',
+  attendancePercent: 'attendancePercent',
+  subjectsFailed: 'subjectsFailed',
+  decisionCode: 'decisionCode',
+  isOverridden: 'isOverridden',
+  overrideReason: 'overrideReason',
+  decidedByProfileId: 'decidedByProfileId',
+  decidedAt: 'decidedAt',
+  appliedAt: 'appliedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPromotionResultScalarFieldEnum = (typeof SchoolPromotionResultScalarFieldEnum)[keyof typeof SchoolPromotionResultScalarFieldEnum]
+
+
+export const SchoolFeeCategoryScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  categoryType: 'categoryType',
+  frequencyCode: 'frequencyCode',
+  isRefundable: 'isRefundable',
+  isMandatory: 'isMandatory',
+  isTaxable: 'isTaxable',
+  taxRateId: 'taxRateId',
+  revenueAccountId: 'revenueAccountId',
+  receivableAccountId: 'receivableAccountId',
+  displayOrder: 'displayOrder',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeCategoryScalarFieldEnum = (typeof SchoolFeeCategoryScalarFieldEnum)[keyof typeof SchoolFeeCategoryScalarFieldEnum]
+
+
+export const SchoolFeeStructureScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  code: 'code',
+  name: 'name',
+  currencyCode: 'currencyCode',
+  billingCycle: 'billingCycle',
+  installmentCount: 'installmentCount',
+  totalAmount: 'totalAmount',
+  dueDayOfMonth: 'dueDayOfMonth',
+  statusCode: 'statusCode',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  isDefault: 'isDefault',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeStructureScalarFieldEnum = (typeof SchoolFeeStructureScalarFieldEnum)[keyof typeof SchoolFeeStructureScalarFieldEnum]
+
+
+export const SchoolFeeStructureLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  feeStructureId: 'feeStructureId',
+  feeCategoryId: 'feeCategoryId',
+  termId: 'termId',
+  amount: 'amount',
+  frequencyCode: 'frequencyCode',
+  isMandatory: 'isMandatory',
+  isProrated: 'isProrated',
+  dueOffsetDays: 'dueOffsetDays',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeStructureLineScalarFieldEnum = (typeof SchoolFeeStructureLineScalarFieldEnum)[keyof typeof SchoolFeeStructureLineScalarFieldEnum]
+
+
+export const SchoolStudentInvoiceScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  studentId: 'studentId',
+  enrollmentId: 'enrollmentId',
+  gradeLevelId: 'gradeLevelId',
+  sectionId: 'sectionId',
+  feeStructureId: 'feeStructureId',
+  invoiceNumber: 'invoiceNumber',
+  invoiceDate: 'invoiceDate',
+  dueDate: 'dueDate',
+  currencyCode: 'currencyCode',
+  subtotalAmount: 'subtotalAmount',
+  discountAmount: 'discountAmount',
+  scholarshipAmount: 'scholarshipAmount',
+  taxAmount: 'taxAmount',
+  penaltyAmount: 'penaltyAmount',
+  totalAmount: 'totalAmount',
+  paidAmount: 'paidAmount',
+  refundedAmount: 'refundedAmount',
+  balanceAmount: 'balanceAmount',
+  statusCode: 'statusCode',
+  paymentStatus: 'paymentStatus',
+  finInvoiceId: 'finInvoiceId',
+  journalEntryId: 'journalEntryId',
+  postedAt: 'postedAt',
+  cancelledAt: 'cancelledAt',
+  notifiedAt: 'notifiedAt',
+  lastReminderAt: 'lastReminderAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentInvoiceScalarFieldEnum = (typeof SchoolStudentInvoiceScalarFieldEnum)[keyof typeof SchoolStudentInvoiceScalarFieldEnum]
+
+
+export const SchoolStudentInvoiceItemScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  invoiceId: 'invoiceId',
+  feeCategoryId: 'feeCategoryId',
+  feeStructureLineId: 'feeStructureLineId',
+  description: 'description',
+  quantity: 'quantity',
+  unitAmount: 'unitAmount',
+  discountAmount: 'discountAmount',
+  taxRateId: 'taxRateId',
+  taxAmount: 'taxAmount',
+  lineTotal: 'lineTotal',
+  revenueAccountId: 'revenueAccountId',
+  displayOrder: 'displayOrder',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentInvoiceItemScalarFieldEnum = (typeof SchoolStudentInvoiceItemScalarFieldEnum)[keyof typeof SchoolStudentInvoiceItemScalarFieldEnum]
+
+
+export const SchoolFeeInstallmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  feeStructureId: 'feeStructureId',
+  sequence: 'sequence',
+  dueDate: 'dueDate',
+  amount: 'amount',
+  paidAmount: 'paidAmount',
+  statusCode: 'statusCode',
+  paidAt: 'paidAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeInstallmentScalarFieldEnum = (typeof SchoolFeeInstallmentScalarFieldEnum)[keyof typeof SchoolFeeInstallmentScalarFieldEnum]
+
+
+export const SchoolStudentPaymentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  installmentId: 'installmentId',
+  guardianId: 'guardianId',
+  paymentNumber: 'paymentNumber',
+  receiptNumber: 'receiptNumber',
+  paymentDate: 'paymentDate',
+  currencyCode: 'currencyCode',
+  amount: 'amount',
+  methodCode: 'methodCode',
+  referenceNumber: 'referenceNumber',
+  bankName: 'bankName',
+  chequeNumber: 'chequeNumber',
+  chequeDate: 'chequeDate',
+  statusCode: 'statusCode',
+  cashAccountId: 'cashAccountId',
+  finReceiptId: 'finReceiptId',
+  journalEntryId: 'journalEntryId',
+  collectedByProfileId: 'collectedByProfileId',
+  receiptPath: 'receiptPath',
+  notifiedAt: 'notifiedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStudentPaymentScalarFieldEnum = (typeof SchoolStudentPaymentScalarFieldEnum)[keyof typeof SchoolStudentPaymentScalarFieldEnum]
+
+
+export const SchoolScholarshipScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  code: 'code',
+  name: 'name',
+  scholarshipType: 'scholarshipType',
+  sponsorName: 'sponsorName',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  maxAmount: 'maxAmount',
+  appliesToCategoryId: 'appliesToCategoryId',
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  documentPath: 'documentPath',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolScholarshipScalarFieldEnum = (typeof SchoolScholarshipScalarFieldEnum)[keyof typeof SchoolScholarshipScalarFieldEnum]
+
+
+export const SchoolDiscountRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  discountType: 'discountType',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  maxAmount: 'maxAmount',
+  appliesToCategoryId: 'appliesToCategoryId',
+  gradeLevelId: 'gradeLevelId',
+  minSiblings: 'minSiblings',
+  conditionJson: 'conditionJson',
+  priority: 'priority',
+  isStackable: 'isStackable',
+  requiresApproval: 'requiresApproval',
+  validFrom: 'validFrom',
+  validTo: 'validTo',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolDiscountRuleScalarFieldEnum = (typeof SchoolDiscountRuleScalarFieldEnum)[keyof typeof SchoolDiscountRuleScalarFieldEnum]
+
+
+export const SchoolFeePenaltyRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  appliesToCategoryId: 'appliesToCategoryId',
+  graceDays: 'graceDays',
+  valueType: 'valueType',
+  valueAmount: 'valueAmount',
+  chargeFrequency: 'chargeFrequency',
+  maxAmount: 'maxAmount',
+  isAutomatic: 'isAutomatic',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeePenaltyRuleScalarFieldEnum = (typeof SchoolFeePenaltyRuleScalarFieldEnum)[keyof typeof SchoolFeePenaltyRuleScalarFieldEnum]
+
+
+export const SchoolFeeRefundScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  invoiceId: 'invoiceId',
+  paymentId: 'paymentId',
+  refundNumber: 'refundNumber',
+  refundDate: 'refundDate',
+  currencyCode: 'currencyCode',
+  amount: 'amount',
+  reasonCode: 'reasonCode',
+  reason: 'reason',
+  methodCode: 'methodCode',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  journalEntryId: 'journalEntryId',
+  processedAt: 'processedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolFeeRefundScalarFieldEnum = (typeof SchoolFeeRefundScalarFieldEnum)[keyof typeof SchoolFeeRefundScalarFieldEnum]
+
+
+export const SchoolStaffProfileScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  employeeId: 'employeeId',
+  profileId: 'profileId',
+  campusId: 'campusId',
+  departmentId: 'departmentId',
+  staffCode: 'staffCode',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  nameAr: 'nameAr',
+  staffType: 'staffType',
+  designation: 'designation',
+  email: 'email',
+  phone: 'phone',
+  photoPath: 'photoPath',
+  qualification: 'qualification',
+  specialization: 'specialization',
+  experienceYears: 'experienceYears',
+  joinedOn: 'joinedOn',
+  isTeaching: 'isTeaching',
+  maxWeeklyPeriods: 'maxWeeklyPeriods',
+  statusCode: 'statusCode',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffProfileScalarFieldEnum = (typeof SchoolStaffProfileScalarFieldEnum)[keyof typeof SchoolStaffProfileScalarFieldEnum]
+
+
+export const SchoolTeacherAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  academicYearId: 'academicYearId',
+  termId: 'termId',
+  classId: 'classId',
+  sectionId: 'sectionId',
+  subjectId: 'subjectId',
+  assignmentType: 'assignmentType',
+  weeklyPeriods: 'weeklyPeriods',
+  isClassTeacher: 'isClassTeacher',
+  canEnterGrades: 'canEnterGrades',
+  canMarkAttendance: 'canMarkAttendance',
+  effectiveFrom: 'effectiveFrom',
+  effectiveTo: 'effectiveTo',
+  statusCode: 'statusCode',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTeacherAssignmentScalarFieldEnum = (typeof SchoolTeacherAssignmentScalarFieldEnum)[keyof typeof SchoolTeacherAssignmentScalarFieldEnum]
+
+
+export const SchoolStaffContractScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  contractNumber: 'contractNumber',
+  contractType: 'contractType',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  probationEndDate: 'probationEndDate',
+  currencyCode: 'currencyCode',
+  baseSalary: 'baseSalary',
+  weeklyHours: 'weeklyHours',
+  noticePeriodDays: 'noticePeriodDays',
+  statusCode: 'statusCode',
+  documentPath: 'documentPath',
+  renewedFromId: 'renewedFromId',
+  terminatedOn: 'terminatedOn',
+  terminationReason: 'terminationReason',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStaffContractScalarFieldEnum = (typeof SchoolStaffContractScalarFieldEnum)[keyof typeof SchoolStaffContractScalarFieldEnum]
+
+
+export const SchoolLeaveRequestScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  hrLeaveRequestId: 'hrLeaveRequestId',
+  requestNumber: 'requestNumber',
+  leaveTypeCode: 'leaveTypeCode',
+  fromDate: 'fromDate',
+  toDate: 'toDate',
+  daysCount: 'daysCount',
+  reason: 'reason',
+  statusCode: 'statusCode',
+  approvalRequestId: 'approvalRequestId',
+  approvedByProfileId: 'approvedByProfileId',
+  approvedAt: 'approvedAt',
+  rejectionReason: 'rejectionReason',
+  substitutionArranged: 'substitutionArranged',
+  documentPath: 'documentPath',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLeaveRequestScalarFieldEnum = (typeof SchoolLeaveRequestScalarFieldEnum)[keyof typeof SchoolLeaveRequestScalarFieldEnum]
+
+
+export const SchoolPayrollLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  staffProfileId: 'staffProfileId',
+  employeeId: 'employeeId',
+  hrPayrollRunId: 'hrPayrollRunId',
+  hrPayrollDetailId: 'hrPayrollDetailId',
+  periodCode: 'periodCode',
+  currencyCode: 'currencyCode',
+  grossAmount: 'grossAmount',
+  deductionAmount: 'deductionAmount',
+  netAmount: 'netAmount',
+  periodsTaught: 'periodsTaught',
+  daysPresent: 'daysPresent',
+  daysAbsent: 'daysAbsent',
+  statusCode: 'statusCode',
+  syncedAt: 'syncedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPayrollLinkScalarFieldEnum = (typeof SchoolPayrollLinkScalarFieldEnum)[keyof typeof SchoolPayrollLinkScalarFieldEnum]
+
+
+export const SchoolStockIssueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  issueNumber: 'issueNumber',
+  issueDate: 'issueDate',
+  recipientType: 'recipientType',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  sectionId: 'sectionId',
+  warehouseId: 'warehouseId',
+  locationId: 'locationId',
+  purposeCode: 'purposeCode',
+  statusCode: 'statusCode',
+  totalQuantity: 'totalQuantity',
+  totalValue: 'totalValue',
+  movementId: 'movementId',
+  isChargeable: 'isChargeable',
+  invoiceId: 'invoiceId',
+  issuedByProfileId: 'issuedByProfileId',
+  issuedAt: 'issuedAt',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolStockIssueScalarFieldEnum = (typeof SchoolStockIssueScalarFieldEnum)[keyof typeof SchoolStockIssueScalarFieldEnum]
+
+
+export const SchoolItemUsageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  stockIssueId: 'stockIssueId',
+  productId: 'productId',
+  productName: 'productName',
+  usageType: 'usageType',
+  campusId: 'campusId',
+  sectionId: 'sectionId',
+  departmentId: 'departmentId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  quantity: 'quantity',
+  uomId: 'uomId',
+  unitCost: 'unitCost',
+  totalCost: 'totalCost',
+  usedOn: 'usedOn',
+  isDamaged: 'isDamaged',
+  isLost: 'isLost',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolItemUsageScalarFieldEnum = (typeof SchoolItemUsageScalarFieldEnum)[keyof typeof SchoolItemUsageScalarFieldEnum]
+
+
+export const SchoolAssetAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  assetId: 'assetId',
+  productId: 'productId',
+  assetTag: 'assetTag',
+  assetName: 'assetName',
+  campusId: 'campusId',
+  roomId: 'roomId',
+  assigneeType: 'assigneeType',
+  staffProfileId: 'staffProfileId',
+  studentId: 'studentId',
+  departmentId: 'departmentId',
+  assignedOn: 'assignedOn',
+  dueBackOn: 'dueBackOn',
+  returnedOn: 'returnedOn',
+  conditionCode: 'conditionCode',
+  statusCode: 'statusCode',
+  isDamaged: 'isDamaged',
+  isLost: 'isLost',
+  chargedAmount: 'chargedAmount',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAssetAssignmentScalarFieldEnum = (typeof SchoolAssetAssignmentScalarFieldEnum)[keyof typeof SchoolAssetAssignmentScalarFieldEnum]
+
+
+export const SchoolPurchaseRequestLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  purchaseRequisitionId: 'purchaseRequisitionId',
+  campusId: 'campusId',
+  departmentId: 'departmentId',
+  requestedByStaffId: 'requestedByStaffId',
+  purposeCode: 'purposeCode',
+  academicYearId: 'academicYearId',
+  budgetAmount: 'budgetAmount',
+  statusCode: 'statusCode',
+  neededOn: 'neededOn',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolPurchaseRequestLinkScalarFieldEnum = (typeof SchoolPurchaseRequestLinkScalarFieldEnum)[keyof typeof SchoolPurchaseRequestLinkScalarFieldEnum]
+
+
+export const SchoolMessageTemplateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  channelCode: 'channelCode',
+  languageCode: 'languageCode',
+  subject: 'subject',
+  bodyTemplate: 'bodyTemplate',
+  categoryCode: 'categoryCode',
+  variables: 'variables',
+  isSystem: 'isSystem',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolMessageTemplateScalarFieldEnum = (typeof SchoolMessageTemplateScalarFieldEnum)[keyof typeof SchoolMessageTemplateScalarFieldEnum]
+
+
+export const SchoolAnnouncementScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  academicYearId: 'academicYearId',
+  announcementNumber: 'announcementNumber',
+  title: 'title',
+  body: 'body',
+  categoryCode: 'categoryCode',
+  audienceCode: 'audienceCode',
+  gradeLevelId: 'gradeLevelId',
+  sectionId: 'sectionId',
+  templateId: 'templateId',
+  channelCodes: 'channelCodes',
+  priorityCode: 'priorityCode',
+  isPinned: 'isPinned',
+  attachmentPath: 'attachmentPath',
+  publishAt: 'publishAt',
+  expiresAt: 'expiresAt',
+  statusCode: 'statusCode',
+  recipientCount: 'recipientCount',
+  deliveredCount: 'deliveredCount',
+  readCount: 'readCount',
+  publishedAt: 'publishedAt',
+  publishedByProfileId: 'publishedByProfileId',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolAnnouncementScalarFieldEnum = (typeof SchoolAnnouncementScalarFieldEnum)[keyof typeof SchoolAnnouncementScalarFieldEnum]
+
+
+export const SchoolParentMessageScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  guardianId: 'guardianId',
+  studentId: 'studentId',
+  sectionId: 'sectionId',
+  templateId: 'templateId',
+  campaignLinkId: 'campaignLinkId',
+  announcementId: 'announcementId',
+  messageType: 'messageType',
+  channelCode: 'channelCode',
+  directionCode: 'directionCode',
+  recipientName: 'recipientName',
+  recipientAddress: 'recipientAddress',
+  subject: 'subject',
+  body: 'body',
+  triggerCode: 'triggerCode',
+  relatedEntityType: 'relatedEntityType',
+  relatedEntityId: 'relatedEntityId',
+  statusCode: 'statusCode',
+  sentAt: 'sentAt',
+  deliveredAt: 'deliveredAt',
+  readAt: 'readAt',
+  failureReason: 'failureReason',
+  sentByProfileId: 'sentByProfileId',
+  notificationId: 'notificationId',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolParentMessageScalarFieldEnum = (typeof SchoolParentMessageScalarFieldEnum)[keyof typeof SchoolParentMessageScalarFieldEnum]
+
+
+export const SchoolCampaignLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  crmCampaignId: 'crmCampaignId',
+  code: 'code',
+  name: 'name',
+  campaignType: 'campaignType',
+  audienceCode: 'audienceCode',
+  templateId: 'templateId',
+  academicYearId: 'academicYearId',
+  gradeLevelId: 'gradeLevelId',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  statusCode: 'statusCode',
+  targetCount: 'targetCount',
+  sentCount: 'sentCount',
+  deliveredCount: 'deliveredCount',
+  responseCount: 'responseCount',
+  conversionCount: 'conversionCount',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolCampaignLinkScalarFieldEnum = (typeof SchoolCampaignLinkScalarFieldEnum)[keyof typeof SchoolCampaignLinkScalarFieldEnum]
+
+
+export const SchoolSupportTicketLinkScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  ticketNumber: 'ticketNumber',
+  crmTicketId: 'crmTicketId',
+  campusId: 'campusId',
+  subjectType: 'subjectType',
+  studentId: 'studentId',
+  guardianId: 'guardianId',
+  staffProfileId: 'staffProfileId',
+  categoryCode: 'categoryCode',
+  priorityCode: 'priorityCode',
+  title: 'title',
+  description: 'description',
+  statusCode: 'statusCode',
+  assignedStaffId: 'assignedStaffId',
+  dueAt: 'dueAt',
+  resolvedAt: 'resolvedAt',
+  resolutionNote: 'resolutionNote',
+  satisfactionScore: 'satisfactionScore',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolSupportTicketLinkScalarFieldEnum = (typeof SchoolSupportTicketLinkScalarFieldEnum)[keyof typeof SchoolSupportTicketLinkScalarFieldEnum]
+
+
+export const SchoolNotificationRuleScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  triggerCode: 'triggerCode',
+  channelCodes: 'channelCodes',
+  templateId: 'templateId',
+  audienceCode: 'audienceCode',
+  conditionJson: 'conditionJson',
+  delayMinutes: 'delayMinutes',
+  quietHoursFrom: 'quietHoursFrom',
+  quietHoursTo: 'quietHoursTo',
+  isActive: 'isActive',
+  lastFiredAt: 'lastFiredAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolNotificationRuleScalarFieldEnum = (typeof SchoolNotificationRuleScalarFieldEnum)[keyof typeof SchoolNotificationRuleScalarFieldEnum]
+
+
+export const SchoolTransportRouteScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  code: 'code',
+  name: 'name',
+  directionCode: 'directionCode',
+  distanceKm: 'distanceKm',
+  estimatedMinutes: 'estimatedMinutes',
+  departureTime: 'departureTime',
+  returnTime: 'returnTime',
+  monthlyFee: 'monthlyFee',
+  feeCategoryId: 'feeCategoryId',
+  capacity: 'capacity',
+  assignedCount: 'assignedCount',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportRouteScalarFieldEnum = (typeof SchoolTransportRouteScalarFieldEnum)[keyof typeof SchoolTransportRouteScalarFieldEnum]
+
+
+export const SchoolTransportStopScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  routeId: 'routeId',
+  code: 'code',
+  name: 'name',
+  sequence: 'sequence',
+  landmark: 'landmark',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  pickupTime: 'pickupTime',
+  dropTime: 'dropTime',
+  monthlyFee: 'monthlyFee',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportStopScalarFieldEnum = (typeof SchoolTransportStopScalarFieldEnum)[keyof typeof SchoolTransportStopScalarFieldEnum]
+
+
+export const SchoolBusScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  routeId: 'routeId',
+  busCode: 'busCode',
+  plateNumber: 'plateNumber',
+  model: 'model',
+  manufactureYear: 'manufactureYear',
+  seatCapacity: 'seatCapacity',
+  driverStaffId: 'driverStaffId',
+  attendantStaffId: 'attendantStaffId',
+  assetId: 'assetId',
+  gpsDeviceId: 'gpsDeviceId',
+  insuranceExpiry: 'insuranceExpiry',
+  licenseExpiry: 'licenseExpiry',
+  lastServiceOn: 'lastServiceOn',
+  nextServiceOn: 'nextServiceOn',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolBusScalarFieldEnum = (typeof SchoolBusScalarFieldEnum)[keyof typeof SchoolBusScalarFieldEnum]
+
+
+export const SchoolTransportAssignmentScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  studentId: 'studentId',
+  academicYearId: 'academicYearId',
+  routeId: 'routeId',
+  stopId: 'stopId',
+  busId: 'busId',
+  directionCode: 'directionCode',
+  seatNumber: 'seatNumber',
+  monthlyFee: 'monthlyFee',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  statusCode: 'statusCode',
+  lastBoardedAt: 'lastBoardedAt',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolTransportAssignmentScalarFieldEnum = (typeof SchoolTransportAssignmentScalarFieldEnum)[keyof typeof SchoolTransportAssignmentScalarFieldEnum]
+
+
+export const SchoolLibraryBookScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  productId: 'productId',
+  accessionNumber: 'accessionNumber',
+  isbn: 'isbn',
+  title: 'title',
+  author: 'author',
+  publisher: 'publisher',
+  edition: 'edition',
+  publishedYear: 'publishedYear',
+  languageCode: 'languageCode',
+  categoryCode: 'categoryCode',
+  deweyCode: 'deweyCode',
+  shelfLocation: 'shelfLocation',
+  totalCopies: 'totalCopies',
+  availableCopies: 'availableCopies',
+  issuedCopies: 'issuedCopies',
+  lostCopies: 'lostCopies',
+  damagedCopies: 'damagedCopies',
+  unitPrice: 'unitPrice',
+  loanDays: 'loanDays',
+  isReferenceOnly: 'isReferenceOnly',
+  coverPath: 'coverPath',
+  statusCode: 'statusCode',
+  isActive: 'isActive',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLibraryBookScalarFieldEnum = (typeof SchoolLibraryBookScalarFieldEnum)[keyof typeof SchoolLibraryBookScalarFieldEnum]
+
+
+export const SchoolLibraryIssueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  bookId: 'bookId',
+  borrowerType: 'borrowerType',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  issueNumber: 'issueNumber',
+  issuedOn: 'issuedOn',
+  dueOn: 'dueOn',
+  returnedOn: 'returnedOn',
+  renewCount: 'renewCount',
+  statusCode: 'statusCode',
+  isReservation: 'isReservation',
+  conditionOnReturn: 'conditionOnReturn',
+  lateDays: 'lateDays',
+  lateFeeAmount: 'lateFeeAmount',
+  damageFeeAmount: 'damageFeeAmount',
+  feeWaived: 'feeWaived',
+  invoiceId: 'invoiceId',
+  issuedByStaffId: 'issuedByStaffId',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolLibraryIssueScalarFieldEnum = (typeof SchoolLibraryIssueScalarFieldEnum)[keyof typeof SchoolLibraryIssueScalarFieldEnum]
+
+
+export const SchoolHealthNoteScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  staffProfileId: 'staffProfileId',
+  noteNumber: 'noteNumber',
+  noteType: 'noteType',
+  occurredAt: 'occurredAt',
+  complaint: 'complaint',
+  diagnosis: 'diagnosis',
+  treatment: 'treatment',
+  medicationGiven: 'medicationGiven',
+  dosage: 'dosage',
+  temperatureC: 'temperatureC',
+  bloodPressure: 'bloodPressure',
+  pulseRate: 'pulseRate',
+  severityCode: 'severityCode',
+  attendedByStaffId: 'attendedByStaffId',
+  outcomeCode: 'outcomeCode',
+  referredTo: 'referredTo',
+  followUpOn: 'followUpOn',
+  parentNotified: 'parentNotified',
+  parentNotifiedAt: 'parentNotifiedAt',
+  sentHome: 'sentHome',
+  documentPath: 'documentPath',
+  isConfidential: 'isConfidential',
+  notes: 'notes',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolHealthNoteScalarFieldEnum = (typeof SchoolHealthNoteScalarFieldEnum)[keyof typeof SchoolHealthNoteScalarFieldEnum]
+
+
+export const SchoolDisciplineRecordScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  campusId: 'campusId',
+  studentId: 'studentId',
+  sectionId: 'sectionId',
+  academicYearId: 'academicYearId',
+  recordNumber: 'recordNumber',
+  recordType: 'recordType',
+  categoryCode: 'categoryCode',
+  severityCode: 'severityCode',
+  occurredAt: 'occurredAt',
+  location: 'location',
+  title: 'title',
+  description: 'description',
+  pointsDelta: 'pointsDelta',
+  reportedByStaffId: 'reportedByStaffId',
+  witnessNames: 'witnessNames',
+  actionCode: 'actionCode',
+  actionDetail: 'actionDetail',
+  actionFromDate: 'actionFromDate',
+  actionToDate: 'actionToDate',
+  counselingNotes: 'counselingNotes',
+  counselorStaffId: 'counselorStaffId',
+  statusCode: 'statusCode',
+  parentNotified: 'parentNotified',
+  parentNotifiedAt: 'parentNotifiedAt',
+  parentAcknowledged: 'parentAcknowledged',
+  resolvedAt: 'resolvedAt',
+  documentPath: 'documentPath',
+  isConfidential: 'isConfidential',
+  metadata: 'metadata',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type SchoolDisciplineRecordScalarFieldEnum = (typeof SchoolDisciplineRecordScalarFieldEnum)[keyof typeof SchoolDisciplineRecordScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -44517,6 +52570,82 @@ export type GlobalOmitConfig = {
   posExchange?: Prisma.PosExchangeOmit
   posSyncLog?: Prisma.PosSyncLogOmit
   crmWalletTransaction?: Prisma.CrmWalletTransactionOmit
+  schoolTenantProfile?: Prisma.SchoolTenantProfileOmit
+  schoolCampus?: Prisma.SchoolCampusOmit
+  schoolAcademicYear?: Prisma.SchoolAcademicYearOmit
+  schoolTerm?: Prisma.SchoolTermOmit
+  schoolGradeLevel?: Prisma.SchoolGradeLevelOmit
+  schoolClass?: Prisma.SchoolClassOmit
+  schoolSection?: Prisma.SchoolSectionOmit
+  schoolSubject?: Prisma.SchoolSubjectOmit
+  schoolRoom?: Prisma.SchoolRoomOmit
+  schoolBellPeriod?: Prisma.SchoolBellPeriodOmit
+  schoolCalendarEvent?: Prisma.SchoolCalendarEventOmit
+  schoolGradingScale?: Prisma.SchoolGradingScaleOmit
+  schoolGradingBand?: Prisma.SchoolGradingBandOmit
+  schoolPromotionRule?: Prisma.SchoolPromotionRuleOmit
+  schoolInquirySource?: Prisma.SchoolInquirySourceOmit
+  schoolInquiry?: Prisma.SchoolInquiryOmit
+  schoolApplication?: Prisma.SchoolApplicationOmit
+  schoolApplicationDocument?: Prisma.SchoolApplicationDocumentOmit
+  schoolInterview?: Prisma.SchoolInterviewOmit
+  schoolTest?: Prisma.SchoolTestOmit
+  schoolEnrollment?: Prisma.SchoolEnrollmentOmit
+  schoolApplicationStatusHistory?: Prisma.SchoolApplicationStatusHistoryOmit
+  schoolStudent?: Prisma.SchoolStudentOmit
+  schoolGuardian?: Prisma.SchoolGuardianOmit
+  schoolStudentGuardian?: Prisma.SchoolStudentGuardianOmit
+  schoolStudentDocument?: Prisma.SchoolStudentDocumentOmit
+  schoolStudentHealthProfile?: Prisma.SchoolStudentHealthProfileOmit
+  schoolStudentTransfer?: Prisma.SchoolStudentTransferOmit
+  schoolStudentStatusHistory?: Prisma.SchoolStudentStatusHistoryOmit
+  schoolAttendanceSession?: Prisma.SchoolAttendanceSessionOmit
+  schoolStudentAttendance?: Prisma.SchoolStudentAttendanceOmit
+  schoolStaffAttendance?: Prisma.SchoolStaffAttendanceOmit
+  schoolAttendanceException?: Prisma.SchoolAttendanceExceptionOmit
+  schoolTimetable?: Prisma.SchoolTimetableOmit
+  schoolTimetableSubstitution?: Prisma.SchoolTimetableSubstitutionOmit
+  schoolExam?: Prisma.SchoolExamOmit
+  schoolExamSubject?: Prisma.SchoolExamSubjectOmit
+  schoolAssessment?: Prisma.SchoolAssessmentOmit
+  schoolGradeEntry?: Prisma.SchoolGradeEntryOmit
+  schoolReportCard?: Prisma.SchoolReportCardOmit
+  schoolReportCardLine?: Prisma.SchoolReportCardLineOmit
+  schoolPromotionResult?: Prisma.SchoolPromotionResultOmit
+  schoolFeeCategory?: Prisma.SchoolFeeCategoryOmit
+  schoolFeeStructure?: Prisma.SchoolFeeStructureOmit
+  schoolFeeStructureLine?: Prisma.SchoolFeeStructureLineOmit
+  schoolStudentInvoice?: Prisma.SchoolStudentInvoiceOmit
+  schoolStudentInvoiceItem?: Prisma.SchoolStudentInvoiceItemOmit
+  schoolFeeInstallment?: Prisma.SchoolFeeInstallmentOmit
+  schoolStudentPayment?: Prisma.SchoolStudentPaymentOmit
+  schoolScholarship?: Prisma.SchoolScholarshipOmit
+  schoolDiscountRule?: Prisma.SchoolDiscountRuleOmit
+  schoolFeePenaltyRule?: Prisma.SchoolFeePenaltyRuleOmit
+  schoolFeeRefund?: Prisma.SchoolFeeRefundOmit
+  schoolStaffProfile?: Prisma.SchoolStaffProfileOmit
+  schoolTeacherAssignment?: Prisma.SchoolTeacherAssignmentOmit
+  schoolStaffContract?: Prisma.SchoolStaffContractOmit
+  schoolLeaveRequest?: Prisma.SchoolLeaveRequestOmit
+  schoolPayrollLink?: Prisma.SchoolPayrollLinkOmit
+  schoolStockIssue?: Prisma.SchoolStockIssueOmit
+  schoolItemUsage?: Prisma.SchoolItemUsageOmit
+  schoolAssetAssignment?: Prisma.SchoolAssetAssignmentOmit
+  schoolPurchaseRequestLink?: Prisma.SchoolPurchaseRequestLinkOmit
+  schoolMessageTemplate?: Prisma.SchoolMessageTemplateOmit
+  schoolAnnouncement?: Prisma.SchoolAnnouncementOmit
+  schoolParentMessage?: Prisma.SchoolParentMessageOmit
+  schoolCampaignLink?: Prisma.SchoolCampaignLinkOmit
+  schoolSupportTicketLink?: Prisma.SchoolSupportTicketLinkOmit
+  schoolNotificationRule?: Prisma.SchoolNotificationRuleOmit
+  schoolTransportRoute?: Prisma.SchoolTransportRouteOmit
+  schoolTransportStop?: Prisma.SchoolTransportStopOmit
+  schoolBus?: Prisma.SchoolBusOmit
+  schoolTransportAssignment?: Prisma.SchoolTransportAssignmentOmit
+  schoolLibraryBook?: Prisma.SchoolLibraryBookOmit
+  schoolLibraryIssue?: Prisma.SchoolLibraryIssueOmit
+  schoolHealthNote?: Prisma.SchoolHealthNoteOmit
+  schoolDisciplineRecord?: Prisma.SchoolDisciplineRecordOmit
 }
 
 /* Types for Logging */
