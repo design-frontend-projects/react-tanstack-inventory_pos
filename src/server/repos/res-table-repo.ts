@@ -37,15 +37,17 @@ export interface ResTableWriteInput {
 export function findDiningAreaById(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
-  return client.resDiningArea.findFirst({ where: { id, tenantId, deletedAt: null } })
+  return client.resDiningArea.findFirst({
+    where: { id, tenantId, deletedAt: null },
+  })
 }
 
 export function listDiningAreas(
   tenantId: string,
   branchId: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resDiningArea.findMany({
     where: { tenantId, branchId, deletedAt: null, isActive: true },
@@ -56,7 +58,7 @@ export function listDiningAreas(
 export function createDiningArea(
   tenantId: string,
   input: ResDiningAreaWriteInput,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resDiningArea.create({
     data: {
@@ -74,14 +76,16 @@ export async function updateDiningArea(
   tenantId: string,
   id: string,
   data: Partial<Omit<ResDiningAreaWriteInput, 'branchId'>>,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resDiningArea.updateMany({
     where: { id, tenantId, deletedAt: null },
     data: {
       ...(data.code !== undefined ? { code: data.code.trim() } : {}),
       ...(data.name !== undefined ? { name: data.name.trim() } : {}),
-      ...(data.displayOrder !== undefined ? { displayOrder: data.displayOrder } : {}),
+      ...(data.displayOrder !== undefined
+        ? { displayOrder: data.displayOrder }
+        : {}),
       ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
     },
   })
@@ -96,7 +100,7 @@ export async function updateDiningArea(
 export async function softDeleteDiningArea(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resDiningArea.updateMany({
     where: { id, tenantId, deletedAt: null },
@@ -109,7 +113,7 @@ export async function softDeleteDiningArea(
 export function countActiveSections(
   tenantId: string,
   diningAreaId: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTableSection.count({
     where: { tenantId, diningAreaId, deletedAt: null, isActive: true },
@@ -121,15 +125,17 @@ export function countActiveSections(
 export function findTableSectionById(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
-  return client.resTableSection.findFirst({ where: { id, tenantId, deletedAt: null } })
+  return client.resTableSection.findFirst({
+    where: { id, tenantId, deletedAt: null },
+  })
 }
 
 export function listTableSections(
   tenantId: string,
   branchId: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTableSection.findMany({
     where: { tenantId, branchId, deletedAt: null, isActive: true },
@@ -140,7 +146,7 @@ export function listTableSections(
 export function createTableSection(
   tenantId: string,
   input: ResTableSectionWriteInput,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTableSection.create({
     data: {
@@ -159,14 +165,16 @@ export async function updateTableSection(
   tenantId: string,
   id: string,
   data: Partial<Omit<ResTableSectionWriteInput, 'branchId' | 'diningAreaId'>>,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resTableSection.updateMany({
     where: { id, tenantId, deletedAt: null },
     data: {
       ...(data.code !== undefined ? { code: data.code.trim() } : {}),
       ...(data.name !== undefined ? { name: data.name.trim() } : {}),
-      ...(data.displayOrder !== undefined ? { displayOrder: data.displayOrder } : {}),
+      ...(data.displayOrder !== undefined
+        ? { displayOrder: data.displayOrder }
+        : {}),
       ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
     },
   })
@@ -181,7 +189,7 @@ export async function updateTableSection(
 export async function softDeleteTableSection(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resTableSection.updateMany({
     where: { id, tenantId, deletedAt: null },
@@ -194,7 +202,7 @@ export async function softDeleteTableSection(
 export function countActiveTables(
   tenantId: string,
   sectionId: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTable.count({
     where: { tenantId, sectionId, deletedAt: null, isActive: true },
@@ -203,7 +211,11 @@ export function countActiveTables(
 
 // --- Tables -----------------------------------------------------------------
 
-export function findTableById(tenantId: string, id: string, client: PrismaClientLike = prisma) {
+export function findTableById(
+  tenantId: string,
+  id: string,
+  client: PrismaClientLike = prisma,
+) {
   return client.resTable.findFirst({ where: { id, tenantId, deletedAt: null } })
 }
 
@@ -212,7 +224,7 @@ export function findTableById(tenantId: string, id: string, client: PrismaClient
 export async function lockTableForUpdate(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   await client.$queryRaw`SELECT id FROM res_tables WHERE id = ${id}::uuid AND tenant_id = ${tenantId}::uuid FOR UPDATE`
 }
@@ -220,7 +232,7 @@ export async function lockTableForUpdate(
 export function listTables(
   tenantId: string,
   branchId: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTable.findMany({
     where: { tenantId, branchId, deletedAt: null, isActive: true },
@@ -231,7 +243,7 @@ export function listTables(
 export function createTable(
   tenantId: string,
   input: ResTableWriteInput,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resTable.create({
     data: {
@@ -252,14 +264,16 @@ export async function updateTable(
   tenantId: string,
   id: string,
   data: Partial<ResTableWriteInput>,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resTable.updateMany({
     where: { id, tenantId, deletedAt: null },
     data: {
       ...(data.code !== undefined ? { code: data.code.trim() } : {}),
       ...(data.seats !== undefined ? { seats: data.seats } : {}),
-      ...(data.minCapacity !== undefined ? { minCapacity: data.minCapacity ?? null } : {}),
+      ...(data.minCapacity !== undefined
+        ? { minCapacity: data.minCapacity ?? null }
+        : {}),
       ...(data.shape !== undefined ? { shape: data.shape ?? null } : {}),
       ...(data.status !== undefined ? { status: data.status } : {}),
       ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
@@ -273,10 +287,41 @@ export async function updateTable(
   return findTableById(tenantId, id, client)
 }
 
+export interface ResTablePositionInput {
+  id: string
+  posX: number
+  posY: number
+  width: number
+  height: number
+}
+
+// Batch write from the floor designer. Positions are normalized to [0,1] with
+// posX/posY holding the table's centre, matching the canvas coordinate space.
+export async function updateTablePositions(
+  tenantId: string,
+  positions: ReadonlyArray<ResTablePositionInput>,
+) {
+  const results = await prisma.$transaction(
+    positions.map((position) =>
+      prisma.resTable.updateMany({
+        where: { id: position.id, tenantId, deletedAt: null },
+        data: {
+          posX: position.posX,
+          posY: position.posY,
+          width: position.width,
+          height: position.height,
+        },
+      }),
+    ),
+  )
+
+  return results.reduce((total, result) => total + result.count, 0)
+}
+
 export async function softDeleteTable(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   const result = await client.resTable.updateMany({
     where: { id, tenantId, deletedAt: null },

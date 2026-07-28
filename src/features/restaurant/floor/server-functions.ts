@@ -3,11 +3,15 @@ import { createServerFn } from '@tanstack/react-start'
 import * as floor from '#/server/restaurant/floor/floor-service'
 import { broadcastRestaurantEvent } from '#/server/realtime/broadcast'
 import { getCurrentUserContext } from '#/server/auth/session'
-import { requirePermission, requireTenantAccess } from '#/server/auth/tenant-guard'
+import {
+  requirePermission,
+  requireTenantAccess,
+} from '#/server/auth/tenant-guard'
 import type { CurrentUserContext } from '#/types/auth'
 import {
   diningAreaUpdateSchema,
   floorAssignmentUpsertSchema,
+  tablePositionsSchema,
   tableSectionUpdateSchema,
   tableStatusSetSchema,
   tableUpdateSchema,
@@ -19,7 +23,7 @@ const idSchema = z.string().uuid()
 
 async function resolveContext(
   data: { accessToken: string; tenantId: string },
-  permission: Array<string> | string
+  permission: Array<string> | string,
 ): Promise<CurrentUserContext> {
   return requirePermission(
     requireTenantAccess(
@@ -27,13 +31,16 @@ async function resolveContext(
         accessToken: data.accessToken,
         tenantId: data.tenantId,
       }),
-      data.tenantId
+      data.tenantId,
     ),
-    permission
+    permission,
   )
 }
 
-const base = z.object({ accessToken: accessTokenSchema, tenantId: tenantIdSchema })
+const base = z.object({
+  accessToken: accessTokenSchema,
+  tenantId: tenantIdSchema,
+})
 const withId = base.extend({ id: idSchema })
 
 // Setup (definitions) is shared between settings admins and floor managers;
@@ -48,7 +55,12 @@ export const updateDiningAreaServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId.extend({ input: diningAreaUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, SETUP)
-    const result = await floor.updateDiningArea(context, data.tenantId, data.id, data.input)
+    const result = await floor.updateDiningArea(
+      context,
+      data.tenantId,
+      data.id,
+      data.input,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })
@@ -66,7 +78,12 @@ export const updateTableSectionServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId.extend({ input: tableSectionUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, SETUP)
-    const result = await floor.updateTableSection(context, data.tenantId, data.id, data.input)
+    const result = await floor.updateTableSection(
+      context,
+      data.tenantId,
+      data.id,
+      data.input,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })
@@ -75,7 +92,11 @@ export const deleteTableSectionServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId)
   .handler(async ({ data }) => {
     const context = await resolveContext(data, SETUP)
-    const result = await floor.deleteTableSection(context, data.tenantId, data.id)
+    const result = await floor.deleteTableSection(
+      context,
+      data.tenantId,
+      data.id,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })
@@ -84,7 +105,12 @@ export const updateTableServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId.extend({ input: tableUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, SETUP)
-    const result = await floor.updateTable(context, data.tenantId, data.id, data.input)
+    const result = await floor.updateTable(
+      context,
+      data.tenantId,
+      data.id,
+      data.input,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })
@@ -98,8 +124,23 @@ export const deleteTableServerFn = createServerFn({ method: 'POST' })
     return result
   })
 
+export const updateTablePositionsServerFn = createServerFn({ method: 'POST' })
+  .inputValidator(base.extend({ input: tablePositionsSchema }))
+  .handler(async ({ data }) => {
+    const context = await resolveContext(data, SETUP)
+    const result = await floor.updateTablePositions(
+      context,
+      data.tenantId,
+      data.input,
+    )
+    broadcastRestaurantEvent(data.tenantId, ['floor'])
+    return result
+  })
+
 export const setTableStatusServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(base.extend({ tableId: idSchema, status: tableStatusSetSchema }))
+  .inputValidator(
+    base.extend({ tableId: idSchema, status: tableStatusSetSchema }),
+  )
   .handler(async ({ data }) => {
     const context = await resolveContext(data, FLOOR)
     const result = await floor.setTableStatus(context, data.tenantId, {
@@ -123,7 +164,11 @@ export const upsertFloorAssignmentServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: floorAssignmentUpsertSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, FLOOR)
-    const result = await floor.upsertFloorAssignment(context, data.tenantId, data.input)
+    const result = await floor.upsertFloorAssignment(
+      context,
+      data.tenantId,
+      data.input,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })
@@ -132,7 +177,11 @@ export const removeFloorAssignmentServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId)
   .handler(async ({ data }) => {
     const context = await resolveContext(data, FLOOR)
-    const result = await floor.removeFloorAssignment(context, data.tenantId, data.id)
+    const result = await floor.removeFloorAssignment(
+      context,
+      data.tenantId,
+      data.id,
+    )
     broadcastRestaurantEvent(data.tenantId, ['floor'])
     return result
   })

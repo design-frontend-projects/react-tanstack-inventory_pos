@@ -28,21 +28,33 @@ export interface ResModifierWriteInput {
 export function findModifierGroupById(
   tenantId: string,
   id: string,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
-  return client.resModifierGroup.findFirst({ where: { id, tenantId, deletedAt: null } })
+  return client.resModifierGroup.findFirst({
+    where: { id, tenantId, deletedAt: null },
+  })
+}
+
+export function findModifierById(
+  tenantId: string,
+  id: string,
+  client: PrismaClientLike = prisma,
+) {
+  return client.resModifier.findFirst({
+    where: { id, tenantId, deletedAt: null },
+  })
 }
 
 export function listModifierGroups(
   tenantId: string,
-  options: { branchId?: string | null } = {},
-  client: PrismaClientLike = prisma
+  options: { branchId?: string | null; includeInactive?: boolean } = {},
+  client: PrismaClientLike = prisma,
 ) {
   return client.resModifierGroup.findMany({
     where: {
       tenantId,
       deletedAt: null,
-      isActive: true,
+      ...(options.includeInactive ? {} : { isActive: true }),
       ...(options.branchId !== undefined ? { branchId: options.branchId } : {}),
     },
     orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
@@ -52,7 +64,7 @@ export function listModifierGroups(
 export function createModifierGroup(
   tenantId: string,
   input: ResModifierGroupWriteInput,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resModifierGroup.create({
     data: {
@@ -70,10 +82,65 @@ export function createModifierGroup(
   })
 }
 
+export async function updateModifierGroup(
+  tenantId: string,
+  id: string,
+  data: Partial<Omit<ResModifierGroupWriteInput, 'branchId'>>,
+  client: PrismaClientLike = prisma,
+) {
+  const result = await client.resModifierGroup.updateMany({
+    where: { id, tenantId, deletedAt: null },
+    data: {
+      ...(data.code !== undefined ? { code: data.code.trim() } : {}),
+      ...(data.name !== undefined ? { name: data.name.trim() } : {}),
+      ...(data.selectionType !== undefined
+        ? { selectionType: data.selectionType }
+        : {}),
+      ...(data.minSelect !== undefined ? { minSelect: data.minSelect } : {}),
+      ...(data.maxSelect !== undefined
+        ? { maxSelect: data.maxSelect ?? null }
+        : {}),
+      ...(data.isRequired !== undefined ? { isRequired: data.isRequired } : {}),
+      ...(data.displayOrder !== undefined
+        ? { displayOrder: data.displayOrder }
+        : {}),
+      ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
+    },
+  })
+
+  if (result.count === 0) {
+    return null
+  }
+
+  return findModifierGroupById(tenantId, id, client)
+}
+
+export async function softDeleteModifierGroup(
+  tenantId: string,
+  id: string,
+  client: PrismaClientLike = prisma,
+) {
+  const result = await client.resModifierGroup.updateMany({
+    where: { id, tenantId, deletedAt: null },
+    data: { deletedAt: new Date(), isActive: false },
+  })
+  return result.count > 0
+}
+
+export function countItemAttachments(
+  tenantId: string,
+  modifierGroupId: string,
+  client: PrismaClientLike = prisma,
+) {
+  return client.resMenuItemModifierGroup.count({
+    where: { tenantId, modifierGroupId },
+  })
+}
+
 export function listModifierGroupsByIds(
   tenantId: string,
   ids: ReadonlyArray<string>,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   if (ids.length === 0) {
     return Promise.resolve([])
@@ -87,14 +154,19 @@ export function listModifierGroupsByIds(
 export function listModifiersByGroupIds(
   tenantId: string,
   groupIds: ReadonlyArray<string>,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   if (groupIds.length === 0) {
     return Promise.resolve([])
   }
 
   return client.resModifier.findMany({
-    where: { tenantId, groupId: { in: [...groupIds] }, deletedAt: null, isActive: true },
+    where: {
+      tenantId,
+      groupId: { in: [...groupIds] },
+      deletedAt: null,
+      isActive: true,
+    },
     orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
   })
 }
@@ -102,10 +174,16 @@ export function listModifiersByGroupIds(
 export function listModifiers(
   tenantId: string,
   groupId: string,
-  client: PrismaClientLike = prisma
+  options: { includeInactive?: boolean } = {},
+  client: PrismaClientLike = prisma,
 ) {
   return client.resModifier.findMany({
-    where: { tenantId, groupId, deletedAt: null, isActive: true },
+    where: {
+      tenantId,
+      groupId,
+      deletedAt: null,
+      ...(options.includeInactive ? {} : { isActive: true }),
+    },
     orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
   })
 }
@@ -113,7 +191,7 @@ export function listModifiers(
 export function createModifier(
   tenantId: string,
   input: ResModifierWriteInput,
-  client: PrismaClientLike = prisma
+  client: PrismaClientLike = prisma,
 ) {
   return client.resModifier.create({
     data: {
@@ -128,4 +206,46 @@ export function createModifier(
       isActive: input.isActive ?? true,
     },
   })
+}
+
+export async function updateModifier(
+  tenantId: string,
+  id: string,
+  data: Partial<Omit<ResModifierWriteInput, 'groupId'>>,
+  client: PrismaClientLike = prisma,
+) {
+  const result = await client.resModifier.updateMany({
+    where: { id, tenantId, deletedAt: null },
+    data: {
+      ...(data.productId !== undefined
+        ? { productId: data.productId ?? null }
+        : {}),
+      ...(data.code !== undefined ? { code: data.code.trim() } : {}),
+      ...(data.name !== undefined ? { name: data.name.trim() } : {}),
+      ...(data.priceDelta !== undefined ? { priceDelta: data.priceDelta } : {}),
+      ...(data.isDefault !== undefined ? { isDefault: data.isDefault } : {}),
+      ...(data.displayOrder !== undefined
+        ? { displayOrder: data.displayOrder }
+        : {}),
+      ...(data.isActive !== undefined ? { isActive: data.isActive } : {}),
+    },
+  })
+
+  if (result.count === 0) {
+    return null
+  }
+
+  return findModifierById(tenantId, id, client)
+}
+
+export async function softDeleteModifier(
+  tenantId: string,
+  id: string,
+  client: PrismaClientLike = prisma,
+) {
+  const result = await client.resModifier.updateMany({
+    where: { id, tenantId, deletedAt: null },
+    data: { deletedAt: new Date(), isActive: false },
+  })
+  return result.count > 0
 }

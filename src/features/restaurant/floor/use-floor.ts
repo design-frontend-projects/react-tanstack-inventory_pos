@@ -20,6 +20,7 @@ import {
   removeFloorAssignmentServerFn,
   setTableStatusServerFn,
   updateDiningAreaServerFn,
+  updateTablePositionsServerFn,
   updateTableSectionServerFn,
   updateTableServerFn,
   upsertFloorAssignmentServerFn,
@@ -29,6 +30,7 @@ import type { z } from 'zod'
 import type {
   DiningAreaUpdateInput,
   FloorAssignmentUpsertInput,
+  TablePositionsInput,
   TableSectionUpdateInput,
   TableStatusSetValue,
   TableUpdateInput,
@@ -255,10 +257,23 @@ export function useFloorMutations() {
     onSuccess: invalidate,
   })
 
+  const updateTablePositions = useMutation({
+    mutationFn: async (input: TablePositionsInput) =>
+      updateTablePositionsServerFn({ data: { ...(await payload()), input } }),
+    onSuccess: invalidate,
+  })
+
   const setTableStatus = useMutation({
-    mutationFn: async (args: { tableId: string; status: TableStatusSetValue }) =>
+    mutationFn: async (args: {
+      tableId: string
+      status: TableStatusSetValue
+    }) =>
       setTableStatusServerFn({
-        data: { ...(await payload()), tableId: args.tableId, status: args.status },
+        data: {
+          ...(await payload()),
+          tableId: args.tableId,
+          status: args.status,
+        },
       }),
     onSuccess: invalidate,
   })
@@ -285,6 +300,7 @@ export function useFloorMutations() {
     createTable,
     updateTable,
     deleteTable,
+    updateTablePositions,
     setTableStatus,
     upsertAssignment,
     removeAssignment,

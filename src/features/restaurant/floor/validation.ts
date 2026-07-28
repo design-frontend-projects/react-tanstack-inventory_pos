@@ -28,6 +28,21 @@ export const tableUpdateSchema = z.object({
   isActive: z.boolean().optional(),
 })
 
+// Floor-designer geometry. The canvas works in a normalized [0,1] space and the
+// columns are Decimal(6,5), so callers round to 5 decimal places before saving.
+export const tablePositionSchema = z.object({
+  id: z.string().uuid(),
+  posX: z.number().min(0).max(1),
+  posY: z.number().min(0).max(1),
+  width: z.number().min(0.01).max(1),
+  height: z.number().min(0.01).max(1),
+})
+
+export const tablePositionsSchema = z.object({
+  branchId: z.string().uuid(),
+  positions: z.array(tablePositionSchema).min(1).max(200),
+})
+
 export const floorAssignmentUpsertSchema = z
   .object({
     branchId: z.string().uuid(),
@@ -55,5 +70,9 @@ export const floorAssignmentUpsertSchema = z
 export type DiningAreaUpdateInput = z.infer<typeof diningAreaUpdateSchema>
 export type TableSectionUpdateInput = z.infer<typeof tableSectionUpdateSchema>
 export type TableUpdateInput = z.infer<typeof tableUpdateSchema>
-export type FloorAssignmentUpsertInput = z.infer<typeof floorAssignmentUpsertSchema>
+export type FloorAssignmentUpsertInput = z.infer<
+  typeof floorAssignmentUpsertSchema
+>
 export type TableStatusSetValue = z.infer<typeof tableStatusSetSchema>
+export type TablePositionInput = z.infer<typeof tablePositionSchema>
+export type TablePositionsInput = z.infer<typeof tablePositionsSchema>

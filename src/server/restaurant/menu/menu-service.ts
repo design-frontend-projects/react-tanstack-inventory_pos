@@ -20,15 +20,16 @@ import type { CurrentUserContext } from '#/types/auth'
 export function listMenus(
   _context: CurrentUserContext,
   tenantId: string,
-  branchId?: string | null
+  branchId?: string | null,
+  includeInactive = false,
 ) {
-  return menuRepo.listMenus(tenantId, { branchId })
+  return menuRepo.listMenus(tenantId, { branchId, includeInactive })
 }
 
 export function createMenu(
   _context: CurrentUserContext,
   tenantId: string,
-  input: menuRepo.ResMenuWriteInput
+  input: menuRepo.ResMenuWriteInput,
 ) {
   return menuRepo.createMenu(tenantId, input)
 }
@@ -36,15 +37,16 @@ export function createMenu(
 export function listCategories(
   _context: CurrentUserContext,
   tenantId: string,
-  menuId: string
+  menuId: string,
+  includeInactive = false,
 ) {
-  return menuRepo.listCategories(tenantId, menuId)
+  return menuRepo.listCategories(tenantId, menuId, { includeInactive })
 }
 
 export function createCategory(
   _context: CurrentUserContext,
   tenantId: string,
-  input: menuRepo.ResMenuCategoryWriteInput
+  input: menuRepo.ResMenuCategoryWriteInput,
 ) {
   return menuRepo.createCategory(tenantId, input)
 }
@@ -54,7 +56,7 @@ export function createCategory(
 export async function listMenuItems(
   _context: CurrentUserContext,
   tenantId: string,
-  categoryId?: string
+  categoryId?: string,
 ) {
   const items = await itemRepo.listMenuItems(tenantId, { categoryId })
   return items.map(serializeMenuItem)
@@ -63,7 +65,7 @@ export async function listMenuItems(
 export async function createMenuItem(
   _context: CurrentUserContext,
   tenantId: string,
-  input: itemRepo.ResMenuItemWriteInput
+  input: itemRepo.ResMenuItemWriteInput,
 ) {
   const created = await itemRepo.createMenuItem(tenantId, input)
   return serializeMenuItem(created)
@@ -72,7 +74,7 @@ export async function createMenuItem(
 export async function getMenuItem(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const item = await itemRepo.findMenuItemById(tenantId, id)
   if (!item) {
@@ -84,7 +86,7 @@ export async function getMenuItem(
 export async function addPriceRule(
   _context: CurrentUserContext,
   tenantId: string,
-  input: itemRepo.ResMenuItemPriceWriteInput
+  input: itemRepo.ResMenuItemPriceWriteInput,
 ) {
   const created = await itemRepo.createPriceRule(tenantId, input)
   return serializePriceRule(created)
@@ -93,7 +95,7 @@ export async function addPriceRule(
 export async function addVariant(
   _context: CurrentUserContext,
   tenantId: string,
-  input: Parameters<typeof itemRepo.createVariant>[1]
+  input: Parameters<typeof itemRepo.createVariant>[1],
 ) {
   const created = await itemRepo.createVariant(tenantId, input)
   return serializeVariant(created)
@@ -102,7 +104,7 @@ export async function addVariant(
 export function attachModifierGroup(
   _context: CurrentUserContext,
   tenantId: string,
-  input: Parameters<typeof itemRepo.attachModifierGroup>[1]
+  input: Parameters<typeof itemRepo.attachModifierGroup>[1],
 ) {
   return itemRepo.attachModifierGroup(tenantId, input)
 }
@@ -112,7 +114,7 @@ export function attachModifierGroup(
 export async function getItemOrderingDetail(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const item = await itemRepo.findMenuItemById(tenantId, id)
   if (!item) {
@@ -164,7 +166,12 @@ export async function getItemOrderingDetail(
 export async function resolveItemPrice(
   _context: CurrentUserContext,
   tenantId: string,
-  input: { menuItemId: string; serviceTypeId?: string | null; channel?: string | null; at?: string }
+  input: {
+    menuItemId: string
+    serviceTypeId?: string | null
+    channel?: string | null
+    at?: string
+  },
 ) {
   const item = await itemRepo.findMenuItemById(tenantId, input.menuItemId)
   if (!item) {
@@ -199,15 +206,19 @@ export async function resolveItemPrice(
 export function listModifierGroups(
   _context: CurrentUserContext,
   tenantId: string,
-  branchId?: string | null
+  branchId?: string | null,
+  includeInactive = false,
 ) {
-  return modifierRepo.listModifierGroups(tenantId, { branchId })
+  return modifierRepo.listModifierGroups(tenantId, {
+    branchId,
+    includeInactive,
+  })
 }
 
 export function createModifierGroup(
   _context: CurrentUserContext,
   tenantId: string,
-  input: modifierRepo.ResModifierGroupWriteInput
+  input: modifierRepo.ResModifierGroupWriteInput,
 ) {
   return modifierRepo.createModifierGroup(tenantId, input)
 }
@@ -215,16 +226,19 @@ export function createModifierGroup(
 export async function listModifiers(
   _context: CurrentUserContext,
   tenantId: string,
-  groupId: string
+  groupId: string,
+  includeInactive = false,
 ) {
-  const modifiers = await modifierRepo.listModifiers(tenantId, groupId)
+  const modifiers = await modifierRepo.listModifiers(tenantId, groupId, {
+    includeInactive,
+  })
   return modifiers.map(serializeModifier)
 }
 
 export async function createModifier(
   _context: CurrentUserContext,
   tenantId: string,
-  input: modifierRepo.ResModifierWriteInput
+  input: modifierRepo.ResModifierWriteInput,
 ) {
   const created = await modifierRepo.createModifier(tenantId, input)
   return serializeModifier(created)
@@ -235,7 +249,7 @@ export async function createModifier(
 export async function listCombos(
   _context: CurrentUserContext,
   tenantId: string,
-  branchId?: string | null
+  branchId?: string | null,
 ) {
   const combos = await comboRepo.listCombos(tenantId, { branchId })
   return combos.map(serializeCombo)
@@ -244,7 +258,7 @@ export async function listCombos(
 export async function createCombo(
   _context: CurrentUserContext,
   tenantId: string,
-  input: comboRepo.ResComboWriteInput
+  input: comboRepo.ResComboWriteInput,
 ) {
   const created = await comboRepo.createCombo(tenantId, input)
   return serializeCombo(created)
@@ -253,7 +267,7 @@ export async function createCombo(
 export async function addComboComponent(
   _context: CurrentUserContext,
   tenantId: string,
-  input: Parameters<typeof comboRepo.addComboComponent>[1]
+  input: Parameters<typeof comboRepo.addComboComponent>[1],
 ) {
   const created = await comboRepo.addComboComponent(tenantId, input)
   return serializeComboComponent(created)
@@ -262,7 +276,7 @@ export async function addComboComponent(
 export function listCrossSells(
   _context: CurrentUserContext,
   tenantId: string,
-  sourceItemId: string
+  sourceItemId: string,
 ) {
   return comboRepo.listCrossSells(tenantId, sourceItemId)
 }
@@ -270,7 +284,7 @@ export function listCrossSells(
 export function createCrossSell(
   _context: CurrentUserContext,
   tenantId: string,
-  input: Parameters<typeof comboRepo.createCrossSell>[1]
+  input: Parameters<typeof comboRepo.createCrossSell>[1],
 ) {
   return comboRepo.createCrossSell(tenantId, input)
 }

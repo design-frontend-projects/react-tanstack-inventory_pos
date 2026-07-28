@@ -8,30 +8,44 @@ import {
   listCategoriesServerFn,
   listMenuItemsServerFn,
   listMenusServerFn,
+  listModifierGroupsServerFn,
+  listModifiersServerFn,
 } from '#/features/restaurant/menu/server-functions'
+import { getMenuItemAdminDetailServerFn } from '#/features/restaurant/menu/manage-server-functions'
 import { listKitchenStationsServerFn } from '#/features/restaurant/master-data/server-functions'
 
-export function useMenus(branchId: string | null) {
+// Management screens pass `includeInactive` so retired rows stay visible (and
+// revivable); the ordering screens keep the default active-only reads.
+
+export function useMenus(branchId: string | null, includeInactive = false) {
   const tenantId = usePreferencesStore((state) => state.activeTenantId)
 
   return useQuery({
-    queryKey: ['res-menus', tenantId, branchId],
+    queryKey: ['res-menus', tenantId, branchId, includeInactive],
     enabled: Boolean(tenantId),
     queryFn: async () => {
       const accessToken = await requireAccessToken()
 
       return listMenusServerFn({
-        data: { accessToken, tenantId: tenantId as string, branchId },
+        data: {
+          accessToken,
+          tenantId: tenantId as string,
+          branchId,
+          includeInactive,
+        },
       })
     },
   })
 }
 
-export function useMenuCategories(menuId: string | null) {
+export function useMenuCategories(
+  menuId: string | null,
+  includeInactive = false,
+) {
   const tenantId = usePreferencesStore((state) => state.activeTenantId)
 
   return useQuery({
-    queryKey: ['res-menu-categories', tenantId, menuId],
+    queryKey: ['res-menu-categories', tenantId, menuId, includeInactive],
     enabled: Boolean(tenantId) && Boolean(menuId),
     queryFn: async () => {
       const accessToken = await requireAccessToken()
@@ -41,6 +55,7 @@ export function useMenuCategories(menuId: string | null) {
           accessToken,
           tenantId: tenantId as string,
           menuId: menuId as string,
+          includeInactive,
         },
       })
     },
@@ -81,6 +96,73 @@ export function useMenuItemOrderingDetail(menuItemId: string | null) {
           accessToken,
           tenantId: tenantId as string,
           id: menuItemId as string,
+        },
+      })
+    },
+  })
+}
+
+// Everything the item editor renders: scalars, variants, price rules, attached
+// modifier groups, allergens, tags, and availability windows in one request.
+export function useMenuItemAdminDetail(menuItemId: string | null) {
+  const tenantId = usePreferencesStore((state) => state.activeTenantId)
+
+  return useQuery({
+    queryKey: ['res-menu-item-admin', tenantId, menuItemId],
+    enabled: Boolean(tenantId) && Boolean(menuItemId),
+    queryFn: async () => {
+      const accessToken = await requireAccessToken()
+
+      return getMenuItemAdminDetailServerFn({
+        data: {
+          accessToken,
+          tenantId: tenantId as string,
+          id: menuItemId as string,
+        },
+      })
+    },
+  })
+}
+
+export function useModifierGroups(
+  branchId: string | null,
+  includeInactive = false,
+) {
+  const tenantId = usePreferencesStore((state) => state.activeTenantId)
+
+  return useQuery({
+    queryKey: ['res-modifier-groups', tenantId, branchId, includeInactive],
+    enabled: Boolean(tenantId),
+    queryFn: async () => {
+      const accessToken = await requireAccessToken()
+
+      return listModifierGroupsServerFn({
+        data: {
+          accessToken,
+          tenantId: tenantId as string,
+          branchId,
+          includeInactive,
+        },
+      })
+    },
+  })
+}
+
+export function useModifiers(groupId: string | null, includeInactive = false) {
+  const tenantId = usePreferencesStore((state) => state.activeTenantId)
+
+  return useQuery({
+    queryKey: ['res-modifiers', tenantId, groupId, includeInactive],
+    enabled: Boolean(tenantId) && Boolean(groupId),
+    queryFn: async () => {
+      const accessToken = await requireAccessToken()
+
+      return listModifiersServerFn({
+        data: {
+          accessToken,
+          tenantId: tenantId as string,
+          groupId: groupId as string,
+          includeInactive,
         },
       })
     },

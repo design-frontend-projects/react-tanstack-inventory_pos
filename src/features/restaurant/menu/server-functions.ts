@@ -1,8 +1,12 @@
 import { z } from 'zod'
 import { createServerFn } from '@tanstack/react-start'
 import * as menu from '#/server/restaurant/menu/menu-service'
+import { broadcastRestaurantEvent } from '#/server/realtime/broadcast'
 import { getCurrentUserContext } from '#/server/auth/session'
-import { requirePermission, requireTenantAccess } from '#/server/auth/tenant-guard'
+import {
+  requirePermission,
+  requireTenantAccess,
+} from '#/server/auth/tenant-guard'
 import type { CurrentUserContext } from '#/types/auth'
 import {
   attachModifierGroupSchema,
@@ -25,7 +29,7 @@ const idSchema = z.string().uuid()
 
 async function resolveContext(
   data: { accessToken: string; tenantId: string },
-  permission: Array<string> | string
+  permission: Array<string> | string,
 ): Promise<CurrentUserContext> {
   return requirePermission(
     requireTenantAccess(
@@ -33,13 +37,16 @@ async function resolveContext(
         accessToken: data.accessToken,
         tenantId: data.tenantId,
       }),
-      data.tenantId
+      data.tenantId,
     ),
-    permission
+    permission,
   )
 }
 
-const base = z.object({ accessToken: accessTokenSchema, tenantId: tenantIdSchema })
+const base = z.object({
+  accessToken: accessTokenSchema,
+  tenantId: tenantIdSchema,
+})
 
 const VIEW = ['res.menu.view', 'res.menu.manage']
 const MANAGE = 'res.menu.manage'
@@ -47,36 +54,59 @@ const MANAGE = 'res.menu.manage'
 // --- Menus & categories -----------------------------------------------------
 
 export const listMenusServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(base.extend({ branchId: idSchema.nullish() }))
+  .inputValidator(
+    base.extend({
+      branchId: idSchema.nullish(),
+      includeInactive: z.boolean().optional(),
+    }),
+  )
   .handler(async ({ data }) => {
     const context = await resolveContext(data, VIEW)
-    return menu.listMenus(context, data.tenantId, data.branchId ?? null)
+    return menu.listMenus(
+      context,
+      data.tenantId,
+      data.branchId ?? null,
+      data.includeInactive ?? false,
+    )
   })
 
 export const createMenuServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: menuCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.createMenu(context, data.tenantId, data.input)
+    const result = await menu.createMenu(context, data.tenantId, data.input)
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const listCategoriesServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(base.extend({ menuId: idSchema }))
+  .inputValidator(
+    base.extend({ menuId: idSchema, includeInactive: z.boolean().optional() }),
+  )
   .handler(async ({ data }) => {
     const context = await resolveContext(data, VIEW)
-    return menu.listCategories(context, data.tenantId, data.menuId)
+    return menu.listCategories(
+      context,
+      data.tenantId,
+      data.menuId,
+      data.includeInactive ?? false,
+    )
   })
 
 export const createCategoryServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: categoryCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.createCategory(context, data.tenantId, data.input)
+    const result = await menu.createCategory(context, data.tenantId, data.input)
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 // --- Menu items -------------------------------------------------------------
 
-export const getMenuItemOrderingDetailServerFn = createServerFn({ method: 'POST' })
+export const getMenuItemOrderingDetailServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(base.extend({ id: idSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, VIEW)
@@ -101,31 +131,46 @@ export const createMenuItemServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: menuItemCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.createMenuItem(context, data.tenantId, data.input)
+    const result = await menu.createMenuItem(context, data.tenantId, {
+      ...data.input,
+      nutritionJson: (data.input.nutritionJson ?? undefined) as never,
+    })
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const addPriceRuleServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: priceRuleCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.addPriceRule(context, data.tenantId, {
+    const result = await menu.addPriceRule(context, data.tenantId, {
       ...data.input,
       scheduleJson: (data.input.scheduleJson ?? null) as never,
     })
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const addVariantServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: variantCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.addVariant(context, data.tenantId, data.input)
+    const result = await menu.addVariant(context, data.tenantId, data.input)
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const attachModifierGroupServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: attachModifierGroupSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.attachModifierGroup(context, data.tenantId, data.input)
+    const result = await menu.attachModifierGroup(
+      context,
+      data.tenantId,
+      data.input,
+    )
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const resolveItemPriceServerFn = createServerFn({ method: 'POST' })
@@ -138,31 +183,56 @@ export const resolveItemPriceServerFn = createServerFn({ method: 'POST' })
 // --- Modifier groups & modifiers --------------------------------------------
 
 export const listModifierGroupsServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(base.extend({ branchId: idSchema.nullish() }))
+  .inputValidator(
+    base.extend({
+      branchId: idSchema.nullish(),
+      includeInactive: z.boolean().optional(),
+    }),
+  )
   .handler(async ({ data }) => {
     const context = await resolveContext(data, VIEW)
-    return menu.listModifierGroups(context, data.tenantId, data.branchId ?? null)
+    return menu.listModifierGroups(
+      context,
+      data.tenantId,
+      data.branchId ?? null,
+      data.includeInactive ?? false,
+    )
   })
 
 export const createModifierGroupServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: modifierGroupCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.createModifierGroup(context, data.tenantId, data.input)
+    const result = await menu.createModifierGroup(
+      context,
+      data.tenantId,
+      data.input,
+    )
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 export const listModifiersServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(base.extend({ groupId: idSchema }))
+  .inputValidator(
+    base.extend({ groupId: idSchema, includeInactive: z.boolean().optional() }),
+  )
   .handler(async ({ data }) => {
     const context = await resolveContext(data, VIEW)
-    return menu.listModifiers(context, data.tenantId, data.groupId)
+    return menu.listModifiers(
+      context,
+      data.tenantId,
+      data.groupId,
+      data.includeInactive ?? false,
+    )
   })
 
 export const createModifierServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: modifierCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, MANAGE)
-    return menu.createModifier(context, data.tenantId, data.input)
+    const result = await menu.createModifier(context, data.tenantId, data.input)
+    broadcastRestaurantEvent(data.tenantId, ['menu'])
+    return result
   })
 
 // --- Combos & cross-sells ---------------------------------------------------

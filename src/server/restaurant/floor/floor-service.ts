@@ -1,5 +1,9 @@
 import { prisma } from '#/server/db/client'
-import { ConflictError, NotFoundError, ValidationError } from '#/server/auth/errors'
+import {
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+} from '#/server/auth/errors'
 import { serializeTable } from '#/server/restaurant/master-data/master-data-dto'
 import * as tableRepo from '#/server/repos/res-table-repo'
 import * as floorStaffRepo from '#/server/repos/res-floor-staff-repo'
@@ -12,6 +16,7 @@ import type {
 import type {
   DiningAreaUpdateInput,
   FloorAssignmentUpsertInput,
+  TablePositionsInput,
   TableSectionUpdateInput,
   TableStatusSetValue,
   TableUpdateInput,
@@ -34,7 +39,7 @@ interface ProfileNameInfo {
 }
 
 async function loadProfileNames(
-  profileIds: ReadonlyArray<string>
+  profileIds: ReadonlyArray<string>,
 ): Promise<Map<string, ProfileNameInfo>> {
   const uniqueIds = [...new Set(profileIds)]
   if (uniqueIds.length === 0) {
@@ -54,7 +59,7 @@ async function loadProfileNames(
           [row.firstName, row.lastName].filter(Boolean).join(' ') || row.email,
         email: row.email,
       },
-    ])
+    ]),
   )
 }
 
@@ -64,7 +69,7 @@ export async function updateDiningArea(
   _context: CurrentUserContext,
   tenantId: string,
   id: string,
-  input: DiningAreaUpdateInput
+  input: DiningAreaUpdateInput,
 ) {
   const updated = await tableRepo.updateDiningArea(tenantId, id, input)
   if (!updated) {
@@ -76,7 +81,7 @@ export async function updateDiningArea(
 export async function deleteDiningArea(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const area = await tableRepo.findDiningAreaById(tenantId, id)
   if (!area) {
@@ -96,7 +101,7 @@ export async function updateTableSection(
   _context: CurrentUserContext,
   tenantId: string,
   id: string,
-  input: TableSectionUpdateInput
+  input: TableSectionUpdateInput,
 ) {
   const updated = await tableRepo.updateTableSection(tenantId, id, input)
   if (!updated) {
@@ -108,7 +113,7 @@ export async function updateTableSection(
 export async function deleteTableSection(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const section = await tableRepo.findTableSectionById(tenantId, id)
   if (!section) {
@@ -128,7 +133,7 @@ export async function updateTable(
   _context: CurrentUserContext,
   tenantId: string,
   id: string,
-  input: TableUpdateInput
+  input: TableUpdateInput,
 ) {
   const updated = await tableRepo.updateTable(tenantId, id, input)
   if (!updated) {
@@ -140,7 +145,7 @@ export async function updateTable(
 export async function deleteTable(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const table = await tableRepo.findTableById(tenantId, id)
   if (!table) {
@@ -150,7 +155,7 @@ export async function deleteTable(
   const activeOrder = await orderRepo.findActiveOrderForTable(
     tenantId,
     table.branchId,
-    id
+    id,
   )
   if (activeOrder) {
     throw new ConflictError('Table has an active order — settle it first')
@@ -160,12 +165,34 @@ export async function deleteTable(
   return { deleted: true as const }
 }
 
+// Batch layout save from the floor designer. Every id must belong to the branch
+// being edited — the ids come from the client, so they are re-checked here
+// rather than trusted.
+export async function updateTablePositions(
+  _context: CurrentUserContext,
+  tenantId: string,
+  input: TablePositionsInput,
+) {
+  const tables = await tableRepo.listTables(tenantId, input.branchId)
+  const known = new Set(tables.map((table) => table.id))
+  const unknown = input.positions.find((position) => !known.has(position.id))
+  if (unknown) {
+    throw new NotFoundError('One of the tables is not on this branch floor')
+  }
+
+  const updated = await tableRepo.updateTablePositions(
+    tenantId,
+    input.positions,
+  )
+  return { updated }
+}
+
 // Manual status flips only cover AVAILABLE / RESERVED / BLOCKED. OCCUPIED is
 // derived from the presence of an active order in the floor-status projection.
 export async function setTableStatus(
   _context: CurrentUserContext,
   tenantId: string,
-  input: { tableId: string; status: TableStatusSetValue }
+  input: { tableId: string; status: TableStatusSetValue },
 ) {
   const table = await tableRepo.findTableById(tenantId, input.tableId)
   if (!table) {
@@ -175,7 +202,7 @@ export async function setTableStatus(
   const activeOrder = await orderRepo.findActiveOrderForTable(
     tenantId,
     table.branchId,
-    input.tableId
+    input.tableId,
   )
   if (activeOrder) {
     throw new ConflictError('Table has an active order — settle it first')
@@ -203,7 +230,7 @@ export interface FloorAssignmentView {
 
 function toAssignmentView(
   assignment: ResFloorStaffAssignment,
-  names: Map<string, ProfileNameInfo>
+  names: Map<string, ProfileNameInfo>,
 ): FloorAssignmentView {
   const info = names.get(assignment.profileId)
   return {
@@ -222,9 +249,11 @@ function toAssignmentView(
 export async function listFloorAssignments(
   _context: CurrentUserContext,
   tenantId: string,
-  branchId: string
+  branchId: string,
 ): Promise<Array<FloorAssignmentView>> {
-  const assignments = await floorStaffRepo.listAssignments(tenantId, { branchId })
+  const assignments = await floorStaffRepo.listAssignments(tenantId, {
+    branchId,
+  })
   const names = await loadProfileNames(assignments.map((a) => a.profileId))
   return assignments.map((assignment) => toAssignmentView(assignment, names))
 }
@@ -232,7 +261,7 @@ export async function listFloorAssignments(
 export async function upsertFloorAssignment(
   _context: CurrentUserContext,
   tenantId: string,
-  input: FloorAssignmentUpsertInput
+  input: FloorAssignmentUpsertInput,
 ): Promise<FloorAssignmentView> {
   const area = await tableRepo.findDiningAreaById(tenantId, input.diningAreaId)
   if (!area || area.branchId !== input.branchId) {
@@ -240,7 +269,10 @@ export async function upsertFloorAssignment(
   }
 
   if (input.sectionId) {
-    const section = await tableRepo.findTableSectionById(tenantId, input.sectionId)
+    const section = await tableRepo.findTableSectionById(
+      tenantId,
+      input.sectionId,
+    )
     if (!section || section.diningAreaId !== input.diningAreaId) {
       throw new NotFoundError('Section not found in this dining area')
     }
@@ -258,7 +290,9 @@ export async function upsertFloorAssignment(
     select: { id: true },
   })
   if (!membership) {
-    throw new ValidationError('The selected member is not active in this workspace')
+    throw new ValidationError(
+      'The selected member is not active in this workspace',
+    )
   }
 
   const scope = {
@@ -275,17 +309,21 @@ export async function upsertFloorAssignment(
         tenantId,
         input.diningAreaId,
         input.profileId,
-        tx
+        tx,
       )
     }
 
-    const existing = await floorStaffRepo.findScopedAssignment(tenantId, scope, tx)
+    const existing = await floorStaffRepo.findScopedAssignment(
+      tenantId,
+      scope,
+      tx,
+    )
     if (existing) {
       const revived = await floorStaffRepo.updateAssignment(
         tenantId,
         existing.id,
         { isActive: true },
-        tx
+        tx,
       )
       return revived ?? existing
     }
@@ -300,7 +338,7 @@ export async function upsertFloorAssignment(
         profileId: input.profileId,
         role: input.role,
       },
-      tx
+      tx,
     )
   })
 
@@ -311,7 +349,7 @@ export async function upsertFloorAssignment(
 export async function removeFloorAssignment(
   _context: CurrentUserContext,
   tenantId: string,
-  id: string
+  id: string,
 ) {
   const assignment = await floorStaffRepo.findAssignmentById(tenantId, id)
   if (!assignment || !assignment.isActive) {
@@ -381,58 +419,63 @@ export interface FloorStatusPayload {
 export async function getFloorStatus(
   _context: CurrentUserContext,
   tenantId: string,
-  branchId: string
+  branchId: string,
 ): Promise<FloorStatusPayload> {
-  const [areas, sections, tables, assignments, activeOrders] = await Promise.all([
-    tableRepo.listDiningAreas(tenantId, branchId),
-    tableRepo.listTableSections(tenantId, branchId),
-    tableRepo.listTables(tenantId, branchId),
-    floorStaffRepo.listAssignments(tenantId, { branchId }),
-    prisma.resOrder.findMany({
-      where: {
-        tenantId,
-        branchId,
-        tableId: { not: null },
-        deletedAt: null,
-        status: { notIn: [...ACTIVE_ORDER_STATUSES_EXCLUDED] },
-      },
-      include: { _count: { select: { items: true } } },
-    }),
-  ])
+  const [areas, sections, tables, assignments, activeOrders] =
+    await Promise.all([
+      tableRepo.listDiningAreas(tenantId, branchId),
+      tableRepo.listTableSections(tenantId, branchId),
+      tableRepo.listTables(tenantId, branchId),
+      floorStaffRepo.listAssignments(tenantId, { branchId }),
+      prisma.resOrder.findMany({
+        where: {
+          tenantId,
+          branchId,
+          tableId: { not: null },
+          deletedAt: null,
+          status: { notIn: [...ACTIVE_ORDER_STATUSES_EXCLUDED] },
+        },
+        include: { _count: { select: { items: true } } },
+      }),
+    ])
 
   const names = await loadProfileNames(assignments.map((a) => a.profileId))
 
   const ordersByTable = new Map(
     activeOrders
       .filter((order) => order.tableId)
-      .map((order) => [order.tableId as string, order])
+      .map((order) => [order.tableId as string, order]),
   )
 
   const toChip = (assignment: ResFloorStaffAssignment): FloorStaffChip => ({
     assignmentId: assignment.id,
     profileId: assignment.profileId,
-    displayName: names.get(assignment.profileId)?.displayName ?? 'Unknown member',
+    displayName:
+      names.get(assignment.profileId)?.displayName ?? 'Unknown member',
   })
 
   const areaStatuses: Array<FloorAreaStatus> = areas.map((area) => {
-    const areaAssignments = assignments.filter((a) => a.diningAreaId === area.id)
+    const areaAssignments = assignments.filter(
+      (a) => a.diningAreaId === area.id,
+    )
     const manager = areaAssignments.find((a) => a.role === 'FLOOR_MANAGER')
     const areaWaiters = areaAssignments.filter(
-      (a) => a.role === 'WAITER' && !a.sectionId && !a.tableId
+      (a) => a.role === 'WAITER' && !a.sectionId && !a.tableId,
     )
 
     const areaSections = sections
       .filter((section) => section.diningAreaId === area.id)
       .map((section): FloorSectionStatus => {
         const sectionWaiters = areaAssignments.filter(
-          (a) => a.role === 'WAITER' && a.sectionId === section.id && !a.tableId
+          (a) =>
+            a.role === 'WAITER' && a.sectionId === section.id && !a.tableId,
         )
 
         const sectionTables = tables
           .filter((table) => table.sectionId === section.id)
           .map((table): FloorTableStatus => {
             const tableWaiters = areaAssignments.filter(
-              (a) => a.role === 'WAITER' && a.tableId === table.id
+              (a) => a.role === 'WAITER' && a.tableId === table.id,
             )
             const activeOrder = ordersByTable.get(table.id)
 

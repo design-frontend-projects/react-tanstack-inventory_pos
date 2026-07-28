@@ -7,10 +7,12 @@ import {
   WorkspacePage,
   WorkspacePanel,
 } from '#/components/layout/workspace-page'
+import { FilterTabs } from '#/components/data/filter-bar'
 import { Button } from '#/components/ui/button'
 import { AccessGuard } from '#/features/auth/access-guard'
-import { hasPermission } from '#/features/auth/permissions'
+import { hasAnyPermission, hasPermission } from '#/features/auth/permissions'
 import { useSessionBootstrap } from '#/features/auth/use-session-bootstrap'
+import { FloorDesignerPanel } from '#/features/restaurant/floor/floor-designer-panel'
 import {
   AreaDialog,
   AssignStaffDialog,
@@ -33,6 +35,7 @@ import {
   useTenantMembers,
 } from '#/features/restaurant/floor/use-floor'
 import { BranchPicker } from '#/features/restaurant/shared/branch-picker'
+import { errorMessage } from '#/features/restaurant/shared/format'
 import { useBranchSelection } from '#/features/restaurant/shared/use-branches'
 import { useRestaurantRealtime } from '#/features/restaurant/shared/use-restaurant-realtime'
 import { cn } from '#/lib/utils'
@@ -52,6 +55,8 @@ interface ConfirmState {
   confirmLabel: string
   onConfirm: () => Promise<void>
 }
+
+type FloorView = 'list' | 'designer'
 
 function StaffChip({
   name,
@@ -91,6 +96,10 @@ export function FloorPlanWorkspace() {
   const permissions = session.context?.permissions ?? []
   const roles = session.context?.roles ?? []
   const canViewMembers = hasPermission(permissions, 'user.view')
+  const canManageFloor = hasAnyPermission(permissions, [
+    'res.settings.manage',
+    'res.floor.manage',
+  ])
 
   const { branches, branchId, setBranchId } = useBranchSelection()
   const areasQuery = useDiningAreas(branchId)
@@ -116,7 +125,9 @@ export function FloorPlanWorkspace() {
       roleLabel: member.roleLabel,
     }))
 
-  const [selectedAreaId, setSelectedAreaId] = React.useState<string | null>(null)
+  const [selectedAreaId, setSelectedAreaId] = React.useState<string | null>(
+    null,
+  )
   const selectedArea =
     areas.find((area) => area.id === selectedAreaId) ?? areas.at(0) ?? null
 
@@ -133,10 +144,32 @@ export function FloorPlanWorkspace() {
     sectionId: string | null
     table: TableDialogValues | null
   }>({ open: false, sectionId: null, table: null })
-  const [assignDialog, setAssignDialog] = React.useState<AssignDialogState | null>(
-    null,
-  )
+  const [assignDialog, setAssignDialog] =
+    React.useState<AssignDialogState | null>(null)
   const [confirm, setConfirm] = React.useState<ConfirmState | null>(null)
+  const [confirmError, setConfirmError] = React.useState<string | null>(null)
+  const [view, setView] = React.useState<FloorView>('list')
+
+  // The shared confirm dialog stays mounted while the mutation settles, so the
+  // caller owns closing it — and surfacing the conflict message when the server
+  // refuses (a floor with sections, a table with an open order).
+  async function runConfirm() {
+    if (!confirm) {
+      return
+    }
+    setConfirmError(null)
+    try {
+      await confirm.onConfirm()
+      setConfirm(null)
+    } catch (error: unknown) {
+      setConfirmError(errorMessage(error))
+    }
+  }
+
+  function askConfirm(state: Omit<ConfirmState, 'open'>) {
+    setConfirmError(null)
+    setConfirm({ open: true, ...state })
+  }
 
   const areaSections = selectedArea
     ? sections.filter((section) => section.diningAreaId === selectedArea.id)
@@ -149,14 +182,18 @@ export function FloorPlanWorkspace() {
   }
 
   const areaAssignments = selectedArea
-    ? assignments.filter((assignment) => assignment.diningAreaId === selectedArea.id)
+    ? assignments.filter(
+        (assignment) => assignment.diningAreaId === selectedArea.id,
+      )
     : []
   const floorManager = areaAssignments.find(
     (assignment) => assignment.role === 'FLOOR_MANAGER',
   )
   const areaWaiters = areaAssignments.filter(
     (assignment) =>
-      assignment.role === 'WAITER' && !assignment.sectionId && !assignment.tableId,
+      assignment.role === 'WAITER' &&
+      !assignment.sectionId &&
+      !assignment.tableId,
   )
   const waitersForSection = (sectionId: string) =>
     areaAssignments.filter(
@@ -216,6 +253,14 @@ export function FloorPlanWorkspace() {
               branches={branches}
               branchId={branchId}
               onChange={setBranchId}
+            />
+            <FilterTabs
+              tabs={[
+                { value: 'list', label: 'List' },
+                { value: 'designer', label: 'Designer' },
+              ]}
+              value={view}
+              onChange={(value) => setView(value as FloorView)}
             />
             <Button
               onClick={() => setAreaDialog({ open: true, area: null })}
@@ -299,7 +344,33 @@ export function FloorPlanWorkspace() {
               </div>
             </WorkspacePanel>
 
-            {selectedArea ? (
+            {selectedArea && view === 'designer' ? (
+              <FloorDesignerPanel
+                branchId={branchId}
+                areaName={selectedArea.name}
+                sections={areaSections}
+                tables={tables}
+                canManage={canManageFloor}
+                onTableClick={(tableId) => {
+                  const table = tables.find((row) => row.id === tableId)
+                  if (!table) {
+                    return
+                  }
+                  setTableDialog({
+                    open: true,
+                    sectionId: table.sectionId,
+                    table: {
+                      id: table.id,
+                      code: table.code,
+                      seats: table.seats,
+                      minCapacity: table.minCapacity,
+                      shape: table.shape,
+                      isActive: table.isActive,
+                    },
+                  })
+                }}
+              />
+            ) : selectedArea ? (
               <WorkspacePanel
                 eyebrow={`Floor · ${selectedArea.code}`}
                 title={selectedArea.name}
@@ -317,6 +388,7 @@ export function FloorPlanWorkspace() {
                           code: selectedArea.code,
                           name: selectedArea.name,
                           displayOrder: selectedArea.displayOrder,
+                          isActive: selectedArea.isActive,
                         },
                       })
                     }
@@ -327,8 +399,7 @@ export function FloorPlanWorkspace() {
                     size="xs"
                     variant="outline"
                     onClick={() =>
-                      setConfirm({
-                        open: true,
+                      askConfirm({
                         title: 'Delete floor?',
                         description: `“${selectedArea.name}” will be removed. Floors with sections cannot be deleted.`,
                         confirmLabel: 'Delete floor',
@@ -345,7 +416,9 @@ export function FloorPlanWorkspace() {
                   </Button>
                   <Button
                     size="xs"
-                    onClick={() => setSectionDialog({ open: true, section: null })}
+                    onClick={() =>
+                      setSectionDialog({ open: true, section: null })
+                    }
                   >
                     <Plus data-icon="inline-start" /> New section
                   </Button>
@@ -433,7 +506,9 @@ export function FloorPlanWorkspace() {
                     description="Add a section (e.g. Window, Patio, Bar) to start placing tables."
                   >
                     <Button
-                      onClick={() => setSectionDialog({ open: true, section: null })}
+                      onClick={() =>
+                        setSectionDialog({ open: true, section: null })
+                      }
                     >
                       Create section
                     </Button>
@@ -441,7 +516,8 @@ export function FloorPlanWorkspace() {
                 ) : (
                   <div className="flex flex-col gap-4">
                     {areaSections.map((section) => {
-                      const sectionTables = tablesBySection.get(section.id) ?? []
+                      const sectionTables =
+                        tablesBySection.get(section.id) ?? []
                       const sectionWaiters = waitersForSection(section.id)
                       return (
                         <article key={section.id} className="pin-card p-4">
@@ -467,6 +543,7 @@ export function FloorPlanWorkspace() {
                                       code: section.code,
                                       name: section.name,
                                       displayOrder: section.displayOrder,
+                                      isActive: section.isActive,
                                     },
                                   })
                                 }
@@ -478,8 +555,7 @@ export function FloorPlanWorkspace() {
                                 size="xs"
                                 variant="ghost"
                                 onClick={() =>
-                                  setConfirm({
-                                    open: true,
+                                  askConfirm({
                                     title: 'Delete section?',
                                     description: `“${section.name}” will be removed. Sections with tables cannot be deleted.`,
                                     confirmLabel: 'Delete section',
@@ -562,6 +638,7 @@ export function FloorPlanWorkspace() {
                                               seats: table.seats,
                                               minCapacity: table.minCapacity,
                                               shape: table.shape,
+                                              isActive: table.isActive,
                                             },
                                           })
                                         }
@@ -571,7 +648,9 @@ export function FloorPlanWorkspace() {
                                         </span>
                                         <span className="text-xs text-muted-foreground">
                                           {table.seats} seats
-                                          {table.shape ? ` · ${table.shape}` : ''}
+                                          {table.shape
+                                            ? ` · ${table.shape}`
+                                            : ''}
                                         </span>
                                       </button>
                                       <div className="flex gap-0.5">
@@ -601,8 +680,7 @@ export function FloorPlanWorkspace() {
                                           size="icon-xs"
                                           variant="ghost"
                                           onClick={() =>
-                                            setConfirm({
-                                              open: true,
+                                            askConfirm({
                                               title: `Delete table ${table.code}?`,
                                               description:
                                                 'Tables with an active order cannot be deleted.',
@@ -709,10 +787,11 @@ export function FloorPlanWorkspace() {
                     previous ? { ...previous, open } : previous,
                   )
                 }
+                tone="destructive"
                 title={confirm.title}
-                description={confirm.description}
+                description={confirmError ?? confirm.description}
                 confirmLabel={confirm.confirmLabel}
-                onConfirm={confirm.onConfirm}
+                onConfirm={runConfirm}
                 isPending={
                   mutations.deleteDiningArea.isPending ||
                   mutations.deleteSection.isPending ||
