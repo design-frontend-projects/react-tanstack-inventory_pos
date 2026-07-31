@@ -2,7 +2,10 @@ import { prisma } from '#/server/db/client'
 import { ValidationError } from '#/server/auth/errors'
 import { dec } from '#/lib/money/decimal'
 import { computeCartTotals } from '#/server/pos/engine/cart-totals'
-import { explodeBundle, flattenExplosion } from '#/server/pos/engine/bundle-explosion'
+import {
+  explodeBundle,
+  flattenExplosion,
+} from '#/server/pos/engine/bundle-explosion'
 import { resolveRetailPrice } from '#/server/pricing/price-resolver'
 import { getEffectiveSettings } from '#/server/pos/config-service'
 import type {
@@ -15,7 +18,10 @@ import type {
 import type { RetailPriceRule } from '#/server/pricing/price-resolver'
 import type { TaxComponent } from '#/server/pricing/tax-engine'
 import type { PromotionRule } from '#/server/pricing/promotion-engine'
-import type { PosChargeKind, PosOrderType } from '#/server/db/generated/prisma/client'
+import type {
+  PosChargeKind,
+  PosOrderType,
+} from '#/server/db/generated/prisma/client'
 import type { PrismaClientLike } from '#/server/db/types'
 import type { CurrentUserContext } from '#/types/auth'
 
@@ -199,7 +205,10 @@ async function loadCatalog(
     ])
   }
 
-  const bundles = new Map<string, CatalogBundle['bundles'] extends Map<string, infer V> ? V : never>()
+  const bundles = new Map<
+    string,
+    CatalogBundle['bundles'] extends Map<string, infer V> ? V : never
+  >()
   const componentPriceById = new Map(
     componentProducts.map((product) => [product.id, product.defaultPrice]),
   )
@@ -214,7 +223,8 @@ async function loadCatalog(
       quantity: row.quantity.toString(),
       uomId: row.uomId,
       isOptional: row.isOptional,
-      listPrice: componentPriceById.get(row.componentProductId)?.toString() ?? null,
+      listPrice:
+        componentPriceById.get(row.componentProductId)?.toString() ?? null,
     })
     bundles.set(row.bundleProductId, entry)
   }
@@ -263,7 +273,11 @@ async function loadRetailPromotions(
   now: Date,
   couponCode: string | null,
   client: PrismaClientLike,
-): Promise<{ rules: Array<PromotionRule>; couponId: string | null; couponError: string | null }> {
+): Promise<{
+  rules: Array<PromotionRule>
+  couponId: string | null
+  couponError: string | null
+}> {
   const active = await client.resPromotion.findMany({
     where: {
       tenantId,
@@ -296,7 +310,11 @@ async function loadRetailPromotions(
     where: { tenantId, code: couponCode, isActive: true },
   })
   if (!coupon) {
-    return { rules, couponId: null, couponError: 'Coupon not found or inactive' }
+    return {
+      rules,
+      couponId: null,
+      couponError: 'Coupon not found or inactive',
+    }
   }
   if (coupon.expiresAt && coupon.expiresAt < now) {
     return { rules, couponId: null, couponError: 'Coupon has expired' }
@@ -310,7 +328,11 @@ async function loadRetailPromotions(
       where: { tenantId, id: coupon.promotionId, deletedAt: null },
     })
     if (!promotion || promotion.status !== 'ACTIVE') {
-      return { rules, couponId: null, couponError: 'The coupon promotion is not active' }
+      return {
+        rules,
+        couponId: null,
+        couponError: 'The coupon promotion is not active',
+      }
     }
     rules.push({
       id: promotion.id,
@@ -334,7 +356,11 @@ export async function priceCart(
   client: PrismaClientLike = prisma,
 ): Promise<PricedCartResult> {
   const now = input.at ? new Date(input.at) : new Date()
-  const settings = await getEffectiveSettings(tenantId, input.registerId, client)
+  const settings = await getEffectiveSettings(
+    tenantId,
+    input.registerId,
+    client,
+  )
   const warehouseId = input.warehouseId ?? settings.defaultWarehouseId
 
   // Price-list precedence: the customer's own list, then their group's, then the
@@ -346,12 +372,12 @@ export async function priceCart(
     : null
 
   const groupPriceListId = input.customerId
-    ? (
+    ? ((
         await client.crmCustomerGroupMember.findFirst({
           where: { tenantId, customerId: input.customerId },
           include: { group: true },
         })
-      )?.group?.priceListId ?? null
+      )?.group?.priceListId ?? null)
     : null
 
   const priceListIds = [
@@ -374,7 +400,9 @@ export async function priceCart(
   for (const line of input.lines) {
     const product = catalog.products.get(line.productId)
     if (!product) {
-      throw new ValidationError(`Product ${line.productId} is not available for sale`)
+      throw new ValidationError(
+        `Product ${line.productId} is not available for sale`,
+      )
     }
     const uomId = line.uomId ?? product.salesUomId ?? product.baseUomId
 
@@ -411,7 +439,10 @@ export async function priceCart(
     })
 
     const bundle = catalog.bundles.get(product.id)
-    if (bundle && (product.productType === 'BUNDLE' || product.productType === 'KIT')) {
+    if (
+      bundle &&
+      (product.productType === 'BUNDLE' || product.productType === 'KIT')
+    ) {
       // A bundle holds no stock of its own — explode it so the components are
       // what get priced and, later, what get issued.
       const explosion = explodeBundle(
@@ -449,7 +480,8 @@ export async function priceCart(
           isTaxExempt: line.isTaxExempt ?? false,
           costAtSale: componentProduct?.standardCost?.toString() ?? null,
           isBundleComponent: exploded.isBundleComponent,
-          issuesStock: exploded.issuesStock && (componentProduct?.isStockTracked ?? false),
+          issuesStock:
+            exploded.issuesStock && (componentProduct?.isStockTracked ?? false),
           warehouseId,
         })
       }

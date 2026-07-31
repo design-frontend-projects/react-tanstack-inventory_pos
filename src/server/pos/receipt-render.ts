@@ -9,7 +9,12 @@
 import { dec } from '#/lib/money/decimal'
 
 export type ReceiptBlock =
-  | { kind: 'text'; value: string; align?: 'left' | 'center' | 'right'; emphasis?: 'normal' | 'bold' | 'large' }
+  | {
+      kind: 'text'
+      value: string
+      align?: 'left' | 'center' | 'right'
+      emphasis?: 'normal' | 'bold' | 'large'
+    }
   | { kind: 'divider'; style?: 'solid' | 'dashed' }
   | { kind: 'kv'; label: string; value: string; emphasis?: 'normal' | 'bold' }
   | {
@@ -139,7 +144,10 @@ function renderQrPayload(
     seller: store.legalName,
     taxNumber: store.taxRegistrationNo ?? '',
   }
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => tokens[key] ?? match)
+  return template.replace(
+    /\{(\w+)\}/g,
+    (match, key: string) => tokens[key] ?? match,
+  )
 }
 
 export function buildReceiptDocument(
@@ -151,7 +159,12 @@ export function buildReceiptDocument(
   const blocks: Array<ReceiptBlock> = []
 
   // --- Header ---------------------------------------------------------------
-  blocks.push({ kind: 'text', value: store.legalName, align: 'center', emphasis: 'large' })
+  blocks.push({
+    kind: 'text',
+    value: store.legalName,
+    align: 'center',
+    emphasis: 'large',
+  })
   if (store.addressLine) {
     blocks.push({ kind: 'text', value: store.addressLine, align: 'center' })
   }
@@ -172,20 +185,42 @@ export function buildReceiptDocument(
   blocks.push({ kind: 'divider' })
 
   if (sale.isRefund) {
-    blocks.push({ kind: 'text', value: 'REFUND', align: 'center', emphasis: 'large' })
+    blocks.push({
+      kind: 'text',
+      value: 'REFUND',
+      align: 'center',
+      emphasis: 'large',
+    })
   }
   if (sale.isReprint) {
-    blocks.push({ kind: 'text', value: '*** REPRINT ***', align: 'center', emphasis: 'bold' })
+    blocks.push({
+      kind: 'text',
+      value: '*** REPRINT ***',
+      align: 'center',
+      emphasis: 'bold',
+    })
   }
 
   // --- Meta -----------------------------------------------------------------
-  blocks.push({ kind: 'kv', label: 'Receipt', value: sale.receiptNumber ?? sale.documentNumber })
+  blocks.push({
+    kind: 'kv',
+    label: 'Receipt',
+    value: sale.receiptNumber ?? sale.documentNumber,
+  })
   if (sale.provisionalTicketId) {
     // An offline sale prints its provisional ticket until ingestion assigns the
     // real document number; the reprint after sync shows both.
-    blocks.push({ kind: 'kv', label: 'Ticket', value: sale.provisionalTicketId })
+    blocks.push({
+      kind: 'kv',
+      label: 'Ticket',
+      value: sale.provisionalTicketId,
+    })
   }
-  blocks.push({ kind: 'kv', label: 'Date', value: formatDateTime(sale.saleDate) })
+  blocks.push({
+    kind: 'kv',
+    label: 'Date',
+    value: formatDateTime(sale.saleDate),
+  })
   if (template.showCashier && sale.cashierName) {
     blocks.push({ kind: 'kv', label: 'Cashier', value: sale.cashierName })
   }
@@ -219,7 +254,11 @@ export function buildReceiptDocument(
   blocks.push({ kind: 'divider' })
 
   // --- Totals ---------------------------------------------------------------
-  blocks.push({ kind: 'kv', label: 'Subtotal', value: money(sale.subtotal, currency) })
+  blocks.push({
+    kind: 'kv',
+    label: 'Subtotal',
+    value: money(sale.subtotal, currency),
+  })
   if (isNonZero(sale.discountTotal)) {
     blocks.push({
       kind: 'kv',
@@ -228,19 +267,39 @@ export function buildReceiptDocument(
     })
   }
   if (isNonZero(sale.serviceChargeTotal)) {
-    blocks.push({ kind: 'kv', label: 'Service', value: money(sale.serviceChargeTotal, currency) })
+    blocks.push({
+      kind: 'kv',
+      label: 'Service',
+      value: money(sale.serviceChargeTotal, currency),
+    })
   }
   if (isNonZero(sale.deliveryFee)) {
-    blocks.push({ kind: 'kv', label: 'Delivery', value: money(sale.deliveryFee, currency) })
+    blocks.push({
+      kind: 'kv',
+      label: 'Delivery',
+      value: money(sale.deliveryFee, currency),
+    })
   }
   if (isNonZero(sale.taxTotal)) {
-    blocks.push({ kind: 'kv', label: 'Tax', value: money(sale.taxTotal, currency) })
+    blocks.push({
+      kind: 'kv',
+      label: 'Tax',
+      value: money(sale.taxTotal, currency),
+    })
   }
   if (isNonZero(sale.tipTotal)) {
-    blocks.push({ kind: 'kv', label: 'Tip', value: money(sale.tipTotal, currency) })
+    blocks.push({
+      kind: 'kv',
+      label: 'Tip',
+      value: money(sale.tipTotal, currency),
+    })
   }
   if (isNonZero(sale.roundingTotal)) {
-    blocks.push({ kind: 'kv', label: 'Rounding', value: money(sale.roundingTotal, currency) })
+    blocks.push({
+      kind: 'kv',
+      label: 'Rounding',
+      value: money(sale.roundingTotal, currency),
+    })
   }
   blocks.push({
     kind: 'kv',
@@ -275,7 +334,11 @@ export function buildReceiptDocument(
       })
     }
   }
-  blocks.push({ kind: 'kv', label: 'Paid', value: money(sale.amountPaid, currency) })
+  blocks.push({
+    kind: 'kv',
+    label: 'Paid',
+    value: money(sale.amountPaid, currency),
+  })
   if (isNonZero(sale.changeDue)) {
     blocks.push({
       kind: 'kv',
@@ -286,7 +349,10 @@ export function buildReceiptDocument(
   }
 
   // --- Loyalty --------------------------------------------------------------
-  if (template.showLoyalty && (sale.loyaltyPointsEarned || sale.loyaltyPointsBalance)) {
+  if (
+    template.showLoyalty &&
+    (sale.loyaltyPointsEarned || sale.loyaltyPointsBalance)
+  ) {
     blocks.push({ kind: 'divider', style: 'dashed' })
     if (sale.loyaltyPointsEarned) {
       blocks.push({
@@ -295,7 +361,10 @@ export function buildReceiptDocument(
         value: String(sale.loyaltyPointsEarned),
       })
     }
-    if (sale.loyaltyPointsBalance !== null && sale.loyaltyPointsBalance !== undefined) {
+    if (
+      sale.loyaltyPointsBalance !== null &&
+      sale.loyaltyPointsBalance !== undefined
+    ) {
       blocks.push({
         kind: 'kv',
         label: 'Points balance',
@@ -307,7 +376,11 @@ export function buildReceiptDocument(
   // --- Footer ---------------------------------------------------------------
   blocks.push({ kind: 'divider' })
   if (template.showBarcode) {
-    blocks.push({ kind: 'barcode', value: sale.documentNumber, label: sale.documentNumber })
+    blocks.push({
+      kind: 'barcode',
+      value: sale.documentNumber,
+      label: sale.documentNumber,
+    })
   }
   if (template.showQr) {
     blocks.push({

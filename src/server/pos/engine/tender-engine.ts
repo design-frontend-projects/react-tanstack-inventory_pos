@@ -272,8 +272,7 @@ export function allocateTenders(
   // non-cash tender was over-applied.
   if (changeToAssign.greaterThan(0)) {
     const culprit = allocations.find(
-      (allocation) =>
-        !isCashLike(allocation.kind) && !allocation.errors.length,
+      (allocation) => !isCashLike(allocation.kind) && !allocation.errors.length,
     )
     if (culprit) {
       culprit.errors.push('OVER_TENDER_NOT_ALLOWED')

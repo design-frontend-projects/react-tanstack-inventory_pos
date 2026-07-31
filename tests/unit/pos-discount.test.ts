@@ -147,7 +147,9 @@ describe('distributeSaleDiscount', () => {
   })
 
   it('returns zeros for a zero discount', () => {
-    const shares = distributeSaleDiscount('0', [{ lineId: 'a', netAmount: '100' }])
+    const shares = distributeSaleDiscount('0', [
+      { lineId: 'a', netAmount: '100' },
+    ])
     expect(shares).toEqual([{ lineId: 'a', amount: '0.00' }])
   })
 })
@@ -223,10 +225,18 @@ describe('loyalty valuation', () => {
 
   it('computes the maximum redeemable points', () => {
     expect(
-      maxRedeemablePoints(LOYALTY, { pointsBalance: 1000, walletBalance: '0' }, '30'),
+      maxRedeemablePoints(
+        LOYALTY,
+        { pointsBalance: 1000, walletBalance: '0' },
+        '30',
+      ),
     ).toBe(300)
     expect(
-      maxRedeemablePoints(LOYALTY, { pointsBalance: 50, walletBalance: '0' }, '1000'),
+      maxRedeemablePoints(
+        LOYALTY,
+        { pointsBalance: 50, walletBalance: '0' },
+        '1000',
+      ),
     ).toBe(0)
   })
 

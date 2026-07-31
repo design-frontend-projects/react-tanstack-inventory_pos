@@ -29,6 +29,14 @@ import {
   Field,
   fieldInputClassName,
 } from '#/components/forms/drawer-form'
+import { LookupOptionSelect } from '#/components/data/lookup-select'
+import {
+  usePlatCountries,
+  usePlatCurrencies,
+  usePlatLanguages,
+  usePlatTimezones,
+} from '#/features/platform/use-plat-lookups'
+import type { LookupOption } from '#/features/lookups/lookup-types'
 import {
   getErrorMessage,
   notifyError,
@@ -755,6 +763,29 @@ type TenantEditValues = {
   notes: string | null
 }
 
+// Minimal LookupOption shape for the platform catalogs, which have no tenant
+// overrides to merge.
+function toPlatOption(id: string, code: string, label: string): LookupOption {
+  return {
+    id,
+    code,
+    label,
+    labelAr: null,
+    description: null,
+    color: null,
+    icon: null,
+    sortOrder: 0,
+    isDefault: false,
+    isSystem: true,
+    isOverridden: false,
+    isHidden: false,
+    isActive: true,
+    isFavorite: false,
+    parentCode: null,
+    metadata: null,
+  }
+}
+
 function TenantEditDrawer({
   open,
   onOpenChange,
@@ -823,6 +854,43 @@ function TenantEditDrawer({
         [key]: event.target.value.length > 0 ? event.target.value : null,
       }))
 
+  // Platform-scoped reads: this drawer runs under `_platform`, where there is
+  // no active tenant, so the tenant-scoped geo hooks would return nothing.
+  const countries = usePlatCountries()
+  const currencies = usePlatCurrencies()
+  const timezones = usePlatTimezones()
+  const languages = usePlatLanguages()
+
+  const countryOptions = React.useMemo(
+    () =>
+      (countries.data ?? []).map((row) =>
+        toPlatOption(row.id, row.code, `${row.flagEmoji ?? ''} ${row.name}`.trim()),
+      ),
+    [countries.data],
+  )
+  const currencyOptions = React.useMemo(
+    () =>
+      (currencies.data ?? []).map((row) =>
+        toPlatOption(row.id, row.code, `${row.code} — ${row.name}`),
+      ),
+    [currencies.data],
+  )
+  const timezoneOptions = React.useMemo(
+    () =>
+      (timezones.data ?? []).map((row) =>
+        toPlatOption(row.id, row.ianaName, row.ianaName),
+      ),
+    [timezones.data],
+  )
+  // Only locales the app actually ships a UI translation for.
+  const localeOptions = React.useMemo(
+    () =>
+      (languages.data ?? [])
+        .filter((row) => row.isAppLocale)
+        .map((row) => toPlatOption(row.id, row.code, row.nativeName ?? row.name)),
+    [languages.data],
+  )
+
   return (
     <DrawerForm
       open={open}
@@ -844,44 +912,53 @@ function TenantEditDrawer({
       </Field>
       <div className="grid grid-cols-2 gap-3">
         <Field label="Country">
-          <input
-            value={values.country ?? ''}
-            onChange={setText('country')}
-            className={fieldInputClassName}
+          <LookupOptionSelect
+            value={values.country}
+            onChange={(code) =>
+              setValues((previous) => ({ ...previous, country: code }))
+            }
+            options={countryOptions}
+            isLoading={countries.isLoading}
+            searchable
+            placeholder="Select country"
           />
         </Field>
-        <Field label="Currency" hint="3-letter code">
-          <input
-            value={values.defaultCurrency ?? ''}
-            onChange={setText('defaultCurrency')}
-            maxLength={3}
-            className={fieldInputClassName}
+        <Field label="Currency" hint="ISO 4217">
+          <LookupOptionSelect
+            value={values.defaultCurrency}
+            onChange={(code) =>
+              setValues((previous) => ({ ...previous, defaultCurrency: code }))
+            }
+            options={currencyOptions}
+            isLoading={currencies.isLoading}
+            searchable
+            placeholder="Select currency"
           />
         </Field>
         <Field label="Locale">
-          <select
-            value={values.defaultLocale ?? ''}
-            onChange={(event) =>
+          <LookupOptionSelect
+            value={values.defaultLocale}
+            onChange={(code) =>
               setValues((previous) => ({
                 ...previous,
-                defaultLocale:
-                  event.target.value === ''
-                    ? null
-                    : (event.target.value as 'en' | 'ar'),
+                defaultLocale: (code as 'en' | 'ar' | null) ?? null,
               }))
             }
-            className={fieldInputClassName}
-          >
-            <option value="">—</option>
-            <option value="en">English</option>
-            <option value="ar">العربية</option>
-          </select>
+            options={localeOptions}
+            isLoading={languages.isLoading}
+            placeholder="Select locale"
+          />
         </Field>
         <Field label="Timezone">
-          <input
-            value={values.timezone ?? ''}
-            onChange={setText('timezone')}
-            className={fieldInputClassName}
+          <LookupOptionSelect
+            value={values.timezone}
+            onChange={(code) =>
+              setValues((previous) => ({ ...previous, timezone: code }))
+            }
+            options={timezoneOptions}
+            isLoading={timezones.isLoading}
+            searchable
+            placeholder="Select timezone"
           />
         </Field>
       </div>

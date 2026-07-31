@@ -282,7 +282,13 @@
     "schoolReportsAcademics": "Academic Analytics",
     "schoolReportsOperations": "Operations Analytics",
     "schoolSettings": "School Settings",
-    "schoolOnboarding": "Setup Wizard"
+    "schoolOnboarding": "Setup Wizard",
+    "systemOrganization": "Organization Profile",
+    "systemLookups": "Lookups & Reference Data",
+    "systemGeography": "Geography & Zones",
+    "platformReference": "Reference Data",
+    "platformLookups": "Lookup Catalog",
+    "platformGeography": "Geography & Currency"
   },
   "platform": {
     "shellTitle": "SaaS Control Center",

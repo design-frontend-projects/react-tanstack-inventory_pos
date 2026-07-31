@@ -2,7 +2,12 @@ import { z } from 'zod'
 
 const decimalInput = z.union([z.number(), z.string().regex(/^-?\d+(\.\d+)?$/)])
 
-export const posOrderTypeSchema = z.enum(['COUNTER', 'DINE_IN', 'TAKEAWAY', 'DELIVERY'])
+export const posOrderTypeSchema = z.enum([
+  'COUNTER',
+  'DINE_IN',
+  'TAKEAWAY',
+  'DELIVERY',
+])
 export const paymentMethodSchema = z.enum([
   'CASH',
   'CARD',

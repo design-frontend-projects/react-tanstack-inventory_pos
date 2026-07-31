@@ -31,10 +31,7 @@ import type {
   OrderTotals,
   TotalsChargeKind,
 } from '#/server/pricing/document-totals'
-import type {
-  TaxComponent,
-  TaxSummaryRow,
-} from '#/server/pricing/tax-engine'
+import type { TaxComponent, TaxSummaryRow } from '#/server/pricing/tax-engine'
 import type { RoundingMode } from '#/server/pricing/rounding'
 import type {
   PromotionApplication,
@@ -190,7 +187,10 @@ export function computeCartTotals(
           [...promotionRules],
           ctx.now,
         )
-      : { applications: [] as Array<PromotionApplication>, totalDiscount: '0.00' }
+      : {
+          applications: [] as Array<PromotionApplication>,
+          totalDiscount: '0.00',
+        }
 
   const promoTotal = dec(evaluation.totalDiscount)
 
@@ -210,7 +210,10 @@ export function computeCartTotals(
 
   const manualSaleDiscountTotal = saleDiscounts
     .filter((discount) => !discount.promotionId)
-    .reduce((acc, discount) => acc.plus(clampNonNegative(discount.amount)), dec(0))
+    .reduce(
+      (acc, discount) => acc.plus(clampNonNegative(discount.amount)),
+      dec(0),
+    )
 
   const saleAllocation = new Map(
     distributeSaleDiscount(
@@ -263,9 +266,7 @@ export function computeCartTotals(
     ...charge,
     // 7. Tips are never taxed regardless of configuration.
     taxAmount:
-      charge.kind === 'TIP'
-        ? '0'
-        : (chargeTax.lines[index]?.taxTotal ?? '0'),
+      charge.kind === 'TIP' ? '0' : (chargeTax.lines[index]?.taxTotal ?? '0'),
   }))
 
   const pricedLines: Array<PricedCartLine> = netLines.map((entry) => {
@@ -273,7 +274,9 @@ export function computeCartTotals(
     const taxAmount = dec(tax?.taxTotal ?? 0)
     // Inclusive pricing means the tax engine backed the net out of the gross, so
     // the line's true net is what it reports, not what we sent in.
-    const net = ctx.pricesIncludeTax ? dec(tax?.netAmount ?? entry.net) : entry.net
+    const net = ctx.pricesIncludeTax
+      ? dec(tax?.netAmount ?? entry.net)
+      : entry.net
     const discountTotal = entry.manualDiscount
       .plus(entry.promoShare)
       .plus(entry.saleShare)

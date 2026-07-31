@@ -100,7 +100,9 @@ export function evaluateDiscount(
   }
 
   const maxPercent =
-    request.scope === 'LINE' ? dec(limits.maxLinePercent) : dec(limits.maxSalePercent)
+    request.scope === 'LINE'
+      ? dec(limits.maxLinePercent)
+      : dec(limits.maxSalePercent)
   const maxAmount = net.times(maxPercent).dividedBy(100)
   if (capped.greaterThan(maxAmount)) {
     violations.push('EXCEEDS_MAX')
@@ -130,7 +132,8 @@ export function evaluateDiscount(
       capped.greaterThanOrEqualTo(dec(limits.approvalAboveAmount)))
 
   const blocking = violations.filter(
-    (violation) => violation === 'BELOW_COST' || violation === 'REASON_REQUIRED',
+    (violation) =>
+      violation === 'BELOW_COST' || violation === 'REASON_REQUIRED',
   )
 
   return {

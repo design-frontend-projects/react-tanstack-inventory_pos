@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '#/components/ui/dialog'
 import { Input } from '#/components/ui/input'
+import { LookupSelect } from '#/components/data/lookup-select'
 import {
   useSupplierCategories,
   useSupplierMutations,
@@ -34,8 +35,6 @@ export type SupplierFormValues = {
   isPreferred: boolean
   isActive: boolean
 }
-
-const STATUS_OPTIONS = ['active', 'on_hold', 'blocked'] as const
 
 type FormState = {
   code: string
@@ -241,17 +240,12 @@ export function SupplierFormDialog({
               />
             </Field>
             <Field label="Status">
-              <select
+              <LookupSelect
+                typeCode="purchase.supplier_status"
                 value={form.statusCode}
-                onChange={(event) => set('statusCode', event.target.value)}
-                className="h-9 w-full rounded-lg border border-border bg-card px-3 text-sm capitalize outline-none focus:border-primary/50"
-              >
-                {STATUS_OPTIONS.map((status) => (
-                  <option key={status} value={status}>
-                    {status.replace(/_/g, ' ')}
-                  </option>
-                ))}
-              </select>
+                onChange={(code) => set('statusCode', code ?? '')}
+                allowClear={false}
+              />
             </Field>
           </div>
 

@@ -215,6 +215,9 @@ export type AppNavRouteTo =
   | '/settings/users'
   | '/settings/notifications'
   | '/settings/integrations'
+  | '/settings/organization'
+  | '/settings/lookups'
+  | '/settings/geography'
 
   | '/school'
   | '/school/setup'
@@ -1777,6 +1780,36 @@ export const appNavSections: AppNavSection[] = [
         fallbackTitle: 'Integrations',
         keywords: ['integrations', 'apis', 'connections', 'webhooks'],
         permissions: ['tenant.manage_settings', 'res.settings.manage'],
+      },
+      {
+        id: 'settings-organization',
+        sectionId: 'systemAdmin',
+        to: '/settings/organization',
+        icon: Building2,
+        titleKey: 'nav.systemOrganization',
+        fallbackTitle: 'Organization Profile',
+        keywords: ['organization', 'company', 'profile', 'address', 'currency', 'timezone', 'tax'],
+        permissions: ['tenant.view'],
+      },
+      {
+        id: 'settings-lookups',
+        sectionId: 'systemAdmin',
+        to: '/settings/lookups',
+        icon: ListOrdered,
+        titleKey: 'nav.systemLookups',
+        fallbackTitle: 'Lookups & Reference Data',
+        keywords: ['lookup', 'reference', 'code list', 'dropdown', 'options', 'master data'],
+        permissions: ['lookup.view'],
+      },
+      {
+        id: 'settings-geography',
+        sectionId: 'systemAdmin',
+        to: '/settings/geography',
+        icon: MapPinned,
+        titleKey: 'nav.systemGeography',
+        fallbackTitle: 'Geography & Zones',
+        keywords: ['country', 'state', 'city', 'area', 'delivery zone', 'geography'],
+        permissions: ['lookup.view'],
       },
     ],
   },

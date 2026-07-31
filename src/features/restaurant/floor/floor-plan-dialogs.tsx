@@ -44,11 +44,13 @@ export function AreaDialog({
   onOpenChange,
   branchId,
   area,
+  defaultDisplayOrder = 0,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   branchId: string
   area: AreaDialogValues | null
+  defaultDisplayOrder?: number
 }) {
   const { createDiningArea, updateDiningArea } = useFloorMutations()
   const [code, setCode] = React.useState('')
@@ -62,11 +64,11 @@ export function AreaDialog({
     if (open) {
       setCode(area?.code ?? '')
       setName(area?.name ?? '')
-      setDisplayOrder(String(area?.displayOrder ?? 0))
+      setDisplayOrder(String(area?.displayOrder ?? defaultDisplayOrder))
       setIsActive(area?.isActive === false ? 'no' : 'yes')
       setError(null)
     }
-  }, [open, area])
+  }, [open, area, defaultDisplayOrder])
 
   async function submit() {
     setError(null)
@@ -171,12 +173,14 @@ export function SectionDialog({
   branchId,
   diningAreaId,
   section,
+  defaultDisplayOrder = 0,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
   branchId: string
   diningAreaId: string
   section: SectionDialogValues | null
+  defaultDisplayOrder?: number
 }) {
   const { createSection, updateSection } = useFloorMutations()
   const [code, setCode] = React.useState('')
@@ -190,11 +194,11 @@ export function SectionDialog({
     if (open) {
       setCode(section?.code ?? '')
       setName(section?.name ?? '')
-      setDisplayOrder(String(section?.displayOrder ?? 0))
+      setDisplayOrder(String(section?.displayOrder ?? defaultDisplayOrder))
       setIsActive(section?.isActive === false ? 'no' : 'yes')
       setError(null)
     }
-  }, [open, section])
+  }, [open, section, defaultDisplayOrder])
 
   async function submit() {
     setError(null)

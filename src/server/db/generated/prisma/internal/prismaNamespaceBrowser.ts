@@ -436,6 +436,16 @@ export const ModelName = {
   HrExpenseClaim: 'HrExpenseClaim',
   HrExpenseClaimLine: 'HrExpenseClaimLine',
   HrExpenseReimbursement: 'HrExpenseReimbursement',
+  LkpCurrency: 'LkpCurrency',
+  LkpCountry: 'LkpCountry',
+  LkpState: 'LkpState',
+  LkpCity: 'LkpCity',
+  LkpArea: 'LkpArea',
+  LkpTimezone: 'LkpTimezone',
+  LkpLanguage: 'LkpLanguage',
+  LkpLookupType: 'LkpLookupType',
+  LkpLookupValue: 'LkpLookupValue',
+  LkpTenantValueState: 'LkpTenantValueState',
   PlatUser: 'PlatUser',
   PlatUserPermission: 'PlatUserPermission',
   PlatTenantDomain: 'PlatTenantDomain',
@@ -8585,6 +8595,252 @@ export const HrExpenseReimbursementScalarFieldEnum = {
 } as const
 
 export type HrExpenseReimbursementScalarFieldEnum = (typeof HrExpenseReimbursementScalarFieldEnum)[keyof typeof HrExpenseReimbursementScalarFieldEnum]
+
+
+export const LkpCurrencyScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  numericCode: 'numericCode',
+  name: 'name',
+  nameAr: 'nameAr',
+  symbol: 'symbol',
+  symbolNative: 'symbolNative',
+  decimalPlaces: 'decimalPlaces',
+  isCrypto: 'isCrypto',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpCurrencyScalarFieldEnum = (typeof LkpCurrencyScalarFieldEnum)[keyof typeof LkpCurrencyScalarFieldEnum]
+
+
+export const LkpCountryScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  alpha3Code: 'alpha3Code',
+  numericCode: 'numericCode',
+  name: 'name',
+  nameAr: 'nameAr',
+  officialName: 'officialName',
+  callingCode: 'callingCode',
+  currencyId: 'currencyId',
+  defaultCurrency: 'defaultCurrency',
+  defaultTimezone: 'defaultTimezone',
+  defaultLocale: 'defaultLocale',
+  region: 'region',
+  subregion: 'subregion',
+  flagEmoji: 'flagEmoji',
+  postalCodeRegex: 'postalCodeRegex',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpCountryScalarFieldEnum = (typeof LkpCountryScalarFieldEnum)[keyof typeof LkpCountryScalarFieldEnum]
+
+
+export const LkpStateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countryId: 'countryId',
+  countryCode: 'countryCode',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  type: 'type',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpStateScalarFieldEnum = (typeof LkpStateScalarFieldEnum)[keyof typeof LkpStateScalarFieldEnum]
+
+
+export const LkpCityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countryId: 'countryId',
+  countryCode: 'countryCode',
+  stateId: 'stateId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  postalCode: 'postalCode',
+  timezone: 'timezone',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  isCapital: 'isCapital',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpCityScalarFieldEnum = (typeof LkpCityScalarFieldEnum)[keyof typeof LkpCityScalarFieldEnum]
+
+
+export const LkpAreaScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cityId: 'cityId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  postalCode: 'postalCode',
+  deliveryFee: 'deliveryFee',
+  minOrderAmount: 'minOrderAmount',
+  etaMinutes: 'etaMinutes',
+  isDeliverable: 'isDeliverable',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpAreaScalarFieldEnum = (typeof LkpAreaScalarFieldEnum)[keyof typeof LkpAreaScalarFieldEnum]
+
+
+export const LkpTimezoneScalarFieldEnum = {
+  id: 'id',
+  ianaName: 'ianaName',
+  name: 'name',
+  nameAr: 'nameAr',
+  abbreviation: 'abbreviation',
+  countryCode: 'countryCode',
+  utcOffsetMinutes: 'utcOffsetMinutes',
+  dstOffsetMinutes: 'dstOffsetMinutes',
+  isDeprecated: 'isDeprecated',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpTimezoneScalarFieldEnum = (typeof LkpTimezoneScalarFieldEnum)[keyof typeof LkpTimezoneScalarFieldEnum]
+
+
+export const LkpLanguageScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  code3: 'code3',
+  name: 'name',
+  nameAr: 'nameAr',
+  nativeName: 'nativeName',
+  direction: 'direction',
+  isAppLocale: 'isAppLocale',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpLanguageScalarFieldEnum = (typeof LkpLanguageScalarFieldEnum)[keyof typeof LkpLanguageScalarFieldEnum]
+
+
+export const LkpLookupTypeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  description: 'description',
+  moduleKey: 'moduleKey',
+  sourceKind: 'sourceKind',
+  sourceRef: 'sourceRef',
+  isLocked: 'isLocked',
+  isHierarchical: 'isHierarchical',
+  allowTenantValues: 'allowTenantValues',
+  allowHide: 'allowHide',
+  allowRename: 'allowRename',
+  isSystem: 'isSystem',
+  icon: 'icon',
+  metadataSchema: 'metadataSchema',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpLookupTypeScalarFieldEnum = (typeof LkpLookupTypeScalarFieldEnum)[keyof typeof LkpLookupTypeScalarFieldEnum]
+
+
+export const LkpLookupValueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  typeId: 'typeId',
+  parentId: 'parentId',
+  code: 'code',
+  label: 'label',
+  labelAr: 'labelAr',
+  description: 'description',
+  color: 'color',
+  icon: 'icon',
+  enumValue: 'enumValue',
+  isDefault: 'isDefault',
+  isSystem: 'isSystem',
+  metadata: 'metadata',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpLookupValueScalarFieldEnum = (typeof LkpLookupValueScalarFieldEnum)[keyof typeof LkpLookupValueScalarFieldEnum]
+
+
+export const LkpTenantValueStateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scope: 'scope',
+  targetId: 'targetId',
+  isHidden: 'isHidden',
+  isFavorite: 'isFavorite',
+  labelOverride: 'labelOverride',
+  labelArOverride: 'labelArOverride',
+  colorOverride: 'colorOverride',
+  sortOrderOverride: 'sortOrderOverride',
+  metadataOverride: 'metadataOverride',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpTenantValueStateScalarFieldEnum = (typeof LkpTenantValueStateScalarFieldEnum)[keyof typeof LkpTenantValueStateScalarFieldEnum]
 
 
 export const PlatUserScalarFieldEnum = {

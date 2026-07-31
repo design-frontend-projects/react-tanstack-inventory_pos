@@ -17,11 +17,15 @@ import { getEffectiveSettings } from '#/server/pos/config-service'
 import { priceCart } from '#/server/pos/price-cart-service'
 import { redeemStoreCreditInTx } from '#/server/pos/store-credit-service'
 import { serializeOptionsFor, serializePosSaleFull } from '#/server/pos/pos-dto'
+import { broadcastPosEvent } from '#/server/realtime/broadcast'
 import * as configRepo from '#/server/repos/pos-config-repo'
 import * as opsRepo from '#/server/repos/pos-ops-repo'
 import * as growthRepo from '#/server/repos/res-growth-repo'
 import type { TenderRule } from '#/server/pos/engine/tender-engine'
-import type { PriceCartInput, PricedCartResult } from '#/server/pos/price-cart-service'
+import type {
+  PriceCartInput,
+  PricedCartResult,
+} from '#/server/pos/price-cart-service'
 import type {
   PaymentMethod,
   PosOrderType,
@@ -127,8 +131,14 @@ export async function completeCheckout(
   // Anti-tamper gate. `priceCart` performs no writes precisely so it can be run
   // here against the catalog and compared with what the client claims.
   if (input.clientGrandTotal) {
-    const difference = dec(priced.totals.grandTotal).minus(dec(input.clientGrandTotal))
-    if (!difference.abs().lessThanOrEqualTo(dec(settings.offlinePriceToleranceAmount))) {
+    const difference = dec(priced.totals.grandTotal).minus(
+      dec(input.clientGrandTotal),
+    )
+    if (
+      !difference
+        .abs()
+        .lessThanOrEqualTo(dec(settings.offlinePriceToleranceAmount))
+    ) {
       if (!input.allowVariance) {
         throw new ValidationError(
           `Prices changed since this cart was priced (server ${priced.totals.grandTotal}, client ${input.clientGrandTotal}). Re-scan the basket.`,
@@ -160,7 +170,11 @@ export async function completeCheckout(
       roundingMode: settings.roundingMode,
       precision: settings.roundingPrecision,
       hasCustomer: Boolean(input.customerId),
-      creditHeadroom: await resolveCreditHeadroom(tenantId, input.customerId, settings),
+      creditHeadroom: await resolveCreditHeadroom(
+        tenantId,
+        input.customerId,
+        settings,
+      ),
     },
   )
 
@@ -169,7 +183,8 @@ export async function completeCheckout(
       .map((entry) => `${entry.methodCode}: ${entry.error}`)
       .join('; ')
     throw new ValidationError(
-      reason || `Sale is not fully settled — ${tenderState.remaining} remaining`,
+      reason ||
+        `Sale is not fully settled — ${tenderState.remaining} remaining`,
     )
   }
 
@@ -201,7 +216,9 @@ export async function completeCheckout(
 
       // 2. Lock the session and assert it is open.
       if (input.posSessionId) {
-        const sessions = await tx.$queryRaw<Array<{ id: string; status: string }>>`
+        const sessions = await tx.$queryRaw<
+          Array<{ id: string; status: string }>
+        >`
           SELECT "id", "status" FROM "pos_sessions"
           WHERE "id" = ${input.posSessionId}::uuid AND "tenant_id" = ${tenantId}::uuid
           FOR UPDATE
@@ -257,7 +274,8 @@ export async function completeCheckout(
           locationId,
           cashierProfileId: context.profileId,
           salesPersonProfileId: input.salesPersonProfileId ?? null,
-          orderType: (input.orderType ?? settings.defaultOrderType) as PosOrderType,
+          orderType: (input.orderType ??
+            settings.defaultOrderType) as PosOrderType,
           saleKind: input.saleKind ?? 'SALE',
           originChannel: input.originChannel ?? 'ONLINE',
           status: 'OPEN',
@@ -266,7 +284,9 @@ export async function completeCheckout(
           baseCurrencyCode: priced.currencyCode,
           idempotencyKey: input.idempotencyKey ?? null,
           deviceId: input.deviceId ?? null,
-          clientCreatedAt: input.clientCreatedAt ? new Date(input.clientCreatedAt) : null,
+          clientCreatedAt: input.clientCreatedAt
+            ? new Date(input.clientCreatedAt)
+            : null,
           offlineCapturedAt:
             input.originChannel === 'OFFLINE_REPLAY' && input.clientCreatedAt
               ? new Date(input.clientCreatedAt)
@@ -293,8 +313,13 @@ export async function completeCheckout(
       const trackingByLine = new Map(
         (input.lineTracking ?? []).map((entry) => [entry.lineId, entry]),
       )
-      const metaByLine = new Map(priced.lineMeta.map((meta) => [meta.lineId, meta]))
-      const createdLines: Array<{ id: string; source: (typeof priced.lines)[number] }> = []
+      const metaByLine = new Map(
+        priced.lineMeta.map((meta) => [meta.lineId, meta]),
+      )
+      const createdLines: Array<{
+        id: string
+        source: (typeof priced.lines)[number]
+      }> = []
 
       let lineNo = 0
       for (const line of priced.lines) {
@@ -388,7 +413,8 @@ export async function completeCheckout(
           // An offline replay always posts, even into negative stock: the goods
           // physically left the shelf hours ago, so a negative balance is the
           // truth, not an error.
-          allowNegative: settings.allowNegativeSale || Boolean(input.allowVariance),
+          allowNegative:
+            settings.allowNegativeSale || Boolean(input.allowVariance),
         })
         await tx.posSaleLine.update({
           where: { id: entry.id },
@@ -448,17 +474,24 @@ export async function completeCheckout(
           if (!code) {
             throw new ValidationError('A gift card tender needs the card code')
           }
-          const redemption = await redeemGiftCardInTx(tx, tenantId, context.profileId, {
-            code,
-            amount: allocation.baseAmount,
-            reference: documentNumber,
-          })
+          const redemption = await redeemGiftCardInTx(
+            tx,
+            tenantId,
+            context.profileId,
+            {
+              code,
+              amount: allocation.baseAmount,
+              reference: documentNumber,
+            },
+          )
           giftCardId = redemption.cardId
         }
 
         if (allocation.kind === 'STORE_CREDIT') {
           if (!input.customerId) {
-            throw new ValidationError('Store credit needs a customer on the sale')
+            throw new ValidationError(
+              'Store credit needs a customer on the sale',
+            )
           }
           const redemption = await redeemStoreCreditInTx(tx, tenantId, {
             customerId: input.customerId,
@@ -508,7 +541,11 @@ export async function completeCheckout(
 
       // 10. Promotion usage counters.
       for (const application of priced.promotionApplications) {
-        await growthRepo.incrementPromotionUse(tenantId, application.promotionId, tx)
+        await growthRepo.incrementPromotionUse(
+          tenantId,
+          application.promotionId,
+          tx,
+        )
         await tx.resPromotionApplication.create({
           data: {
             tenantId,
@@ -604,9 +641,16 @@ export async function completeCheckout(
         } as never,
       })
 
+      // Fire after the transaction body so a broadcast can never be sent for a
+      // sale that then rolls back.
+      queueMicrotask(() => broadcastPosEvent(tenantId, ['sales', 'cash']))
+
       return { sale: completed, duplicate: false }
     },
-    { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead, timeout: 30_000 },
+    {
+      isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead,
+      timeout: 30_000,
+    },
   )
 
   return {
@@ -642,7 +686,10 @@ async function buildTenderRules(
       }
     }
     if (method.kind === 'STORE_CREDIT' && input.customerId) {
-      const account = await opsRepo.findLoyaltyAccount(tenantId, input.customerId)
+      const account = await opsRepo.findLoyaltyAccount(
+        tenantId,
+        input.customerId,
+      )
       availableBalance = account?.walletBalance.toString() ?? '0'
     }
     if (method.kind === 'LOYALTY_POINTS' && input.customerId) {
@@ -661,9 +708,9 @@ async function buildTenderRules(
       allowChange: method.allowChange,
       allowOverTender: method.allowOverTender,
       requiresReference: method.requiresReference,
-      minAmount: method.minAmount,
-      maxAmount: method.maxAmount,
-      surchargePercent: method.surchargePercent,
+      minAmount: method.minAmount?.toString() ?? null,
+      maxAmount: method.maxAmount?.toString() ?? null,
+      surchargePercent: method.surchargePercent?.toString() ?? null,
       availableBalance,
     })
   }
@@ -725,7 +772,9 @@ export async function parkSale(
     const warehouseId = priced.warehouseId ?? settings.defaultWarehouseId
     const locationId = settings.defaultLocationId
     if (!warehouseId || !locationId) {
-      throw new ValidationError('POS settings must define a default warehouse and location')
+      throw new ValidationError(
+        'POS settings must define a default warehouse and location',
+      )
     }
 
     return tx.posSale.create({
@@ -738,13 +787,16 @@ export async function parkSale(
         warehouseId,
         locationId,
         cashierProfileId: context.profileId,
-        orderType: (input.orderType ?? settings.defaultOrderType) as PosOrderType,
+        orderType: (input.orderType ??
+          settings.defaultOrderType) as PosOrderType,
         saleKind: input.saleKind ?? 'SALE',
         status: 'PARKED',
         parkedName: input.parkedName ?? null,
         parkedAt: now,
         parkedByProfileId: context.profileId,
-        holdExpiresAt: new Date(now.getTime() + settings.parkedOrderTtlMinutes * 60_000),
+        holdExpiresAt: new Date(
+          now.getTime() + settings.parkedOrderTtlMinutes * 60_000,
+        ),
         saleDate: now,
         currencyCode: priced.currencyCode,
         subtotal: priced.totals.subtotal,
@@ -772,7 +824,12 @@ export async function parkSale(
           })),
         },
       },
-      include: { lines: true, payments: true, saleDiscounts: true, saleCharges: true },
+      include: {
+        lines: true,
+        payments: true,
+        saleDiscounts: true,
+        saleCharges: true,
+      },
     })
   })
 
@@ -821,7 +878,11 @@ export async function discardParkedSale(
   await prisma.$transaction(async (tx) => {
     await tx.posSale.update({
       where: { id },
-      data: { status: 'VOIDED', voidedAt: new Date(), voidedByProfileId: context.profileId },
+      data: {
+        status: 'VOIDED',
+        voidedAt: new Date(),
+        voidedByProfileId: context.profileId,
+      },
     })
     await createAuditLog(
       {

@@ -124,9 +124,15 @@ describe('price list ranking', () => {
       registerPriceListId: 'reg',
       defaultPriceListId: 'def',
     })
-    expect(rankPriceList('cust', context)).toBeGreaterThan(rankPriceList('grp', context))
-    expect(rankPriceList('grp', context)).toBeGreaterThan(rankPriceList('reg', context))
-    expect(rankPriceList('reg', context)).toBeGreaterThan(rankPriceList('def', context))
+    expect(rankPriceList('cust', context)).toBeGreaterThan(
+      rankPriceList('grp', context),
+    )
+    expect(rankPriceList('grp', context)).toBeGreaterThan(
+      rankPriceList('reg', context),
+    )
+    expect(rankPriceList('reg', context)).toBeGreaterThan(
+      rankPriceList('def', context),
+    )
     expect(rankPriceList('other', context)).toBe(0)
   })
 })
@@ -163,9 +169,15 @@ describe('resolveRetailPrice', () => {
       rule({ id: 'tier10', minQty: '10', unitPrice: '90' }),
       rule({ id: 'tier50', minQty: '50', unitPrice: '80' }),
     ]
-    expect(resolveRetailPrice('100', rules, ctx({ quantity: '5' })).unitPrice).toBe('100')
-    expect(resolveRetailPrice('100', rules, ctx({ quantity: '10' })).unitPrice).toBe('90')
-    expect(resolveRetailPrice('100', rules, ctx({ quantity: '999' })).unitPrice).toBe('80')
+    expect(
+      resolveRetailPrice('100', rules, ctx({ quantity: '5' })).unitPrice,
+    ).toBe('100')
+    expect(
+      resolveRetailPrice('100', rules, ctx({ quantity: '10' })).unitPrice,
+    ).toBe('90')
+    expect(
+      resolveRetailPrice('100', rules, ctx({ quantity: '999' })).unitPrice,
+    ).toBe('80')
   })
 
   it('prefers a variant-specific price over the product wildcard', () => {
@@ -216,9 +228,24 @@ describe('resolveRetailPrice', () => {
   it('lists the quantity breaks of the winning list only', () => {
     const breaks = listQuantityBreaks(
       [
-        rule({ id: 'a', priceListId: 'cust-list', minQty: '1', unitPrice: '90' }),
-        rule({ id: 'b', priceListId: 'cust-list', minQty: '10', unitPrice: '80' }),
-        rule({ id: 'c', priceListId: 'default-list', minQty: '1', unitPrice: '100' }),
+        rule({
+          id: 'a',
+          priceListId: 'cust-list',
+          minQty: '1',
+          unitPrice: '90',
+        }),
+        rule({
+          id: 'b',
+          priceListId: 'cust-list',
+          minQty: '10',
+          unitPrice: '80',
+        }),
+        rule({
+          id: 'c',
+          priceListId: 'default-list',
+          minQty: '1',
+          unitPrice: '100',
+        }),
       ],
       ctx({ customerPriceListId: 'cust-list' }),
     )

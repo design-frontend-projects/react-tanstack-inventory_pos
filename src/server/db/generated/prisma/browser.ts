@@ -1943,6 +1943,56 @@ export type HrExpenseClaimLine = Prisma.HrExpenseClaimLineModel
  */
 export type HrExpenseReimbursement = Prisma.HrExpenseReimbursementModel
 /**
+ * Model LkpCurrency
+ * 
+ */
+export type LkpCurrency = Prisma.LkpCurrencyModel
+/**
+ * Model LkpCountry
+ * 
+ */
+export type LkpCountry = Prisma.LkpCountryModel
+/**
+ * Model LkpState
+ * 
+ */
+export type LkpState = Prisma.LkpStateModel
+/**
+ * Model LkpCity
+ * 
+ */
+export type LkpCity = Prisma.LkpCityModel
+/**
+ * Model LkpArea
+ * 
+ */
+export type LkpArea = Prisma.LkpAreaModel
+/**
+ * Model LkpTimezone
+ * 
+ */
+export type LkpTimezone = Prisma.LkpTimezoneModel
+/**
+ * Model LkpLanguage
+ * 
+ */
+export type LkpLanguage = Prisma.LkpLanguageModel
+/**
+ * Model LkpLookupType
+ * 
+ */
+export type LkpLookupType = Prisma.LkpLookupTypeModel
+/**
+ * Model LkpLookupValue
+ * 
+ */
+export type LkpLookupValue = Prisma.LkpLookupValueModel
+/**
+ * Model LkpTenantValueState
+ * 
+ */
+export type LkpTenantValueState = Prisma.LkpTenantValueStateModel
+/**
  * Model PlatUser
  * 
  */

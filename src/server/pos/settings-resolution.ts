@@ -55,9 +55,23 @@ export interface EffectivePosSettings {
   offlinePinCacheEnabled: boolean
 
   denominations: Array<string>
-  printerConfig: Record<string, unknown>
-  customerDisplay: Record<string, unknown>
+  printerConfig: PosJsonObject
+  customerDisplay: PosJsonObject
 }
+
+// These two settings are free-form tenant config stored in a Prisma `Json`
+// column and handed straight to the client. Typing them as `Record<string,
+// unknown>` makes the server-function boundary unable to prove they serialize,
+// so they are modelled as JSON values — which is what they actually are.
+export type PosJsonValue =
+  | string
+  | number
+  | boolean
+  | null
+  | Array<PosJsonValue>
+  | { [key: string]: PosJsonValue }
+
+export type PosJsonObject = { [key: string]: PosJsonValue }
 
 // Safe defaults for a tenant that has never opened POS settings. Deliberately
 // conservative: no negative stock, no price override, offline restricted to
@@ -132,7 +146,8 @@ const OVERRIDABLE_KEYS = [
 
 type OverridableKey = (typeof OVERRIDABLE_KEYS)[number]
 
-function isPlainRecord(value: unknown): value is Record<string, unknown> {
+// The source is a parsed JSON column, so a plain object here is a JSON object.
+function isPlainRecord(value: unknown): value is PosJsonObject {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 

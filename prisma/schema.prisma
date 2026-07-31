@@ -648,6 +648,12 @@ model TenantAccount {
   schoolLibraryIssues           SchoolLibraryIssue[]
   schoolHealthNotes             SchoolHealthNote[]
   schoolDisciplineRecords       SchoolDisciplineRecord[]
+  lookupTypes                   LkpLookupType[]
+  lookupValues                  LkpLookupValue[]
+  lookupTenantValueStates       LkpTenantValueState[]
+  lookupStates                  LkpState[]
+  lookupCities                  LkpCity[]
+  lookupAreas                   LkpArea[]
 
   @@map("tenant_accounts")
 }
@@ -10941,6 +10947,339 @@ model HrExpenseReimbursement {
 
   @@index([tenantId, claimId], map: "hr_expense_reimbursements_tenant_claim_idx")
   @@map("hr_expense_reimbursements")
+}
+
+// ============================================================================
+// LOOKUP / REFERENCE DATA (lkp_) — spec 011.
+//
+// Two tiers:
+//   1. Dedicated tables for structurally-rich reference data (geography,
+//      currency, timezone, language). The ISO catalogs carry NO tenant_id —
+//      ISO 3166/4217 is not a tenant opinion. Sub-national rows (state/city/
+//      area) do, because tenants must be able to add their own delivery zones.
+//   2. One generic engine (lkp_lookup_types + lkp_lookup_values) for the long
+//      tail of code/label lists, so a new lookup needs no migration.
+//
+// A lookup TYPE declares where its values actually live, via source_kind:
+//   'generic' -> lkp_lookup_values                  (OPEN, tenant-extensible)
+//   'enum'    -> a Prisma enum; rows carry labels    (LOCKED, membership fixed)
+//   'table'   -> an existing table (pod_incoterms, pos_reason_codes, fin_*)
+//   'geo'     -> lkp_countries / states / cities / areas
+// Existing enums and their columns are deliberately NOT converted: 'enum' types
+// expose label/name_ar/sort_order/color/visibility for editing and nothing else.
+//
+// Conventions follow the Pod* lookup block above: nullable tenant_id = seeded
+// system row a tenant may override; scope discriminators are String rather than
+// new enums (ALTER TYPE ... ADD VALUE cannot share a transaction with CREATE
+// TABLE). Because Postgres treats NULL != NULL, the @@unique([tenantId, ...])
+// constraints do not dedupe system rows — partial unique indexes in the
+// migration close that gap.
+// ============================================================================
+
+model LkpCurrency {
+  id            String       @id @default(uuid()) @db.Uuid
+  code          String       @unique
+  numericCode   String?      @map("numeric_code")
+  name          String
+  nameAr        String?      @map("name_ar")
+  symbol        String?
+  symbolNative  String?      @map("symbol_native")
+  // ISO 4217 minor units. JPY (0) and KWD (3) are why no money formatter in
+  // this app may hardcode 2.
+  decimalPlaces Int          @default(2) @map("decimal_places")
+  isCrypto      Boolean      @default(false) @map("is_crypto")
+  sortOrder     Int          @default(0) @map("sort_order")
+  isActive      Boolean      @default(true) @map("is_active")
+  createdAt     DateTime     @default(now()) @map("created_at")
+  updatedAt     DateTime     @updatedAt @map("updated_at")
+  countries     LkpCountry[]
+
+  @@index([isActive, sortOrder], map: "lkp_currencies_active_idx")
+  @@map("lkp_currencies")
+}
+
+model LkpCountry {
+  id              String       @id @default(uuid()) @db.Uuid
+  code            String       @unique
+  alpha3Code      String       @unique @map("alpha3_code")
+  numericCode     String?      @map("numeric_code")
+  name            String
+  nameAr          String?      @map("name_ar")
+  officialName    String?      @map("official_name")
+  callingCode     String?      @map("calling_code")
+  currencyId      String?      @map("currency_id") @db.Uuid
+  // Denormalized ISO codes so onboarding can pre-fill a tenant's defaults
+  // without three extra joins.
+  defaultCurrency String?      @map("default_currency")
+  defaultTimezone String?      @map("default_timezone")
+  defaultLocale   String?      @map("default_locale")
+  region          String?
+  subregion       String?
+  flagEmoji       String?      @map("flag_emoji")
+  postalCodeRegex String?      @map("postal_code_regex")
+  sortOrder       Int          @default(0) @map("sort_order")
+  isActive        Boolean      @default(true) @map("is_active")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+  currency        LkpCurrency? @relation(fields: [currencyId], references: [id], onDelete: SetNull, onUpdate: Cascade)
+  states          LkpState[]
+  cities          LkpCity[]
+
+  @@index([isActive, sortOrder], map: "lkp_countries_active_idx")
+  @@index([region], map: "lkp_countries_region_idx")
+  @@map("lkp_countries")
+}
+
+model LkpState {
+  id            String         @id @default(uuid()) @db.Uuid
+  tenantId      String?        @map("tenant_id") @db.Uuid
+  countryId     String         @map("country_id") @db.Uuid
+  // Denormalized so the country -> state cascade avoids a join on every keystroke.
+  countryCode   String         @map("country_code")
+  code          String
+  name          String
+  nameAr        String?        @map("name_ar")
+  // governorate | emirate | region | province | state — free text, because the
+  // right word is a per-country fact the tenant may want to override.
+  type          String?
+  latitude      Decimal?       @db.Decimal(10, 7)
+  longitude     Decimal?       @db.Decimal(10, 7)
+  sortOrder     Int            @default(0) @map("sort_order")
+  isActive      Boolean        @default(true) @map("is_active")
+  versionNumber Int            @default(1) @map("version_number")
+  createdBy     String?        @map("created_by") @db.Uuid
+  updatedBy     String?        @map("updated_by") @db.Uuid
+  deletedBy     String?        @map("deleted_by") @db.Uuid
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  deletedAt     DateTime?      @map("deleted_at")
+  tenant        TenantAccount? @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  country       LkpCountry     @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  cities        LkpCity[]
+
+  @@unique([tenantId, countryId, code], map: "lkp_states_tenant_country_code_unique")
+  @@index([tenantId, countryCode, isActive], map: "lkp_states_tenant_country_active_idx")
+  @@index([countryId, isActive, sortOrder], map: "lkp_states_country_active_idx")
+  @@map("lkp_states")
+}
+
+model LkpCity {
+  id            String         @id @default(uuid()) @db.Uuid
+  tenantId      String?        @map("tenant_id") @db.Uuid
+  countryId     String         @map("country_id") @db.Uuid
+  countryCode   String         @map("country_code")
+  // Nullable: not every country has subdivisions, and a tenant may add a city
+  // before anyone has modelled its state.
+  stateId       String?        @map("state_id") @db.Uuid
+  code          String
+  name          String
+  nameAr        String?        @map("name_ar")
+  postalCode    String?        @map("postal_code")
+  timezone      String?
+  latitude      Decimal?       @db.Decimal(10, 7)
+  longitude     Decimal?       @db.Decimal(10, 7)
+  isCapital     Boolean        @default(false) @map("is_capital")
+  sortOrder     Int            @default(0) @map("sort_order")
+  isActive      Boolean        @default(true) @map("is_active")
+  versionNumber Int            @default(1) @map("version_number")
+  createdBy     String?        @map("created_by") @db.Uuid
+  updatedBy     String?        @map("updated_by") @db.Uuid
+  deletedBy     String?        @map("deleted_by") @db.Uuid
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  deletedAt     DateTime?      @map("deleted_at")
+  tenant        TenantAccount? @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  country       LkpCountry     @relation(fields: [countryId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  state         LkpState?      @relation(fields: [stateId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  areas         LkpArea[]
+
+  @@unique([tenantId, countryId, code], map: "lkp_cities_tenant_country_code_unique")
+  @@index([tenantId, stateId, isActive], map: "lkp_cities_tenant_state_active_idx")
+  @@index([countryId, isActive, sortOrder], map: "lkp_cities_country_active_idx")
+  @@index([name], map: "lkp_cities_name_idx")
+  @@map("lkp_cities")
+}
+
+model LkpArea {
+  id             String         @id @default(uuid()) @db.Uuid
+  tenantId       String?        @map("tenant_id") @db.Uuid
+  cityId         String         @map("city_id") @db.Uuid
+  code           String
+  name           String
+  nameAr         String?        @map("name_ar")
+  postalCode     String?        @map("postal_code")
+  // Commercial attributes: an area is the delivery-zone primitive for the
+  // restaurant and shipping modules, not just an address component.
+  deliveryFee    Decimal?       @map("delivery_fee") @db.Decimal(19, 4)
+  minOrderAmount Decimal?       @map("min_order_amount") @db.Decimal(19, 4)
+  etaMinutes     Int?           @map("eta_minutes")
+  isDeliverable  Boolean        @default(true) @map("is_deliverable")
+  latitude       Decimal?       @db.Decimal(10, 7)
+  longitude      Decimal?       @db.Decimal(10, 7)
+  sortOrder      Int            @default(0) @map("sort_order")
+  isActive       Boolean        @default(true) @map("is_active")
+  versionNumber  Int            @default(1) @map("version_number")
+  createdBy      String?        @map("created_by") @db.Uuid
+  updatedBy      String?        @map("updated_by") @db.Uuid
+  deletedBy      String?        @map("deleted_by") @db.Uuid
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+  deletedAt      DateTime?      @map("deleted_at")
+  tenant         TenantAccount? @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  city           LkpCity        @relation(fields: [cityId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, cityId, code], map: "lkp_areas_tenant_city_code_unique")
+  @@index([tenantId, cityId, isActive], map: "lkp_areas_tenant_city_active_idx")
+  @@index([cityId, isDeliverable, sortOrder], map: "lkp_areas_city_deliverable_idx")
+  @@map("lkp_areas")
+}
+
+model LkpTimezone {
+  id               String   @id @default(uuid()) @db.Uuid
+  ianaName         String   @unique @map("iana_name")
+  name             String
+  nameAr           String?  @map("name_ar")
+  abbreviation     String?
+  countryCode      String?  @map("country_code")
+  utcOffsetMinutes Int      @map("utc_offset_minutes")
+  dstOffsetMinutes Int?     @map("dst_offset_minutes")
+  isDeprecated     Boolean  @default(false) @map("is_deprecated")
+  sortOrder        Int      @default(0) @map("sort_order")
+  isActive         Boolean  @default(true) @map("is_active")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@index([countryCode], map: "lkp_timezones_country_idx")
+  @@index([isActive, utcOffsetMinutes], map: "lkp_timezones_active_offset_idx")
+  @@map("lkp_timezones")
+}
+
+model LkpLanguage {
+  id          String   @id @default(uuid()) @db.Uuid
+  code        String   @unique
+  code3       String?  @map("code3")
+  name        String
+  nameAr      String?  @map("name_ar")
+  nativeName  String?  @map("native_name")
+  direction   String   @default("ltr")
+  // True only for locales the app ships i18n bundles for (see
+  // src/lib/i18n/locale.ts). Everything else is selectable as a *party*
+  // language without implying the UI can be rendered in it.
+  isAppLocale Boolean  @default(false) @map("is_app_locale")
+  sortOrder   Int      @default(0) @map("sort_order")
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([isActive, sortOrder], map: "lkp_languages_active_idx")
+  @@map("lkp_languages")
+}
+
+model LkpLookupType {
+  id                String           @id @default(uuid()) @db.Uuid
+  tenantId          String?          @map("tenant_id") @db.Uuid
+  code              String
+  name              String
+  nameAr            String?          @map("name_ar")
+  description       String?
+  moduleKey         String           @map("module_key")
+  sourceKind        String           @default("generic") @map("source_kind")
+  // Enum name, `table:scope`, or target table — meaningless for 'generic'.
+  sourceRef         String?          @map("source_ref")
+  isLocked          Boolean          @default(false) @map("is_locked")
+  isHierarchical    Boolean          @default(false) @map("is_hierarchical")
+  allowTenantValues Boolean          @default(true) @map("allow_tenant_values")
+  allowHide         Boolean          @default(true) @map("allow_hide")
+  allowRename       Boolean          @default(true) @map("allow_rename")
+  isSystem          Boolean          @default(true) @map("is_system")
+  icon              String?
+  // Extra per-value fields the admin form should render, e.g. a numeric
+  // "threshold" on crm.satisfaction_rating.
+  metadataSchema    Json?            @map("metadata_schema")
+  sortOrder         Int              @default(0) @map("sort_order")
+  isActive          Boolean          @default(true) @map("is_active")
+  versionNumber     Int              @default(1) @map("version_number")
+  createdBy         String?          @map("created_by") @db.Uuid
+  updatedBy         String?          @map("updated_by") @db.Uuid
+  deletedBy         String?          @map("deleted_by") @db.Uuid
+  createdAt         DateTime         @default(now()) @map("created_at")
+  updatedAt         DateTime         @updatedAt @map("updated_at")
+  deletedAt         DateTime?        @map("deleted_at")
+  tenant            TenantAccount?   @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  values            LkpLookupValue[]
+
+  @@unique([tenantId, code], map: "lkp_lookup_types_tenant_code_unique")
+  @@index([tenantId, moduleKey, isActive], map: "lkp_lookup_types_tenant_module_idx")
+  @@index([code], map: "lkp_lookup_types_code_idx")
+  @@map("lkp_lookup_types")
+}
+
+model LkpLookupValue {
+  id            String           @id @default(uuid()) @db.Uuid
+  tenantId      String?          @map("tenant_id") @db.Uuid
+  typeId        String           @map("type_id") @db.Uuid
+  parentId      String?          @map("parent_id") @db.Uuid
+  code          String
+  label         String
+  labelAr       String?          @map("label_ar")
+  description   String?
+  color         String?
+  icon          String?
+  // Set only on rows that label a Prisma enum member (source_kind = 'enum').
+  enumValue     String?          @map("enum_value")
+  isDefault     Boolean          @default(false) @map("is_default")
+  isSystem      Boolean          @default(false) @map("is_system")
+  metadata      Json?
+  sortOrder     Int              @default(0) @map("sort_order")
+  isActive      Boolean          @default(true) @map("is_active")
+  versionNumber Int              @default(1) @map("version_number")
+  createdBy     String?          @map("created_by") @db.Uuid
+  updatedBy     String?          @map("updated_by") @db.Uuid
+  deletedBy     String?          @map("deleted_by") @db.Uuid
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+  deletedAt     DateTime?        @map("deleted_at")
+  tenant        TenantAccount?   @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  type          LkpLookupType    @relation(fields: [typeId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  parent        LkpLookupValue?  @relation("LkpLookupValueTree", fields: [parentId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  children      LkpLookupValue[] @relation("LkpLookupValueTree")
+
+  @@unique([typeId, tenantId, code], map: "lkp_lookup_values_type_tenant_code_unique")
+  @@index([typeId, tenantId, isActive, sortOrder], map: "lkp_lookup_values_type_tenant_active_idx")
+  @@index([tenantId, isActive], map: "lkp_lookup_values_tenant_active_idx")
+  @@index([parentId], map: "lkp_lookup_values_parent_idx")
+  @@map("lkp_lookup_values")
+}
+
+// One polymorphic override table for every reference row a tenant can tweak
+// (generic values AND geo/currency/timezone/language). Deliberately not eight
+// per-entity tables: that would add eight more TenantAccount back-relations to
+// an already 500-line model, and eight more merge code paths.
+// `target_id` is a bare @db.Uuid with no @relation — the same app-enforced
+// cross-aggregate convention the Pod*/Fin* blocks use.
+model LkpTenantValueState {
+  id                String        @id @default(uuid()) @db.Uuid
+  tenantId          String        @map("tenant_id") @db.Uuid
+  // lookup_value | country | state | city | area | currency | timezone | language
+  scope             String
+  targetId          String        @map("target_id") @db.Uuid
+  isHidden          Boolean       @default(false) @map("is_hidden")
+  isFavorite        Boolean       @default(false) @map("is_favorite")
+  labelOverride     String?       @map("label_override")
+  labelArOverride   String?       @map("label_ar_override")
+  colorOverride     String?       @map("color_override")
+  sortOrderOverride Int?          @map("sort_order_override")
+  metadataOverride  Json?         @map("metadata_override")
+  versionNumber     Int           @default(1) @map("version_number")
+  createdBy         String?       @map("created_by") @db.Uuid
+  updatedBy         String?       @map("updated_by") @db.Uuid
+  createdAt         DateTime      @default(now()) @map("created_at")
+  updatedAt         DateTime      @updatedAt @map("updated_at")
+  tenant            TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, scope, targetId], map: "lkp_tenant_value_states_scope_unique")
+  @@index([tenantId, scope, isHidden], map: "lkp_tenant_value_states_tenant_scope_idx")
+  @@map("lkp_tenant_value_states")
 }
 
 // ============================================================================

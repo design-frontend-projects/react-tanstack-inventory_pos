@@ -2,12 +2,17 @@ import { z } from 'zod'
 import { createServerFn } from '@tanstack/react-start'
 import { ForbiddenError } from '#/server/auth/errors'
 import { getCurrentUserContext } from '#/server/auth/session'
-import { requirePermission, requireTenantAccess } from '#/server/auth/tenant-guard'
+import {
+  requirePermission,
+  requireTenantAccess,
+} from '#/server/auth/tenant-guard'
 import * as checkoutService from '#/server/pos/checkout-service'
 import * as configService from '#/server/pos/config-service'
 import * as priceService from '#/server/pos/price-cart-service'
 import * as storeCreditService from '#/server/pos/store-credit-service'
 import * as opsRepo from '#/server/repos/pos-ops-repo'
+import { findTenantUserByTenantAndProfile } from '#/server/repos/membership-repo'
+import { mergePermissions } from '#/features/auth/permissions'
 import {
   cashMovementSchema,
   checkoutSchema,
@@ -69,7 +74,9 @@ export const getPosSettingsServerFn = createServerFn({ method: 'POST' })
     return configService.getPosSettings(context, data.tenantId)
   })
 
-export const getEffectivePosSettingsServerFn = createServerFn({ method: 'POST' })
+export const getEffectivePosSettingsServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(base.extend({ registerId: z.string().uuid().nullish() }))
   .handler(async ({ data }) => {
     await resolveContext(data, 'pos.access')
@@ -86,11 +93,12 @@ export const updatePosSettingsServerFn = createServerFn({ method: 'POST' })
 // --- Registers & devices -----------------------------------------------------
 
 export const listPosRegistersServerFn = createServerFn({ method: 'POST' })
-  .inputValidator(
-    base.extend({ includeInactive: z.boolean().optional() }),
-  )
+  .inputValidator(base.extend({ includeInactive: z.boolean().optional() }))
   .handler(async ({ data }) => {
-    const context = await resolveContext(data, ['pos.registers_view', 'pos.access'])
+    const context = await resolveContext(data, [
+      'pos.registers_view',
+      'pos.access',
+    ])
     return configService.listRegisters(context, data.tenantId, {
       includeInactive: data.includeInactive,
     })
@@ -99,7 +107,10 @@ export const listPosRegistersServerFn = createServerFn({ method: 'POST' })
 export const getPosRegisterServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId)
   .handler(async ({ data }) => {
-    const context = await resolveContext(data, ['pos.registers_view', 'pos.access'])
+    const context = await resolveContext(data, [
+      'pos.registers_view',
+      'pos.access',
+    ])
     return configService.getRegister(context, data.tenantId, data.id)
   })
 
@@ -114,7 +125,12 @@ export const updatePosRegisterServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId.extend({ input: registerUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.register_manage')
-    return configService.updateRegister(context, data.tenantId, data.id, data.input)
+    return configService.updateRegister(
+      context,
+      data.tenantId,
+      data.id,
+      data.input,
+    )
   })
 
 export const retirePosRegisterServerFn = createServerFn({ method: 'POST' })
@@ -150,7 +166,10 @@ export const setPosDeviceBlockedServerFn = createServerFn({ method: 'POST' })
 export const listPosStoreProfilesServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base)
   .handler(async ({ data }) => {
-    const context = await resolveContext(data, ['pos.settings_view', 'pos.access'])
+    const context = await resolveContext(data, [
+      'pos.settings_view',
+      'pos.access',
+    ])
     return configService.listStoreProfiles(context, data.tenantId)
   })
 
@@ -226,7 +245,12 @@ export const updatePosReasonCodeServerFn = createServerFn({ method: 'POST' })
   .inputValidator(withId.extend({ input: reasonCodeUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.reason_code_manage')
-    return configService.updateReasonCode(context, data.tenantId, data.id, data.input)
+    return configService.updateReasonCode(
+      context,
+      data.tenantId,
+      data.id,
+      data.input,
+    )
   })
 
 export const deletePosReasonCodeServerFn = createServerFn({ method: 'POST' })
@@ -238,21 +262,31 @@ export const deletePosReasonCodeServerFn = createServerFn({ method: 'POST' })
 
 // --- Receipt templates -------------------------------------------------------
 
-export const listPosReceiptTemplatesServerFn = createServerFn({ method: 'POST' })
+export const listPosReceiptTemplatesServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(base)
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.access')
     return configService.listReceiptTemplates(context, data.tenantId)
   })
 
-export const createPosReceiptTemplateServerFn = createServerFn({ method: 'POST' })
+export const createPosReceiptTemplateServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(base.extend({ input: receiptTemplateCreateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.receipt_template_manage')
-    return configService.createReceiptTemplate(context, data.tenantId, data.input)
+    return configService.createReceiptTemplate(
+      context,
+      data.tenantId,
+      data.input,
+    )
   })
 
-export const updatePosReceiptTemplateServerFn = createServerFn({ method: 'POST' })
+export const updatePosReceiptTemplateServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(withId.extend({ input: receiptTemplateUpdateSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.receipt_template_manage')
@@ -333,37 +367,38 @@ export const verifyPosOverrideServerFn = createServerFn({ method: 'POST' })
   })
 
 // Effective permissions for an arbitrary profile in this tenant, used to confirm
-// a PIN approver is genuinely allowed to approve.
+// a PIN approver is genuinely allowed to approve. Role permissions merged with
+// per-user overrides — the same rule the session bootstrap applies, reused here
+// so an approver can never out-rank what the sidebar would show them.
 async function resolveApproverPermissions(
   tenantId: string,
   profileId: string,
 ): Promise<Array<string>> {
-  const { prisma } = await import('#/server/db/client')
-  const tenantUser = await prisma.tenantUser.findFirst({
-    where: { tenantId, profileId, status: 'active' },
-    include: {
-      roles: { include: { role: { include: { permissions: { include: { permission: true } } } } } },
-      permissions: { include: { permission: true } },
-    },
-  })
-  if (!tenantUser) {
+  const tenantUser = await findTenantUserByTenantAndProfile(tenantId, profileId)
+  if (!tenantUser || tenantUser.status !== 'ACTIVE') {
     throw new ForbiddenError('The approver does not belong to this workspace')
   }
-  const granted = new Set<string>()
-  for (const link of tenantUser.roles) {
-    for (const rolePermission of link.role.permissions) {
-      granted.add(rolePermission.permission.code)
-    }
-  }
-  for (const override of tenantUser.permissions) {
-    if (override.isAllowed) {
-      granted.add(override.permission.code)
-      continue
-    }
-    granted.delete(override.permission.code)
-  }
-  return Array.from(granted)
+
+  return mergePermissions(
+    tenantUser.roles.flatMap((tenantUserRole) =>
+      tenantUserRole.role.permissions.map(
+        (rolePermission) => rolePermission.permission.code,
+      ),
+    ),
+    tenantUser.permissionOverrides.map((override) => ({
+      code: override.permission.code,
+      isAllowed: override.isAllowed,
+    })),
+  )
 }
+
+// Supervisors the cashier can call over for an approval.
+export const listPosApproversServerFn = createServerFn({ method: 'POST' })
+  .inputValidator(base)
+  .handler(async ({ data }) => {
+    await resolveContext(data, 'pos.access')
+    return configService.listApprovers(data.tenantId)
+  })
 
 // --- Pricing & checkout ------------------------------------------------------
 
@@ -399,8 +434,15 @@ export const parkPosSaleServerFn = createServerFn({ method: 'POST' })
 export const listParkedPosSalesServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ registerId: z.string().uuid().nullish() }))
   .handler(async ({ data }) => {
-    const context = await resolveContext(data, ['pos.resume_sale', 'pos.access'])
-    return checkoutService.listParkedSales(context, data.tenantId, data.registerId)
+    const context = await resolveContext(data, [
+      'pos.resume_sale',
+      'pos.access',
+    ])
+    return checkoutService.listParkedSales(
+      context,
+      data.tenantId,
+      data.registerId,
+    )
   })
 
 export const discardParkedPosSaleServerFn = createServerFn({ method: 'POST' })
@@ -424,7 +466,13 @@ export const recordPosCashMovementServerFn = createServerFn({ method: 'POST' })
     const context = await resolveContext(data, permission)
 
     // Direction is derived from the kind, never from the sign the client sent.
-    const outbound = ['CASH_OUT', 'SAFE_DROP', 'PICKUP', 'PAID_OUT', 'BANK_DEPOSIT']
+    const outbound = [
+      'CASH_OUT',
+      'SAFE_DROP',
+      'PICKUP',
+      'PAID_OUT',
+      'BANK_DEPOSIT',
+    ]
     const signed = outbound.includes(data.input.kind)
       ? `-${data.input.amount}`
       : data.input.amount
@@ -446,7 +494,10 @@ export const listPosCashMovementsServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ posSessionId: z.string().uuid() }))
   .handler(async ({ data }) => {
     await resolveContext(data, ['pos.sessions_view', 'pos.access'])
-    const rows = await opsRepo.listCashMovements(data.tenantId, data.posSessionId)
+    const rows = await opsRepo.listCashMovements(
+      data.tenantId,
+      data.posSessionId,
+    )
     return rows.map((row) => ({
       id: row.id,
       kind: row.kind,
@@ -471,7 +522,9 @@ export const getPosStoreCreditServerFn = createServerFn({ method: 'POST' })
     )
   })
 
-export const listPosStoreCreditHistoryServerFn = createServerFn({ method: 'POST' })
+export const listPosStoreCreditHistoryServerFn = createServerFn({
+  method: 'POST',
+})
   .inputValidator(base.extend({ customerId: z.string().uuid() }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.access')
@@ -486,7 +539,11 @@ export const issuePosStoreCreditServerFn = createServerFn({ method: 'POST' })
   .inputValidator(base.extend({ input: storeCreditIssueSchema }))
   .handler(async ({ data }) => {
     const context = await resolveContext(data, 'pos.refund_to_store_credit')
-    return storeCreditService.issueStoreCredit(context, data.tenantId, data.input)
+    return storeCreditService.issueStoreCredit(
+      context,
+      data.tenantId,
+      data.input,
+    )
   })
 
 // --- Overrides audit ---------------------------------------------------------

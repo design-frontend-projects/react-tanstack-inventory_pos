@@ -1,0 +1,31 @@
+{
+  // Scoped type-check for the enterprise POS module (spec 009). The full-project
+  // `tsc --noEmit` needs more heap than this machine can give it once the
+  // generated Prisma client is loaded, so this narrows the program to the POS
+  // sources plus whatever they import. Run with:
+  //   NODE_OPTIONS=--max-old-space-size=22000 npx tsc -p tsconfig.pos.json
+  //
+  // 12 GB was enough while this scope was server-only; it OOMs now that the
+  // React screens (and through them recharts + the shadcn tree) are in it.
+  //
+  // `src/routeTree.gen.ts` is deliberately NOT included: it carries the module
+  // augmentation that types `createFileRoute('/_app/pos/...')` paths, but
+  // pulling it in drags every other module's routes into the program and OOMs
+  // even at 16 GB. Without it every `createFileRoute` call reports its path
+  // literal as unassignable, so the route files are left out of this scope too —
+  // they are three-line wrappers whose only job is to mount a workspace, and
+  // `pnpm build` / `pnpm dev` regenerate and verify the tree anyway.
+  //
+  // The corollary: keep real logic in `src/features/pos/**`, which IS checked
+  // here. That is also why POS feature code avoids importing router primitives,
+  // matching how `tsconfig.school.json` stays clean.
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/features/pos/**/*.ts",
+    "src/features/pos/**/*.tsx",
+    "src/server/pos/**/*.ts",
+    "src/server/pricing/**/*.ts",
+    "src/server/repos/pos-*.ts",
+    "tests/unit/pos-*.test.ts"
+  ]
+}

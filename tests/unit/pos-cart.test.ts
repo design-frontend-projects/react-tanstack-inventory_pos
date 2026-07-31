@@ -74,7 +74,12 @@ describe('computeCartTotals — composition order', () => {
   })
 
   it('applies a manual line discount before tax', () => {
-    const cart = computeCartTotals([line({ manualDiscount: '10' })], [], [], ctx())
+    const cart = computeCartTotals(
+      [line({ manualDiscount: '10' })],
+      [],
+      [],
+      ctx(),
+    )
     expect(cart.totals.discountTotal).toBe('10')
     // Tax is on 90, not 100 — discounting after tax would overstate liability.
     expect(cart.totals.taxTotal).toBe('12.6')
@@ -82,7 +87,12 @@ describe('computeCartTotals — composition order', () => {
   })
 
   it('never lets a line discount exceed the line', () => {
-    const cart = computeCartTotals([line({ manualDiscount: '500' })], [], [], ctx())
+    const cart = computeCartTotals(
+      [line({ manualDiscount: '500' })],
+      [],
+      [],
+      ctx(),
+    )
     expect(cart.lines[0].manualDiscount).toBe('100')
     expect(cart.lines[0].netAmount).toBe('0')
     expect(cart.totals.grandTotal).toBe('0')
@@ -178,12 +188,7 @@ describe('computeCartTotals — composition order', () => {
   })
 
   it('computes cost and margin when cost is known', () => {
-    const cart = computeCartTotals(
-      [line({ costAtSale: '60' })],
-      [],
-      [],
-      ctx(),
-    )
+    const cart = computeCartTotals([line({ costAtSale: '60' })], [], [], ctx())
     expect(cart.costTotal).toBe('60')
     expect(cart.marginTotal).toBe('40')
     expect(cart.lines[0].marginAmount).toBe('40')
@@ -212,7 +217,11 @@ describe('computeCartTotals — composition order', () => {
       ctx(),
     )
     expect(cart.taxSummary).toHaveLength(1)
-    expect(cart.taxSummary[0]).toMatchObject({ code: 'VAT', base: '150', amount: '21' })
+    expect(cart.taxSummary[0]).toMatchObject({
+      code: 'VAT',
+      base: '150',
+      amount: '21',
+    })
   })
 
   it('handles an empty cart without throwing', () => {
@@ -259,14 +268,19 @@ describe('bundle explosion', () => {
 
   it('multiplies component quantities by the bundle quantity', () => {
     const result = explodeBundle(saleLine, KIT)
-    expect(result.components.map((component) => component.quantity)).toEqual(['6', '3'])
+    expect(result.components.map((component) => component.quantity)).toEqual([
+      '6',
+      '3',
+    ])
   })
 
   it('keeps the price on the parent for a static kit', () => {
     const result = explodeBundle(saleLine, KIT)
     expect(result.parent.unitPrice).toBe('100')
     expect(result.parent.lineNet).toBe('300')
-    expect(result.components.every((component) => component.lineNet === '0')).toBe(true)
+    expect(
+      result.components.every((component) => component.lineNet === '0'),
+    ).toBe(true)
   })
 
   it('allocates the price across components for a priced bundle', () => {
@@ -291,8 +305,22 @@ describe('bundle explosion', () => {
 
   it('splits evenly when no component carries a list price', () => {
     const allocation = allocateBundlePrice('100', [
-      { componentProductId: 'a', variantId: null, quantity: '1', uomId: 'each', isOptional: false, listPrice: null },
-      { componentProductId: 'b', variantId: null, quantity: '1', uomId: 'each', isOptional: false, listPrice: null },
+      {
+        componentProductId: 'a',
+        variantId: null,
+        quantity: '1',
+        uomId: 'each',
+        isOptional: false,
+        listPrice: null,
+      },
+      {
+        componentProductId: 'b',
+        variantId: null,
+        quantity: '1',
+        uomId: 'each',
+        isOptional: false,
+        listPrice: null,
+      },
     ])
     expect(allocation).toEqual([
       { componentProductId: 'a', amount: '50.00' },
@@ -302,8 +330,22 @@ describe('bundle explosion', () => {
 
   it('excludes optional components from the price allocation', () => {
     const allocation = allocateBundlePrice('100', [
-      { componentProductId: 'a', variantId: null, quantity: '1', uomId: 'each', isOptional: false, listPrice: '50' },
-      { componentProductId: 'b', variantId: null, quantity: '1', uomId: 'each', isOptional: true, listPrice: '50' },
+      {
+        componentProductId: 'a',
+        variantId: null,
+        quantity: '1',
+        uomId: 'each',
+        isOptional: false,
+        listPrice: '50',
+      },
+      {
+        componentProductId: 'b',
+        variantId: null,
+        quantity: '1',
+        uomId: 'each',
+        isOptional: true,
+        listPrice: '50',
+      },
     ])
     expect(allocation).toEqual([{ componentProductId: 'a', amount: '100.00' }])
   })
@@ -319,7 +361,10 @@ describe('settings resolution', () => {
   })
 
   it('layers tenant settings over the defaults', () => {
-    const settings = resolvePosSettings({ tipEnabled: true, currencyCode: 'USD' }, null)
+    const settings = resolvePosSettings(
+      { tipEnabled: true, currencyCode: 'USD' },
+      null,
+    )
     expect(settings.tipEnabled).toBe(true)
     expect(settings.currencyCode).toBe('USD')
     expect(settings.roundingMode).toBe(POS_SETTINGS_DEFAULTS.roundingMode)
@@ -344,7 +389,10 @@ describe('settings resolution', () => {
   })
 
   it('ignores overrides whose runtime type does not match', () => {
-    const settings = resolvePosSettings(null, { tipEnabled: 'yes', denominations: '10' })
+    const settings = resolvePosSettings(null, {
+      tipEnabled: 'yes',
+      denominations: '10',
+    })
     expect(settings.tipEnabled).toBe(false)
     expect(settings.denominations).toEqual(POS_SETTINGS_DEFAULTS.denominations)
   })

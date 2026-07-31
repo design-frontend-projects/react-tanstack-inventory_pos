@@ -23,6 +23,17 @@ import {
   SUBSCRIPTION_PLAN_DEFINITIONS,
 } from '#/features/owner/owner-catalog'
 import {
+  reportLookupSeedCounts,
+  seedLookupCountries,
+  seedLookupCurrencies,
+  seedLookupEnumMirrors,
+  seedLookupGeography,
+  seedLookupLanguages,
+  seedLookupTimezones,
+  seedLookupTypes,
+  seedLookupValues,
+} from './seed-lookups'
+import {
   PLATFORM_MODULE_DEFINITIONS,
   PLATFORM_NOTIFICATION_TEMPLATE_DEFINITIONS,
   PLATFORM_SETTING_DEFINITIONS,
@@ -972,7 +983,19 @@ async function main() {
   )
   await runStep('platform owner', seedPlatformOwner)
 
-  console.log('Seeded auth/RBAC + owner-tier + platform foundation data.')
+  // Reference data (spec 011). Order matters: countries link to currencies,
+  // geography links to countries, and values link to their type rows.
+  await runStep('lookup currencies', seedLookupCurrencies)
+  await runStep('lookup countries', seedLookupCountries)
+  await runStep('lookup timezones', seedLookupTimezones)
+  await runStep('lookup languages', seedLookupLanguages)
+  await runStep('lookup geography', seedLookupGeography)
+  await runStep('lookup types', seedLookupTypes)
+  await runStep('lookup values', seedLookupValues)
+  await runStep('lookup enum mirrors', seedLookupEnumMirrors)
+  await reportLookupSeedCounts()
+
+  console.log('Seeded auth/RBAC + owner-tier + platform + reference data.')
 }
 
 void main()

@@ -86,7 +86,9 @@ export const posSettingsUpdateSchema = z.object({
   currencyCode: z.string().min(3).max(3).optional(),
   pricesIncludeTax: z.boolean().optional(),
   taxRoundingLevel: z.enum(['LINE', 'DOCUMENT']).optional(),
-  roundingMode: z.enum(['HALF_UP', 'HALF_EVEN', 'UP', 'DOWN', 'NONE']).optional(),
+  roundingMode: z
+    .enum(['HALF_UP', 'HALF_EVEN', 'UP', 'DOWN', 'NONE'])
+    .optional(),
   roundingPrecision: z.number().int().min(0).max(6).optional(),
   cashRoundingIncrement: positiveMoney.optional(),
   allowNegativeSale: z.boolean().optional(),
@@ -200,7 +202,14 @@ export const receiptTemplateCreateSchema = z.object({
   code: z.string().min(1).max(32),
   name: z.string().min(1).max(120),
   kind: z
-    .enum(['SALE', 'REFUND', 'QUOTE', 'LAYAWAY', 'SHIFT_REPORT', 'GIFT_RECEIPT'])
+    .enum([
+      'SALE',
+      'REFUND',
+      'QUOTE',
+      'LAYAWAY',
+      'SHIFT_REPORT',
+      'GIFT_RECEIPT',
+    ])
     .optional(),
   paperWidth: z.enum(['MM58', 'MM80', 'A4']).optional(),
   headerText: z.string().max(600).nullish(),
@@ -433,7 +442,9 @@ export type PriceCartValues = z.infer<typeof priceCartSchema>
 export type CheckoutValues = z.infer<typeof checkoutSchema>
 export type PosSettingsUpdateValues = z.infer<typeof posSettingsUpdateSchema>
 export type RegisterCreateValues = z.infer<typeof registerCreateSchema>
-export type PaymentMethodCreateValues = z.infer<typeof paymentMethodCreateSchema>
+export type PaymentMethodCreateValues = z.infer<
+  typeof paymentMethodCreateSchema
+>
 export type ReasonCodeCreateValues = z.infer<typeof reasonCodeCreateSchema>
 export type DrawerCountValues = z.infer<typeof drawerCountSchema>
 export type CashMovementValues = z.infer<typeof cashMovementSchema>

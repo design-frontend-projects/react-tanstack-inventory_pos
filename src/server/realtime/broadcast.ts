@@ -20,6 +20,29 @@ export function restaurantChannelTopic(tenantId: string): string {
   return `restaurant:${tenantId}`
 }
 
+// POS uses the same invalidation-only contract on its own channel. Scopes are
+// deliberately coarse (one per screen family, not one per row): a busy store can
+// ring several sales a second, and a per-row signal would spend the channel
+// quota telling every till about every keystroke.
+export type PosRealtimeScope =
+  | 'sales'
+  | 'sessions'
+  | 'cash'
+  | 'parked'
+  | 'sync'
+  | 'settings'
+
+export function posChannelTopic(tenantId: string): string {
+  return `pos:${tenantId}`
+}
+
+export function broadcastPosEvent(
+  tenantId: string,
+  scopes: ReadonlyArray<PosRealtimeScope>
+): void {
+  broadcastToTopic(posChannelTopic(tenantId), scopes)
+}
+
 // Fire-and-forget: a broadcast failure must never fail the mutation that
 // triggered it. Missing service credentials simply disable push (clients still
 // refetch after their own mutations).
@@ -27,6 +50,10 @@ export function broadcastRestaurantEvent(
   tenantId: string,
   scopes: ReadonlyArray<RestaurantRealtimeScope>
 ): void {
+  broadcastToTopic(restaurantChannelTopic(tenantId), scopes)
+}
+
+function broadcastToTopic(topic: string, scopes: ReadonlyArray<string>): void {
   const serviceKey =
     serverEnv.SUPABASE_SERVICE_ROLE_KEY ?? serverEnv.VITE_SUPABASE_SECRET_KEY
 
@@ -43,7 +70,7 @@ export function broadcastRestaurantEvent(
     },
     body: JSON.stringify({
       messages: scopes.map((scope) => ({
-        topic: restaurantChannelTopic(tenantId),
+        topic,
         event: 'invalidate',
         payload: { scope },
       })),

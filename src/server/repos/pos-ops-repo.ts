@@ -4,6 +4,7 @@ import type {
   PosDrawerCountType,
   PosOverrideKind,
   PosOverrideMethod,
+  PosSaleKind,
   PosSaleStatus,
   PosShiftReportKind,
   PosSyncKind,
@@ -61,6 +62,7 @@ export function listOverrides(
     from?: Date
     to?: Date
     approvedByProfileId?: string
+    posSaleId?: string
   } = {},
   client: PrismaClientLike = prisma,
 ) {
@@ -68,6 +70,7 @@ export function listOverrides(
     where: {
       tenantId,
       ...(filters.kind ? { kind: filters.kind } : {}),
+      ...(filters.posSaleId ? { posSaleId: filters.posSaleId } : {}),
       ...(filters.approvedByProfileId
         ? { approvedByProfileId: filters.approvedByProfileId }
         : {}),
@@ -375,14 +378,23 @@ export function sumSessionTendersByMethod(
   })
 }
 
+// `saleKind` matters as much as status: a refund is its own COMPLETED row
+// (kind RETURN) referencing the original, so aggregating on status alone would
+// count refunds as sales and double the shift's gross.
 export function aggregateSessionSales(
   tenantId: string,
   posSessionId: string,
   statuses: ReadonlyArray<PosSaleStatus>,
+  saleKinds: ReadonlyArray<PosSaleKind> | undefined = undefined,
   client: PrismaClientLike = prisma,
 ) {
   return client.posSale.aggregate({
-    where: { tenantId, posSessionId, status: { in: [...statuses] } },
+    where: {
+      tenantId,
+      posSessionId,
+      status: { in: [...statuses] },
+      ...(saleKinds ? { saleKind: { in: [...saleKinds] } } : {}),
+    },
     _sum: {
       subtotal: true,
       discountTotal: true,

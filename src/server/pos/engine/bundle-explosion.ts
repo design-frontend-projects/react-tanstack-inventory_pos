@@ -148,7 +148,9 @@ export function explodeBundle(
 }
 
 // The flat list a checkout writes: the parent plus every component, in order.
-export function flattenExplosion(explosion: BundleExplosion): Array<ExplodedLine> {
+export function flattenExplosion(
+  explosion: BundleExplosion,
+): Array<ExplodedLine> {
   return [explosion.parent, ...explosion.components]
 }
 

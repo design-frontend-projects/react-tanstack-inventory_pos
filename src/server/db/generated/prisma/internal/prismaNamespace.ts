@@ -769,6 +769,16 @@ export const ModelName = {
   HrExpenseClaim: 'HrExpenseClaim',
   HrExpenseClaimLine: 'HrExpenseClaimLine',
   HrExpenseReimbursement: 'HrExpenseReimbursement',
+  LkpCurrency: 'LkpCurrency',
+  LkpCountry: 'LkpCountry',
+  LkpState: 'LkpState',
+  LkpCity: 'LkpCity',
+  LkpArea: 'LkpArea',
+  LkpTimezone: 'LkpTimezone',
+  LkpLanguage: 'LkpLanguage',
+  LkpLookupType: 'LkpLookupType',
+  LkpLookupValue: 'LkpLookupValue',
+  LkpTenantValueState: 'LkpTenantValueState',
   PlatUser: 'PlatUser',
   PlatUserPermission: 'PlatUserPermission',
   PlatTenantDomain: 'PlatTenantDomain',
@@ -906,7 +916,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction" | "schoolTenantProfile" | "schoolCampus" | "schoolAcademicYear" | "schoolTerm" | "schoolGradeLevel" | "schoolClass" | "schoolSection" | "schoolSubject" | "schoolRoom" | "schoolBellPeriod" | "schoolCalendarEvent" | "schoolGradingScale" | "schoolGradingBand" | "schoolPromotionRule" | "schoolInquirySource" | "schoolInquiry" | "schoolApplication" | "schoolApplicationDocument" | "schoolInterview" | "schoolTest" | "schoolEnrollment" | "schoolApplicationStatusHistory" | "schoolStudent" | "schoolGuardian" | "schoolStudentGuardian" | "schoolStudentDocument" | "schoolStudentHealthProfile" | "schoolStudentTransfer" | "schoolStudentStatusHistory" | "schoolAttendanceSession" | "schoolStudentAttendance" | "schoolStaffAttendance" | "schoolAttendanceException" | "schoolTimetable" | "schoolTimetableSubstitution" | "schoolExam" | "schoolExamSubject" | "schoolAssessment" | "schoolGradeEntry" | "schoolReportCard" | "schoolReportCardLine" | "schoolPromotionResult" | "schoolFeeCategory" | "schoolFeeStructure" | "schoolFeeStructureLine" | "schoolStudentInvoice" | "schoolStudentInvoiceItem" | "schoolFeeInstallment" | "schoolStudentPayment" | "schoolScholarship" | "schoolDiscountRule" | "schoolFeePenaltyRule" | "schoolFeeRefund" | "schoolStaffProfile" | "schoolTeacherAssignment" | "schoolStaffContract" | "schoolLeaveRequest" | "schoolPayrollLink" | "schoolStockIssue" | "schoolItemUsage" | "schoolAssetAssignment" | "schoolPurchaseRequestLink" | "schoolMessageTemplate" | "schoolAnnouncement" | "schoolParentMessage" | "schoolCampaignLink" | "schoolSupportTicketLink" | "schoolNotificationRule" | "schoolTransportRoute" | "schoolTransportStop" | "schoolBus" | "schoolTransportAssignment" | "schoolLibraryBook" | "schoolLibraryIssue" | "schoolHealthNote" | "schoolDisciplineRecord"
+    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "lkpCurrency" | "lkpCountry" | "lkpState" | "lkpCity" | "lkpArea" | "lkpTimezone" | "lkpLanguage" | "lkpLookupType" | "lkpLookupValue" | "lkpTenantValueState" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction" | "schoolTenantProfile" | "schoolCampus" | "schoolAcademicYear" | "schoolTerm" | "schoolGradeLevel" | "schoolClass" | "schoolSection" | "schoolSubject" | "schoolRoom" | "schoolBellPeriod" | "schoolCalendarEvent" | "schoolGradingScale" | "schoolGradingBand" | "schoolPromotionRule" | "schoolInquirySource" | "schoolInquiry" | "schoolApplication" | "schoolApplicationDocument" | "schoolInterview" | "schoolTest" | "schoolEnrollment" | "schoolApplicationStatusHistory" | "schoolStudent" | "schoolGuardian" | "schoolStudentGuardian" | "schoolStudentDocument" | "schoolStudentHealthProfile" | "schoolStudentTransfer" | "schoolStudentStatusHistory" | "schoolAttendanceSession" | "schoolStudentAttendance" | "schoolStaffAttendance" | "schoolAttendanceException" | "schoolTimetable" | "schoolTimetableSubstitution" | "schoolExam" | "schoolExamSubject" | "schoolAssessment" | "schoolGradeEntry" | "schoolReportCard" | "schoolReportCardLine" | "schoolPromotionResult" | "schoolFeeCategory" | "schoolFeeStructure" | "schoolFeeStructureLine" | "schoolStudentInvoice" | "schoolStudentInvoiceItem" | "schoolFeeInstallment" | "schoolStudentPayment" | "schoolScholarship" | "schoolDiscountRule" | "schoolFeePenaltyRule" | "schoolFeeRefund" | "schoolStaffProfile" | "schoolTeacherAssignment" | "schoolStaffContract" | "schoolLeaveRequest" | "schoolPayrollLink" | "schoolStockIssue" | "schoolItemUsage" | "schoolAssetAssignment" | "schoolPurchaseRequestLink" | "schoolMessageTemplate" | "schoolAnnouncement" | "schoolParentMessage" | "schoolCampaignLink" | "schoolSupportTicketLink" | "schoolNotificationRule" | "schoolTransportRoute" | "schoolTransportStop" | "schoolBus" | "schoolTransportAssignment" | "schoolLibraryBook" | "schoolLibraryIssue" | "schoolHealthNote" | "schoolDisciplineRecord"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -29400,6 +29410,746 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    LkpCurrency: {
+      payload: Prisma.$LkpCurrencyPayload<ExtArgs>
+      fields: Prisma.LkpCurrencyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpCurrencyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpCurrencyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        findFirst: {
+          args: Prisma.LkpCurrencyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpCurrencyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        findMany: {
+          args: Prisma.LkpCurrencyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>[]
+        }
+        create: {
+          args: Prisma.LkpCurrencyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        createMany: {
+          args: Prisma.LkpCurrencyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpCurrencyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>[]
+        }
+        delete: {
+          args: Prisma.LkpCurrencyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        update: {
+          args: Prisma.LkpCurrencyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpCurrencyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpCurrencyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpCurrencyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpCurrencyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCurrencyPayload>
+        }
+        aggregate: {
+          args: Prisma.LkpCurrencyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpCurrency>
+        }
+        groupBy: {
+          args: Prisma.LkpCurrencyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCurrencyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpCurrencyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCurrencyCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpCountry: {
+      payload: Prisma.$LkpCountryPayload<ExtArgs>
+      fields: Prisma.LkpCountryFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpCountryFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpCountryFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        findFirst: {
+          args: Prisma.LkpCountryFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpCountryFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        findMany: {
+          args: Prisma.LkpCountryFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>[]
+        }
+        create: {
+          args: Prisma.LkpCountryCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        createMany: {
+          args: Prisma.LkpCountryCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpCountryCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>[]
+        }
+        delete: {
+          args: Prisma.LkpCountryDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        update: {
+          args: Prisma.LkpCountryUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpCountryDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpCountryUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpCountryUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpCountryUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCountryPayload>
+        }
+        aggregate: {
+          args: Prisma.LkpCountryAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpCountry>
+        }
+        groupBy: {
+          args: Prisma.LkpCountryGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCountryGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpCountryCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCountryCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpState: {
+      payload: Prisma.$LkpStatePayload<ExtArgs>
+      fields: Prisma.LkpStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        findMany: {
+          args: Prisma.LkpStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>[]
+        }
+        create: {
+          args: Prisma.LkpStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        createMany: {
+          args: Prisma.LkpStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        update: {
+          args: Prisma.LkpStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpStatePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpState>
+        }
+        groupBy: {
+          args: Prisma.LkpStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpStateCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpCity: {
+      payload: Prisma.$LkpCityPayload<ExtArgs>
+      fields: Prisma.LkpCityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpCityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpCityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        findFirst: {
+          args: Prisma.LkpCityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpCityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        findMany: {
+          args: Prisma.LkpCityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>[]
+        }
+        create: {
+          args: Prisma.LkpCityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        createMany: {
+          args: Prisma.LkpCityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpCityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>[]
+        }
+        delete: {
+          args: Prisma.LkpCityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        update: {
+          args: Prisma.LkpCityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpCityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpCityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpCityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpCityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpCityPayload>
+        }
+        aggregate: {
+          args: Prisma.LkpCityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpCity>
+        }
+        groupBy: {
+          args: Prisma.LkpCityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpCityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpCityCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpArea: {
+      payload: Prisma.$LkpAreaPayload<ExtArgs>
+      fields: Prisma.LkpAreaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpAreaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpAreaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        findFirst: {
+          args: Prisma.LkpAreaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpAreaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        findMany: {
+          args: Prisma.LkpAreaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>[]
+        }
+        create: {
+          args: Prisma.LkpAreaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        createMany: {
+          args: Prisma.LkpAreaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpAreaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>[]
+        }
+        delete: {
+          args: Prisma.LkpAreaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        update: {
+          args: Prisma.LkpAreaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpAreaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpAreaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpAreaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpAreaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpAreaPayload>
+        }
+        aggregate: {
+          args: Prisma.LkpAreaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpArea>
+        }
+        groupBy: {
+          args: Prisma.LkpAreaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpAreaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpAreaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpAreaCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpTimezone: {
+      payload: Prisma.$LkpTimezonePayload<ExtArgs>
+      fields: Prisma.LkpTimezoneFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpTimezoneFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpTimezoneFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpTimezoneFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpTimezoneFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        findMany: {
+          args: Prisma.LkpTimezoneFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>[]
+        }
+        create: {
+          args: Prisma.LkpTimezoneCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        createMany: {
+          args: Prisma.LkpTimezoneCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpTimezoneCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpTimezoneDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        update: {
+          args: Prisma.LkpTimezoneUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpTimezoneDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpTimezoneUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpTimezoneUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpTimezoneUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTimezonePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpTimezoneAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpTimezone>
+        }
+        groupBy: {
+          args: Prisma.LkpTimezoneGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpTimezoneGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpTimezoneCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpTimezoneCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpLanguage: {
+      payload: Prisma.$LkpLanguagePayload<ExtArgs>
+      fields: Prisma.LkpLanguageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpLanguageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpLanguageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpLanguageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpLanguageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        findMany: {
+          args: Prisma.LkpLanguageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>[]
+        }
+        create: {
+          args: Prisma.LkpLanguageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        createMany: {
+          args: Prisma.LkpLanguageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpLanguageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpLanguageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        update: {
+          args: Prisma.LkpLanguageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpLanguageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpLanguageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpLanguageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpLanguageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLanguagePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpLanguageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpLanguage>
+        }
+        groupBy: {
+          args: Prisma.LkpLanguageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLanguageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpLanguageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLanguageCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpLookupType: {
+      payload: Prisma.$LkpLookupTypePayload<ExtArgs>
+      fields: Prisma.LkpLookupTypeFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpLookupTypeFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpLookupTypeFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpLookupTypeFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpLookupTypeFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        findMany: {
+          args: Prisma.LkpLookupTypeFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>[]
+        }
+        create: {
+          args: Prisma.LkpLookupTypeCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        createMany: {
+          args: Prisma.LkpLookupTypeCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpLookupTypeCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpLookupTypeDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        update: {
+          args: Prisma.LkpLookupTypeUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpLookupTypeDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpLookupTypeUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpLookupTypeUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpLookupTypeUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupTypePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpLookupTypeAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpLookupType>
+        }
+        groupBy: {
+          args: Prisma.LkpLookupTypeGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLookupTypeGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpLookupTypeCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLookupTypeCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpLookupValue: {
+      payload: Prisma.$LkpLookupValuePayload<ExtArgs>
+      fields: Prisma.LkpLookupValueFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpLookupValueFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpLookupValueFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpLookupValueFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpLookupValueFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        findMany: {
+          args: Prisma.LkpLookupValueFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>[]
+        }
+        create: {
+          args: Prisma.LkpLookupValueCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        createMany: {
+          args: Prisma.LkpLookupValueCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpLookupValueCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpLookupValueDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        update: {
+          args: Prisma.LkpLookupValueUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpLookupValueDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpLookupValueUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpLookupValueUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpLookupValueUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpLookupValuePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpLookupValueAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpLookupValue>
+        }
+        groupBy: {
+          args: Prisma.LkpLookupValueGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLookupValueGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpLookupValueCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpLookupValueCountAggregateOutputType> | number
+        }
+      }
+    }
+    LkpTenantValueState: {
+      payload: Prisma.$LkpTenantValueStatePayload<ExtArgs>
+      fields: Prisma.LkpTenantValueStateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.LkpTenantValueStateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.LkpTenantValueStateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        findFirst: {
+          args: Prisma.LkpTenantValueStateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.LkpTenantValueStateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        findMany: {
+          args: Prisma.LkpTenantValueStateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>[]
+        }
+        create: {
+          args: Prisma.LkpTenantValueStateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        createMany: {
+          args: Prisma.LkpTenantValueStateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.LkpTenantValueStateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>[]
+        }
+        delete: {
+          args: Prisma.LkpTenantValueStateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        update: {
+          args: Prisma.LkpTenantValueStateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        deleteMany: {
+          args: Prisma.LkpTenantValueStateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.LkpTenantValueStateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.LkpTenantValueStateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>[]
+        }
+        upsert: {
+          args: Prisma.LkpTenantValueStateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$LkpTenantValueStatePayload>
+        }
+        aggregate: {
+          args: Prisma.LkpTenantValueStateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateLkpTenantValueState>
+        }
+        groupBy: {
+          args: Prisma.LkpTenantValueStateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpTenantValueStateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.LkpTenantValueStateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.LkpTenantValueStateCountAggregateOutputType> | number
+        }
+      }
+    }
     PlatUser: {
       payload: Prisma.$PlatUserPayload<ExtArgs>
       fields: Prisma.PlatUserFieldRefs
@@ -46478,6 +47228,252 @@ export const HrExpenseReimbursementScalarFieldEnum = {
 export type HrExpenseReimbursementScalarFieldEnum = (typeof HrExpenseReimbursementScalarFieldEnum)[keyof typeof HrExpenseReimbursementScalarFieldEnum]
 
 
+export const LkpCurrencyScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  numericCode: 'numericCode',
+  name: 'name',
+  nameAr: 'nameAr',
+  symbol: 'symbol',
+  symbolNative: 'symbolNative',
+  decimalPlaces: 'decimalPlaces',
+  isCrypto: 'isCrypto',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpCurrencyScalarFieldEnum = (typeof LkpCurrencyScalarFieldEnum)[keyof typeof LkpCurrencyScalarFieldEnum]
+
+
+export const LkpCountryScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  alpha3Code: 'alpha3Code',
+  numericCode: 'numericCode',
+  name: 'name',
+  nameAr: 'nameAr',
+  officialName: 'officialName',
+  callingCode: 'callingCode',
+  currencyId: 'currencyId',
+  defaultCurrency: 'defaultCurrency',
+  defaultTimezone: 'defaultTimezone',
+  defaultLocale: 'defaultLocale',
+  region: 'region',
+  subregion: 'subregion',
+  flagEmoji: 'flagEmoji',
+  postalCodeRegex: 'postalCodeRegex',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpCountryScalarFieldEnum = (typeof LkpCountryScalarFieldEnum)[keyof typeof LkpCountryScalarFieldEnum]
+
+
+export const LkpStateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countryId: 'countryId',
+  countryCode: 'countryCode',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  type: 'type',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpStateScalarFieldEnum = (typeof LkpStateScalarFieldEnum)[keyof typeof LkpStateScalarFieldEnum]
+
+
+export const LkpCityScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  countryId: 'countryId',
+  countryCode: 'countryCode',
+  stateId: 'stateId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  postalCode: 'postalCode',
+  timezone: 'timezone',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  isCapital: 'isCapital',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpCityScalarFieldEnum = (typeof LkpCityScalarFieldEnum)[keyof typeof LkpCityScalarFieldEnum]
+
+
+export const LkpAreaScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  cityId: 'cityId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  postalCode: 'postalCode',
+  deliveryFee: 'deliveryFee',
+  minOrderAmount: 'minOrderAmount',
+  etaMinutes: 'etaMinutes',
+  isDeliverable: 'isDeliverable',
+  latitude: 'latitude',
+  longitude: 'longitude',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpAreaScalarFieldEnum = (typeof LkpAreaScalarFieldEnum)[keyof typeof LkpAreaScalarFieldEnum]
+
+
+export const LkpTimezoneScalarFieldEnum = {
+  id: 'id',
+  ianaName: 'ianaName',
+  name: 'name',
+  nameAr: 'nameAr',
+  abbreviation: 'abbreviation',
+  countryCode: 'countryCode',
+  utcOffsetMinutes: 'utcOffsetMinutes',
+  dstOffsetMinutes: 'dstOffsetMinutes',
+  isDeprecated: 'isDeprecated',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpTimezoneScalarFieldEnum = (typeof LkpTimezoneScalarFieldEnum)[keyof typeof LkpTimezoneScalarFieldEnum]
+
+
+export const LkpLanguageScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  code3: 'code3',
+  name: 'name',
+  nameAr: 'nameAr',
+  nativeName: 'nativeName',
+  direction: 'direction',
+  isAppLocale: 'isAppLocale',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpLanguageScalarFieldEnum = (typeof LkpLanguageScalarFieldEnum)[keyof typeof LkpLanguageScalarFieldEnum]
+
+
+export const LkpLookupTypeScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  code: 'code',
+  name: 'name',
+  nameAr: 'nameAr',
+  description: 'description',
+  moduleKey: 'moduleKey',
+  sourceKind: 'sourceKind',
+  sourceRef: 'sourceRef',
+  isLocked: 'isLocked',
+  isHierarchical: 'isHierarchical',
+  allowTenantValues: 'allowTenantValues',
+  allowHide: 'allowHide',
+  allowRename: 'allowRename',
+  isSystem: 'isSystem',
+  icon: 'icon',
+  metadataSchema: 'metadataSchema',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpLookupTypeScalarFieldEnum = (typeof LkpLookupTypeScalarFieldEnum)[keyof typeof LkpLookupTypeScalarFieldEnum]
+
+
+export const LkpLookupValueScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  typeId: 'typeId',
+  parentId: 'parentId',
+  code: 'code',
+  label: 'label',
+  labelAr: 'labelAr',
+  description: 'description',
+  color: 'color',
+  icon: 'icon',
+  enumValue: 'enumValue',
+  isDefault: 'isDefault',
+  isSystem: 'isSystem',
+  metadata: 'metadata',
+  sortOrder: 'sortOrder',
+  isActive: 'isActive',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  deletedBy: 'deletedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type LkpLookupValueScalarFieldEnum = (typeof LkpLookupValueScalarFieldEnum)[keyof typeof LkpLookupValueScalarFieldEnum]
+
+
+export const LkpTenantValueStateScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  scope: 'scope',
+  targetId: 'targetId',
+  isHidden: 'isHidden',
+  isFavorite: 'isFavorite',
+  labelOverride: 'labelOverride',
+  labelArOverride: 'labelArOverride',
+  colorOverride: 'colorOverride',
+  sortOrderOverride: 'sortOrderOverride',
+  metadataOverride: 'metadataOverride',
+  versionNumber: 'versionNumber',
+  createdBy: 'createdBy',
+  updatedBy: 'updatedBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LkpTenantValueStateScalarFieldEnum = (typeof LkpTenantValueStateScalarFieldEnum)[keyof typeof LkpTenantValueStateScalarFieldEnum]
+
+
 export const PlatUserScalarFieldEnum = {
   id: 'id',
   profileId: 'profileId',
@@ -52524,6 +53520,16 @@ export type GlobalOmitConfig = {
   hrExpenseClaim?: Prisma.HrExpenseClaimOmit
   hrExpenseClaimLine?: Prisma.HrExpenseClaimLineOmit
   hrExpenseReimbursement?: Prisma.HrExpenseReimbursementOmit
+  lkpCurrency?: Prisma.LkpCurrencyOmit
+  lkpCountry?: Prisma.LkpCountryOmit
+  lkpState?: Prisma.LkpStateOmit
+  lkpCity?: Prisma.LkpCityOmit
+  lkpArea?: Prisma.LkpAreaOmit
+  lkpTimezone?: Prisma.LkpTimezoneOmit
+  lkpLanguage?: Prisma.LkpLanguageOmit
+  lkpLookupType?: Prisma.LkpLookupTypeOmit
+  lkpLookupValue?: Prisma.LkpLookupValueOmit
+  lkpTenantValueState?: Prisma.LkpTenantValueStateOmit
   platUser?: Prisma.PlatUserOmit
   platUserPermission?: Prisma.PlatUserPermissionOmit
   platTenantDomain?: Prisma.PlatTenantDomainOmit

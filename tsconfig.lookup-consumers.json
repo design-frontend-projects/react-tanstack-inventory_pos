@@ -1,0 +1,12 @@
+{
+  // Type-check only the screens that were swapped off hardcoded option arrays
+  // onto <LookupSelect> (spec 011 phase 12). Kept separate from
+  // tsconfig.lookups.json because loading the platform + purchasing type graphs
+  // alongside the lookup module exceeds the heap this machine can give tsc.
+  //   NODE_OPTIONS=--max-old-space-size=12000 npx tsc -p tsconfig.lookup-consumers.json
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/features/platform/tenant-detail-workspace.tsx",
+    "src/features/suppliers/supplier-form-dialog.tsx"
+  ]
+}

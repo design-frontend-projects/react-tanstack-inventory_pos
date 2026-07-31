@@ -54,7 +54,10 @@ export function serializeOptionsFor(
   }
 }
 
-export const NO_COST: SerializeOptions = { includeCost: false, includeMargin: false }
+export const NO_COST: SerializeOptions = {
+  includeCost: false,
+  includeMargin: false,
+}
 
 // --- Configuration -----------------------------------------------------------
 

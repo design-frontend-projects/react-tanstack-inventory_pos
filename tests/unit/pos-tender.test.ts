@@ -44,7 +44,12 @@ const RULES = [CASH, CARD, GIFT, CREDIT]
 function tender(
   methodCode: string,
   amount: string,
-  overrides: Partial<{ tendered: string; currencyCode: string; exchangeRate: string; reference: string }> = {},
+  overrides: Partial<{
+    tendered: string
+    currencyCode: string
+    exchangeRate: string
+    reference: string
+  }> = {},
 ) {
   return {
     methodCode,
@@ -79,16 +84,26 @@ describe('cash settlement', () => {
   })
 
   it('applies cash rounding only when cash is used', () => {
-    const cashState = allocateTenders('100.03', [tender('CASH', '100.05')], RULES, {
-      cashRoundingIncrement: '0.05',
-    })
+    const cashState = allocateTenders(
+      '100.03',
+      [tender('CASH', '100.05')],
+      RULES,
+      {
+        cashRoundingIncrement: '0.05',
+      },
+    )
     expect(cashState.roundedDueTotal).toBe('100.05')
     expect(cashState.roundingAdjustment).toBe('0.02')
     expect(cashState.isSettled).toBe(true)
 
-    const cardState = allocateTenders('100.03', [tender('CARD', '100.03')], RULES, {
-      cashRoundingIncrement: '0.05',
-    })
+    const cardState = allocateTenders(
+      '100.03',
+      [tender('CARD', '100.03')],
+      RULES,
+      {
+        cashRoundingIncrement: '0.05',
+      },
+    )
     expect(cardState.roundingAdjustment).toBe('0')
     expect(cardState.isSettled).toBe(true)
   })
@@ -162,9 +177,14 @@ describe('stored value tenders', () => {
 
 describe('credit tender', () => {
   it('requires an attached customer', () => {
-    const state = allocateTenders('100.00', [tender('CREDIT', '100.00')], RULES, {
-      hasCustomer: false,
-    })
+    const state = allocateTenders(
+      '100.00',
+      [tender('CREDIT', '100.00')],
+      RULES,
+      {
+        hasCustomer: false,
+      },
+    )
     expect(state.errors).toContainEqual({
       methodCode: 'CREDIT',
       error: 'CUSTOMER_REQUIRED',
@@ -172,10 +192,15 @@ describe('credit tender', () => {
   })
 
   it('enforces the credit limit headroom', () => {
-    const state = allocateTenders('100.00', [tender('CREDIT', '100.00')], RULES, {
-      hasCustomer: true,
-      creditHeadroom: '40',
-    })
+    const state = allocateTenders(
+      '100.00',
+      [tender('CREDIT', '100.00')],
+      RULES,
+      {
+        hasCustomer: true,
+        creditHeadroom: '40',
+      },
+    )
     expect(state.errors).toContainEqual({
       methodCode: 'CREDIT',
       error: 'CREDIT_LIMIT_EXCEEDED',
@@ -183,10 +208,15 @@ describe('credit tender', () => {
   })
 
   it('accepts credit within headroom', () => {
-    const state = allocateTenders('100.00', [tender('CREDIT', '100.00')], RULES, {
-      hasCustomer: true,
-      creditHeadroom: '500',
-    })
+    const state = allocateTenders(
+      '100.00',
+      [tender('CREDIT', '100.00')],
+      RULES,
+      {
+        hasCustomer: true,
+        creditHeadroom: '500',
+      },
+    )
     expect(state.errors).toHaveLength(0)
     expect(state.isSettled).toBe(true)
   })
@@ -208,7 +238,11 @@ describe('foreign currency', () => {
 
 describe('validation', () => {
   it('flags an unknown method rather than silently ignoring it', () => {
-    const state = allocateTenders('100.00', [tender('BITCOIN', '100.00')], RULES)
+    const state = allocateTenders(
+      '100.00',
+      [tender('BITCOIN', '100.00')],
+      RULES,
+    )
     expect(state.errors).toContainEqual({
       methodCode: 'BITCOIN',
       error: 'UNKNOWN_METHOD',
@@ -218,7 +252,10 @@ describe('validation', () => {
 
   it('rejects a non-positive tender', () => {
     const state = allocateTenders('100.00', [tender('CASH', '0')], RULES)
-    expect(state.errors).toContainEqual({ methodCode: 'CASH', error: 'NON_POSITIVE' })
+    expect(state.errors).toContainEqual({
+      methodCode: 'CASH',
+      error: 'NON_POSITIVE',
+    })
   })
 
   it('applies a surcharge to the amount that must be settled', () => {
@@ -236,7 +273,16 @@ describe('validation', () => {
 describe('denomination helpers', () => {
   it('breaks change down greedily into notes and coins', () => {
     expect(
-      suggestCashDenominations('67.50', ['200', '100', '50', '20', '10', '5', '1', '0.5']),
+      suggestCashDenominations('67.50', [
+        '200',
+        '100',
+        '50',
+        '20',
+        '10',
+        '5',
+        '1',
+        '0.5',
+      ]),
     ).toEqual([
       { value: '50', count: 1 },
       { value: '10', count: 1 },

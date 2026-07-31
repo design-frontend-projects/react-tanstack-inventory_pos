@@ -21,6 +21,7 @@ import { Route as AuthResetPasswordRouteImport } from './routes/_auth/reset-pass
 import { Route as AuthForgotPasswordRouteImport } from './routes/_auth/forgot-password'
 import { Route as AuthCompleteProfileRouteImport } from './routes/_auth/complete-profile'
 import { Route as AuthCompleteAccountRouteImport } from './routes/_auth/complete-account'
+import { Route as AppSellRouteImport } from './routes/_app/sell'
 import { Route as AppProfileRouteImport } from './routes/_app/profile'
 import { Route as AppDashboardRouteImport } from './routes/_app/dashboard'
 import { Route as AppSchoolIndexRouteImport } from './routes/_app/school/index'
@@ -40,16 +41,21 @@ import { Route as PlatformPlatformPlansRouteImport } from './routes/_platform/pl
 import { Route as PlatformPlatformNotificationsRouteImport } from './routes/_platform/platform/notifications'
 import { Route as PlatformPlatformMonitoringRouteImport } from './routes/_platform/platform/monitoring'
 import { Route as PlatformPlatformMarketplaceRouteImport } from './routes/_platform/platform/marketplace'
+import { Route as PlatformPlatformLookupsRouteImport } from './routes/_platform/platform/lookups'
 import { Route as PlatformPlatformInquiriesRouteImport } from './routes/_platform/platform/inquiries'
+import { Route as PlatformPlatformGeographyRouteImport } from './routes/_platform/platform/geography'
 import { Route as PlatformPlatformFeatureFlagsRouteImport } from './routes/_platform/platform/feature-flags'
 import { Route as PlatformPlatformDashboardRouteImport } from './routes/_platform/platform/dashboard'
 import { Route as PlatformPlatformAuditLogsRouteImport } from './routes/_platform/platform/audit-logs'
 import { Route as AppSettingsUsersRouteImport } from './routes/_app/settings/users'
 import { Route as AppSettingsSecurityRouteImport } from './routes/_app/settings/security'
 import { Route as AppSettingsRolesRouteImport } from './routes/_app/settings/roles'
+import { Route as AppSettingsOrganizationRouteImport } from './routes/_app/settings/organization'
 import { Route as AppSettingsNotificationsRouteImport } from './routes/_app/settings/notifications'
 import { Route as AppSettingsModulesRouteImport } from './routes/_app/settings/modules'
+import { Route as AppSettingsLookupsRouteImport } from './routes/_app/settings/lookups'
 import { Route as AppSettingsIntegrationsRouteImport } from './routes/_app/settings/integrations'
+import { Route as AppSettingsGeographyRouteImport } from './routes/_app/settings/geography'
 import { Route as AppSettingsAccessRouteImport } from './routes/_app/settings/access'
 import { Route as AppSchoolSettingsRouteImport } from './routes/_app/school/settings'
 import { Route as AppSchoolOnboardingRouteImport } from './routes/_app/school/onboarding'
@@ -82,8 +88,15 @@ import { Route as AppPurchasePaymentsRouteImport } from './routes/_app/purchase/
 import { Route as AppPurchaseOrdersRouteImport } from './routes/_app/purchase/orders'
 import { Route as AppPurchaseInvoicesRouteImport } from './routes/_app/purchase/invoices'
 import { Route as AppPurchaseApprovalsRouteImport } from './routes/_app/purchase/approvals'
+import { Route as AppPosShiftReportsRouteImport } from './routes/_app/pos/shift-reports'
+import { Route as AppPosSettingsRouteImport } from './routes/_app/pos/settings'
+import { Route as AppPosSessionsRouteImport } from './routes/_app/pos/sessions'
 import { Route as AppPosReturnsRouteImport } from './routes/_app/pos/returns'
+import { Route as AppPosReportsRouteImport } from './routes/_app/pos/reports'
+import { Route as AppPosRegistersRouteImport } from './routes/_app/pos/registers'
+import { Route as AppPosPromotionsRouteImport } from './routes/_app/pos/promotions'
 import { Route as AppPosOrdersRouteImport } from './routes/_app/pos/orders'
+import { Route as AppPosGiftCardsRouteImport } from './routes/_app/pos/gift-cards'
 import { Route as AppInventoryUnitsRouteImport } from './routes/_app/inventory/units'
 import { Route as AppInventoryTransfersRouteImport } from './routes/_app/inventory/transfers'
 import { Route as AppInventoryStockRouteImport } from './routes/_app/inventory/stock'
@@ -297,6 +310,11 @@ const AuthCompleteAccountRoute = AuthCompleteAccountRouteImport.update({
   path: '/complete-account',
   getParentRoute: () => AuthRoute,
 } as any)
+const AppSellRoute = AppSellRouteImport.update({
+  id: '/sell',
+  path: '/sell',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppProfileRoute = AppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -398,10 +416,21 @@ const PlatformPlatformMarketplaceRoute =
     path: '/platform/marketplace',
     getParentRoute: () => PlatformRoute,
   } as any)
+const PlatformPlatformLookupsRoute = PlatformPlatformLookupsRouteImport.update({
+  id: '/platform/lookups',
+  path: '/platform/lookups',
+  getParentRoute: () => PlatformRoute,
+} as any)
 const PlatformPlatformInquiriesRoute =
   PlatformPlatformInquiriesRouteImport.update({
     id: '/platform/inquiries',
     path: '/platform/inquiries',
+    getParentRoute: () => PlatformRoute,
+  } as any)
+const PlatformPlatformGeographyRoute =
+  PlatformPlatformGeographyRouteImport.update({
+    id: '/platform/geography',
+    path: '/platform/geography',
     getParentRoute: () => PlatformRoute,
   } as any)
 const PlatformPlatformFeatureFlagsRoute =
@@ -437,6 +466,11 @@ const AppSettingsRolesRoute = AppSettingsRolesRouteImport.update({
   path: '/settings/roles',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsOrganizationRoute = AppSettingsOrganizationRouteImport.update({
+  id: '/settings/organization',
+  path: '/settings/organization',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsNotificationsRoute =
   AppSettingsNotificationsRouteImport.update({
     id: '/settings/notifications',
@@ -448,9 +482,19 @@ const AppSettingsModulesRoute = AppSettingsModulesRouteImport.update({
   path: '/settings/modules',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSettingsLookupsRoute = AppSettingsLookupsRouteImport.update({
+  id: '/settings/lookups',
+  path: '/settings/lookups',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsIntegrationsRoute = AppSettingsIntegrationsRouteImport.update({
   id: '/settings/integrations',
   path: '/settings/integrations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsGeographyRoute = AppSettingsGeographyRouteImport.update({
+  id: '/settings/geography',
+  path: '/settings/geography',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSettingsAccessRoute = AppSettingsAccessRouteImport.update({
@@ -614,14 +658,49 @@ const AppPurchaseApprovalsRoute = AppPurchaseApprovalsRouteImport.update({
   path: '/purchase/approvals',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPosShiftReportsRoute = AppPosShiftReportsRouteImport.update({
+  id: '/pos/shift-reports',
+  path: '/pos/shift-reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosSettingsRoute = AppPosSettingsRouteImport.update({
+  id: '/pos/settings',
+  path: '/pos/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosSessionsRoute = AppPosSessionsRouteImport.update({
+  id: '/pos/sessions',
+  path: '/pos/sessions',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPosReturnsRoute = AppPosReturnsRouteImport.update({
   id: '/pos/returns',
   path: '/pos/returns',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPosReportsRoute = AppPosReportsRouteImport.update({
+  id: '/pos/reports',
+  path: '/pos/reports',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosRegistersRoute = AppPosRegistersRouteImport.update({
+  id: '/pos/registers',
+  path: '/pos/registers',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosPromotionsRoute = AppPosPromotionsRouteImport.update({
+  id: '/pos/promotions',
+  path: '/pos/promotions',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPosOrdersRoute = AppPosOrdersRouteImport.update({
   id: '/pos/orders',
   path: '/pos/orders',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPosGiftCardsRoute = AppPosGiftCardsRouteImport.update({
+  id: '/pos/gift-cards',
+  path: '/pos/gift-cards',
   getParentRoute: () => AppRoute,
 } as any)
 const AppInventoryUnitsRoute = AppInventoryUnitsRouteImport.update({
@@ -1473,6 +1552,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/dashboard': typeof AppDashboardRoute
   '/profile': typeof AppProfileRoute
+  '/sell': typeof AppSellRoute
   '/complete-account': typeof AuthCompleteAccountRoute
   '/complete-profile': typeof AuthCompleteProfileRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
@@ -1529,8 +1609,15 @@ export interface FileRoutesByFullPath {
   '/inventory/stock': typeof AppInventoryStockRoute
   '/inventory/transfers': typeof AppInventoryTransfersRoute
   '/inventory/units': typeof AppInventoryUnitsRoute
+  '/pos/gift-cards': typeof AppPosGiftCardsRoute
   '/pos/orders': typeof AppPosOrdersRoute
+  '/pos/promotions': typeof AppPosPromotionsRoute
+  '/pos/registers': typeof AppPosRegistersRoute
+  '/pos/reports': typeof AppPosReportsRoute
   '/pos/returns': typeof AppPosReturnsRoute
+  '/pos/sessions': typeof AppPosSessionsRoute
+  '/pos/settings': typeof AppPosSettingsRoute
+  '/pos/shift-reports': typeof AppPosShiftReportsRoute
   '/purchase/approvals': typeof AppPurchaseApprovalsRoute
   '/purchase/invoices': typeof AppPurchaseInvoicesRoute
   '/purchase/orders': typeof AppPurchaseOrdersRoute
@@ -1563,16 +1650,21 @@ export interface FileRoutesByFullPath {
   '/school/onboarding': typeof AppSchoolOnboardingRoute
   '/school/settings': typeof AppSchoolSettingsRoute
   '/settings/access': typeof AppSettingsAccessRoute
+  '/settings/geography': typeof AppSettingsGeographyRoute
   '/settings/integrations': typeof AppSettingsIntegrationsRoute
+  '/settings/lookups': typeof AppSettingsLookupsRoute
   '/settings/modules': typeof AppSettingsModulesRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/settings/organization': typeof AppSettingsOrganizationRoute
   '/settings/roles': typeof AppSettingsRolesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/users': typeof AppSettingsUsersRoute
   '/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
   '/platform/dashboard': typeof PlatformPlatformDashboardRoute
   '/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/platform/geography': typeof PlatformPlatformGeographyRoute
   '/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/platform/lookups': typeof PlatformPlatformLookupsRoute
   '/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
   '/platform/monitoring': typeof PlatformPlatformMonitoringRoute
   '/platform/notifications': typeof PlatformPlatformNotificationsRoute
@@ -1702,6 +1794,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/dashboard': typeof AppDashboardRoute
   '/profile': typeof AppProfileRoute
+  '/sell': typeof AppSellRoute
   '/complete-account': typeof AuthCompleteAccountRoute
   '/complete-profile': typeof AuthCompleteProfileRoute
   '/forgot-password': typeof AuthForgotPasswordRoute
@@ -1758,8 +1851,15 @@ export interface FileRoutesByTo {
   '/inventory/stock': typeof AppInventoryStockRoute
   '/inventory/transfers': typeof AppInventoryTransfersRoute
   '/inventory/units': typeof AppInventoryUnitsRoute
+  '/pos/gift-cards': typeof AppPosGiftCardsRoute
   '/pos/orders': typeof AppPosOrdersRoute
+  '/pos/promotions': typeof AppPosPromotionsRoute
+  '/pos/registers': typeof AppPosRegistersRoute
+  '/pos/reports': typeof AppPosReportsRoute
   '/pos/returns': typeof AppPosReturnsRoute
+  '/pos/sessions': typeof AppPosSessionsRoute
+  '/pos/settings': typeof AppPosSettingsRoute
+  '/pos/shift-reports': typeof AppPosShiftReportsRoute
   '/purchase/approvals': typeof AppPurchaseApprovalsRoute
   '/purchase/invoices': typeof AppPurchaseInvoicesRoute
   '/purchase/orders': typeof AppPurchaseOrdersRoute
@@ -1792,16 +1892,21 @@ export interface FileRoutesByTo {
   '/school/onboarding': typeof AppSchoolOnboardingRoute
   '/school/settings': typeof AppSchoolSettingsRoute
   '/settings/access': typeof AppSettingsAccessRoute
+  '/settings/geography': typeof AppSettingsGeographyRoute
   '/settings/integrations': typeof AppSettingsIntegrationsRoute
+  '/settings/lookups': typeof AppSettingsLookupsRoute
   '/settings/modules': typeof AppSettingsModulesRoute
   '/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/settings/organization': typeof AppSettingsOrganizationRoute
   '/settings/roles': typeof AppSettingsRolesRoute
   '/settings/security': typeof AppSettingsSecurityRoute
   '/settings/users': typeof AppSettingsUsersRoute
   '/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
   '/platform/dashboard': typeof PlatformPlatformDashboardRoute
   '/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/platform/geography': typeof PlatformPlatformGeographyRoute
   '/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/platform/lookups': typeof PlatformPlatformLookupsRoute
   '/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
   '/platform/monitoring': typeof PlatformPlatformMonitoringRoute
   '/platform/notifications': typeof PlatformPlatformNotificationsRoute
@@ -1935,6 +2040,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/_app/dashboard': typeof AppDashboardRoute
   '/_app/profile': typeof AppProfileRoute
+  '/_app/sell': typeof AppSellRoute
   '/_auth/complete-account': typeof AuthCompleteAccountRoute
   '/_auth/complete-profile': typeof AuthCompleteProfileRoute
   '/_auth/forgot-password': typeof AuthForgotPasswordRoute
@@ -1991,8 +2097,15 @@ export interface FileRoutesById {
   '/_app/inventory/stock': typeof AppInventoryStockRoute
   '/_app/inventory/transfers': typeof AppInventoryTransfersRoute
   '/_app/inventory/units': typeof AppInventoryUnitsRoute
+  '/_app/pos/gift-cards': typeof AppPosGiftCardsRoute
   '/_app/pos/orders': typeof AppPosOrdersRoute
+  '/_app/pos/promotions': typeof AppPosPromotionsRoute
+  '/_app/pos/registers': typeof AppPosRegistersRoute
+  '/_app/pos/reports': typeof AppPosReportsRoute
   '/_app/pos/returns': typeof AppPosReturnsRoute
+  '/_app/pos/sessions': typeof AppPosSessionsRoute
+  '/_app/pos/settings': typeof AppPosSettingsRoute
+  '/_app/pos/shift-reports': typeof AppPosShiftReportsRoute
   '/_app/purchase/approvals': typeof AppPurchaseApprovalsRoute
   '/_app/purchase/invoices': typeof AppPurchaseInvoicesRoute
   '/_app/purchase/orders': typeof AppPurchaseOrdersRoute
@@ -2025,16 +2138,21 @@ export interface FileRoutesById {
   '/_app/school/onboarding': typeof AppSchoolOnboardingRoute
   '/_app/school/settings': typeof AppSchoolSettingsRoute
   '/_app/settings/access': typeof AppSettingsAccessRoute
+  '/_app/settings/geography': typeof AppSettingsGeographyRoute
   '/_app/settings/integrations': typeof AppSettingsIntegrationsRoute
+  '/_app/settings/lookups': typeof AppSettingsLookupsRoute
   '/_app/settings/modules': typeof AppSettingsModulesRoute
   '/_app/settings/notifications': typeof AppSettingsNotificationsRoute
+  '/_app/settings/organization': typeof AppSettingsOrganizationRoute
   '/_app/settings/roles': typeof AppSettingsRolesRoute
   '/_app/settings/security': typeof AppSettingsSecurityRoute
   '/_app/settings/users': typeof AppSettingsUsersRoute
   '/_platform/platform/audit-logs': typeof PlatformPlatformAuditLogsRoute
   '/_platform/platform/dashboard': typeof PlatformPlatformDashboardRoute
   '/_platform/platform/feature-flags': typeof PlatformPlatformFeatureFlagsRoute
+  '/_platform/platform/geography': typeof PlatformPlatformGeographyRoute
   '/_platform/platform/inquiries': typeof PlatformPlatformInquiriesRoute
+  '/_platform/platform/lookups': typeof PlatformPlatformLookupsRoute
   '/_platform/platform/marketplace': typeof PlatformPlatformMarketplaceRoute
   '/_platform/platform/monitoring': typeof PlatformPlatformMonitoringRoute
   '/_platform/platform/notifications': typeof PlatformPlatformNotificationsRoute
@@ -2166,6 +2284,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/dashboard'
     | '/profile'
+    | '/sell'
     | '/complete-account'
     | '/complete-profile'
     | '/forgot-password'
@@ -2222,8 +2341,15 @@ export interface FileRouteTypes {
     | '/inventory/stock'
     | '/inventory/transfers'
     | '/inventory/units'
+    | '/pos/gift-cards'
     | '/pos/orders'
+    | '/pos/promotions'
+    | '/pos/registers'
+    | '/pos/reports'
     | '/pos/returns'
+    | '/pos/sessions'
+    | '/pos/settings'
+    | '/pos/shift-reports'
     | '/purchase/approvals'
     | '/purchase/invoices'
     | '/purchase/orders'
@@ -2256,16 +2382,21 @@ export interface FileRouteTypes {
     | '/school/onboarding'
     | '/school/settings'
     | '/settings/access'
+    | '/settings/geography'
     | '/settings/integrations'
+    | '/settings/lookups'
     | '/settings/modules'
     | '/settings/notifications'
+    | '/settings/organization'
     | '/settings/roles'
     | '/settings/security'
     | '/settings/users'
     | '/platform/audit-logs'
     | '/platform/dashboard'
     | '/platform/feature-flags'
+    | '/platform/geography'
     | '/platform/inquiries'
+    | '/platform/lookups'
     | '/platform/marketplace'
     | '/platform/monitoring'
     | '/platform/notifications'
@@ -2395,6 +2526,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/dashboard'
     | '/profile'
+    | '/sell'
     | '/complete-account'
     | '/complete-profile'
     | '/forgot-password'
@@ -2451,8 +2583,15 @@ export interface FileRouteTypes {
     | '/inventory/stock'
     | '/inventory/transfers'
     | '/inventory/units'
+    | '/pos/gift-cards'
     | '/pos/orders'
+    | '/pos/promotions'
+    | '/pos/registers'
+    | '/pos/reports'
     | '/pos/returns'
+    | '/pos/sessions'
+    | '/pos/settings'
+    | '/pos/shift-reports'
     | '/purchase/approvals'
     | '/purchase/invoices'
     | '/purchase/orders'
@@ -2485,16 +2624,21 @@ export interface FileRouteTypes {
     | '/school/onboarding'
     | '/school/settings'
     | '/settings/access'
+    | '/settings/geography'
     | '/settings/integrations'
+    | '/settings/lookups'
     | '/settings/modules'
     | '/settings/notifications'
+    | '/settings/organization'
     | '/settings/roles'
     | '/settings/security'
     | '/settings/users'
     | '/platform/audit-logs'
     | '/platform/dashboard'
     | '/platform/feature-flags'
+    | '/platform/geography'
     | '/platform/inquiries'
+    | '/platform/lookups'
     | '/platform/marketplace'
     | '/platform/monitoring'
     | '/platform/notifications'
@@ -2627,6 +2771,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/_app/dashboard'
     | '/_app/profile'
+    | '/_app/sell'
     | '/_auth/complete-account'
     | '/_auth/complete-profile'
     | '/_auth/forgot-password'
@@ -2683,8 +2828,15 @@ export interface FileRouteTypes {
     | '/_app/inventory/stock'
     | '/_app/inventory/transfers'
     | '/_app/inventory/units'
+    | '/_app/pos/gift-cards'
     | '/_app/pos/orders'
+    | '/_app/pos/promotions'
+    | '/_app/pos/registers'
+    | '/_app/pos/reports'
     | '/_app/pos/returns'
+    | '/_app/pos/sessions'
+    | '/_app/pos/settings'
+    | '/_app/pos/shift-reports'
     | '/_app/purchase/approvals'
     | '/_app/purchase/invoices'
     | '/_app/purchase/orders'
@@ -2717,16 +2869,21 @@ export interface FileRouteTypes {
     | '/_app/school/onboarding'
     | '/_app/school/settings'
     | '/_app/settings/access'
+    | '/_app/settings/geography'
     | '/_app/settings/integrations'
+    | '/_app/settings/lookups'
     | '/_app/settings/modules'
     | '/_app/settings/notifications'
+    | '/_app/settings/organization'
     | '/_app/settings/roles'
     | '/_app/settings/security'
     | '/_app/settings/users'
     | '/_platform/platform/audit-logs'
     | '/_platform/platform/dashboard'
     | '/_platform/platform/feature-flags'
+    | '/_platform/platform/geography'
     | '/_platform/platform/inquiries'
+    | '/_platform/platform/lookups'
     | '/_platform/platform/marketplace'
     | '/_platform/platform/monitoring'
     | '/_platform/platform/notifications'
@@ -2946,6 +3103,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthCompleteAccountRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_app/sell': {
+      id: '/_app/sell'
+      path: '/sell'
+      fullPath: '/sell'
+      preLoaderRoute: typeof AppSellRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/profile': {
       id: '/_app/profile'
       path: '/profile'
@@ -3079,11 +3243,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlatformPlatformMarketplaceRouteImport
       parentRoute: typeof PlatformRoute
     }
+    '/_platform/platform/lookups': {
+      id: '/_platform/platform/lookups'
+      path: '/platform/lookups'
+      fullPath: '/platform/lookups'
+      preLoaderRoute: typeof PlatformPlatformLookupsRouteImport
+      parentRoute: typeof PlatformRoute
+    }
     '/_platform/platform/inquiries': {
       id: '/_platform/platform/inquiries'
       path: '/platform/inquiries'
       fullPath: '/platform/inquiries'
       preLoaderRoute: typeof PlatformPlatformInquiriesRouteImport
+      parentRoute: typeof PlatformRoute
+    }
+    '/_platform/platform/geography': {
+      id: '/_platform/platform/geography'
+      path: '/platform/geography'
+      fullPath: '/platform/geography'
+      preLoaderRoute: typeof PlatformPlatformGeographyRouteImport
       parentRoute: typeof PlatformRoute
     }
     '/_platform/platform/feature-flags': {
@@ -3128,6 +3306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRolesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/organization': {
+      id: '/_app/settings/organization'
+      path: '/settings/organization'
+      fullPath: '/settings/organization'
+      preLoaderRoute: typeof AppSettingsOrganizationRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/notifications': {
       id: '/_app/settings/notifications'
       path: '/settings/notifications'
@@ -3142,11 +3327,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsModulesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/settings/lookups': {
+      id: '/_app/settings/lookups'
+      path: '/settings/lookups'
+      fullPath: '/settings/lookups'
+      preLoaderRoute: typeof AppSettingsLookupsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings/integrations': {
       id: '/_app/settings/integrations'
       path: '/settings/integrations'
       fullPath: '/settings/integrations'
       preLoaderRoute: typeof AppSettingsIntegrationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/settings/geography': {
+      id: '/_app/settings/geography'
+      path: '/settings/geography'
+      fullPath: '/settings/geography'
+      preLoaderRoute: typeof AppSettingsGeographyRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/settings/access': {
@@ -3373,6 +3572,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPurchaseApprovalsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/pos/shift-reports': {
+      id: '/_app/pos/shift-reports'
+      path: '/pos/shift-reports'
+      fullPath: '/pos/shift-reports'
+      preLoaderRoute: typeof AppPosShiftReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos/settings': {
+      id: '/_app/pos/settings'
+      path: '/pos/settings'
+      fullPath: '/pos/settings'
+      preLoaderRoute: typeof AppPosSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos/sessions': {
+      id: '/_app/pos/sessions'
+      path: '/pos/sessions'
+      fullPath: '/pos/sessions'
+      preLoaderRoute: typeof AppPosSessionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/pos/returns': {
       id: '/_app/pos/returns'
       path: '/pos/returns'
@@ -3380,11 +3600,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPosReturnsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/pos/reports': {
+      id: '/_app/pos/reports'
+      path: '/pos/reports'
+      fullPath: '/pos/reports'
+      preLoaderRoute: typeof AppPosReportsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos/registers': {
+      id: '/_app/pos/registers'
+      path: '/pos/registers'
+      fullPath: '/pos/registers'
+      preLoaderRoute: typeof AppPosRegistersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos/promotions': {
+      id: '/_app/pos/promotions'
+      path: '/pos/promotions'
+      fullPath: '/pos/promotions'
+      preLoaderRoute: typeof AppPosPromotionsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/pos/orders': {
       id: '/_app/pos/orders'
       path: '/pos/orders'
       fullPath: '/pos/orders'
       preLoaderRoute: typeof AppPosOrdersRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pos/gift-cards': {
+      id: '/_app/pos/gift-cards'
+      path: '/pos/gift-cards'
+      fullPath: '/pos/gift-cards'
+      preLoaderRoute: typeof AppPosGiftCardsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/inventory/units': {
@@ -4478,6 +4726,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppDashboardRoute: typeof AppDashboardRoute
   AppProfileRoute: typeof AppProfileRoute
+  AppSellRoute: typeof AppSellRoute
   AppCrmAnalyticsRoute: typeof AppCrmAnalyticsRoute
   AppCrmCustomersRoute: typeof AppCrmCustomersRoute
   AppCrmDashboardRoute: typeof AppCrmDashboardRoute
@@ -4527,8 +4776,15 @@ interface AppRouteChildren {
   AppInventoryStockRoute: typeof AppInventoryStockRoute
   AppInventoryTransfersRoute: typeof AppInventoryTransfersRoute
   AppInventoryUnitsRoute: typeof AppInventoryUnitsRoute
+  AppPosGiftCardsRoute: typeof AppPosGiftCardsRoute
   AppPosOrdersRoute: typeof AppPosOrdersRoute
+  AppPosPromotionsRoute: typeof AppPosPromotionsRoute
+  AppPosRegistersRoute: typeof AppPosRegistersRoute
+  AppPosReportsRoute: typeof AppPosReportsRoute
   AppPosReturnsRoute: typeof AppPosReturnsRoute
+  AppPosSessionsRoute: typeof AppPosSessionsRoute
+  AppPosSettingsRoute: typeof AppPosSettingsRoute
+  AppPosShiftReportsRoute: typeof AppPosShiftReportsRoute
   AppPurchaseApprovalsRoute: typeof AppPurchaseApprovalsRoute
   AppPurchaseInvoicesRoute: typeof AppPurchaseInvoicesRoute
   AppPurchaseOrdersRoute: typeof AppPurchaseOrdersRoute
@@ -4561,9 +4817,12 @@ interface AppRouteChildren {
   AppSchoolOnboardingRoute: typeof AppSchoolOnboardingRoute
   AppSchoolSettingsRoute: typeof AppSchoolSettingsRoute
   AppSettingsAccessRoute: typeof AppSettingsAccessRoute
+  AppSettingsGeographyRoute: typeof AppSettingsGeographyRoute
   AppSettingsIntegrationsRoute: typeof AppSettingsIntegrationsRoute
+  AppSettingsLookupsRoute: typeof AppSettingsLookupsRoute
   AppSettingsModulesRoute: typeof AppSettingsModulesRoute
   AppSettingsNotificationsRoute: typeof AppSettingsNotificationsRoute
+  AppSettingsOrganizationRoute: typeof AppSettingsOrganizationRoute
   AppSettingsRolesRoute: typeof AppSettingsRolesRoute
   AppSettingsSecurityRoute: typeof AppSettingsSecurityRoute
   AppSettingsUsersRoute: typeof AppSettingsUsersRoute
@@ -4681,6 +4940,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppDashboardRoute: AppDashboardRoute,
   AppProfileRoute: AppProfileRoute,
+  AppSellRoute: AppSellRoute,
   AppCrmAnalyticsRoute: AppCrmAnalyticsRoute,
   AppCrmCustomersRoute: AppCrmCustomersRoute,
   AppCrmDashboardRoute: AppCrmDashboardRoute,
@@ -4730,8 +4990,15 @@ const AppRouteChildren: AppRouteChildren = {
   AppInventoryStockRoute: AppInventoryStockRoute,
   AppInventoryTransfersRoute: AppInventoryTransfersRoute,
   AppInventoryUnitsRoute: AppInventoryUnitsRoute,
+  AppPosGiftCardsRoute: AppPosGiftCardsRoute,
   AppPosOrdersRoute: AppPosOrdersRoute,
+  AppPosPromotionsRoute: AppPosPromotionsRoute,
+  AppPosRegistersRoute: AppPosRegistersRoute,
+  AppPosReportsRoute: AppPosReportsRoute,
   AppPosReturnsRoute: AppPosReturnsRoute,
+  AppPosSessionsRoute: AppPosSessionsRoute,
+  AppPosSettingsRoute: AppPosSettingsRoute,
+  AppPosShiftReportsRoute: AppPosShiftReportsRoute,
   AppPurchaseApprovalsRoute: AppPurchaseApprovalsRoute,
   AppPurchaseInvoicesRoute: AppPurchaseInvoicesRoute,
   AppPurchaseOrdersRoute: AppPurchaseOrdersRoute,
@@ -4764,9 +5031,12 @@ const AppRouteChildren: AppRouteChildren = {
   AppSchoolOnboardingRoute: AppSchoolOnboardingRoute,
   AppSchoolSettingsRoute: AppSchoolSettingsRoute,
   AppSettingsAccessRoute: AppSettingsAccessRoute,
+  AppSettingsGeographyRoute: AppSettingsGeographyRoute,
   AppSettingsIntegrationsRoute: AppSettingsIntegrationsRoute,
+  AppSettingsLookupsRoute: AppSettingsLookupsRoute,
   AppSettingsModulesRoute: AppSettingsModulesRoute,
   AppSettingsNotificationsRoute: AppSettingsNotificationsRoute,
+  AppSettingsOrganizationRoute: AppSettingsOrganizationRoute,
   AppSettingsRolesRoute: AppSettingsRolesRoute,
   AppSettingsSecurityRoute: AppSettingsSecurityRoute,
   AppSettingsUsersRoute: AppSettingsUsersRoute,
@@ -4910,7 +5180,9 @@ interface PlatformRouteChildren {
   PlatformPlatformAuditLogsRoute: typeof PlatformPlatformAuditLogsRoute
   PlatformPlatformDashboardRoute: typeof PlatformPlatformDashboardRoute
   PlatformPlatformFeatureFlagsRoute: typeof PlatformPlatformFeatureFlagsRoute
+  PlatformPlatformGeographyRoute: typeof PlatformPlatformGeographyRoute
   PlatformPlatformInquiriesRoute: typeof PlatformPlatformInquiriesRoute
+  PlatformPlatformLookupsRoute: typeof PlatformPlatformLookupsRoute
   PlatformPlatformMarketplaceRoute: typeof PlatformPlatformMarketplaceRoute
   PlatformPlatformMonitoringRoute: typeof PlatformPlatformMonitoringRoute
   PlatformPlatformNotificationsRoute: typeof PlatformPlatformNotificationsRoute
@@ -4931,7 +5203,9 @@ const PlatformRouteChildren: PlatformRouteChildren = {
   PlatformPlatformAuditLogsRoute: PlatformPlatformAuditLogsRoute,
   PlatformPlatformDashboardRoute: PlatformPlatformDashboardRoute,
   PlatformPlatformFeatureFlagsRoute: PlatformPlatformFeatureFlagsRoute,
+  PlatformPlatformGeographyRoute: PlatformPlatformGeographyRoute,
   PlatformPlatformInquiriesRoute: PlatformPlatformInquiriesRoute,
+  PlatformPlatformLookupsRoute: PlatformPlatformLookupsRoute,
   PlatformPlatformMarketplaceRoute: PlatformPlatformMarketplaceRoute,
   PlatformPlatformMonitoringRoute: PlatformPlatformMonitoringRoute,
   PlatformPlatformNotificationsRoute: PlatformPlatformNotificationsRoute,

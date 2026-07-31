@@ -1,0 +1,256 @@
+{
+  "countryCode": "SA",
+  "stateType": "region",
+  "states": [
+    {
+      "code": "SA-01",
+      "name": "Riyadh",
+      "nameAr": "الرياض",
+      "cities": [
+        {
+          "code": "riyadh",
+          "name": "Riyadh",
+          "nameAr": "الرياض",
+          "isCapital": true,
+          "areas": [
+            { "code": "olaya", "name": "Olaya", "nameAr": "العليا" },
+            { "code": "malaz", "name": "Al Malaz", "nameAr": "الملز" },
+            { "code": "sulaimaniyah", "name": "Al Sulaimaniyah", "nameAr": "السليمانية" },
+            { "code": "murabba", "name": "Al Murabba", "nameAr": "المربع" },
+            { "code": "diriyah-district", "name": "Al Diriyah", "nameAr": "الدرعية" },
+            { "code": "nakheel", "name": "Al Nakheel", "nameAr": "النخيل" },
+            { "code": "sahafa", "name": "Al Sahafa", "nameAr": "الصحافة" },
+            { "code": "yasmin", "name": "Al Yasmin", "nameAr": "الياسمين" },
+            { "code": "narjis", "name": "Al Narjis", "nameAr": "النرجس" },
+            { "code": "malqa", "name": "Al Malqa", "nameAr": "الملقا" },
+            { "code": "hittin", "name": "Hittin", "nameAr": "حطين" },
+            { "code": "rabwah", "name": "Al Rabwah", "nameAr": "الربوة" },
+            { "code": "shifa", "name": "Al Shifa", "nameAr": "الشفا" },
+            { "code": "badiah", "name": "Al Badiah", "nameAr": "البديعة" },
+            { "code": "naseem", "name": "Al Naseem", "nameAr": "النسيم" },
+            { "code": "rawdah", "name": "Al Rawdah", "nameAr": "الروضة" },
+            { "code": "khaleej", "name": "Al Khaleej", "nameAr": "الخليج" },
+            { "code": "izdihar", "name": "Al Izdihar", "nameAr": "الازدهار" },
+            { "code": "qurtubah", "name": "Qurtubah", "nameAr": "قرطبة" },
+            { "code": "ghadir", "name": "Al Ghadir", "nameAr": "الغدير" },
+            { "code": "irqah", "name": "Irqah", "nameAr": "عرقة" },
+            { "code": "diplomatic-quarter", "name": "Diplomatic Quarter", "nameAr": "الحي الدبلوماسي" }
+          ]
+        },
+        { "code": "diriyah", "name": "Diriyah", "nameAr": "الدرعية", "areas": [] },
+        { "code": "kharj", "name": "Al Kharj", "nameAr": "الخرج", "areas": [] },
+        { "code": "dawadmi", "name": "Ad Dawadmi", "nameAr": "الدوادمي", "areas": [] },
+        { "code": "majmaah", "name": "Al Majmaah", "nameAr": "المجمعة", "areas": [] },
+        { "code": "zulfi", "name": "Az Zulfi", "nameAr": "الزلفي", "areas": [] },
+        { "code": "wadi-dawasir", "name": "Wadi ad-Dawasir", "nameAr": "وادي الدواسر", "areas": [] },
+        { "code": "afif", "name": "Afif", "nameAr": "عفيف", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-02",
+      "name": "Makkah",
+      "nameAr": "مكة المكرمة",
+      "cities": [
+        {
+          "code": "makkah",
+          "name": "Makkah",
+          "nameAr": "مكة المكرمة",
+          "isCapital": true,
+          "areas": [
+            { "code": "aziziyah", "name": "Al Aziziyah", "nameAr": "العزيزية" },
+            { "code": "shisha", "name": "Al Shisha", "nameAr": "الشيشة" },
+            { "code": "awali", "name": "Al Awali", "nameAr": "العوالي" },
+            { "code": "misfalah", "name": "Al Misfalah", "nameAr": "المسفلة" },
+            { "code": "shubaikah", "name": "Al Shubaikah", "nameAr": "الشبيكة" },
+            { "code": "rusayfah", "name": "Al Rusayfah", "nameAr": "الرصيفة" }
+          ]
+        },
+        {
+          "code": "jeddah",
+          "name": "Jeddah",
+          "nameAr": "جدة",
+          "areas": [
+            { "code": "hamra", "name": "Al Hamra", "nameAr": "الحمراء" },
+            { "code": "rawdah-jed", "name": "Al Rawdah", "nameAr": "الروضة" },
+            { "code": "salamah", "name": "Al Salamah", "nameAr": "السلامة" },
+            { "code": "shatie", "name": "Al Shatie", "nameAr": "الشاطئ" },
+            { "code": "andalus", "name": "Al Andalus", "nameAr": "الأندلس" },
+            { "code": "naeem", "name": "Al Naeem", "nameAr": "النعيم" },
+            { "code": "bawadi", "name": "Al Bawadi", "nameAr": "البوادي" },
+            { "code": "safa", "name": "Al Safa", "nameAr": "الصفا" },
+            { "code": "marwah", "name": "Al Marwah", "nameAr": "المروة" },
+            { "code": "balad", "name": "Al Balad", "nameAr": "البلد" },
+            { "code": "obhur-north", "name": "Obhur Al Shamaliyah", "nameAr": "أبحر الشمالية" },
+            { "code": "obhur-south", "name": "Obhur Al Janubiyah", "nameAr": "أبحر الجنوبية" },
+            { "code": "corniche-jed", "name": "Corniche", "nameAr": "الكورنيش" }
+          ]
+        },
+        { "code": "taif", "name": "Taif", "nameAr": "الطائف", "areas": [] },
+        { "code": "rabigh", "name": "Rabigh", "nameAr": "رابغ", "areas": [] },
+        { "code": "khulais", "name": "Khulais", "nameAr": "خليص", "areas": [] },
+        { "code": "qunfudhah", "name": "Al Qunfudhah", "nameAr": "القنفذة", "areas": [] },
+        { "code": "laith", "name": "Al Laith", "nameAr": "الليث", "areas": [] },
+        { "code": "king-abdullah-economic-city", "name": "King Abdullah Economic City", "nameAr": "مدينة الملك عبد الله الاقتصادية", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-03",
+      "name": "Madinah",
+      "nameAr": "المدينة المنورة",
+      "cities": [
+        {
+          "code": "madinah",
+          "name": "Madinah",
+          "nameAr": "المدينة المنورة",
+          "isCapital": true,
+          "areas": [
+            { "code": "quba", "name": "Quba", "nameAr": "قباء" },
+            { "code": "uhud", "name": "Uhud", "nameAr": "أحد" },
+            { "code": "aziziyah-mad", "name": "Al Aziziyah", "nameAr": "العزيزية" },
+            { "code": "khalidiyah", "name": "Al Khalidiyah", "nameAr": "الخالدية" },
+            { "code": "aridh", "name": "Al Aridh", "nameAr": "العريض" }
+          ]
+        },
+        { "code": "yanbu", "name": "Yanbu", "nameAr": "ينبع", "areas": [] },
+        { "code": "badr", "name": "Badr", "nameAr": "بدر", "areas": [] },
+        { "code": "ula", "name": "Al Ula", "nameAr": "العلا", "areas": [] },
+        { "code": "khaybar", "name": "Khaybar", "nameAr": "خيبر", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-04",
+      "name": "Eastern Province",
+      "nameAr": "المنطقة الشرقية",
+      "cities": [
+        {
+          "code": "dammam",
+          "name": "Dammam",
+          "nameAr": "الدمام",
+          "isCapital": true,
+          "areas": [
+            { "code": "faisaliyah", "name": "Al Faisaliyah", "nameAr": "الفيصلية" },
+            { "code": "shatea", "name": "Al Shatea", "nameAr": "الشاطئ" },
+            { "code": "adamah", "name": "Al Adamah", "nameAr": "العدامة" },
+            { "code": "badiyah-dmm", "name": "Al Badiyah", "nameAr": "البادية" },
+            { "code": "uhud-dmm", "name": "Uhud", "nameAr": "أحد" }
+          ]
+        },
+        {
+          "code": "khobar",
+          "name": "Al Khobar",
+          "nameAr": "الخبر",
+          "areas": [
+            { "code": "corniche-khb", "name": "Corniche", "nameAr": "الكورنيش" },
+            { "code": "thuqbah", "name": "Al Thuqbah", "nameAr": "الثقبة" },
+            { "code": "aqrabiyah", "name": "Al Aqrabiyah", "nameAr": "العقربية" },
+            { "code": "rakah", "name": "Al Rakah", "nameAr": "الراكة" }
+          ]
+        },
+        { "code": "dhahran", "name": "Dhahran", "nameAr": "الظهران", "areas": [] },
+        { "code": "jubail", "name": "Jubail", "nameAr": "الجبيل", "areas": [] },
+        { "code": "qatif", "name": "Qatif", "nameAr": "القطيف", "areas": [] },
+        { "code": "hofuf", "name": "Al Hofuf", "nameAr": "الهفوف", "areas": [] },
+        { "code": "hasa", "name": "Al Ahsa", "nameAr": "الأحساء", "areas": [] },
+        { "code": "khafji", "name": "Al Khafji", "nameAr": "الخفجي", "areas": [] },
+        { "code": "ras-tanura", "name": "Ras Tanura", "nameAr": "رأس تنورة", "areas": [] },
+        { "code": "hafar-al-batin", "name": "Hafar Al Batin", "nameAr": "حفر الباطن", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-05",
+      "name": "Al-Qassim",
+      "nameAr": "القصيم",
+      "cities": [
+        { "code": "buraydah", "name": "Buraydah", "nameAr": "بريدة", "isCapital": true, "areas": [] },
+        { "code": "unaizah", "name": "Unaizah", "nameAr": "عنيزة", "areas": [] },
+        { "code": "ar-rass", "name": "Ar Rass", "nameAr": "الرس", "areas": [] },
+        { "code": "al-badayea", "name": "Al Badayea", "nameAr": "البدائع", "areas": [] },
+        { "code": "al-mithnab", "name": "Al Mithnab", "nameAr": "المذنب", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-06",
+      "name": "Ha'il",
+      "nameAr": "حائل",
+      "cities": [
+        { "code": "hail", "name": "Ha'il", "nameAr": "حائل", "isCapital": true, "areas": [] },
+        { "code": "baqaa", "name": "Baqaa", "nameAr": "بقعاء", "areas": [] },
+        { "code": "al-shinan", "name": "Al Shinan", "nameAr": "الشنان", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-07",
+      "name": "Tabuk",
+      "nameAr": "تبوك",
+      "cities": [
+        { "code": "tabuk", "name": "Tabuk", "nameAr": "تبوك", "isCapital": true, "areas": [] },
+        { "code": "neom", "name": "NEOM", "nameAr": "نيوم", "areas": [] },
+        { "code": "duba", "name": "Duba", "nameAr": "ضباء", "areas": [] },
+        { "code": "haql", "name": "Haql", "nameAr": "حقل", "areas": [] },
+        { "code": "umluj", "name": "Umluj", "nameAr": "أملج", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-08",
+      "name": "Northern Borders",
+      "nameAr": "الحدود الشمالية",
+      "cities": [
+        { "code": "arar", "name": "Arar", "nameAr": "عرعر", "isCapital": true, "areas": [] },
+        { "code": "rafha", "name": "Rafha", "nameAr": "رفحاء", "areas": [] },
+        { "code": "turaif", "name": "Turaif", "nameAr": "طريف", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-09",
+      "name": "Jazan",
+      "nameAr": "جازان",
+      "cities": [
+        { "code": "jazan", "name": "Jazan", "nameAr": "جازان", "isCapital": true, "areas": [] },
+        { "code": "sabya", "name": "Sabya", "nameAr": "صبيا", "areas": [] },
+        { "code": "abu-arish", "name": "Abu Arish", "nameAr": "أبو عريش", "areas": [] },
+        { "code": "farasan", "name": "Farasan", "nameAr": "فرسان", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-10",
+      "name": "Najran",
+      "nameAr": "نجران",
+      "cities": [
+        { "code": "najran", "name": "Najran", "nameAr": "نجران", "isCapital": true, "areas": [] },
+        { "code": "sharurah", "name": "Sharurah", "nameAr": "شرورة", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-11",
+      "name": "Al Bahah",
+      "nameAr": "الباحة",
+      "cities": [
+        { "code": "al-bahah", "name": "Al Bahah", "nameAr": "الباحة", "isCapital": true, "areas": [] },
+        { "code": "baljurashi", "name": "Baljurashi", "nameAr": "بلجرشي", "areas": [] },
+        { "code": "al-mandaq", "name": "Al Mandaq", "nameAr": "المندق", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-12",
+      "name": "Al Jawf",
+      "nameAr": "الجوف",
+      "cities": [
+        { "code": "sakaka", "name": "Sakaka", "nameAr": "سكاكا", "isCapital": true, "areas": [] },
+        { "code": "qurayyat", "name": "Al Qurayyat", "nameAr": "القريات", "areas": [] },
+        { "code": "dumat-al-jandal", "name": "Dumat Al Jandal", "nameAr": "دومة الجندل", "areas": [] }
+      ]
+    },
+    {
+      "code": "SA-14",
+      "name": "Asir",
+      "nameAr": "عسير",
+      "cities": [
+        { "code": "abha", "name": "Abha", "nameAr": "أبها", "isCapital": true, "areas": [] },
+        { "code": "khamis-mushait", "name": "Khamis Mushait", "nameAr": "خميس مشيط", "areas": [] },
+        { "code": "bisha", "name": "Bisha", "nameAr": "بيشة", "areas": [] },
+        { "code": "namas", "name": "An Namas", "nameAr": "النماص", "areas": [] },
+        { "code": "mahayel", "name": "Mahayel Asir", "nameAr": "محايل عسير", "areas": [] }
+      ]
+    }
+  ]
+}

@@ -88,7 +88,13 @@ describe('compound tax', () => {
         lineId: 'l1',
         netAmount: '100',
         components: [
-          component({ taxCodeId: 'b', code: 'B', rate: '5', sequence: 1, isCompound: true }),
+          component({
+            taxCodeId: 'b',
+            code: 'B',
+            rate: '5',
+            sequence: 1,
+            isCompound: true,
+          }),
           component({ taxCodeId: 'a', code: 'A', rate: '10', sequence: 1 }),
         ],
       },
@@ -131,7 +137,13 @@ describe('inclusive tax', () => {
   it('compounds correctly when inclusive', () => {
     const extracted = extractInclusiveTax('115.50', [
       component({ taxCodeId: 'a', code: 'A', rate: '10', sequence: 1 }),
-      component({ taxCodeId: 'b', code: 'B', rate: '5', sequence: 2, isCompound: true }),
+      component({
+        taxCodeId: 'b',
+        code: 'B',
+        rate: '5',
+        sequence: 2,
+        isCompound: true,
+      }),
     ])
     // 100 → +10 → 110 → +5.5 → 115.50
     expect(Number(extracted.net)).toBeCloseTo(100, 6)
@@ -195,7 +207,12 @@ describe('document tax', () => {
           netAmount: '100',
           components: [
             component({ taxCodeId: 'vat', code: 'VAT', rate: '14' }),
-            component({ taxCodeId: 'eco', code: 'ECO', rate: '2', sequence: 2 }),
+            component({
+              taxCodeId: 'eco',
+              code: 'ECO',
+              rate: '2',
+              sequence: 2,
+            }),
           ],
         },
         OPTS,
@@ -207,17 +224,41 @@ describe('document tax', () => {
   it('defers rounding to the document when configured', () => {
     const perLine = computeDocumentTax(
       [
-        { lineId: 'l1', netAmount: '0.333', components: [component({ rate: '10' })] },
-        { lineId: 'l2', netAmount: '0.333', components: [component({ rate: '10' })] },
-        { lineId: 'l3', netAmount: '0.333', components: [component({ rate: '10' })] },
+        {
+          lineId: 'l1',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
+        {
+          lineId: 'l2',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
+        {
+          lineId: 'l3',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
       ],
       OPTS,
     )
     const perDocument = computeDocumentTax(
       [
-        { lineId: 'l1', netAmount: '0.333', components: [component({ rate: '10' })] },
-        { lineId: 'l2', netAmount: '0.333', components: [component({ rate: '10' })] },
-        { lineId: 'l3', netAmount: '0.333', components: [component({ rate: '10' })] },
+        {
+          lineId: 'l1',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
+        {
+          lineId: 'l2',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
+        {
+          lineId: 'l3',
+          netAmount: '0.333',
+          components: [component({ rate: '10' })],
+        },
       ],
       { ...OPTS, roundingLevel: 'DOCUMENT' },
     )

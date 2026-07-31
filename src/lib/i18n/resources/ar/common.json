@@ -282,7 +282,13 @@
     "schoolReportsAcademics": "التحليلات الأكاديمية",
     "schoolReportsOperations": "تحليلات التشغيل",
     "schoolSettings": "إعدادات المدرسة",
-    "schoolOnboarding": "معالج التهيئة"
+    "schoolOnboarding": "معالج التهيئة",
+    "systemOrganization": "ملف المنشأة",
+    "systemLookups": "القوائم والبيانات المرجعية",
+    "systemGeography": "الجغرافيا والمناطق",
+    "platformReference": "البيانات المرجعية",
+    "platformLookups": "كتالوج القوائم",
+    "platformGeography": "الجغرافيا والعملات"
   },
   "platform": {
     "shellTitle": "مركز التحكم بالمنصة",

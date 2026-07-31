@@ -1,0 +1,175 @@
+{
+  "countryCode": "AE",
+  "stateType": "emirate",
+  "states": [
+    {
+      "code": "AE-AZ",
+      "name": "Abu Dhabi",
+      "nameAr": "أبوظبي",
+      "cities": [
+        {
+          "code": "abu-dhabi",
+          "name": "Abu Dhabi",
+          "nameAr": "أبوظبي",
+          "isCapital": true,
+          "areas": [
+            { "code": "corniche-auh", "name": "Corniche", "nameAr": "الكورنيش" },
+            { "code": "khalidiyah-auh", "name": "Al Khalidiyah", "nameAr": "الخالدية" },
+            { "code": "reem-island", "name": "Al Reem Island", "nameAr": "جزيرة الريم" },
+            { "code": "saadiyat-island", "name": "Saadiyat Island", "nameAr": "جزيرة السعديات" },
+            { "code": "yas-island", "name": "Yas Island", "nameAr": "جزيرة ياس" },
+            { "code": "khalifa-city", "name": "Khalifa City", "nameAr": "مدينة خليفة" },
+            { "code": "mussafah", "name": "Mussafah", "nameAr": "مصفح" },
+            { "code": "mohammed-bin-zayed-city", "name": "Mohammed Bin Zayed City", "nameAr": "مدينة محمد بن زايد" },
+            { "code": "al-bateen", "name": "Al Bateen", "nameAr": "البطين" },
+            { "code": "al-mushrif", "name": "Al Mushrif", "nameAr": "المشرف" },
+            { "code": "al-raha", "name": "Al Raha", "nameAr": "الراحة" },
+            { "code": "masdar-city", "name": "Masdar City", "nameAr": "مدينة مصدر" }
+          ]
+        },
+        { "code": "al-ain", "name": "Al Ain", "nameAr": "العين", "areas": [] },
+        { "code": "madinat-zayed", "name": "Madinat Zayed", "nameAr": "مدينة زايد", "areas": [] },
+        { "code": "ruwais", "name": "Ruwais", "nameAr": "الرويس", "areas": [] },
+        { "code": "liwa", "name": "Liwa Oasis", "nameAr": "واحة ليوا", "areas": [] },
+        { "code": "ghayathi", "name": "Ghayathi", "nameAr": "غياثي", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-DU",
+      "name": "Dubai",
+      "nameAr": "دبي",
+      "cities": [
+        {
+          "code": "dubai",
+          "name": "Dubai",
+          "nameAr": "دبي",
+          "isCapital": true,
+          "areas": [
+            { "code": "downtown-dubai", "name": "Downtown Dubai", "nameAr": "وسط مدينة دبي" },
+            { "code": "dubai-marina", "name": "Dubai Marina", "nameAr": "مرسى دبي" },
+            { "code": "jbr", "name": "Jumeirah Beach Residence", "nameAr": "جميرا بيتش ريزيدنس" },
+            { "code": "jumeirah", "name": "Jumeirah", "nameAr": "جميرا" },
+            { "code": "umm-suqeim", "name": "Umm Suqeim", "nameAr": "أم سقيم" },
+            { "code": "al-barsha", "name": "Al Barsha", "nameAr": "البرشاء" },
+            { "code": "business-bay", "name": "Business Bay", "nameAr": "الخليج التجاري" },
+            { "code": "difc", "name": "DIFC", "nameAr": "مركز دبي المالي العالمي" },
+            { "code": "deira", "name": "Deira", "nameAr": "ديرة" },
+            { "code": "bur-dubai", "name": "Bur Dubai", "nameAr": "بر دبي" },
+            { "code": "al-karama", "name": "Al Karama", "nameAr": "الكرامة" },
+            { "code": "al-qusais", "name": "Al Qusais", "nameAr": "القصيص" },
+            { "code": "mirdif", "name": "Mirdif", "nameAr": "مردف" },
+            { "code": "silicon-oasis", "name": "Dubai Silicon Oasis", "nameAr": "واحة دبي للسيليكون" },
+            { "code": "sports-city", "name": "Dubai Sports City", "nameAr": "مدينة دبي الرياضية" },
+            { "code": "jvc", "name": "Jumeirah Village Circle", "nameAr": "قرية جميرا الدائرية" },
+            { "code": "arabian-ranches", "name": "Arabian Ranches", "nameAr": "المرابع العربية" },
+            { "code": "palm-jumeirah", "name": "Palm Jumeirah", "nameAr": "نخلة جميرا" },
+            { "code": "dubai-hills", "name": "Dubai Hills Estate", "nameAr": "دبي هيلز إستيت" },
+            { "code": "international-city", "name": "International City", "nameAr": "المدينة العالمية" },
+            { "code": "al-nahda-dxb", "name": "Al Nahda", "nameAr": "النهدة" },
+            { "code": "jebel-ali", "name": "Jebel Ali", "nameAr": "جبل علي" },
+            { "code": "dubai-investment-park", "name": "Dubai Investment Park", "nameAr": "مجمع دبي للاستثمار" },
+            { "code": "al-quoz", "name": "Al Quoz", "nameAr": "القوز" }
+          ]
+        },
+        { "code": "hatta", "name": "Hatta", "nameAr": "حتا", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-SH",
+      "name": "Sharjah",
+      "nameAr": "الشارقة",
+      "cities": [
+        {
+          "code": "sharjah",
+          "name": "Sharjah",
+          "nameAr": "الشارقة",
+          "isCapital": true,
+          "areas": [
+            { "code": "al-majaz", "name": "Al Majaz", "nameAr": "المجاز" },
+            { "code": "al-nahda-shj", "name": "Al Nahda", "nameAr": "النهدة" },
+            { "code": "al-qasimia", "name": "Al Qasimia", "nameAr": "القاسمية" },
+            { "code": "al-khan", "name": "Al Khan", "nameAr": "الخان" },
+            { "code": "muweilah", "name": "Muweilah", "nameAr": "مويلح" },
+            { "code": "al-taawun", "name": "Al Taawun", "nameAr": "التعاون" },
+            { "code": "industrial-area-shj", "name": "Industrial Area", "nameAr": "المنطقة الصناعية" }
+          ]
+        },
+        { "code": "khor-fakkan", "name": "Khor Fakkan", "nameAr": "خورفكان", "areas": [] },
+        { "code": "kalba", "name": "Kalba", "nameAr": "كلباء", "areas": [] },
+        { "code": "dibba-al-hisn", "name": "Dibba Al Hisn", "nameAr": "دبا الحصن", "areas": [] },
+        { "code": "al-dhaid", "name": "Al Dhaid", "nameAr": "الذيد", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-AJ",
+      "name": "Ajman",
+      "nameAr": "عجمان",
+      "cities": [
+        {
+          "code": "ajman",
+          "name": "Ajman",
+          "nameAr": "عجمان",
+          "isCapital": true,
+          "areas": [
+            { "code": "al-rashidiya", "name": "Al Rashidiya", "nameAr": "الراشدية" },
+            { "code": "al-nuaimiya", "name": "Al Nuaimiya", "nameAr": "النعيمية" },
+            { "code": "al-jurf", "name": "Al Jurf", "nameAr": "الجرف" },
+            { "code": "ajman-corniche", "name": "Ajman Corniche", "nameAr": "كورنيش عجمان" }
+          ]
+        },
+        { "code": "masfout", "name": "Masfout", "nameAr": "مصفوت", "areas": [] },
+        { "code": "manama-ajm", "name": "Al Manama", "nameAr": "المنامة", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-UQ",
+      "name": "Umm Al Quwain",
+      "nameAr": "أم القيوين",
+      "cities": [
+        { "code": "umm-al-quwain", "name": "Umm Al Quwain", "nameAr": "أم القيوين", "isCapital": true, "areas": [] },
+        { "code": "falaj-al-mualla", "name": "Falaj Al Mualla", "nameAr": "فلج المعلا", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-RK",
+      "name": "Ras Al Khaimah",
+      "nameAr": "رأس الخيمة",
+      "cities": [
+        {
+          "code": "ras-al-khaimah",
+          "name": "Ras Al Khaimah",
+          "nameAr": "رأس الخيمة",
+          "isCapital": true,
+          "areas": [
+            { "code": "al-nakheel-rak", "name": "Al Nakheel", "nameAr": "النخيل" },
+            { "code": "al-hamra-rak", "name": "Al Hamra Village", "nameAr": "قرية الحمراء" },
+            { "code": "al-marjan-island", "name": "Al Marjan Island", "nameAr": "جزيرة المرجان" },
+            { "code": "khuzam", "name": "Khuzam", "nameAr": "خزام" }
+          ]
+        },
+        { "code": "rams", "name": "Rams", "nameAr": "الرمس", "areas": [] },
+        { "code": "digdaga", "name": "Digdaga", "nameAr": "دقداقة", "areas": [] }
+      ]
+    },
+    {
+      "code": "AE-FU",
+      "name": "Fujairah",
+      "nameAr": "الفجيرة",
+      "cities": [
+        {
+          "code": "fujairah",
+          "name": "Fujairah",
+          "nameAr": "الفجيرة",
+          "isCapital": true,
+          "areas": [
+            { "code": "al-faseel", "name": "Al Faseel", "nameAr": "الفصيل" },
+            { "code": "merashid", "name": "Merashid", "nameAr": "مرشد" },
+            { "code": "sakamkam", "name": "Sakamkam", "nameAr": "سكمكم" }
+          ]
+        },
+        { "code": "dibba-al-fujairah", "name": "Dibba Al Fujairah", "nameAr": "دبا الفجيرة", "areas": [] },
+        { "code": "masafi", "name": "Masafi", "nameAr": "مسافي", "areas": [] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  // Scoped type-check for the restaurant module. The full-project `tsc --noEmit`
+  // needs more heap than this machine can give it once the generated Prisma
+  // client is loaded, so this narrows the program to the restaurant sources plus
+  // whatever they import. Run with:
+  //   NODE_OPTIONS=--max-old-space-size=12000 npx tsc -p tsconfig.restaurant.json
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/features/restaurant/**/*.ts",
+    "src/features/restaurant/**/*.tsx",
+    "src/server/restaurant/**/*.ts",
+    "src/server/repos/res-*.ts",
+    "tests/unit/restaurant-*.test.ts"
+  ]
+}

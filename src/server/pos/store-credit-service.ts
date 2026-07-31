@@ -34,14 +34,24 @@ async function ensureAccount(
   customerId: string,
   client: PrismaClientLike,
 ) {
-  const existing = await opsRepo.findLoyaltyAccount(tenantId, customerId, client)
+  const existing = await opsRepo.findLoyaltyAccount(
+    tenantId,
+    customerId,
+    client,
+  )
   if (existing) {
     return existing
   }
   // A customer can be issued store credit before they ever earn a loyalty point,
   // so the account is created on demand rather than assumed.
   return client.crmLoyaltyAccount.create({
-    data: { tenantId, customerId, pointsBalance: 0, lifetimePoints: 0, walletBalance: 0 },
+    data: {
+      tenantId,
+      customerId,
+      pointsBalance: 0,
+      lifetimePoints: 0,
+      walletBalance: 0,
+    },
   })
 }
 
@@ -49,7 +59,9 @@ async function ensureAccount(
 export async function issueStoreCreditInTx(
   tx: PrismaClientLike,
   tenantId: string,
-  input: StoreCreditMovementInput & { kind?: 'CREDIT' | 'REFUND' | 'ADJUSTMENT' },
+  input: StoreCreditMovementInput & {
+    kind?: 'CREDIT' | 'REFUND' | 'ADJUSTMENT'
+  },
 ): Promise<StoreCreditResult> {
   if (!isPositive(input.amount)) {
     throw new ValidationError('Store credit amount must be positive')
@@ -96,7 +108,11 @@ export async function redeemStoreCreditInTx(
     throw new ValidationError('Redemption amount must be positive')
   }
 
-  const account = await opsRepo.findLoyaltyAccount(tenantId, input.customerId, tx)
+  const account = await opsRepo.findLoyaltyAccount(
+    tenantId,
+    input.customerId,
+    tx,
+  )
   if (!account) {
     throw new NotFoundError('This customer has no store credit account')
   }

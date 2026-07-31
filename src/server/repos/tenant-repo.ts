@@ -64,6 +64,60 @@ export async function createTenantAccount(input: {
   })
 }
 
+// The tenant-facing organization profile (spec 011). These columns already
+// existed but were only writable from the platform side; this is what backs
+// /settings/organization. Deliberately separate from `updateTenantAccount`,
+// which owns the onboarding/ownership fields.
+export interface TenantOrganizationInput {
+  name?: string
+  activity?: string | null
+  industry?: string | null
+  country?: string | null
+  defaultCurrency?: string | null
+  defaultLocale?: string | null
+  timezone?: string | null
+  taxNumber?: string | null
+  registrationNumber?: string | null
+  contactEmail?: string | null
+  contactPhone?: string | null
+  website?: string | null
+  logoUrl?: string | null
+  notes?: string | null
+}
+
+export async function updateTenantOrganization(
+  tenantId: string,
+  input: TenantOrganizationInput
+) {
+  const { name, country, defaultCurrency, ...rest } = input
+  const data: Record<string, unknown> = {}
+
+  for (const [key, value] of Object.entries(rest)) {
+    if (value !== undefined) {
+      data[key] = value
+    }
+  }
+
+  if (name !== undefined) {
+    data.name = name.trim()
+  }
+  // ISO codes are stored uppercase so a join against lkp_countries /
+  // lkp_currencies never misses on case alone.
+  if (country !== undefined) {
+    data.country = country ? country.toUpperCase() : null
+  }
+  if (defaultCurrency !== undefined) {
+    data.defaultCurrency = defaultCurrency ? defaultCurrency.toUpperCase() : null
+  }
+
+  return prisma.tenantAccount.update({
+    where: {
+      id: tenantId,
+    },
+    data,
+  })
+}
+
 export async function updateTenantAccount(
   tenantId: string,
   data: {

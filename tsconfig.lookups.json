@@ -1,0 +1,31 @@
+{
+  // Scoped type-check for the Lookup / Reference Data module (spec 011). The
+  // full-project `tsc --noEmit` needs more heap than this machine can give it
+  // once the generated Prisma client is loaded, so this narrows the program to
+  // the lookup sources plus whatever they import. Run with:
+  //   NODE_OPTIONS=--max-old-space-size=12000 npx tsc -p tsconfig.lookups.json
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/features/lookups/**/*.ts",
+    "src/features/lookups/**/*.tsx",
+    "src/features/platform/lookup-server-functions.ts",
+    "src/features/platform/use-plat-lookups.ts",
+    "src/features/platform/lookups-workspace.tsx",
+    "src/features/platform/geography-workspace.tsx",
+    // NOTE: consumers swapped off hardcoded option arrays (phase 12) are
+    // deliberately NOT listed here — pulling the platform and purchasing type
+    // graphs into this program pushes it past the heap ceiling. They are
+    // covered by tsconfig.lookup-consumers.json.
+    "src/server/lookups/**/*.ts",
+    "src/server/repos/lkp-*.ts",
+    "src/components/data/lookup-select.tsx",
+    "src/routes/_app/settings/lookups.tsx",
+    "src/routes/_app/settings/geography.tsx",
+    "src/routes/_app/settings/organization.tsx",
+    "src/routes/_platform/platform/lookups.tsx",
+    "src/routes/_platform/platform/geography.tsx",
+    "prisma/seed-lookups.ts",
+    "tests/unit/lookup-*.test.ts",
+    "tests/unit/geo-*.test.ts"
+  ]
+}

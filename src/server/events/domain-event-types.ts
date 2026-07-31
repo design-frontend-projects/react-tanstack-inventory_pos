@@ -36,6 +36,24 @@ export interface PosSaleRefundedPayload {
   amount: string
 }
 
+// Emitted when a Z report is issued. The cash figures travel with the event so a
+// downstream consumer (cash-account posting, back-office alerting) never has to
+// re-derive a number the Z already fixed.
+export interface PosSessionClosedPayload {
+  sessionId: string
+  registerId: string | null
+  reportNumber: string
+  expectedCash: string
+  countedCash: string
+  variance: string
+  tenders: Array<{
+    method: string
+    amount: string
+    changeAmount: string
+    txnCount: number
+  }>
+}
+
 export interface SalesOrderPayload {
   documentNumber: string
   grandTotal: string
@@ -315,6 +333,7 @@ export interface DomainEventPayloadMap {
   'pos_sale.completed': PosSaleCompletedPayload
   'pos_sale.voided': DocumentNumberPayload
   'pos_sale.refunded': PosSaleRefundedPayload
+  'pos_session.closed': PosSessionClosedPayload
   'sales_order.confirmed': SalesOrderPayload
   'sales_order.fulfilled': SalesOrderPayload
   'sales_order.cancelled': DocumentNumberPayload
@@ -369,6 +388,7 @@ export const DOMAIN_EVENT_TYPES = [
   'pos_sale.completed',
   'pos_sale.voided',
   'pos_sale.refunded',
+  'pos_session.closed',
   'sales_order.confirmed',
   'sales_order.fulfilled',
   'sales_order.cancelled',

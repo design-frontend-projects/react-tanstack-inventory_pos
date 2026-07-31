@@ -1,6 +1,10 @@
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
 import { prisma } from '#/server/db/client'
-import { ConflictError, NotFoundError, ValidationError } from '#/server/auth/errors'
+import {
+  ConflictError,
+  NotFoundError,
+  ValidationError,
+} from '#/server/auth/errors'
 import { createAuditLog } from '#/server/repos/audit-log-repo'
 import * as configRepo from '#/server/repos/pos-config-repo'
 import {
@@ -15,7 +19,10 @@ import {
   serializeSettings,
   serializeStoreProfile,
 } from '#/server/pos/pos-dto'
-import type { EffectivePosSettings } from '#/server/pos/settings-resolution'
+import type {
+  EffectivePosSettings,
+  PosJsonObject,
+} from '#/server/pos/settings-resolution'
 import type { PosReasonScope } from '#/server/db/generated/prisma/client'
 import type { PrismaClientLike } from '#/server/db/types'
 import type { CurrentUserContext } from '#/types/auth'
@@ -44,7 +51,9 @@ export async function getEffectiveSettings(
 ): Promise<EffectivePosSettings> {
   const [settingsRow, register] = await Promise.all([
     configRepo.findSettings(tenantId, client),
-    registerId ? configRepo.findRegisterById(tenantId, registerId, client) : null,
+    registerId
+      ? configRepo.findRegisterById(tenantId, registerId, client)
+      : null,
   ])
 
   const tenantSettings = settingsRow
@@ -70,7 +79,8 @@ export async function getEffectiveSettings(
         allowDiscountBelowCost: settingsRow.allowDiscountBelowCost,
         discountReasonRequired: settingsRow.discountReasonRequired,
         allowPriceOverride: settingsRow.allowPriceOverride,
-        priceOverrideRequiresApproval: settingsRow.priceOverrideRequiresApproval,
+        priceOverrideRequiresApproval:
+          settingsRow.priceOverrideRequiresApproval,
         requireCustomerForCredit: settingsRow.requireCustomerForCredit,
         enforceCreditLimit: settingsRow.enforceCreditLimit,
         reserveOnPark: settingsRow.reserveOnPark,
@@ -91,11 +101,9 @@ export async function getEffectiveSettings(
         denominations: Array.isArray(settingsRow.denominationsJson)
           ? (settingsRow.denominationsJson as Array<string>)
           : POS_SETTINGS_DEFAULTS.denominations,
-        printerConfig: (settingsRow.printerConfigJson ?? {}) as Record<string, unknown>,
-        customerDisplay: (settingsRow.customerDisplayJson ?? {}) as Record<
-          string,
-          unknown
-        >,
+        printerConfig: (settingsRow.printerConfigJson ?? {}) as PosJsonObject,
+        customerDisplay: (settingsRow.customerDisplayJson ??
+          {}) as PosJsonObject,
       }
     : null
 
@@ -255,7 +263,10 @@ export async function pairDevice(
     appVersion?: string | null
   },
 ) {
-  const register = await configRepo.findRegisterById(tenantId, input.posRegisterId)
+  const register = await configRepo.findRegisterById(
+    tenantId,
+    input.posRegisterId,
+  )
   if (!register) {
     throw new NotFoundError('Register not found')
   }
@@ -267,7 +278,9 @@ export async function pairDevice(
     pairedByProfileId: context.profileId,
   })
   if (device.isBlocked) {
-    throw new ValidationError('This device has been blocked by an administrator')
+    throw new ValidationError(
+      'This device has been blocked by an administrator',
+    )
   }
   await createAuditLog({
     tenantId,
@@ -320,7 +333,11 @@ export async function upsertStoreProfile(
   input: { warehouseId: string } & Record<string, unknown>,
 ) {
   const { warehouseId, ...rest } = input
-  const row = await configRepo.upsertStoreProfile(tenantId, warehouseId, rest as never)
+  const row = await configRepo.upsertStoreProfile(
+    tenantId,
+    warehouseId,
+    rest as never,
+  )
   await createAuditLog({
     tenantId,
     actorProfileId: context.profileId,
@@ -348,7 +365,10 @@ export async function createPaymentMethod(
   tenantId: string,
   input: Record<string, unknown> & { code: string },
 ) {
-  const existing = await configRepo.findPaymentMethodByCode(tenantId, input.code)
+  const existing = await configRepo.findPaymentMethodByCode(
+    tenantId,
+    input.code,
+  )
   if (existing) {
     throw new ConflictError('A payment method with this code already exists')
   }
@@ -437,6 +457,15 @@ export async function updateReasonCode(
   input: Record<string, unknown>,
 ) {
   await configRepo.updateReasonCode(tenantId, id, input as never)
+  await createAuditLog({
+    tenantId,
+    actorProfileId: context.profileId,
+    actorEmail: context.email,
+    actionKey: 'pos.reason_code_update',
+    entityType: 'pos_reason_code',
+    entityId: id,
+    newValues: input,
+  })
   return { success: true }
 }
 
@@ -498,6 +527,15 @@ export async function updateReceiptTemplate(
   if (input.isDefault === true) {
     await configRepo.setDefaultReceiptTemplate(tenantId, id, existing.kind)
   }
+  await createAuditLog({
+    tenantId,
+    actorProfileId: context.profileId,
+    actorEmail: context.email,
+    actionKey: 'pos.receipt_template_update',
+    entityType: 'pos_receipt_template',
+    entityId: id,
+    newValues: input,
+  })
   return { success: true }
 }
 
@@ -507,6 +545,34 @@ export async function updateReceiptTemplate(
 // NOT the purchasing approval engine. `openApprovalRequest` is asynchronous by
 // design — correct for a purchase order, completely wrong for a cashier holding
 // a queue of customers. Asynchronous back-office approvals still reuse it.
+
+// Who the cashier can hand the till to for an approval: tenant members with an
+// active operator PIN. Names only — no permission detail — because this list is
+// shown to whoever is standing at the counter.
+export async function listApprovers(tenantId: string) {
+  const { prisma } = await import('#/server/db/client')
+
+  const pins = await prisma.posOperatorPin.findMany({
+    where: { tenantId, isActive: true },
+    select: { profileId: true },
+  })
+  if (pins.length === 0) {
+    return []
+  }
+
+  const profiles = await prisma.profile.findMany({
+    where: { id: { in: pins.map((pin) => pin.profileId) } },
+    select: { id: true, firstName: true, lastName: true, email: true },
+    orderBy: { firstName: 'asc' },
+  })
+
+  return profiles.map((profile) => ({
+    profileId: profile.id,
+    displayName:
+      [profile.firstName, profile.lastName].filter(Boolean).join(' ') ||
+      profile.email,
+  }))
+}
 
 const PIN_KEYLEN = 64
 const MAX_PIN_ATTEMPTS = 5

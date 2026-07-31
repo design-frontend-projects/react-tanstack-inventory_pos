@@ -48,7 +48,9 @@ describe('pos module registration', () => {
     // Regression guard: pos-orders and pos-returns previously required
     // res.orders.view / res.orders.cancel, so a pos_cashier could not see them.
     for (const screen of posScreens) {
-      expect(screen.defaultPermissionCode ?? '', screen.code).not.toMatch(/^res\./)
+      expect(screen.defaultPermissionCode ?? '', screen.code).not.toMatch(
+        /^res\./,
+      )
       expect(screen.defaultPermissionCode ?? '', screen.code).not.toBe(
         'dashboard.view',
       )
@@ -62,7 +64,9 @@ describe('pos module registration', () => {
 
   it('routes the kiosk to /sell and the dashboard to /pos', () => {
     const checkout = posScreens.find((screen) => screen.code === 'pos-checkout')
-    const dashboard = posScreens.find((screen) => screen.code === 'pos-dashboard')
+    const dashboard = posScreens.find(
+      (screen) => screen.code === 'pos-dashboard',
+    )
     expect(checkout?.path).toBe('/sell')
     expect(dashboard?.path).toBe('/pos')
   })
@@ -80,7 +84,11 @@ describe('pos module registration', () => {
   })
 
   it('marks field-level permissions as data so they read as server-enforced', () => {
-    for (const code of ['pos.view_cost', 'pos.view_margin', 'pos.export_data']) {
+    for (const code of [
+      'pos.view_cost',
+      'pos.view_margin',
+      'pos.export_data',
+    ]) {
       expect(PERMISSION_LINKS[code as PermissionCode].kind, code).toBe('data')
     }
   })

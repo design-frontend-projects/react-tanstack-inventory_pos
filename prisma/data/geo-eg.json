@@ -1,0 +1,445 @@
+{
+  "countryCode": "EG",
+  "stateType": "governorate",
+  "states": [
+    {
+      "code": "EG-C",
+      "name": "Cairo",
+      "nameAr": "القاهرة",
+      "cities": [
+        {
+          "code": "cairo",
+          "name": "Cairo",
+          "nameAr": "القاهرة",
+          "isCapital": true,
+          "areas": [
+            { "code": "nasr-city", "name": "Nasr City", "nameAr": "مدينة نصر" },
+            { "code": "heliopolis", "name": "Heliopolis", "nameAr": "مصر الجديدة" },
+            { "code": "maadi", "name": "Maadi", "nameAr": "المعادي" },
+            { "code": "zamalek", "name": "Zamalek", "nameAr": "الزمالك" },
+            { "code": "downtown", "name": "Downtown", "nameAr": "وسط البلد" },
+            { "code": "garden-city", "name": "Garden City", "nameAr": "جاردن سيتي" },
+            { "code": "shubra", "name": "Shubra", "nameAr": "شبرا" },
+            { "code": "abbassia", "name": "Abbassia", "nameAr": "العباسية" },
+            { "code": "ain-shams", "name": "Ain Shams", "nameAr": "عين شمس" },
+            { "code": "el-marg", "name": "El Marg", "nameAr": "المرج" },
+            { "code": "el-matareya", "name": "El Matareya", "nameAr": "المطرية" },
+            { "code": "helwan", "name": "Helwan", "nameAr": "حلوان" },
+            { "code": "el-basatin", "name": "El Basatin", "nameAr": "البساتين" },
+            { "code": "dar-el-salam", "name": "Dar El Salam", "nameAr": "دار السلام" },
+            { "code": "sayeda-zeinab", "name": "Sayeda Zeinab", "nameAr": "السيدة زينب" },
+            { "code": "el-khalifa", "name": "El Khalifa", "nameAr": "الخليفة" },
+            { "code": "manshiyat-naser", "name": "Manshiyat Naser", "nameAr": "منشية ناصر" },
+            { "code": "el-zaytoun", "name": "El Zaytoun", "nameAr": "الزيتون" },
+            { "code": "hadayek-el-kobba", "name": "Hadayek El Kobba", "nameAr": "حدائق القبة" },
+            { "code": "el-waily", "name": "El Waily", "nameAr": "الوايلي" },
+            { "code": "rod-el-farag", "name": "Rod El Farag", "nameAr": "روض الفرج" },
+            { "code": "el-sahel", "name": "El Sahel", "nameAr": "الساحل" },
+            { "code": "el-sharabiya", "name": "El Sharabiya", "nameAr": "الشرابية" },
+            { "code": "el-salam", "name": "El Salam", "nameAr": "السلام" },
+            { "code": "el-nozha", "name": "El Nozha", "nameAr": "النزهة" },
+            { "code": "masr-el-qadima", "name": "Masr El Qadima", "nameAr": "مصر القديمة" },
+            { "code": "el-tebeen", "name": "El Tebeen", "nameAr": "التبين" },
+            { "code": "15-may-city", "name": "15th of May City", "nameAr": "مدينة 15 مايو" }
+          ]
+        },
+        {
+          "code": "new-cairo",
+          "name": "New Cairo",
+          "nameAr": "القاهرة الجديدة",
+          "areas": [
+            { "code": "first-settlement", "name": "First Settlement", "nameAr": "التجمع الأول" },
+            { "code": "third-settlement", "name": "Third Settlement", "nameAr": "التجمع الثالث" },
+            { "code": "fifth-settlement", "name": "Fifth Settlement", "nameAr": "التجمع الخامس" },
+            { "code": "rehab", "name": "Al Rehab", "nameAr": "الرحاب" },
+            { "code": "madinaty", "name": "Madinaty", "nameAr": "مدينتي" },
+            { "code": "katameya", "name": "Katameya", "nameAr": "القطامية" },
+            { "code": "mostakbal-city", "name": "Mostakbal City", "nameAr": "مدينة المستقبل" }
+          ]
+        },
+        {
+          "code": "new-administrative-capital",
+          "name": "New Administrative Capital",
+          "nameAr": "العاصمة الإدارية الجديدة",
+          "areas": [
+            { "code": "r3", "name": "R3 District", "nameAr": "حي R3" },
+            { "code": "r7", "name": "R7 District", "nameAr": "حي R7" },
+            { "code": "downtown-nac", "name": "Downtown NAC", "nameAr": "الداون تاون" },
+            { "code": "government-district", "name": "Government District", "nameAr": "الحي الحكومي" }
+          ]
+        },
+        {
+          "code": "badr-city",
+          "name": "Badr City",
+          "nameAr": "مدينة بدر",
+          "areas": []
+        },
+        {
+          "code": "shorouk-city",
+          "name": "El Shorouk City",
+          "nameAr": "مدينة الشروق",
+          "areas": []
+        },
+        {
+          "code": "obour-city",
+          "name": "Obour City",
+          "nameAr": "مدينة العبور",
+          "areas": []
+        }
+      ]
+    },
+    {
+      "code": "EG-GZ",
+      "name": "Giza",
+      "nameAr": "الجيزة",
+      "cities": [
+        {
+          "code": "giza",
+          "name": "Giza",
+          "nameAr": "الجيزة",
+          "isCapital": true,
+          "areas": [
+            { "code": "dokki", "name": "Dokki", "nameAr": "الدقي" },
+            { "code": "mohandessin", "name": "Mohandessin", "nameAr": "المهندسين" },
+            { "code": "agouza", "name": "Agouza", "nameAr": "العجوزة" },
+            { "code": "haram", "name": "Haram", "nameAr": "الهرم" },
+            { "code": "faisal", "name": "Faisal", "nameAr": "فيصل" },
+            { "code": "imbaba", "name": "Imbaba", "nameAr": "إمبابة" },
+            { "code": "bulaq-dakrour", "name": "Bulaq El Dakrour", "nameAr": "بولاق الدكرور" },
+            { "code": "warraq", "name": "El Warraq", "nameAr": "الوراق" },
+            { "code": "omraniya", "name": "El Omraniya", "nameAr": "العمرانية" },
+            { "code": "kerdasa", "name": "Kerdasa", "nameAr": "كرداسة" },
+            { "code": "saft-el-laban", "name": "Saft El Laban", "nameAr": "صفط اللبن" }
+          ]
+        },
+        {
+          "code": "6-october",
+          "name": "6th of October City",
+          "nameAr": "مدينة 6 أكتوبر",
+          "areas": [
+            { "code": "sheikh-zayed", "name": "Sheikh Zayed", "nameAr": "الشيخ زايد" },
+            { "code": "dreamland", "name": "Dreamland", "nameAr": "دريم لاند" },
+            { "code": "hadayek-october", "name": "Hadayek October", "nameAr": "حدائق أكتوبر" },
+            { "code": "zayed-2000", "name": "Zayed 2000", "nameAr": "زايد 2000" },
+            { "code": "october-gardens", "name": "October Gardens", "nameAr": "جاردن سيتي أكتوبر" }
+          ]
+        },
+        { "code": "badrashin", "name": "El Badrashin", "nameAr": "البدرشين", "areas": [] },
+        { "code": "saqqara", "name": "Saqqara", "nameAr": "سقارة", "areas": [] },
+        { "code": "atfih", "name": "Atfih", "nameAr": "أطفيح", "areas": [] },
+        { "code": "el-ayat", "name": "El Ayat", "nameAr": "العياط", "areas": [] },
+        { "code": "el-wahat-el-bahariya", "name": "El Wahat El Bahariya", "nameAr": "الواحات البحرية", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-ALX",
+      "name": "Alexandria",
+      "nameAr": "الإسكندرية",
+      "cities": [
+        {
+          "code": "alexandria",
+          "name": "Alexandria",
+          "nameAr": "الإسكندرية",
+          "isCapital": true,
+          "areas": [
+            { "code": "montaza", "name": "Montaza", "nameAr": "المنتزه" },
+            { "code": "miami", "name": "Miami", "nameAr": "ميامي" },
+            { "code": "sidi-bishr", "name": "Sidi Bishr", "nameAr": "سيدي بشر" },
+            { "code": "sidi-gaber", "name": "Sidi Gaber", "nameAr": "سيدي جابر" },
+            { "code": "smouha", "name": "Smouha", "nameAr": "سموحة" },
+            { "code": "roushdy", "name": "Roushdy", "nameAr": "رشدي" },
+            { "code": "gleem", "name": "Gleem", "nameAr": "جليم" },
+            { "code": "stanley", "name": "Stanley", "nameAr": "ستانلي" },
+            { "code": "san-stefano", "name": "San Stefano", "nameAr": "سان ستيفانو" },
+            { "code": "mansheya", "name": "El Mansheya", "nameAr": "المنشية" },
+            { "code": "moharram-bek", "name": "Moharram Bek", "nameAr": "محرم بك" },
+            { "code": "karmouz", "name": "Karmouz", "nameAr": "كرموز" },
+            { "code": "el-attarin", "name": "El Attarin", "nameAr": "العطارين" },
+            { "code": "bab-sharqi", "name": "Bab Sharqi", "nameAr": "باب شرقي" },
+            { "code": "el-labban", "name": "El Labban", "nameAr": "اللبان" },
+            { "code": "el-dekheila", "name": "El Dekheila", "nameAr": "الدخيلة" },
+            { "code": "agami", "name": "El Agami", "nameAr": "العجمي" },
+            { "code": "borg-el-arab", "name": "Borg El Arab", "nameAr": "برج العرب" },
+            { "code": "amreya", "name": "El Amreya", "nameAr": "العامرية" }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EG-KB",
+      "name": "Qalyubia",
+      "nameAr": "القليوبية",
+      "cities": [
+        { "code": "banha", "name": "Banha", "nameAr": "بنها", "isCapital": true, "areas": [] },
+        { "code": "shubra-el-kheima", "name": "Shubra El Kheima", "nameAr": "شبرا الخيمة", "areas": [] },
+        { "code": "qalyub", "name": "Qalyub", "nameAr": "قليوب", "areas": [] },
+        { "code": "khanka", "name": "El Khanka", "nameAr": "الخانكة", "areas": [] },
+        { "code": "qaha", "name": "Qaha", "nameAr": "قها", "areas": [] },
+        { "code": "toukh", "name": "Toukh", "nameAr": "طوخ", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-DK",
+      "name": "Dakahlia",
+      "nameAr": "الدقهلية",
+      "cities": [
+        { "code": "mansoura", "name": "Mansoura", "nameAr": "المنصورة", "isCapital": true, "areas": [] },
+        { "code": "talkha", "name": "Talkha", "nameAr": "طلخا", "areas": [] },
+        { "code": "mit-ghamr", "name": "Mit Ghamr", "nameAr": "ميت غمر", "areas": [] },
+        { "code": "dekernes", "name": "Dekernes", "nameAr": "دكرنس", "areas": [] },
+        { "code": "belqas", "name": "Belqas", "nameAr": "بلقاس", "areas": [] },
+        { "code": "gamasa", "name": "Gamasa", "nameAr": "جمصة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-SHR",
+      "name": "Sharqia",
+      "nameAr": "الشرقية",
+      "cities": [
+        { "code": "zagazig", "name": "Zagazig", "nameAr": "الزقازيق", "isCapital": true, "areas": [] },
+        { "code": "10-ramadan", "name": "10th of Ramadan City", "nameAr": "مدينة العاشر من رمضان", "areas": [] },
+        { "code": "belbeis", "name": "Belbeis", "nameAr": "بلبيس", "areas": [] },
+        { "code": "abu-hammad", "name": "Abu Hammad", "nameAr": "أبو حماد", "areas": [] },
+        { "code": "faqous", "name": "Faqous", "nameAr": "فاقوس", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-GH",
+      "name": "Gharbia",
+      "nameAr": "الغربية",
+      "cities": [
+        { "code": "tanta", "name": "Tanta", "nameAr": "طنطا", "isCapital": true, "areas": [] },
+        { "code": "mahalla-el-kubra", "name": "El Mahalla El Kubra", "nameAr": "المحلة الكبرى", "areas": [] },
+        { "code": "kafr-el-zayat", "name": "Kafr El Zayat", "nameAr": "كفر الزيات", "areas": [] },
+        { "code": "zefta", "name": "Zefta", "nameAr": "زفتى", "areas": [] },
+        { "code": "samanoud", "name": "Samanoud", "nameAr": "سمنود", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-MNF",
+      "name": "Monufia",
+      "nameAr": "المنوفية",
+      "cities": [
+        { "code": "shibin-el-kom", "name": "Shibin El Kom", "nameAr": "شبين الكوم", "isCapital": true, "areas": [] },
+        { "code": "sadat-city", "name": "Sadat City", "nameAr": "مدينة السادات", "areas": [] },
+        { "code": "menouf", "name": "Menouf", "nameAr": "منوف", "areas": [] },
+        { "code": "ashmoun", "name": "Ashmoun", "nameAr": "أشمون", "areas": [] },
+        { "code": "quesna", "name": "Quesna", "nameAr": "قويسنا", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-BH",
+      "name": "Beheira",
+      "nameAr": "البحيرة",
+      "cities": [
+        { "code": "damanhour", "name": "Damanhour", "nameAr": "دمنهور", "isCapital": true, "areas": [] },
+        { "code": "kafr-el-dawwar", "name": "Kafr El Dawwar", "nameAr": "كفر الدوار", "areas": [] },
+        { "code": "rashid", "name": "Rashid", "nameAr": "رشيد", "areas": [] },
+        { "code": "edku", "name": "Edku", "nameAr": "إدكو", "areas": [] },
+        { "code": "abu-hummus", "name": "Abu Hummus", "nameAr": "أبو حمص", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-KFS",
+      "name": "Kafr El Sheikh",
+      "nameAr": "كفر الشيخ",
+      "cities": [
+        { "code": "kafr-el-sheikh", "name": "Kafr El Sheikh", "nameAr": "كفر الشيخ", "isCapital": true, "areas": [] },
+        { "code": "desouk", "name": "Desouk", "nameAr": "دسوق", "areas": [] },
+        { "code": "baltim", "name": "Baltim", "nameAr": "بلطيم", "areas": [] },
+        { "code": "fuwwah", "name": "Fuwwah", "nameAr": "فوة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-DT",
+      "name": "Damietta",
+      "nameAr": "دمياط",
+      "cities": [
+        { "code": "damietta", "name": "Damietta", "nameAr": "دمياط", "isCapital": true, "areas": [] },
+        { "code": "new-damietta", "name": "New Damietta", "nameAr": "دمياط الجديدة", "areas": [] },
+        { "code": "ras-el-bar", "name": "Ras El Bar", "nameAr": "رأس البر", "areas": [] },
+        { "code": "faraskur", "name": "Faraskur", "nameAr": "فارسكور", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-PTS",
+      "name": "Port Said",
+      "nameAr": "بورسعيد",
+      "cities": [
+        {
+          "code": "port-said",
+          "name": "Port Said",
+          "nameAr": "بورسعيد",
+          "isCapital": true,
+          "areas": [
+            { "code": "el-arab", "name": "El Arab", "nameAr": "العرب" },
+            { "code": "el-manakh", "name": "El Manakh", "nameAr": "المناخ" },
+            { "code": "el-dawahy", "name": "El Dawahy", "nameAr": "الضواحي" },
+            { "code": "port-fouad", "name": "Port Fouad", "nameAr": "بورفؤاد" }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "EG-IS",
+      "name": "Ismailia",
+      "nameAr": "الإسماعيلية",
+      "cities": [
+        { "code": "ismailia", "name": "Ismailia", "nameAr": "الإسماعيلية", "isCapital": true, "areas": [] },
+        { "code": "fayed", "name": "Fayed", "nameAr": "فايد", "areas": [] },
+        { "code": "qantara", "name": "El Qantara", "nameAr": "القنطرة", "areas": [] },
+        { "code": "tell-el-kebir", "name": "Tell El Kebir", "nameAr": "التل الكبير", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-SUZ",
+      "name": "Suez",
+      "nameAr": "السويس",
+      "cities": [
+        { "code": "suez", "name": "Suez", "nameAr": "السويس", "isCapital": true, "areas": [] },
+        { "code": "ain-sokhna", "name": "Ain Sokhna", "nameAr": "العين السخنة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-BNS",
+      "name": "Beni Suef",
+      "nameAr": "بني سويف",
+      "cities": [
+        { "code": "beni-suef", "name": "Beni Suef", "nameAr": "بني سويف", "isCapital": true, "areas": [] },
+        { "code": "el-wasta", "name": "El Wasta", "nameAr": "الواسطى", "areas": [] },
+        { "code": "biba", "name": "Biba", "nameAr": "ببا", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-FYM",
+      "name": "Faiyum",
+      "nameAr": "الفيوم",
+      "cities": [
+        { "code": "faiyum", "name": "Faiyum", "nameAr": "الفيوم", "isCapital": true, "areas": [] },
+        { "code": "sinnuris", "name": "Sinnuris", "nameAr": "سنورس", "areas": [] },
+        { "code": "tamiya", "name": "Tamiya", "nameAr": "طامية", "areas": [] },
+        { "code": "ibsheway", "name": "Ibsheway", "nameAr": "إبشواي", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-MN",
+      "name": "Minya",
+      "nameAr": "المنيا",
+      "cities": [
+        { "code": "minya", "name": "Minya", "nameAr": "المنيا", "isCapital": true, "areas": [] },
+        { "code": "mallawi", "name": "Mallawi", "nameAr": "ملوي", "areas": [] },
+        { "code": "beni-mazar", "name": "Beni Mazar", "nameAr": "بني مزار", "areas": [] },
+        { "code": "samalut", "name": "Samalut", "nameAr": "سمالوط", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-AST",
+      "name": "Asyut",
+      "nameAr": "أسيوط",
+      "cities": [
+        { "code": "asyut", "name": "Asyut", "nameAr": "أسيوط", "isCapital": true, "areas": [] },
+        { "code": "dayrout", "name": "Dayrout", "nameAr": "ديروط", "areas": [] },
+        { "code": "abnub", "name": "Abnub", "nameAr": "أبنوب", "areas": [] },
+        { "code": "el-qusiya", "name": "El Qusiya", "nameAr": "القوصية", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-SHG",
+      "name": "Sohag",
+      "nameAr": "سوهاج",
+      "cities": [
+        { "code": "sohag", "name": "Sohag", "nameAr": "سوهاج", "isCapital": true, "areas": [] },
+        { "code": "akhmim", "name": "Akhmim", "nameAr": "أخميم", "areas": [] },
+        { "code": "girga", "name": "Girga", "nameAr": "جرجا", "areas": [] },
+        { "code": "tahta", "name": "Tahta", "nameAr": "طهطا", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-KN",
+      "name": "Qena",
+      "nameAr": "قنا",
+      "cities": [
+        { "code": "qena", "name": "Qena", "nameAr": "قنا", "isCapital": true, "areas": [] },
+        { "code": "nag-hammadi", "name": "Nag Hammadi", "nameAr": "نجع حمادي", "areas": [] },
+        { "code": "qus", "name": "Qus", "nameAr": "قوص", "areas": [] },
+        { "code": "dishna", "name": "Dishna", "nameAr": "دشنا", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-LX",
+      "name": "Luxor",
+      "nameAr": "الأقصر",
+      "cities": [
+        { "code": "luxor", "name": "Luxor", "nameAr": "الأقصر", "isCapital": true, "areas": [] },
+        { "code": "esna", "name": "Esna", "nameAr": "إسنا", "areas": [] },
+        { "code": "armant", "name": "Armant", "nameAr": "أرمنت", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-ASN",
+      "name": "Aswan",
+      "nameAr": "أسوان",
+      "cities": [
+        { "code": "aswan", "name": "Aswan", "nameAr": "أسوان", "isCapital": true, "areas": [] },
+        { "code": "kom-ombo", "name": "Kom Ombo", "nameAr": "كوم أمبو", "areas": [] },
+        { "code": "edfu", "name": "Edfu", "nameAr": "إدفو", "areas": [] },
+        { "code": "abu-simbel", "name": "Abu Simbel", "nameAr": "أبو سمبل", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-BA",
+      "name": "Red Sea",
+      "nameAr": "البحر الأحمر",
+      "cities": [
+        { "code": "hurghada", "name": "Hurghada", "nameAr": "الغردقة", "isCapital": true, "areas": [] },
+        { "code": "safaga", "name": "Safaga", "nameAr": "سفاجا", "areas": [] },
+        { "code": "el-quseir", "name": "El Quseir", "nameAr": "القصير", "areas": [] },
+        { "code": "marsa-alam", "name": "Marsa Alam", "nameAr": "مرسى علم", "areas": [] },
+        { "code": "el-gouna", "name": "El Gouna", "nameAr": "الجونة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-MT",
+      "name": "Matrouh",
+      "nameAr": "مطروح",
+      "cities": [
+        { "code": "marsa-matrouh", "name": "Marsa Matrouh", "nameAr": "مرسى مطروح", "isCapital": true, "areas": [] },
+        { "code": "el-alamein", "name": "El Alamein", "nameAr": "العلمين", "areas": [] },
+        { "code": "sidi-abdel-rahman", "name": "Sidi Abdel Rahman", "nameAr": "سيدي عبد الرحمن", "areas": [] },
+        { "code": "siwa", "name": "Siwa", "nameAr": "سيوة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-WAD",
+      "name": "New Valley",
+      "nameAr": "الوادي الجديد",
+      "cities": [
+        { "code": "kharga", "name": "El Kharga", "nameAr": "الخارجة", "isCapital": true, "areas": [] },
+        { "code": "dakhla", "name": "Dakhla", "nameAr": "الداخلة", "areas": [] },
+        { "code": "farafra", "name": "Farafra", "nameAr": "الفرافرة", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-SIN",
+      "name": "North Sinai",
+      "nameAr": "شمال سيناء",
+      "cities": [
+        { "code": "arish", "name": "El Arish", "nameAr": "العريش", "isCapital": true, "areas": [] },
+        { "code": "bir-el-abd", "name": "Bir El Abd", "nameAr": "بئر العبد", "areas": [] },
+        { "code": "sheikh-zuweid", "name": "Sheikh Zuweid", "nameAr": "الشيخ زويد", "areas": [] }
+      ]
+    },
+    {
+      "code": "EG-JS",
+      "name": "South Sinai",
+      "nameAr": "جنوب سيناء",
+      "cities": [
+        { "code": "el-tor", "name": "El Tor", "nameAr": "الطور", "isCapital": true, "areas": [] },
+        { "code": "sharm-el-sheikh", "name": "Sharm El Sheikh", "nameAr": "شرم الشيخ", "areas": [] },
+        { "code": "dahab", "name": "Dahab", "nameAr": "دهب", "areas": [] },
+        { "code": "nuweiba", "name": "Nuweiba", "nameAr": "نويبع", "areas": [] },
+        { "code": "saint-catherine", "name": "Saint Catherine", "nameAr": "سانت كاترين", "areas": [] }
+      ]
+    }
+  ]
+}

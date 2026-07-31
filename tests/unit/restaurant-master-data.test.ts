@@ -13,7 +13,10 @@ import {
   taxConfigCreateSchema,
 } from '#/features/restaurant/master-data/validation'
 import { SCREEN_DEFINITIONS } from '#/features/auth/module-catalog'
-import { isPermissionCode } from '#/features/auth/rbac-catalog'
+import {
+  isPermissionCode,
+  ROLE_PERMISSION_MAP,
+} from '#/features/auth/rbac-catalog'
 import {
   DOMAIN_EVENT_TYPES,
   isDomainEventType,
@@ -33,18 +36,27 @@ describe('restaurant number sequence formatting', () => {
 
 describe('restaurant master-data validation', () => {
   it('accepts a well-formed restaurant', () => {
-    const parsed = restaurantCreateSchema.parse({ code: 'main', name: 'Main Brand' })
+    const parsed = restaurantCreateSchema.parse({
+      code: 'main',
+      name: 'Main Brand',
+    })
     expect(parsed.code).toBe('main')
     expect(parsed.defaultCurrency).toBeUndefined()
   })
 
   it('rejects an empty restaurant code', () => {
-    expect(() => restaurantCreateSchema.parse({ code: '', name: 'X' })).toThrow()
+    expect(() =>
+      restaurantCreateSchema.parse({ code: '', name: 'X' }),
+    ).toThrow()
   })
 
   it('requires a uuid restaurantId on a branch', () => {
     expect(() =>
-      branchCreateSchema.parse({ restaurantId: 'not-a-uuid', code: 'b1', name: 'Branch 1' })
+      branchCreateSchema.parse({
+        restaurantId: 'not-a-uuid',
+        code: 'b1',
+        name: 'Branch 1',
+      }),
     ).toThrow()
   })
 
@@ -85,7 +97,9 @@ describe('restaurant master-data serializers', () => {
 
 describe('restaurant RBAC + registry wiring', () => {
   it('registers the restaurant-settings screen under the restaurant module', () => {
-    const screen = SCREEN_DEFINITIONS.find((s) => s.code === 'restaurant-settings')
+    const screen = SCREEN_DEFINITIONS.find(
+      (s) => s.code === 'restaurant-settings',
+    )
     expect(screen).toBeDefined()
     expect(screen?.moduleCode).toBe('restaurant')
     expect(screen?.path).toBe('/restaurant/settings')
@@ -95,6 +109,32 @@ describe('restaurant RBAC + registry wiring', () => {
   it('uses only real permission codes for the settings screen', () => {
     expect(isPermissionCode('res.settings.manage')).toBe(true)
     expect(isPermissionCode('res.dashboard.view')).toBe(true)
+  })
+
+  it('registers the floor-plan screen for floor managers', () => {
+    const screen = SCREEN_DEFINITIONS.find(
+      (s) => s.code === 'restaurant-floor-plan',
+    )
+    expect(screen).toBeDefined()
+    expect(screen?.path).toBe('/restaurant/floor-plan')
+    expect(screen?.defaultPermissionCode).toBe('res.floor.manage')
+    expect(isPermissionCode('res.floor.manage')).toBe(true)
+  })
+
+  // Captains define and run the floor without holding the tenant-wide settings
+  // permission, which is why the master-data create/list guards also accept
+  // `res.floor.manage`.
+  it('lets a floor manager define the floor and open orders without settings access', () => {
+    const bundle = ROLE_PERMISSION_MAP['res:floor_manager']
+    expect(bundle).toContain('res.floor.manage')
+    expect(bundle).toContain('res.orders.create')
+    expect(bundle).not.toContain('res.settings.manage')
+  })
+
+  it('lets a cashier take an order and book a table', () => {
+    const bundle = ROLE_PERMISSION_MAP['res:cashier']
+    expect(bundle).toContain('res.orders.create')
+    expect(bundle).toContain('res.reservations.manage')
   })
 })
 

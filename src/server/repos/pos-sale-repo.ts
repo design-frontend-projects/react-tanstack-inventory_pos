@@ -2,6 +2,7 @@ import { prisma } from '#/server/db/client'
 import type {
   PaymentMethod,
   PosOrderType,
+  PosSaleKind,
   PosSaleStatus,
   Prisma,
 } from '#/server/db/generated/prisma/client'
@@ -69,6 +70,67 @@ export function listSales(
       ...(filters.status ? { status: filters.status } : {}),
       ...(filters.posSessionId ? { posSessionId: filters.posSessionId } : {}),
     },
+    orderBy: { saleDate: 'desc' },
+    take: filters.take ?? 50,
+  })
+}
+
+export interface SaleListFilters {
+  status?: PosSaleStatus
+  saleKind?: PosSaleKind
+  posSessionId?: string
+  posRegisterId?: string
+  customerId?: string
+  cashierProfileId?: string
+  // Matches the number the customer is holding, not a full-text search.
+  search?: string
+  from?: Date
+  to?: Date
+  take?: number
+}
+
+// The enterprise orders/returns screens read through here. `listSales` above is
+// the original spec-001 shape and is left alone.
+export function listSalesDetailed(
+  tenantId: string,
+  filters: SaleListFilters = {},
+  client: PrismaClientLike = prisma
+) {
+  return client.posSale.findMany({
+    where: {
+      tenantId,
+      ...(filters.status ? { status: filters.status } : {}),
+      ...(filters.saleKind ? { saleKind: filters.saleKind } : {}),
+      ...(filters.posSessionId ? { posSessionId: filters.posSessionId } : {}),
+      ...(filters.posRegisterId ? { posRegisterId: filters.posRegisterId } : {}),
+      ...(filters.customerId ? { customerId: filters.customerId } : {}),
+      ...(filters.cashierProfileId
+        ? { cashierProfileId: filters.cashierProfileId }
+        : {}),
+      ...(filters.search
+        ? {
+            OR: [
+              { documentNumber: { contains: filters.search, mode: 'insensitive' } },
+              { receiptNumber: { contains: filters.search, mode: 'insensitive' } },
+              {
+                customerNameSnapshot: {
+                  contains: filters.search,
+                  mode: 'insensitive',
+                },
+              },
+            ],
+          }
+        : {}),
+      ...(filters.from || filters.to
+        ? {
+            saleDate: {
+              ...(filters.from ? { gte: filters.from } : {}),
+              ...(filters.to ? { lte: filters.to } : {}),
+            },
+          }
+        : {}),
+    },
+    include: { payments: { orderBy: { createdAt: 'asc' } } },
     orderBy: { saleDate: 'desc' },
     take: filters.take ?? 50,
   })

@@ -2261,6 +2261,88 @@ export const PERMISSION_DEFINITIONS = [
     actionKey: 'audit_view',
     description: 'View cross-tenant and platform-level audit logs.',
   },
+  {
+    code: 'platform.lookup_view',
+    name: 'View Global Lookup Catalog',
+    moduleKey: 'platform',
+    actionKey: 'lookup_view',
+    description: 'View the global lookup type and value catalog shared by every tenant.',
+  },
+  {
+    code: 'platform.lookup_manage',
+    name: 'Manage Global Lookups',
+    moduleKey: 'platform',
+    actionKey: 'lookup_manage',
+    description: 'Create and edit global lookup types, values, and system enum labels.',
+  },
+  {
+    code: 'platform.geo_view',
+    name: 'View Global Geography',
+    moduleKey: 'platform',
+    actionKey: 'geo_view',
+    description: 'View the global country, currency, timezone, and language catalogs.',
+  },
+  {
+    code: 'platform.geo_manage',
+    name: 'Manage Global Geography',
+    moduleKey: 'platform',
+    actionKey: 'geo_manage',
+    description: 'Edit the global country, currency, timezone, and language catalogs.',
+  },
+  {
+    code: 'platform.lookup_import',
+    name: 'Import Global Reference Data',
+    moduleKey: 'platform',
+    actionKey: 'lookup_import',
+    description: 'Bulk-import global geography and lookup values from CSV.',
+  },
+
+  // --- Lookups / Reference Data (spec 011) -----------------------------------
+  // Tenant-scoped. Reference lists drive every picker in the app, so `view` is
+  // granted broadly while the write codes stay with workspace administrators.
+  {
+    code: 'lookup.view',
+    name: 'View Lookups',
+    moduleKey: 'lookup',
+    actionKey: 'view',
+    description: 'View reference data lists, geography, and code catalogs.',
+  },
+  {
+    code: 'lookup.manage',
+    name: 'Manage Lookup Values',
+    moduleKey: 'lookup',
+    actionKey: 'manage',
+    description: 'Create, edit, and archive workspace lookup values.',
+  },
+  {
+    code: 'lookup.override',
+    name: 'Customise System Lookups',
+    moduleKey: 'lookup',
+    actionKey: 'override',
+    description:
+      'Hide, rename, recolour, or re-sort system-provided lookup values for this workspace.',
+  },
+  {
+    code: 'lookup.type_manage',
+    name: 'Manage Lookup Types',
+    moduleKey: 'lookup',
+    actionKey: 'type_manage',
+    description: 'Define workspace-specific lookup types (custom code lists).',
+  },
+  {
+    code: 'lookup.geo_manage',
+    name: 'Manage Geography',
+    moduleKey: 'lookup',
+    actionKey: 'geo_manage',
+    description: 'Add workspace states, cities, and delivery areas.',
+  },
+  {
+    code: 'lookup.import',
+    name: 'Import Reference Data',
+    moduleKey: 'lookup',
+    actionKey: 'import',
+    description: 'Bulk-import lookup values from CSV.',
+  },
 
   // --- School Management (spec 010) ------------------------------------------
   {
@@ -2540,6 +2622,12 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
   admin: [
     'tenant.view',
     'tenant.update',
+    'lookup.view',
+    'lookup.manage',
+    'lookup.override',
+    'lookup.type_manage',
+    'lookup.geo_manage',
+    'lookup.import',
     'user.view',
     'user.invite',
     'user.update',
@@ -2731,6 +2819,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'hr.settings_manage',
   ],
   finance_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -2751,6 +2840,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'finance.posting_manage',
   ],
   hr_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -2901,6 +2991,8 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'profile.update_self',
     'res.dashboard.view',
     'res.orders.view',
+    // Captains seat guests straight from the live floor, which opens the order.
+    'res.orders.create',
     'res.orders.update',
     'res.floor.manage',
     'res.menu.view',
@@ -2928,6 +3020,8 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'res.orders.create',
     'res.menu.view',
     'res.reservations.view',
+    // Cashiers take walk-in bookings against a table from the live floor.
+    'res.reservations.manage',
     'res.takeaway.view',
     'res.takeaway.manage',
     'res.delivery.view',
@@ -2950,6 +3044,8 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'res.dashboard.view',
   ],
   inventory_manager: [
+    'lookup.view',
+    'lookup.manage',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -2990,6 +3086,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'purchase.po_view',
   ],
   warehouse_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -3020,6 +3117,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'purchase.po_receive',
   ],
   purchasing_officer: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -3054,6 +3152,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'note.manage',
   ],
   sales_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -3120,6 +3219,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'pos.offline_sell',
   ],
   pos_supervisor: [
+    'lookup.view',
     'profile.view_self',
     'profile.update_self',
     'dashboard.view',
@@ -3179,6 +3279,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'crm.loyalty_redeem',
   ],
   pos_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -3259,6 +3360,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'crm.loyalty_redeem',
   ],
   production_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
@@ -3277,6 +3379,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'production.complete',
   ],
   crm_manager: [
+    'lookup.view',
     'tenant.view',
     'dashboard.view',
     'profile.view_self',
