@@ -158,7 +158,6 @@ export function SignInPage() {
     setSuccessMessage('Code verified. Loading your workspace...')
 
     const nextSession = await session.refetch()
-    console.log('next session: ', nextSession)
     const nextTarget = resolveSignInRedirect({
       activeTenantId: nextSession.data?.activeTenantId ?? null,
       isAuthenticated: nextSession.data?.authenticated ?? false,
