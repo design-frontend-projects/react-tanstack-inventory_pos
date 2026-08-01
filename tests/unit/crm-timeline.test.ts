@@ -66,6 +66,7 @@ describe('timeline mapper', () => {
     'landed_cost.',
     'purchase_approval.',
     'fin_journal_entry.',
+    'pos_session.',
   ]
 
   it('maps every customer-facing catalog event type when a customer is attached', () => {
