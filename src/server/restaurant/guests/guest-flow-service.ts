@@ -1,3 +1,4 @@
+import { randomInt } from 'crypto'
 import { NotFoundError, ValidationError } from '#/server/auth/errors'
 import * as guestFlowRepo from '#/server/repos/res-guest-flow-repo'
 import * as orderRepo from '#/server/repos/res-order-repo'
@@ -122,7 +123,7 @@ export async function createPickup(
   }
 
   // 4-digit human-friendly verification code the guest reads at the counter.
-  const verificationCode = String(Math.floor(1000 + Math.random() * 9000))
+  const verificationCode = String(randomInt(1000, 10000))
 
   return guestFlowRepo.createPickup(tenantId, {
     branchId: input.branchId,
