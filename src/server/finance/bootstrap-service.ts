@@ -37,6 +37,15 @@ export async function initializeTenantFinance(
     throw new ConflictError('Finance is already initialized for this tenant.')
   }
 
+  // Cleanup any half-baked data from previous failed initialization attempts
+  await prisma.$transaction([
+    prisma.finPeriodModuleLock.deleteMany({ where: { tenantId } }),
+    prisma.finFiscalPeriod.deleteMany({ where: { tenantId } }),
+    prisma.finFiscalYear.deleteMany({ where: { tenantId } }),
+    prisma.finAccountMapping.deleteMany({ where: { tenantId } }),
+    prisma.finAccount.deleteMany({ where: { tenantId } }),
+  ])
+
   validateCoaTemplate(DEFAULT_COA_TEMPLATE)
 
   const accountTypes = await accountRepo.listAccountTypes(tenantId)
@@ -155,6 +164,9 @@ export async function initializeTenantFinance(
     )
 
     return { accountCount: idByCode.size, fiscalYearId: fiscalYear.id }
+  }, {
+    maxWait: 10000,
+    timeout: 30000,
   })
 
   return result
