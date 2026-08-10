@@ -144,6 +144,12 @@ export function createDelivery(
     branchId: string
     orderId: string
     zoneId?: string | null
+    // Third-party hand-off: mutually exclusive with own-fleet drivers
+    // (enforced in the service).
+    partnerId?: string | null
+    contactName?: string | null
+    contactPhone?: string | null
+    feeAmount?: string | null
     addressLine: string
     addressNotes?: string | null
     lat?: string | null
@@ -157,6 +163,10 @@ export function createDelivery(
       branchId: input.branchId,
       orderId: input.orderId,
       zoneId: input.zoneId ?? null,
+      partnerId: input.partnerId ?? null,
+      contactName: input.contactName ?? null,
+      contactPhone: input.contactPhone ?? null,
+      feeAmount: input.feeAmount ?? 0,
       addressLine: input.addressLine,
       addressNotes: input.addressNotes ?? null,
       lat: input.lat ?? null,

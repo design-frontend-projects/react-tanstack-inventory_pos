@@ -503,6 +503,13 @@ export const PERMISSION_DEFINITIONS = [
     description: 'Cancel or reverse restaurant orders.',
   },
   {
+    code: 'res.orders.refund',
+    name: 'Refund Restaurant Orders',
+    moduleKey: 'restaurant_orders',
+    actionKey: 'refund',
+    description: 'Refund completed restaurant orders, in full or by line.',
+  },
+  {
     code: 'res.cashier.access',
     name: 'Access Restaurant Cashier',
     moduleKey: 'restaurant_cashier',
@@ -2923,6 +2930,7 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'res.orders.create',
     'res.orders.update',
     'res.orders.cancel',
+    'res.orders.refund',
     'res.cashier.access',
     'res.kitchen.access',
     'res.kitchen.update_order_status',
@@ -2963,6 +2971,8 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     'res.orders.view',
     'res.orders.create',
     'res.orders.update',
+    // Admins settle disputes at the counter — refunds land here, not on cashiers.
+    'res.orders.refund',
     'res.users.view',
     'res.menu.view',
     'res.menu.manage',
@@ -2994,6 +3004,9 @@ export const ROLE_PERMISSION_MAP: Record<RoleCode, Array<PermissionCode>> = {
     // Captains seat guests straight from the live floor, which opens the order.
     'res.orders.create',
     'res.orders.update',
+    // Floor managers authorise refunds at the table; cashiers deliberately
+    // cannot (classic till-fraud vector).
+    'res.orders.refund',
     'res.floor.manage',
     'res.menu.view',
     'res.reports.view',

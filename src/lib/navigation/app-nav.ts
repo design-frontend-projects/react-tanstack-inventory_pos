@@ -37,6 +37,7 @@ import {
   Gift,
   ChartSpline,
   ChefHat,
+  ConciergeBell,
   ClipboardList,
   BadgeCheck,
   Landmark,
@@ -118,6 +119,7 @@ export type AppNavRouteTo =
   | '/purchase/invoices'
   | '/purchase/payments'
   | '/restaurant/dashboard'
+  | '/restaurant/terminal'
   | '/restaurant/kitchen'
   | '/restaurant/menu'
   | '/restaurant/tables'
@@ -682,6 +684,16 @@ export const appNavSections: AppNavSection[] = [
         fallbackTitle: 'Restaurant Dashboard',
         keywords: ['dashboard', 'kpi', 'sales', 'live', 'overview'],
         permissions: ['res.dashboard.view'],
+      },
+      {
+        id: 'restaurant-terminal',
+        sectionId: 'restaurant',
+        to: '/restaurant/terminal',
+        icon: ConciergeBell,
+        titleKey: 'nav.restaurantTerminal',
+        fallbackTitle: 'Captain Terminal',
+        keywords: ['captain', 'terminal', 'order', 'pos', 'waiter', 'till', 'service'],
+        permissions: ['res.orders.create', 'res.cashier.access'],
       },
       {
         id: 'restaurant-tables',

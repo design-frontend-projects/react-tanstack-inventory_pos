@@ -6,6 +6,7 @@ import type {
   ResOrderStatus,
   ResOrderType,
   ResPaymentMethod,
+  ResPaymentStatus,
 } from '#/server/db/generated/prisma/client'
 import type { PrismaClientLike } from '#/server/db/types'
 
@@ -181,6 +182,9 @@ export function addPayment(
     giftCardId?: string | null
     splitId?: string | null
     createdByProfileId?: string | null
+    // Refund reversals record a NEGATIVE amount with status REFUNDED so the
+    // payments ledger nets to what the till actually holds.
+    status?: ResPaymentStatus
   },
   client: PrismaClientLike = prisma
 ) {
@@ -194,7 +198,7 @@ export function addPayment(
       giftCardId: input.giftCardId ?? null,
       splitId: input.splitId ?? null,
       createdByProfileId: input.createdByProfileId ?? null,
-      status: 'CAPTURED',
+      status: input.status ?? 'CAPTURED',
     },
   })
 }
@@ -271,7 +275,16 @@ export async function updateItemStatuses(
 
 export function addCharge(
   tenantId: string,
-  input: { orderId: string; kind: ResOrderChargeKind; label: string; amount: string | number; isTaxable?: boolean },
+  input: {
+    orderId: string
+    kind: ResOrderChargeKind
+    label: string
+    amount: string | number
+    isTaxable?: boolean
+    // Present when the row was auto-derived from a ResServiceChargeRule; totals
+    // recomputation deletes and re-derives rows by this discriminator.
+    ruleId?: string | null
+  },
   client: PrismaClientLike = prisma
 ) {
   return client.resOrderCharge.create({
@@ -282,6 +295,7 @@ export function addCharge(
       label: input.label,
       amount: input.amount,
       isTaxable: input.isTaxable ?? false,
+      ruleId: input.ruleId ?? null,
     },
   })
 }

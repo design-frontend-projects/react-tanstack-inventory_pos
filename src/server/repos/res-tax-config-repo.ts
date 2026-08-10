@@ -54,6 +54,26 @@ export function listTaxConfigs(
   })
 }
 
+// Effective rows for computing an order at a branch: branch-specific PLUS
+// tenant-wide (branch_id IS NULL). `listTaxConfigs` cannot serve this — its
+// exact branch match excludes the tenant-wide rows. Branch-over-tenant
+// precedence on a shared code is the caller's job (see order-tax.ts).
+export function listEffectiveTaxConfigs(
+  tenantId: string,
+  branchId: string,
+  client: PrismaClientLike = prisma
+) {
+  return client.resTaxConfig.findMany({
+    where: {
+      tenantId,
+      deletedAt: null,
+      isActive: true,
+      OR: [{ branchId }, { branchId: null }],
+    },
+    orderBy: [{ sequence: 'asc' }, { code: 'asc' }],
+  })
+}
+
 export function createTaxConfig(
   tenantId: string,
   input: ResTaxConfigWriteInput,
@@ -102,6 +122,23 @@ export function listServiceChargeRules(
       ...(options.branchId !== undefined ? { branchId: options.branchId } : {}),
     },
     orderBy: { name: 'asc' },
+  })
+}
+
+// Branch-specific plus tenant-wide rules; see listEffectiveTaxConfigs.
+export function listEffectiveServiceChargeRules(
+  tenantId: string,
+  branchId: string,
+  client: PrismaClientLike = prisma
+) {
+  return client.resServiceChargeRule.findMany({
+    where: {
+      tenantId,
+      deletedAt: null,
+      isActive: true,
+      OR: [{ branchId }, { branchId: null }],
+    },
+    orderBy: { code: 'asc' },
   })
 }
 

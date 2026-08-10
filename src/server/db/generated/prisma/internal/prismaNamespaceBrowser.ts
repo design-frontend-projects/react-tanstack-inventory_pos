@@ -209,6 +209,8 @@ export const ModelName = {
   ResOrderSplit: 'ResOrderSplit',
   ResOrderTransfer: 'ResOrderTransfer',
   ResOrderEvent: 'ResOrderEvent',
+  ResOrderRefund: 'ResOrderRefund',
+  ResOrderRefundLine: 'ResOrderRefundLine',
   ResVoidReason: 'ResVoidReason',
   ResCancelReason: 'ResCancelReason',
   ResReservation: 'ResReservation',
@@ -218,6 +220,7 @@ export const ModelName = {
   ResQrCampaign: 'ResQrCampaign',
   ResDriver: 'ResDriver',
   ResDeliveryZone: 'ResDeliveryZone',
+  ResDeliveryPartner: 'ResDeliveryPartner',
   ResDelivery: 'ResDelivery',
   ResPromotion: 'ResPromotion',
   ResCoupon: 'ResCoupon',
@@ -3089,6 +3092,8 @@ export const ResTaxConfigScalarFieldEnum = {
   name: 'name',
   rate: 'rate',
   isInclusive: 'isInclusive',
+  isCompound: 'isCompound',
+  sequence: 'sequence',
   appliesTo: 'appliesTo',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -3577,6 +3582,11 @@ export const ResOrderScalarFieldEnum = {
   confirmedAt: 'confirmedAt',
   servedAt: 'servedAt',
   completedAt: 'completedAt',
+  invoiceNumber: 'invoiceNumber',
+  receiptToken: 'receiptToken',
+  paperlessAt: 'paperlessAt',
+  printCount: 'printCount',
+  lastPrintedAt: 'lastPrintedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -3599,6 +3609,7 @@ export const ResOrderItemScalarFieldEnum = {
   lineDiscount: 'lineDiscount',
   lineTax: 'lineTax',
   lineTotal: 'lineTotal',
+  refundedQty: 'refundedQty',
   status: 'status',
   specialRequest: 'specialRequest',
   voidReasonId: 'voidReasonId',
@@ -3664,6 +3675,7 @@ export const ResOrderChargeScalarFieldEnum = {
   label: 'label',
   amount: 'amount',
   isTaxable: 'isTaxable',
+  ruleId: 'ruleId',
   createdAt: 'createdAt'
 } as const
 
@@ -3713,6 +3725,43 @@ export const ResOrderEventScalarFieldEnum = {
 } as const
 
 export type ResOrderEventScalarFieldEnum = (typeof ResOrderEventScalarFieldEnum)[keyof typeof ResOrderEventScalarFieldEnum]
+
+
+export const ResOrderRefundScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  orderId: 'orderId',
+  refundNumber: 'refundNumber',
+  reason: 'reason',
+  reasonId: 'reasonId',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  taxTotal: 'taxTotal',
+  grandTotal: 'grandTotal',
+  restocked: 'restocked',
+  isFull: 'isFull',
+  createdByProfileId: 'createdByProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type ResOrderRefundScalarFieldEnum = (typeof ResOrderRefundScalarFieldEnum)[keyof typeof ResOrderRefundScalarFieldEnum]
+
+
+export const ResOrderRefundLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  refundId: 'refundId',
+  orderItemId: 'orderItemId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  lineDiscount: 'lineDiscount',
+  lineTax: 'lineTax',
+  lineTotal: 'lineTotal',
+  restock: 'restock',
+  createdAt: 'createdAt'
+} as const
+
+export type ResOrderRefundLineScalarFieldEnum = (typeof ResOrderRefundLineScalarFieldEnum)[keyof typeof ResOrderRefundLineScalarFieldEnum]
 
 
 export const ResVoidReasonScalarFieldEnum = {
@@ -3873,14 +3922,36 @@ export const ResDeliveryZoneScalarFieldEnum = {
 export type ResDeliveryZoneScalarFieldEnum = (typeof ResDeliveryZoneScalarFieldEnum)[keyof typeof ResDeliveryZoneScalarFieldEnum]
 
 
+export const ResDeliveryPartnerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  branchId: 'branchId',
+  code: 'code',
+  name: 'name',
+  phone: 'phone',
+  contactEmail: 'contactEmail',
+  commissionRate: 'commissionRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ResDeliveryPartnerScalarFieldEnum = (typeof ResDeliveryPartnerScalarFieldEnum)[keyof typeof ResDeliveryPartnerScalarFieldEnum]
+
+
 export const ResDeliveryScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   branchId: 'branchId',
   orderId: 'orderId',
   driverId: 'driverId',
+  partnerId: 'partnerId',
   zoneId: 'zoneId',
   status: 'status',
+  contactName: 'contactName',
+  contactPhone: 'contactPhone',
+  feeAmount: 'feeAmount',
   addressLine: 'addressLine',
   addressNotes: 'addressNotes',
   lat: 'lat',

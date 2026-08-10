@@ -808,6 +808,16 @@ export type ResOrderTransfer = Prisma.ResOrderTransferModel
  */
 export type ResOrderEvent = Prisma.ResOrderEventModel
 /**
+ * Model ResOrderRefund
+ * 
+ */
+export type ResOrderRefund = Prisma.ResOrderRefundModel
+/**
+ * Model ResOrderRefundLine
+ * 
+ */
+export type ResOrderRefundLine = Prisma.ResOrderRefundLineModel
+/**
  * Model ResVoidReason
  * 
  */
@@ -852,6 +862,11 @@ export type ResDriver = Prisma.ResDriverModel
  * 
  */
 export type ResDeliveryZone = Prisma.ResDeliveryZoneModel
+/**
+ * Model ResDeliveryPartner
+ * 
+ */
+export type ResDeliveryPartner = Prisma.ResDeliveryPartnerModel
 /**
  * Model ResDelivery
  * 

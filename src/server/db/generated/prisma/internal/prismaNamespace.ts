@@ -542,6 +542,8 @@ export const ModelName = {
   ResOrderSplit: 'ResOrderSplit',
   ResOrderTransfer: 'ResOrderTransfer',
   ResOrderEvent: 'ResOrderEvent',
+  ResOrderRefund: 'ResOrderRefund',
+  ResOrderRefundLine: 'ResOrderRefundLine',
   ResVoidReason: 'ResVoidReason',
   ResCancelReason: 'ResCancelReason',
   ResReservation: 'ResReservation',
@@ -551,6 +553,7 @@ export const ModelName = {
   ResQrCampaign: 'ResQrCampaign',
   ResDriver: 'ResDriver',
   ResDeliveryZone: 'ResDeliveryZone',
+  ResDeliveryPartner: 'ResDeliveryPartner',
   ResDelivery: 'ResDelivery',
   ResPromotion: 'ResPromotion',
   ResCoupon: 'ResCoupon',
@@ -916,7 +919,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "lkpCurrency" | "lkpCountry" | "lkpState" | "lkpCity" | "lkpArea" | "lkpTimezone" | "lkpLanguage" | "lkpLookupType" | "lkpLookupValue" | "lkpTenantValueState" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction" | "schoolTenantProfile" | "schoolCampus" | "schoolAcademicYear" | "schoolTerm" | "schoolGradeLevel" | "schoolClass" | "schoolSection" | "schoolSubject" | "schoolRoom" | "schoolBellPeriod" | "schoolCalendarEvent" | "schoolGradingScale" | "schoolGradingBand" | "schoolPromotionRule" | "schoolInquirySource" | "schoolInquiry" | "schoolApplication" | "schoolApplicationDocument" | "schoolInterview" | "schoolTest" | "schoolEnrollment" | "schoolApplicationStatusHistory" | "schoolStudent" | "schoolGuardian" | "schoolStudentGuardian" | "schoolStudentDocument" | "schoolStudentHealthProfile" | "schoolStudentTransfer" | "schoolStudentStatusHistory" | "schoolAttendanceSession" | "schoolStudentAttendance" | "schoolStaffAttendance" | "schoolAttendanceException" | "schoolTimetable" | "schoolTimetableSubstitution" | "schoolExam" | "schoolExamSubject" | "schoolAssessment" | "schoolGradeEntry" | "schoolReportCard" | "schoolReportCardLine" | "schoolPromotionResult" | "schoolFeeCategory" | "schoolFeeStructure" | "schoolFeeStructureLine" | "schoolStudentInvoice" | "schoolStudentInvoiceItem" | "schoolFeeInstallment" | "schoolStudentPayment" | "schoolScholarship" | "schoolDiscountRule" | "schoolFeePenaltyRule" | "schoolFeeRefund" | "schoolStaffProfile" | "schoolTeacherAssignment" | "schoolStaffContract" | "schoolLeaveRequest" | "schoolPayrollLink" | "schoolStockIssue" | "schoolItemUsage" | "schoolAssetAssignment" | "schoolPurchaseRequestLink" | "schoolMessageTemplate" | "schoolAnnouncement" | "schoolParentMessage" | "schoolCampaignLink" | "schoolSupportTicketLink" | "schoolNotificationRule" | "schoolTransportRoute" | "schoolTransportStop" | "schoolBus" | "schoolTransportAssignment" | "schoolLibraryBook" | "schoolLibraryIssue" | "schoolHealthNote" | "schoolDisciplineRecord"
+    modelProps: "profile" | "tenantAccount" | "tenantUser" | "role" | "permission" | "rolePermission" | "tenantUserRole" | "tenantUserPermission" | "user_invitations" | "auditLog" | "preferenceProfile" | "tenantRegistrationRequest" | "module" | "tenantModule" | "tenantScreen" | "screen" | "screenAction" | "documentSequence" | "brand" | "productCategory" | "unitOfMeasure" | "uomConversion" | "product" | "productVariant" | "productBarcode" | "productImage" | "productSupplier" | "priceList" | "productPrice" | "bundleComponent" | "attribute" | "attributeOption" | "productAttributeValue" | "productTag" | "productTagLink" | "supplier" | "customer" | "taxRate" | "stockCountSession" | "stockCountLine" | "warehouse" | "warehouseLocation" | "stockBalance" | "inventoryMovement" | "costLayer" | "stockAdjustment" | "stockAdjustmentLine" | "ownerActivityOption" | "ownerSubscriptionPlan" | "ownerSubscriptionPlanFeature" | "ownerTenantSubscription" | "stockTransfer" | "stockTransferLine" | "purchaseRequisition" | "purchaseRequisitionLine" | "purchaseOrder" | "purchaseOrderLine" | "goodsReceipt" | "goodsReceiptLine" | "purchaseReturn" | "purchaseReturnLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "posSession" | "posSale" | "posSaleLine" | "posPayment" | "salesReturn" | "salesReturnLine" | "financialNote" | "stockReservation" | "lot" | "serialNumber" | "billOfMaterials" | "bomComponent" | "productionOrder" | "productionMaterial" | "productionOutput" | "reorderRule" | "stockSnapshot" | "domainEvent" | "crmProjectionCursor" | "crmCustomerProfile" | "crmCustomerContact" | "crmCustomerAddress" | "crmCustomerRelationship" | "crmCommunicationConsent" | "crmCustomerPreference" | "crmTag" | "crmCustomerTag" | "crmCustomerGroup" | "crmCustomerGroupMember" | "crmCustomFieldDefinition" | "crmCustomFieldValue" | "crmTimelineEntry" | "crmLoyaltySettings" | "crmLoyaltyTier" | "crmLoyaltyAccount" | "crmLoyaltyLedgerEntry" | "crmLoyaltyEarnRule" | "crmCustomerMetrics" | "crmCustomerMetricsMonthly" | "crmSegment" | "crmSegmentMember" | "crmCustomerScore" | "resRestaurant" | "resBranch" | "resBranchMember" | "resBusinessHours" | "resHoliday" | "resDiningArea" | "resTableSection" | "resTable" | "resTableQrCode" | "resFloorStaffAssignment" | "resServiceType" | "resShift" | "resKitchenStation" | "resKitchenPrinter" | "resReceiptTemplate" | "resTaxConfig" | "resServiceChargeRule" | "resDeliverySettings" | "resTakeawaySettings" | "resNumberSequence" | "resRestaurantSettings" | "resBranchSettings" | "resMenu" | "resMenuCategory" | "resMenuItem" | "resMenuItemVariant" | "resMenuItemPrice" | "resModifierGroup" | "resModifier" | "resMenuItemModifierGroup" | "resCombo" | "resComboComponent" | "resMenuItemAllergen" | "resMenuItemTag" | "resMenuAvailability" | "resCrossSell" | "resRecipe" | "resRecipeVersion" | "resRecipeLine" | "resRecipeSubRecipe" | "resRecipeStep" | "resRecipeApproval" | "resOrder" | "resOrderItem" | "resOrderItemModifier" | "resOrderPayment" | "resOrderDiscount" | "resOrderCharge" | "resOrderSplit" | "resOrderTransfer" | "resOrderEvent" | "resOrderRefund" | "resOrderRefundLine" | "resVoidReason" | "resCancelReason" | "resReservation" | "resReservationTable" | "resWaitlistEntry" | "resPickup" | "resQrCampaign" | "resDriver" | "resDeliveryZone" | "resDeliveryPartner" | "resDelivery" | "resPromotion" | "resCoupon" | "resPromotionApplication" | "resGiftCard" | "resGiftCardTransaction" | "resEvent" | "resEventTask" | "resEventPayment" | "resPartyBooking" | "resCateringJob" | "podDocumentStatus" | "podStatusTransition" | "podSupplierCategory" | "podReturnReason" | "podPaymentMethod" | "podLandedCostType" | "podIncoterm" | "podDebitNoteReason" | "podSupplierContact" | "podSupplierAddress" | "podSupplierBankAccount" | "podRfq" | "podRfqItem" | "podRfqSupplier" | "podSupplierQuotation" | "podSupplierQuotationItem" | "podApprovalWorkflow" | "podApprovalWorkflowStep" | "podApprovalRequest" | "podApprovalAction" | "podSupplierInvoice" | "podSupplierInvoiceItem" | "podSupplierInvoiceMatch" | "podDebitNoteLine" | "podLandedCostVoucher" | "podLandedCostCharge" | "podLandedCostAllocation" | "podSupplierPayment" | "podSupplierPaymentAllocation" | "podAttachment" | "podCustomFieldDefinition" | "podCustomFieldValue" | "podNotification" | "finAccountClass" | "finAccountType" | "finAccount" | "finAccountMapping" | "finFiscalYear" | "finFiscalPeriod" | "finPeriodModuleLock" | "finJournalType" | "finJournalEntry" | "finJournalLine" | "finJournalTemplate" | "finJournalTemplateLine" | "finRecurringJournalSchedule" | "finGlBalance" | "finCustomerLedgerEntry" | "finCustomerLedgerApplication" | "finArReceipt" | "finArReceiptAllocation" | "finCustomerFinancialProfile" | "finDunningLevel" | "finDunningRun" | "finDunningRunEntry" | "finVendorLedgerEntry" | "finVendorLedgerApplication" | "finSupplierFinancialProfile" | "finPaymentRun" | "finPaymentRunLine" | "finCashbox" | "finCashTransaction" | "finFundsTransfer" | "finCashFlowCategory" | "finBankAccount" | "finBankStatement" | "finBankStatementLine" | "finBankReconciliation" | "finBankReconciliationMatch" | "finBankMatchingRule" | "finChequeBook" | "finCheque" | "finTaxAuthority" | "finTaxType" | "finTaxCode" | "finTaxCodeRate" | "finTaxCodeMapping" | "finTaxTransaction" | "finTaxReturn" | "finTaxReturnLine" | "finWhtCertificate" | "finCurrency" | "finExchangeRate" | "finFxRevaluationRun" | "finFxRevaluationLine" | "finCostCenter" | "finProject" | "finAnalysisDimension" | "finAnalysisDimensionValue" | "finJournalLineDimension" | "finBudget" | "finBudgetLine" | "finBudgetRevision" | "finBudgetTransfer" | "finBudgetControlPolicy" | "finAssetCategory" | "finDepreciationMethod" | "finAsset" | "finAssetDepreciationSchedule" | "finDepreciationRun" | "finAssetDepreciationEntry" | "finAssetDisposal" | "finAssetRevaluation" | "finAssetTransfer" | "finCloseTaskTemplate" | "finPeriodCloseRun" | "finPeriodCloseRunTask" | "finYearCloseRun" | "finOpeningBalanceBatch" | "finOpeningBalanceLine" | "finAllocationRule" | "finAllocationRuleTarget" | "finAllocationRun" | "finSettings" | "finPostingRule" | "finPostingRuleLine" | "finPostingQueue" | "finEventCursor" | "finPaymentTerm" | "hrCompany" | "hrBranch" | "hrBusinessUnit" | "hrDivision" | "hrDepartment" | "hrSection" | "hrJobGrade" | "hrPosition" | "hrCostCenter" | "hrReportingStructure" | "hrEmployee" | "hrEmployeeContact" | "hrEmployeeAddress" | "hrEmployeeDocument" | "hrEmployeeBankAccount" | "hrEmployeeContract" | "hrEmployeeHistory" | "hrEmployeeDependent" | "hrEmployeeEducation" | "hrEmployeeExperience" | "hrEmployeeCertification" | "hrEmployeeLanguage" | "hrJobOpening" | "hrCandidate" | "hrCandidateDocument" | "hrInterview" | "hrInterviewFeedback" | "hrJobOffer" | "hrOfferAcceptance" | "hrOnboardingTemplate" | "hrOnboardingTask" | "hrEmployeeOnboarding" | "hrShiftDefinition" | "hrShiftPattern" | "hrShiftAssignment" | "hrAttendanceLog" | "hrAttendanceDaily" | "hrTimesheet" | "hrOvertimeRequest" | "hrBreakLog" | "hrLeaveType" | "hrLeavePolicy" | "hrLeaveBalance" | "hrLeaveRequest" | "hrLeaveApproval" | "hrSalaryComponent" | "hrSalaryStructure" | "hrEmployeeSalaryComponent" | "hrPayrollPeriod" | "hrPayrollRun" | "hrPayrollDetail" | "hrPayrollComponentDetail" | "hrLoan" | "hrLoanInstallment" | "hrSalaryAdvance" | "hrEmployeeBenefit" | "hrCommission" | "hrKpi" | "hrGoal" | "hrGoalProgress" | "hrReviewTemplate" | "hrPerformanceReview" | "hrReviewScore" | "hrTrainingCourse" | "hrTrainingSession" | "hrTrainingRecord" | "hrTrainingCertificate" | "hrCareerPath" | "hrSuccessor" | "hrPromotion" | "hrSkill" | "hrEmployeeSkill" | "hrWorkforcePlan" | "hrWorkforceRequirement" | "hrSkillRequirement" | "hrBudgetYear" | "hrBudgetDepartment" | "hrBudgetPosition" | "hrBudgetActual" | "hrEmployeeRequest" | "hrEmployeeNotification" | "hrEmployeeAnnouncement" | "hrEmployeeDocumentShared" | "hrEmployeeAsset" | "hrTravelRequest" | "hrExpenseClaim" | "hrExpenseClaimLine" | "hrExpenseReimbursement" | "lkpCurrency" | "lkpCountry" | "lkpState" | "lkpCity" | "lkpArea" | "lkpTimezone" | "lkpLanguage" | "lkpLookupType" | "lkpLookupValue" | "lkpTenantValueState" | "platUser" | "platUserPermission" | "platTenantDomain" | "platTenantLimitOverride" | "platTenantUsageSnapshot" | "platImpersonationSession" | "platSubscriptionEvent" | "platInvoice" | "platInvoiceLine" | "platPayment" | "platModule" | "platTenantModule" | "platPlanModule" | "platSetting" | "platFeatureFlag" | "platFeatureFlagAssignment" | "platSupportTicket" | "platSupportMessage" | "platKbArticle" | "platInquiry" | "platNotificationTemplate" | "platCampaign" | "platNotificationDelivery" | "platApiKey" | "platIpRule" | "platLoginEvent" | "platSecurityEvent" | "posRegister" | "posDevice" | "posStoreProfile" | "posSettings" | "posPaymentMethod" | "posReasonCode" | "posReceiptTemplate" | "posOperatorPin" | "posOverride" | "posSaleDiscount" | "posSaleCharge" | "posCashMovement" | "posDrawerCount" | "posDrawerCountLine" | "posShiftReport" | "posLayawayPlan" | "posExchange" | "posSyncLog" | "crmWalletTransaction" | "schoolTenantProfile" | "schoolCampus" | "schoolAcademicYear" | "schoolTerm" | "schoolGradeLevel" | "schoolClass" | "schoolSection" | "schoolSubject" | "schoolRoom" | "schoolBellPeriod" | "schoolCalendarEvent" | "schoolGradingScale" | "schoolGradingBand" | "schoolPromotionRule" | "schoolInquirySource" | "schoolInquiry" | "schoolApplication" | "schoolApplicationDocument" | "schoolInterview" | "schoolTest" | "schoolEnrollment" | "schoolApplicationStatusHistory" | "schoolStudent" | "schoolGuardian" | "schoolStudentGuardian" | "schoolStudentDocument" | "schoolStudentHealthProfile" | "schoolStudentTransfer" | "schoolStudentStatusHistory" | "schoolAttendanceSession" | "schoolStudentAttendance" | "schoolStaffAttendance" | "schoolAttendanceException" | "schoolTimetable" | "schoolTimetableSubstitution" | "schoolExam" | "schoolExamSubject" | "schoolAssessment" | "schoolGradeEntry" | "schoolReportCard" | "schoolReportCardLine" | "schoolPromotionResult" | "schoolFeeCategory" | "schoolFeeStructure" | "schoolFeeStructureLine" | "schoolStudentInvoice" | "schoolStudentInvoiceItem" | "schoolFeeInstallment" | "schoolStudentPayment" | "schoolScholarship" | "schoolDiscountRule" | "schoolFeePenaltyRule" | "schoolFeeRefund" | "schoolStaffProfile" | "schoolTeacherAssignment" | "schoolStaffContract" | "schoolLeaveRequest" | "schoolPayrollLink" | "schoolStockIssue" | "schoolItemUsage" | "schoolAssetAssignment" | "schoolPurchaseRequestLink" | "schoolMessageTemplate" | "schoolAnnouncement" | "schoolParentMessage" | "schoolCampaignLink" | "schoolSupportTicketLink" | "schoolNotificationRule" | "schoolTransportRoute" | "schoolTransportStop" | "schoolBus" | "schoolTransportAssignment" | "schoolLibraryBook" | "schoolLibraryIssue" | "schoolHealthNote" | "schoolDisciplineRecord"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -12612,6 +12615,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    ResOrderRefund: {
+      payload: Prisma.$ResOrderRefundPayload<ExtArgs>
+      fields: Prisma.ResOrderRefundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResOrderRefundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResOrderRefundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        findFirst: {
+          args: Prisma.ResOrderRefundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResOrderRefundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        findMany: {
+          args: Prisma.ResOrderRefundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>[]
+        }
+        create: {
+          args: Prisma.ResOrderRefundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        createMany: {
+          args: Prisma.ResOrderRefundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResOrderRefundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>[]
+        }
+        delete: {
+          args: Prisma.ResOrderRefundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        update: {
+          args: Prisma.ResOrderRefundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResOrderRefundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResOrderRefundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResOrderRefundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResOrderRefundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundPayload>
+        }
+        aggregate: {
+          args: Prisma.ResOrderRefundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResOrderRefund>
+        }
+        groupBy: {
+          args: Prisma.ResOrderRefundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResOrderRefundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResOrderRefundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResOrderRefundCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResOrderRefundLine: {
+      payload: Prisma.$ResOrderRefundLinePayload<ExtArgs>
+      fields: Prisma.ResOrderRefundLineFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResOrderRefundLineFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResOrderRefundLineFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        findFirst: {
+          args: Prisma.ResOrderRefundLineFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResOrderRefundLineFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        findMany: {
+          args: Prisma.ResOrderRefundLineFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>[]
+        }
+        create: {
+          args: Prisma.ResOrderRefundLineCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        createMany: {
+          args: Prisma.ResOrderRefundLineCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResOrderRefundLineCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>[]
+        }
+        delete: {
+          args: Prisma.ResOrderRefundLineDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        update: {
+          args: Prisma.ResOrderRefundLineUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        deleteMany: {
+          args: Prisma.ResOrderRefundLineDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResOrderRefundLineUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResOrderRefundLineUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>[]
+        }
+        upsert: {
+          args: Prisma.ResOrderRefundLineUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResOrderRefundLinePayload>
+        }
+        aggregate: {
+          args: Prisma.ResOrderRefundLineAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResOrderRefundLine>
+        }
+        groupBy: {
+          args: Prisma.ResOrderRefundLineGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResOrderRefundLineGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResOrderRefundLineCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResOrderRefundLineCountAggregateOutputType> | number
+        }
+      }
+    }
     ResVoidReason: {
       payload: Prisma.$ResVoidReasonPayload<ExtArgs>
       fields: Prisma.ResVoidReasonFieldRefs
@@ -13275,6 +13426,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.ResDeliveryZoneCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.ResDeliveryZoneCountAggregateOutputType> | number
+        }
+      }
+    }
+    ResDeliveryPartner: {
+      payload: Prisma.$ResDeliveryPartnerPayload<ExtArgs>
+      fields: Prisma.ResDeliveryPartnerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ResDeliveryPartnerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ResDeliveryPartnerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        findFirst: {
+          args: Prisma.ResDeliveryPartnerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ResDeliveryPartnerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        findMany: {
+          args: Prisma.ResDeliveryPartnerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>[]
+        }
+        create: {
+          args: Prisma.ResDeliveryPartnerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        createMany: {
+          args: Prisma.ResDeliveryPartnerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.ResDeliveryPartnerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>[]
+        }
+        delete: {
+          args: Prisma.ResDeliveryPartnerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        update: {
+          args: Prisma.ResDeliveryPartnerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        deleteMany: {
+          args: Prisma.ResDeliveryPartnerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ResDeliveryPartnerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.ResDeliveryPartnerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>[]
+        }
+        upsert: {
+          args: Prisma.ResDeliveryPartnerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ResDeliveryPartnerPayload>
+        }
+        aggregate: {
+          args: Prisma.ResDeliveryPartnerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateResDeliveryPartner>
+        }
+        groupBy: {
+          args: Prisma.ResDeliveryPartnerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResDeliveryPartnerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ResDeliveryPartnerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ResDeliveryPartnerCountAggregateOutputType> | number
         }
       }
     }
@@ -41720,6 +41945,8 @@ export const ResTaxConfigScalarFieldEnum = {
   name: 'name',
   rate: 'rate',
   isInclusive: 'isInclusive',
+  isCompound: 'isCompound',
+  sequence: 'sequence',
   appliesTo: 'appliesTo',
   isActive: 'isActive',
   createdAt: 'createdAt',
@@ -42208,6 +42435,11 @@ export const ResOrderScalarFieldEnum = {
   confirmedAt: 'confirmedAt',
   servedAt: 'servedAt',
   completedAt: 'completedAt',
+  invoiceNumber: 'invoiceNumber',
+  receiptToken: 'receiptToken',
+  paperlessAt: 'paperlessAt',
+  printCount: 'printCount',
+  lastPrintedAt: 'lastPrintedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   deletedAt: 'deletedAt'
@@ -42230,6 +42462,7 @@ export const ResOrderItemScalarFieldEnum = {
   lineDiscount: 'lineDiscount',
   lineTax: 'lineTax',
   lineTotal: 'lineTotal',
+  refundedQty: 'refundedQty',
   status: 'status',
   specialRequest: 'specialRequest',
   voidReasonId: 'voidReasonId',
@@ -42295,6 +42528,7 @@ export const ResOrderChargeScalarFieldEnum = {
   label: 'label',
   amount: 'amount',
   isTaxable: 'isTaxable',
+  ruleId: 'ruleId',
   createdAt: 'createdAt'
 } as const
 
@@ -42344,6 +42578,43 @@ export const ResOrderEventScalarFieldEnum = {
 } as const
 
 export type ResOrderEventScalarFieldEnum = (typeof ResOrderEventScalarFieldEnum)[keyof typeof ResOrderEventScalarFieldEnum]
+
+
+export const ResOrderRefundScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  orderId: 'orderId',
+  refundNumber: 'refundNumber',
+  reason: 'reason',
+  reasonId: 'reasonId',
+  subtotal: 'subtotal',
+  discountTotal: 'discountTotal',
+  taxTotal: 'taxTotal',
+  grandTotal: 'grandTotal',
+  restocked: 'restocked',
+  isFull: 'isFull',
+  createdByProfileId: 'createdByProfileId',
+  createdAt: 'createdAt'
+} as const
+
+export type ResOrderRefundScalarFieldEnum = (typeof ResOrderRefundScalarFieldEnum)[keyof typeof ResOrderRefundScalarFieldEnum]
+
+
+export const ResOrderRefundLineScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  refundId: 'refundId',
+  orderItemId: 'orderItemId',
+  quantity: 'quantity',
+  unitPrice: 'unitPrice',
+  lineDiscount: 'lineDiscount',
+  lineTax: 'lineTax',
+  lineTotal: 'lineTotal',
+  restock: 'restock',
+  createdAt: 'createdAt'
+} as const
+
+export type ResOrderRefundLineScalarFieldEnum = (typeof ResOrderRefundLineScalarFieldEnum)[keyof typeof ResOrderRefundLineScalarFieldEnum]
 
 
 export const ResVoidReasonScalarFieldEnum = {
@@ -42504,14 +42775,36 @@ export const ResDeliveryZoneScalarFieldEnum = {
 export type ResDeliveryZoneScalarFieldEnum = (typeof ResDeliveryZoneScalarFieldEnum)[keyof typeof ResDeliveryZoneScalarFieldEnum]
 
 
+export const ResDeliveryPartnerScalarFieldEnum = {
+  id: 'id',
+  tenantId: 'tenantId',
+  branchId: 'branchId',
+  code: 'code',
+  name: 'name',
+  phone: 'phone',
+  contactEmail: 'contactEmail',
+  commissionRate: 'commissionRate',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  deletedAt: 'deletedAt'
+} as const
+
+export type ResDeliveryPartnerScalarFieldEnum = (typeof ResDeliveryPartnerScalarFieldEnum)[keyof typeof ResDeliveryPartnerScalarFieldEnum]
+
+
 export const ResDeliveryScalarFieldEnum = {
   id: 'id',
   tenantId: 'tenantId',
   branchId: 'branchId',
   orderId: 'orderId',
   driverId: 'driverId',
+  partnerId: 'partnerId',
   zoneId: 'zoneId',
   status: 'status',
+  contactName: 'contactName',
+  contactPhone: 'contactPhone',
+  feeAmount: 'feeAmount',
   addressLine: 'addressLine',
   addressNotes: 'addressNotes',
   lat: 'lat',
@@ -53293,6 +53586,8 @@ export type GlobalOmitConfig = {
   resOrderSplit?: Prisma.ResOrderSplitOmit
   resOrderTransfer?: Prisma.ResOrderTransferOmit
   resOrderEvent?: Prisma.ResOrderEventOmit
+  resOrderRefund?: Prisma.ResOrderRefundOmit
+  resOrderRefundLine?: Prisma.ResOrderRefundLineOmit
   resVoidReason?: Prisma.ResVoidReasonOmit
   resCancelReason?: Prisma.ResCancelReasonOmit
   resReservation?: Prisma.ResReservationOmit
@@ -53302,6 +53597,7 @@ export type GlobalOmitConfig = {
   resQrCampaign?: Prisma.ResQrCampaignOmit
   resDriver?: Prisma.ResDriverOmit
   resDeliveryZone?: Prisma.ResDeliveryZoneOmit
+  resDeliveryPartner?: Prisma.ResDeliveryPartnerOmit
   resDelivery?: Prisma.ResDeliveryOmit
   resPromotion?: Prisma.ResPromotionOmit
   resCoupon?: Prisma.ResCouponOmit

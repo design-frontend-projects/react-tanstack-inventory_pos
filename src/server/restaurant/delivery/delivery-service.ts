@@ -3,6 +3,8 @@ import { NotFoundError, ValidationError } from '#/server/auth/errors'
 import { appendDomainEvent } from '#/server/events/event-outbox'
 import * as deliveryRepo from '#/server/repos/res-delivery-repo'
 import * as orderRepo from '#/server/repos/res-order-repo'
+import * as orderService from '#/server/restaurant/orders/order-service'
+import { requireActivePartner } from '#/server/restaurant/delivery/partner-service'
 import type {
   ResDelivery,
   ResDeliveryZone,
@@ -101,6 +103,14 @@ export async function createDelivery(
     branchId: string
     orderId: string
     zoneId?: string | null
+    // Third-party hand-off. Mutually exclusive with own-fleet assignment; the
+    // partner is recorded here and the driver stays null forever.
+    partnerId?: string | null
+    contactName?: string | null
+    contactPhone?: string | null
+    // Explicit fee override; falls back to the zone's fee, then the partner
+    // default of 0 (aggregators usually charge the guest themselves).
+    feeAmount?: string | null
     addressLine: string
     addressNotes?: string | null
   },
@@ -119,8 +129,45 @@ export async function createDelivery(
   if (existing) {
     throw new ValidationError('This order already has a delivery')
   }
+  if (input.partnerId) {
+    await requireActivePartner(tenantId, input.partnerId)
+  }
+  const zone = input.zoneId
+    ? await deliveryRepo.listZones(tenantId, input.branchId).then((zones) =>
+        zones.find((z) => z.id === input.zoneId),
+      )
+    : undefined
+  if (input.zoneId && !zone) {
+    throw new NotFoundError('Delivery zone not found')
+  }
 
-  const delivery = await deliveryRepo.createDelivery(tenantId, input)
+  const feeAmount = input.feeAmount ?? zone?.feeAmount.toString() ?? '0'
+
+  // The delivery row and the order's DELIVERY_FEE charge commit together so
+  // the fee on the invoice can never disagree with the dispatch record. The
+  // charge is manual (ruleId null) — totals recomputation must not wipe it.
+  const delivery = await prisma.$transaction(async (tx) => {
+    const created = await deliveryRepo.createDelivery(
+      tenantId,
+      { ...input, feeAmount },
+      tx,
+    )
+    if (Number(feeAmount) > 0) {
+      await orderRepo.addCharge(
+        tenantId,
+        {
+          orderId: input.orderId,
+          kind: 'DELIVERY_FEE',
+          label: zone ? `Delivery — ${zone.name}` : 'Delivery fee',
+          amount: feeAmount,
+          isTaxable: true,
+        },
+        tx,
+      )
+      await orderService.recomputeOrderTotals(tenantId, input.orderId, tx)
+    }
+    return created
+  })
   return serializeDelivery(delivery)
 }
 
@@ -135,6 +182,11 @@ export async function assignDriver(
   ])
   if (!delivery || !driver) {
     throw new NotFoundError('Delivery or driver not found')
+  }
+  if (delivery.partnerId) {
+    throw new ValidationError(
+      'This delivery is handled by a third-party partner — own drivers cannot be assigned',
+    )
   }
   if (['DELIVERED', 'FAILED'].includes(delivery.status)) {
     throw new ValidationError('This delivery is already closed')

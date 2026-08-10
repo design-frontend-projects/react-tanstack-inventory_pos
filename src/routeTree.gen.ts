@@ -14,6 +14,7 @@ import { Route as PlatformRouteImport } from './routes/_platform'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ReceiptTokenRouteImport } from './routes/receipt.$token'
 import { Route as AuthSignUpRouteImport } from './routes/_auth/sign-up'
 import { Route as AuthSignInRouteImport } from './routes/_auth/sign-in'
 import { Route as AuthSelectTenantRouteImport } from './routes/_auth/select-tenant'
@@ -62,6 +63,7 @@ import { Route as AppSchoolOnboardingRouteImport } from './routes/_app/school/on
 import { Route as AppSchoolHealthRouteImport } from './routes/_app/school/health'
 import { Route as AppSchoolDisciplineRouteImport } from './routes/_app/school/discipline'
 import { Route as AppRestaurantWaitlistRouteImport } from './routes/_app/restaurant/waitlist'
+import { Route as AppRestaurantTerminalRouteImport } from './routes/_app/restaurant/terminal'
 import { Route as AppRestaurantTakeawayRouteImport } from './routes/_app/restaurant/takeaway'
 import { Route as AppRestaurantTablesRouteImport } from './routes/_app/restaurant/tables'
 import { Route as AppRestaurantSettingsRouteImport } from './routes/_app/restaurant/settings'
@@ -273,6 +275,11 @@ const AppRoute = AppRouteImport.update({
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReceiptTokenRoute = ReceiptTokenRouteImport.update({
+  id: '/receipt/$token',
+  path: '/receipt/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthSignUpRoute = AuthSignUpRouteImport.update({
@@ -525,6 +532,11 @@ const AppSchoolDisciplineRoute = AppSchoolDisciplineRouteImport.update({
 const AppRestaurantWaitlistRoute = AppRestaurantWaitlistRouteImport.update({
   id: '/restaurant/waitlist',
   path: '/restaurant/waitlist',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRestaurantTerminalRoute = AppRestaurantTerminalRouteImport.update({
+  id: '/restaurant/terminal',
+  path: '/restaurant/terminal',
   getParentRoute: () => AppRoute,
 } as any)
 const AppRestaurantTakeawayRoute = AppRestaurantTakeawayRouteImport.update({
@@ -1560,6 +1572,7 @@ export interface FileRoutesByFullPath {
   '/select-tenant': typeof AuthSelectTenantRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/receipt/$token': typeof ReceiptTokenRoute
   '/crm/analytics': typeof AppCrmAnalyticsRoute
   '/crm/customers': typeof AppCrmCustomersRoute
   '/crm/dashboard': typeof AppCrmDashboardRoute
@@ -1644,6 +1657,7 @@ export interface FileRoutesByFullPath {
   '/restaurant/settings': typeof AppRestaurantSettingsRoute
   '/restaurant/tables': typeof AppRestaurantTablesRoute
   '/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
+  '/restaurant/terminal': typeof AppRestaurantTerminalRoute
   '/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
   '/school/discipline': typeof AppSchoolDisciplineRoute
   '/school/health': typeof AppSchoolHealthRoute
@@ -1802,6 +1816,7 @@ export interface FileRoutesByTo {
   '/select-tenant': typeof AuthSelectTenantRoute
   '/sign-in': typeof AuthSignInRoute
   '/sign-up': typeof AuthSignUpRoute
+  '/receipt/$token': typeof ReceiptTokenRoute
   '/crm/analytics': typeof AppCrmAnalyticsRoute
   '/crm/customers': typeof AppCrmCustomersRoute
   '/crm/dashboard': typeof AppCrmDashboardRoute
@@ -1886,6 +1901,7 @@ export interface FileRoutesByTo {
   '/restaurant/settings': typeof AppRestaurantSettingsRoute
   '/restaurant/tables': typeof AppRestaurantTablesRoute
   '/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
+  '/restaurant/terminal': typeof AppRestaurantTerminalRoute
   '/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
   '/school/discipline': typeof AppSchoolDisciplineRoute
   '/school/health': typeof AppSchoolHealthRoute
@@ -2048,6 +2064,7 @@ export interface FileRoutesById {
   '/_auth/select-tenant': typeof AuthSelectTenantRoute
   '/_auth/sign-in': typeof AuthSignInRoute
   '/_auth/sign-up': typeof AuthSignUpRoute
+  '/receipt/$token': typeof ReceiptTokenRoute
   '/_app/crm/analytics': typeof AppCrmAnalyticsRoute
   '/_app/crm/customers': typeof AppCrmCustomersRoute
   '/_app/crm/dashboard': typeof AppCrmDashboardRoute
@@ -2132,6 +2149,7 @@ export interface FileRoutesById {
   '/_app/restaurant/settings': typeof AppRestaurantSettingsRoute
   '/_app/restaurant/tables': typeof AppRestaurantTablesRoute
   '/_app/restaurant/takeaway': typeof AppRestaurantTakeawayRoute
+  '/_app/restaurant/terminal': typeof AppRestaurantTerminalRoute
   '/_app/restaurant/waitlist': typeof AppRestaurantWaitlistRoute
   '/_app/school/discipline': typeof AppSchoolDisciplineRoute
   '/_app/school/health': typeof AppSchoolHealthRoute
@@ -2292,6 +2310,7 @@ export interface FileRouteTypes {
     | '/select-tenant'
     | '/sign-in'
     | '/sign-up'
+    | '/receipt/$token'
     | '/crm/analytics'
     | '/crm/customers'
     | '/crm/dashboard'
@@ -2376,6 +2395,7 @@ export interface FileRouteTypes {
     | '/restaurant/settings'
     | '/restaurant/tables'
     | '/restaurant/takeaway'
+    | '/restaurant/terminal'
     | '/restaurant/waitlist'
     | '/school/discipline'
     | '/school/health'
@@ -2534,6 +2554,7 @@ export interface FileRouteTypes {
     | '/select-tenant'
     | '/sign-in'
     | '/sign-up'
+    | '/receipt/$token'
     | '/crm/analytics'
     | '/crm/customers'
     | '/crm/dashboard'
@@ -2618,6 +2639,7 @@ export interface FileRouteTypes {
     | '/restaurant/settings'
     | '/restaurant/tables'
     | '/restaurant/takeaway'
+    | '/restaurant/terminal'
     | '/restaurant/waitlist'
     | '/school/discipline'
     | '/school/health'
@@ -2779,6 +2801,7 @@ export interface FileRouteTypes {
     | '/_auth/select-tenant'
     | '/_auth/sign-in'
     | '/_auth/sign-up'
+    | '/receipt/$token'
     | '/_app/crm/analytics'
     | '/_app/crm/customers'
     | '/_app/crm/dashboard'
@@ -2863,6 +2886,7 @@ export interface FileRouteTypes {
     | '/_app/restaurant/settings'
     | '/_app/restaurant/tables'
     | '/_app/restaurant/takeaway'
+    | '/_app/restaurant/terminal'
     | '/_app/restaurant/waitlist'
     | '/_app/school/discipline'
     | '/_app/school/health'
@@ -3015,6 +3039,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRouteWithChildren
   PlatformRoute: typeof PlatformRouteWithChildren
   AboutRoute: typeof AboutRoute
+  ReceiptTokenRoute: typeof ReceiptTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -3052,6 +3077,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/receipt/$token': {
+      id: '/receipt/$token'
+      path: '/receipt/$token'
+      fullPath: '/receipt/$token'
+      preLoaderRoute: typeof ReceiptTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/sign-up': {
@@ -3388,6 +3420,13 @@ declare module '@tanstack/react-router' {
       path: '/restaurant/waitlist'
       fullPath: '/restaurant/waitlist'
       preLoaderRoute: typeof AppRestaurantWaitlistRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/restaurant/terminal': {
+      id: '/_app/restaurant/terminal'
+      path: '/restaurant/terminal'
+      fullPath: '/restaurant/terminal'
+      preLoaderRoute: typeof AppRestaurantTerminalRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/restaurant/takeaway': {
@@ -4811,6 +4850,7 @@ interface AppRouteChildren {
   AppRestaurantSettingsRoute: typeof AppRestaurantSettingsRoute
   AppRestaurantTablesRoute: typeof AppRestaurantTablesRoute
   AppRestaurantTakeawayRoute: typeof AppRestaurantTakeawayRoute
+  AppRestaurantTerminalRoute: typeof AppRestaurantTerminalRoute
   AppRestaurantWaitlistRoute: typeof AppRestaurantWaitlistRoute
   AppSchoolDisciplineRoute: typeof AppSchoolDisciplineRoute
   AppSchoolHealthRoute: typeof AppSchoolHealthRoute
@@ -5025,6 +5065,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppRestaurantSettingsRoute: AppRestaurantSettingsRoute,
   AppRestaurantTablesRoute: AppRestaurantTablesRoute,
   AppRestaurantTakeawayRoute: AppRestaurantTakeawayRoute,
+  AppRestaurantTerminalRoute: AppRestaurantTerminalRoute,
   AppRestaurantWaitlistRoute: AppRestaurantWaitlistRoute,
   AppSchoolDisciplineRoute: AppSchoolDisciplineRoute,
   AppSchoolHealthRoute: AppSchoolHealthRoute,
@@ -5233,6 +5274,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRouteWithChildren,
   PlatformRoute: PlatformRouteWithChildren,
   AboutRoute: AboutRoute,
+  ReceiptTokenRoute: ReceiptTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

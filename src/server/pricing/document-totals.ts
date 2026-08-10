@@ -51,10 +51,21 @@ export function computeLineTotal(item: TotalsItem): string {
     .toString()
 }
 
+export interface TotalsOptions {
+  // Tax levied on charges (service charge, delivery fee). Added to BOTH
+  // taxTotal and grandTotal — it is money the customer pays on top.
+  additionalTax?: string
+  // Tax already contained inside the item prices (tax-inclusive menus).
+  // Reported in taxTotal but NEVER added to grandTotal — adding it would
+  // double-count what the menu price already carries.
+  includedTax?: string
+}
+
 export function computeOrderTotals(
   items: ReadonlyArray<TotalsItem>,
   charges: ReadonlyArray<TotalsCharge> = [],
   discounts: ReadonlyArray<TotalsDiscount> = [],
+  options: TotalsOptions = {},
 ): OrderTotals {
   let subtotal = dec(0)
   let taxTotal = dec(0)
@@ -97,9 +108,13 @@ export function computeOrderTotals(
     orderDiscount = orderDiscount.plus(dec(discount.amount))
   }
 
+  const additionalTax = dec(options.additionalTax ?? 0)
+  const includedTax = dec(options.includedTax ?? 0)
+
   const grandTotal = subtotal
     .minus(orderDiscount)
     .plus(taxTotal)
+    .plus(additionalTax)
     .plus(serviceCharge)
     .plus(deliveryFee)
     .plus(tip)
@@ -108,7 +123,7 @@ export function computeOrderTotals(
   return {
     subtotal: subtotal.toString(),
     discountTotal: orderDiscount.toString(),
-    taxTotal: taxTotal.toString(),
+    taxTotal: taxTotal.plus(additionalTax).plus(includedTax).toString(),
     serviceChargeTotal: serviceCharge.toString(),
     deliveryFee: deliveryFee.toString(),
     tipTotal: tip.toString(),

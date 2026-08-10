@@ -19,7 +19,14 @@ const SCOPE_QUERY_PREFIXES: Record<string, Array<string>> = {
     'res-tables',
     'res-floor-assignments',
   ],
-  orders: ['res-orders', 'res-order', 'res-floor-status'],
+  orders: [
+    'res-orders',
+    'res-order',
+    'res-floor-status',
+    'res-terminal-search',
+    'res-order-refund',
+    'res-order-invoice',
+  ],
   kitchen: ['res-kitchen-board', 'res-orders', 'res-order'],
   menu: [
     'res-menus',
@@ -32,7 +39,12 @@ const SCOPE_QUERY_PREFIXES: Record<string, Array<string>> = {
   ],
   reservations: ['res-reservations', 'res-waitlist'],
   takeaway: ['res-takeaway-board'],
-  delivery: ['res-deliveries', 'res-drivers', 'res-delivery-zones'],
+  delivery: [
+    'res-deliveries',
+    'res-drivers',
+    'res-delivery-zones',
+    'res-delivery-partners',
+  ],
   events: ['res-events', 'res-catering-jobs'],
 }
 

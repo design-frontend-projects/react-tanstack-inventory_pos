@@ -6,6 +6,8 @@ import { appendDomainEvent } from '#/server/events/event-outbox'
 import { serializeOrder } from '#/server/restaurant/orders/order-dto'
 import { computeOrderTotals } from '#/server/restaurant/orders/order-totals'
 import type { TotalsCharge, TotalsItem } from '#/server/restaurant/orders/order-totals'
+import { computeOrderTax } from '#/server/restaurant/orders/order-tax'
+import { evaluateServiceCharges } from '#/server/restaurant/orders/service-charge'
 import {
   canItemTransition,
   canTransition,
@@ -22,6 +24,7 @@ import * as branchRepo from '#/server/repos/res-branch-repo'
 import * as itemRepo from '#/server/repos/res-menu-item-repo'
 import * as tableRepo from '#/server/repos/res-table-repo'
 import * as sequenceRepo from '#/server/repos/res-number-sequence-repo'
+import * as taxConfigRepo from '#/server/repos/res-tax-config-repo'
 import type { CurrentUserContext } from '#/types/auth'
 import type { RestaurantOrderLine } from '#/server/events/domain-event-types'
 
@@ -207,27 +210,146 @@ export async function recomputeOrderTotals(
 }
 
 // Recompute and persist the order's monetary rollup from its current rows.
+//
+// This is where ResTaxConfig and ResServiceChargeRule become money: every
+// recomputation re-derives the rule-sourced service charges (ruleId set; the
+// captain's manual tips survive), runs the shared tax engine over the
+// discounted lines and taxable charges, persists per-line tax, and rolls the
+// document up. Inclusive tax is reported in taxTotal but never added to the
+// grand total — the menu price already carries it.
 async function recomputeTotals(
   tenantId: string,
   orderId: string,
   tx: Prisma.TransactionClient
 ) {
+  const order = await orderRepo.findOrderById(tenantId, orderId, tx)
+  if (!order) {
+    return
+  }
+
   const allItems = await orderRepo.listItems(tenantId, orderId, tx)
   const items = allItems.filter((item) => item.status !== 'VOIDED')
-  const charges = await tx.resOrderCharge.findMany({ where: { tenantId, orderId } })
   const discounts = await tx.resOrderDiscount.findMany({ where: { tenantId, orderId } })
+  const taxConfigRows = await taxConfigRepo.listEffectiveTaxConfigs(
+    tenantId,
+    order.branchId,
+    tx
+  )
+  const chargeRuleRows = await taxConfigRepo.listEffectiveServiceChargeRules(
+    tenantId,
+    order.branchId,
+    tx
+  )
 
+  const modifiersTotals = new Map(
+    items.map((item) => [
+      item.id,
+      item.modifiers
+        .reduce(
+          (sum, m) => sum.plus(new Prisma.Decimal(m.priceDelta).times(m.quantity)),
+          new Prisma.Decimal(0)
+        )
+        .toString(),
+    ])
+  )
+  const lineGross = (item: (typeof items)[number]) =>
+    new Prisma.Decimal(item.quantity)
+      .times(item.unitPrice)
+      .plus(modifiersTotals.get(item.id) ?? 0)
+      .minus(item.lineDiscount)
+
+  const orderDiscountTotal = discounts
+    .reduce((sum, d) => sum.plus(new Prisma.Decimal(d.amount)), new Prisma.Decimal(0))
+    .toString()
+  const discountedGoods = items
+    .reduce((sum, item) => sum.plus(lineGross(item)), new Prisma.Decimal(0))
+    .minus(orderDiscountTotal)
+
+  // Re-derive rule-sourced service charges against the current order state.
+  // Manual charges (ruleId null — tips, the captain's delivery fee) survive.
+  await tx.resOrderCharge.deleteMany({
+    where: { tenantId, orderId, ruleId: { not: null } },
+  })
+  const autoCharges = evaluateServiceCharges(
+    chargeRuleRows.map((rule) => ({
+      id: rule.id,
+      code: rule.code,
+      name: rule.name,
+      chargeType: rule.chargeType,
+      value: rule.value.toString(),
+      minGuests: rule.minGuests,
+      appliesToServiceJson: rule.appliesToServiceJson,
+      isTaxable: rule.isTaxable,
+      branchId: rule.branchId,
+    })),
+    {
+      orderType: order.orderType,
+      serviceTypeId: order.serviceTypeId,
+      guestCount: order.guestCount,
+      baseAmount: discountedGoods.toString(),
+    }
+  )
+  for (const charge of autoCharges) {
+    await orderRepo.addCharge(
+      tenantId,
+      {
+        orderId,
+        kind: 'SERVICE_CHARGE',
+        label: charge.label,
+        amount: charge.amount,
+        isTaxable: charge.isTaxable,
+        ruleId: charge.ruleId,
+      },
+      tx
+    )
+  }
+  const charges = await tx.resOrderCharge.findMany({ where: { tenantId, orderId } })
+
+  const tax = computeOrderTax({
+    lines: items.map((item) => ({
+      lineId: item.id,
+      amount: lineGross(item).toString(),
+    })),
+    charges: charges.map((c) => ({
+      chargeId: c.id,
+      kind: c.kind,
+      amount: c.amount.toString(),
+      isTaxable: c.isTaxable,
+    })),
+    orderDiscountTotal,
+    taxConfigs: taxConfigRows.map((row) => ({
+      id: row.id,
+      code: row.code,
+      name: row.name,
+      rate: row.rate.toString(),
+      isInclusive: row.isInclusive,
+      isCompound: row.isCompound,
+      sequence: row.sequence,
+      appliesTo: row.appliesTo,
+      branchId: row.branchId,
+    })),
+  })
+  const taxByLine = new Map(tax.lines.map((line) => [line.lineId, line]))
+
+  for (const item of items) {
+    const lineTax = taxByLine.get(item.id)
+    if (!lineTax) {
+      continue
+    }
+    await tx.resOrderItem.update({
+      where: { id: item.id },
+      data: { lineTax: lineTax.lineTax, lineTotal: lineTax.lineTotal },
+    })
+  }
+
+  // Feed the totals calculator the EXCLUSIVE tax only — the inclusive portion
+  // rides in via options.includedTax so it reports without double-counting.
   const totalsItems: Array<TotalsItem> = items.map((item) => ({
     quantity: item.quantity.toString(),
     unitPrice: item.unitPrice.toString(),
     lineDiscount: item.lineDiscount.toString(),
-    lineTax: item.lineTax.toString(),
-    modifiersTotal: item.modifiers
-      .reduce(
-        (sum, m) => sum.plus(new Prisma.Decimal(m.priceDelta).times(m.quantity)),
-        new Prisma.Decimal(0)
-      )
-      .toString(),
+    lineTax: taxByLine.get(item.id)?.exclusiveTax ?? '0',
+    modifiersTotal: modifiersTotals.get(item.id) ?? '0',
   }))
   const totalsCharges: Array<TotalsCharge> = charges.map((c) => ({
     kind: c.kind,
@@ -235,7 +357,10 @@ async function recomputeTotals(
   }))
   const totalsDiscounts = discounts.map((d) => ({ amount: d.amount.toString() }))
 
-  const totals = computeOrderTotals(totalsItems, totalsCharges, totalsDiscounts)
+  const totals = computeOrderTotals(totalsItems, totalsCharges, totalsDiscounts, {
+    additionalTax: tax.chargeExclusiveTax,
+    includedTax: tax.includedTax,
+  })
   await orderRepo.updateOrderTotals(tenantId, orderId, totals, tx)
 }
 

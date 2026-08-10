@@ -334,6 +334,8 @@ model TenantAccount {
   resOrderSplits                ResOrderSplit[]
   resOrderTransfers             ResOrderTransfer[]
   resOrderEvents                ResOrderEvent[]
+  resOrderRefunds               ResOrderRefund[]
+  resOrderRefundLines           ResOrderRefundLine[]
   resVoidReasons                ResVoidReason[]
   resCancelReasons              ResCancelReason[]
   resReservations               ResReservation[]
@@ -344,6 +346,7 @@ model TenantAccount {
   resDrivers                    ResDriver[]
   resDeliveryZones              ResDeliveryZone[]
   resDeliveries                 ResDelivery[]
+  resDeliveryPartners           ResDeliveryPartner[]
   resPromotions                 ResPromotion[]
   resCoupons                    ResCoupon[]
   resPromotionApplications      ResPromotionApplication[]
@@ -4399,6 +4402,10 @@ model ResTaxConfig {
   name        String
   rate        Decimal         @db.Decimal(9, 6)
   isInclusive Boolean         @default(false) @map("is_inclusive")
+  // Compound taxes levy on the net PLUS every tax with a lower sequence, so the
+  // pricing tax-engine needs both fields to order and base its components.
+  isCompound  Boolean         @default(false) @map("is_compound")
+  sequence    Int             @default(0)
   appliesTo   ResTaxAppliesTo @default(LINE) @map("applies_to")
   isActive    Boolean         @default(true) @map("is_active")
   createdAt   DateTime        @default(now()) @map("created_at")
@@ -5092,6 +5099,15 @@ model ResOrder {
   confirmedAt        DateTime?          @map("confirmed_at")
   servedAt           DateTime?          @map("served_at")
   completedAt        DateTime?          @map("completed_at")
+  // Invoice / receipt surface. `invoiceNumber` is issued once from the INVOICE
+  // sequence and reused on every reprint. `receiptToken` is the whole
+  // authentication for the public /receipt/$token page, so it is only minted
+  // when the guest opts into a paperless receipt.
+  invoiceNumber      String?            @map("invoice_number")
+  receiptToken       String?            @unique @map("receipt_token")
+  paperlessAt        DateTime?          @map("paperless_at")
+  printCount         Int                @default(0) @map("print_count")
+  lastPrintedAt      DateTime?          @map("last_printed_at")
   createdAt          DateTime           @default(now()) @map("created_at")
   updatedAt          DateTime           @updatedAt @map("updated_at")
   deletedAt          DateTime?          @map("deleted_at")
@@ -5100,6 +5116,7 @@ model ResOrder {
   payments           ResOrderPayment[]
   discounts          ResOrderDiscount[]
   charges            ResOrderCharge[]
+  refunds            ResOrderRefund[]
 
   @@unique([tenantId, branchId, orderNumber], map: "res_orders_tenant_branch_number_unique")
   @@index([tenantId, branchId, status], map: "res_orders_tenant_branch_status_idx")
@@ -5121,6 +5138,9 @@ model ResOrderItem {
   lineDiscount   Decimal                @default(0) @map("line_discount") @db.Decimal(19, 4)
   lineTax        Decimal                @default(0) @map("line_tax") @db.Decimal(19, 4)
   lineTotal      Decimal                @default(0) @map("line_total") @db.Decimal(19, 4)
+  // Running total of units already refunded. This — not the refund rows — is
+  // what caps a second refund attempt on the same line.
+  refundedQty    Decimal                @default(0) @map("refunded_qty") @db.Decimal(18, 4)
   status         ResOrderItemStatus     @default(PENDING)
   specialRequest String?                @map("special_request")
   voidReasonId   String?                @map("void_reason_id") @db.Uuid
@@ -5129,6 +5149,7 @@ model ResOrderItem {
   tenant         TenantAccount          @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   order          ResOrder               @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   modifiers      ResOrderItemModifier[]
+  refundLines    ResOrderRefundLine[]
 
   @@index([tenantId, orderId], map: "res_order_items_tenant_order_idx")
   @@map("res_order_items")
@@ -5195,11 +5216,16 @@ model ResOrderCharge {
   label     String
   amount    Decimal            @db.Decimal(19, 4)
   isTaxable Boolean            @default(false) @map("is_taxable")
+  // Set when the row was auto-derived from a ResServiceChargeRule. Totals
+  // recomputation deletes and re-derives only these; rows with a null ruleId are
+  // the captain's manual entries (tip, waived fee) and must survive.
+  ruleId    String?            @map("rule_id") @db.Uuid
   createdAt DateTime           @default(now()) @map("created_at")
   tenant    TenantAccount      @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   order     ResOrder           @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 
   @@index([tenantId, orderId], map: "res_order_charges_tenant_order_idx")
+  @@index([tenantId, orderId, ruleId], map: "res_order_charges_tenant_order_rule_idx")
   @@map("res_order_charges")
 }
 
@@ -5249,6 +5275,58 @@ model ResOrderEvent {
 
   @@index([tenantId, orderId], map: "res_order_events_tenant_order_idx")
   @@map("res_order_events")
+}
+
+// A refund against a settled order. Partial refunds are the norm (one dish sent
+// back), so an order can carry several. `isFull` records whether this refund
+// closed the order out — the order only moves to REFUNDED when it does.
+//
+// There is deliberately no REFUND number sequence: adding an enum member to
+// ResSequenceType cannot be done in the same transaction Prisma runs a migration
+// in, so refund numbers derive from the order number instead (CR-{order}-{n}).
+model ResOrderRefund {
+  id                 String               @id @default(uuid()) @db.Uuid
+  tenantId           String               @map("tenant_id") @db.Uuid
+  orderId            String               @map("order_id") @db.Uuid
+  refundNumber       String               @map("refund_number")
+  reason             String?
+  reasonId           String?              @map("reason_id") @db.Uuid
+  subtotal           Decimal              @default(0) @db.Decimal(19, 4)
+  discountTotal      Decimal              @default(0) @map("discount_total") @db.Decimal(19, 4)
+  taxTotal           Decimal              @default(0) @map("tax_total") @db.Decimal(19, 4)
+  grandTotal         Decimal              @default(0) @map("grand_total") @db.Decimal(19, 4)
+  restocked          Boolean              @default(false)
+  isFull             Boolean              @default(false) @map("is_full")
+  createdByProfileId String?              @map("created_by_profile_id") @db.Uuid
+  createdAt          DateTime             @default(now()) @map("created_at")
+  tenant             TenantAccount        @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  order              ResOrder             @relation(fields: [orderId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  lines              ResOrderRefundLine[]
+
+  @@unique([tenantId, orderId, refundNumber], map: "res_order_refunds_tenant_order_number_unique")
+  @@index([tenantId, orderId], map: "res_order_refunds_tenant_order_idx")
+  @@map("res_order_refunds")
+}
+
+model ResOrderRefundLine {
+  id           String         @id @default(uuid()) @db.Uuid
+  tenantId     String         @map("tenant_id") @db.Uuid
+  refundId     String         @map("refund_id") @db.Uuid
+  orderItemId  String         @map("order_item_id") @db.Uuid
+  quantity     Decimal        @db.Decimal(18, 4)
+  unitPrice    Decimal        @default(0) @map("unit_price") @db.Decimal(19, 4)
+  lineDiscount Decimal        @default(0) @map("line_discount") @db.Decimal(19, 4)
+  lineTax      Decimal        @default(0) @map("line_tax") @db.Decimal(19, 4)
+  lineTotal    Decimal        @default(0) @map("line_total") @db.Decimal(19, 4)
+  restock      Boolean        @default(true)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  tenant       TenantAccount  @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  refund       ResOrderRefund @relation(fields: [refundId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  orderItem    ResOrderItem   @relation(fields: [orderItemId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@index([tenantId, refundId], map: "res_order_refund_lines_tenant_refund_idx")
+  @@index([tenantId, orderItemId], map: "res_order_refund_lines_tenant_item_idx")
+  @@map("res_order_refund_lines")
 }
 
 model ResVoidReason {
@@ -5493,14 +5571,41 @@ model ResDeliveryZone {
   @@map("res_delivery_zones")
 }
 
+// Third-party delivery aggregator (Talabat, Uber Eats, ...). A delivery is
+// fulfilled either by an own-fleet driver (driverId) or handed to a partner
+// (partnerId) — fulfilment mode derives from `partnerId IS NULL`, never both.
+model ResDeliveryPartner {
+  id             String        @id @default(uuid()) @db.Uuid
+  tenantId       String        @map("tenant_id") @db.Uuid
+  branchId       String?       @map("branch_id") @db.Uuid
+  code           String
+  name           String
+  phone          String?
+  contactEmail   String?       @map("contact_email")
+  commissionRate Decimal       @default(0) @map("commission_rate") @db.Decimal(9, 6)
+  isActive       Boolean       @default(true) @map("is_active")
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+  deletedAt      DateTime?     @map("deleted_at")
+  tenant         TenantAccount @relation(fields: [tenantId], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  @@unique([tenantId, branchId, code], map: "res_delivery_partners_tenant_branch_code_unique")
+  @@index([tenantId, branchId], map: "res_delivery_partners_tenant_branch_idx")
+  @@map("res_delivery_partners")
+}
+
 model ResDelivery {
   id           String            @id @default(uuid()) @db.Uuid
   tenantId     String            @map("tenant_id") @db.Uuid
   branchId     String            @map("branch_id") @db.Uuid
   orderId      String            @unique @map("order_id") @db.Uuid
   driverId     String?           @map("driver_id") @db.Uuid
+  partnerId    String?           @map("partner_id") @db.Uuid
   zoneId       String?           @map("zone_id") @db.Uuid
   status       ResDeliveryStatus @default(PENDING)
+  contactName  String?           @map("contact_name")
+  contactPhone String?           @map("contact_phone")
+  feeAmount    Decimal           @default(0) @map("fee_amount") @db.Decimal(19, 4)
   addressLine  String            @map("address_line")
   addressNotes String?           @map("address_notes")
   lat          Decimal?          @db.Decimal(9, 6)
